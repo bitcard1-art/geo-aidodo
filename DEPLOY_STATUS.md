@@ -1,5 +1,33 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-13 — 상호명만 넣어도 공식 홈페이지·KAMF 매장 자동 매칭 (GEO API v1.1.0)
+
+배포: `b2b-aidodo-api` Render 재배포(자동) → `/v1/geo/health` **version 1.1.0** 확인 · GitHub Pages `a3e4885`.
+
+- **기업**: `sales_accounts`(61곳) `website` + 자사·플랫폼 도메인 목록에서 공식 URL 을 찾아 **자동으로 mode `url` 실측**하고 `resolution.message_ko` = "DB에서 공식 홈페이지(…)를 찾아 실측 진단했습니다."를 함께 돌려준다.
+- **매장**: `kamf.aidodo.kr` 공개 디렉토리(256개 시·군·구·해외 81개 도시)를 이름으로 조회해 `directory_matches`(상호·주소·업종·지역·동·좌표·KAMF 링크·동의 여부·홈페이지 유무)를 반환. 홈페이지가 없는 매장은 `kamf_readiness` 7항목(매장 정보 20·디렉토리 15·동의 20·홈페이지 15·메뉴 10·영업시간 10·예약 10)으로 리포트.
+- **UI**: `#foundBox`(공식 홈페이지 배너 / KAMF 매장 카드) + `#readinessPanel`(준비도 체크리스트). 점수 링이 비어 있던 자리에 KAMF 준비도를 표시. 5개국어 문구(`found.*`·`readiness.*`·`summary.kamf`), 히어로·FAQ a4 문구 갱신.
+- **총매장 수**: `KAMF_TOTAL_DIRECTORY_STORES` 2967607 → **3148550** (국내 2,753,778 + 해외 394,772). `/v1/kamf/stats` 라이브 확인.
+
+### 검증 (Playwright · https://geo.aidodo.kr/)
+
+| 입력 | 1440×900 | 390×844 | 320×640 | 결과 |
+|---|---|---|---|---|
+| `케이알시스` (기업) | 카드 1 | 카드 1 | 카드 1 | 공식 URL 배너 `https://www.krsys.net/` · **80/100 B** · 넘침 0 · 에러 0 |
+| `서울식당` (매장) | 카드 1 + 준비도 | 카드 1 + 준비도 | 카드 1 + 준비도 | `전북특별자치도 익산시 동서로33길 76` · 음식/주점 · 미동의 · **준비도 35/100 D** · 넘침 0 · 에러 0 |
+| `익산 카페` (지역+이름) | 카드 5 | 카드 5 | 카드 5 | 첫 카드 `카페봄`(동서로41길 44) · 준비도 표시 · 넘침 0 · 에러 0 |
+| `https://www.krsys.net` (URL) | — | — | — | mode `url` · 80/100 · `resolution` 없음(입력 그대로 실측) |
+| 5개국어 `서울식당` (en·ja·vi·zh, 390px) | — | 카드 1 | — | 카드·요약 문구 각 언어로 출력 · 넘침 0 · 에러 0 |
+
+- 스크린샷: `work/geo-shots/live-name/` (`krsys-*-found.png` · `seoul-*-found.png` · `seoul-*-readiness.png` · `iksan-*-found.png` · 전체 페이지 `*-ko-390.png` 등).
+- API 직접 확인: `POST /v1/geo/audit {"url_or_name":"서울식당"}` → `directory_matches[0].address` = 전북특별자치도 익산시 동서로33길 76, `kamf_readiness.value` 35, `ai.understanding` = "KAMF 매장 디렉토리에 등록된 매장…(사장님 동의: 미동의)".
+
+### 커밋
+
+- `a3e4885` polish(geo): 매장 매칭 카드 최대 6곳
+- `b99cb32` feat(geo): 상호만 입력해도 기업 DB·KAMF 디렉토리에서 공식 홈페이지·매장 카드·준비도 리포트 (5개국어)
+- API: `40fb21c` feat(geo): 상호만으로 공식 홈페이지·KAMF 매장 자동 매칭 — DB 도메인·디렉토리 조회, 매장 준비도, 총매장 3148550
+
 ## 2026-12-13 — AIDODO GEO 허브 개설 (9번째 사이트)
 
 - **저장소**: `bitcard1-art/geo-aidodo` (public) · GitHub Pages `main` / root · CNAME `geo.aidodo.kr` · 인증서 **approved**.
