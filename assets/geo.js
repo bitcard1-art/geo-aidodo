@@ -46,6 +46,7 @@
     qsa(".lang button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === state.lang));
     });
+    if (langSelect) langSelect.value = state.lang;
     renderPlans();
     renderNextSteps(state.last ? state.last.next_steps : null, state.last ? state.last.input.business_type : state.type);
     if (state.last) renderReport(state.last);
@@ -65,6 +66,20 @@
         menuBtn.setAttribute("aria-expanded", "false");
       });
     });
+  }
+
+  var langSelect = $("langSelect");
+  function switchLang(lang) {
+    applyLang(lang);
+    try {
+      var u = new URL(location.href);
+      if (lang === "ko") u.searchParams.delete("lang");
+      else u.searchParams.set("lang", lang);
+      history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+    } catch (e) {}
+  }
+  if (langSelect) {
+    langSelect.addEventListener("change", function () { switchLang(langSelect.value); });
   }
 
   qsa(".lang button").forEach(function (b) {

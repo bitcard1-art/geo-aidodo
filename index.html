@@ -117,6 +117,7 @@
       <a href="#connect" data-i18n="nav.connect">연결</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
       <a href="https://aidodo.kr/" data-i18n="nav.hub">대표 허브</a>
+      <a href="https://cloud.aidodo.kr/account/?next=https%3A%2F%2Fgeo.aidodo.kr%2F" class="nav-account" data-i18n="nav.account">내 계정</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="ko" aria-pressed="true">KO</button>
@@ -125,6 +126,15 @@
       <button type="button" data-lang="vi" aria-pressed="false">VI</button>
       <button type="button" data-lang="zh" aria-pressed="false">ZH</button>
     </div>
+    <label class="lang-pick" aria-label="Language">
+      <select id="langSelect">
+        <option value="ko">KO</option>
+        <option value="en">EN</option>
+        <option value="ja">JA</option>
+        <option value="vi">VI</option>
+        <option value="zh">ZH</option>
+      </select>
+    </label>
     <div class="hdr-actions">
       <div id="aidodoAccount" data-aidodo-account data-site="geo" data-theme="light"></div>
       <a class="acct-fallback" href="https://cloud.aidodo.kr/account/?next=https%3A%2F%2Fgeo.aidodo.kr%2F" data-i18n="nav.account">내 계정</a>
