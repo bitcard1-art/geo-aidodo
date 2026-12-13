@@ -27,7 +27,7 @@
 <link rel="icon" href="assets/geo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/geo.css?v=20261213b">
+<link rel="stylesheet" href="assets/geo.css?v=20261213c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,7 +89,7 @@
         {
           "@type": "Question",
           "name": "홈페이지가 없어도 진단받을 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "상호만 넣어도 KAMF 매장 디렉토리나 기업 DB에서 공식 홈페이지를 찾아 실측 진단합니다. 찾지 못하면 예상 질문과 개선 처방을 드리고, 주소를 넣으면 16개 항목을 직접 확인합니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "상호만 넣어도 KAMF 공개 매장 디렉토리(국내외 약 318만 곳 · 해외 95개 도시)나 기업 DB에서 공식 홈페이지를 찾아 실측 진단합니다. 찾지 못하면 예상 질문과 개선 처방을 드리고, 주소를 넣으면 16개 항목을 직접 확인합니다." }
         },
         {
           "@type": "Question",
@@ -119,15 +119,9 @@
       <a href="https://aidodo.kr/" data-i18n="nav.hub">대표 허브</a>
       <a href="https://cloud.aidodo.kr/account/?next=https%3A%2F%2Fgeo.aidodo.kr%2F" class="nav-account" data-i18n="nav.account">내 계정</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="ko" aria-pressed="true">KO</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="ja" aria-pressed="false">JA</button>
-      <button type="button" data-lang="vi" aria-pressed="false">VI</button>
-      <button type="button" data-lang="zh" aria-pressed="false">ZH</button>
-    </div>
     <label class="lang-pick" aria-label="Language">
-      <select id="langSelect">
+      <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+      <select id="langSelect" aria-label="언어 선택 · Language">
         <option value="ko">KO</option>
         <option value="en">EN</option>
         <option value="ja">JA</option>
@@ -207,13 +201,14 @@
           <div class="runner-status" id="runnerStatus" data-i18n="runner.idle">진단을 시작하면 에이전트가 순서대로 움직입니다</div>
         </div>
         <div class="agents" id="agents">
-          <div class="agent" data-agent="tech" data-state="idle"><div class="agent-num">⑥</div><div class="agent-name" data-i18n="agent.tech">기술 최적화 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
-          <div class="agent" data-agent="extract" data-state="idle"><div class="agent-num">③</div><div class="agent-name" data-i18n="agent.extract">원본 데이터 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
-          <div class="agent" data-agent="questions" data-state="idle"><div class="agent-num">①</div><div class="agent-name" data-i18n="agent.questions">질문 발굴 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
-          <div class="agent" data-agent="content" data-state="idle"><div class="agent-num">④</div><div class="agent-name" data-i18n="agent.content">콘텐츠 작성 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
-          <div class="agent" data-agent="verify" data-state="idle"><div class="agent-num">⑤</div><div class="agent-name" data-i18n="agent.verify">근거 검증 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
-          <div class="agent" data-agent="i18n" data-state="idle"><div class="agent-num">⑦</div><div class="agent-name" data-i18n="agent.i18n">다국어 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
+          <div class="agent" data-agent="tech" data-state="idle"><div class="agent-num">STEP 01</div><div class="agent-name" data-i18n="agent.tech">기술 최적화 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
+          <div class="agent" data-agent="extract" data-state="idle"><div class="agent-num">STEP 02</div><div class="agent-name" data-i18n="agent.extract">원본 데이터 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
+          <div class="agent" data-agent="questions" data-state="idle"><div class="agent-num">STEP 03</div><div class="agent-name" data-i18n="agent.questions">질문 발굴 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
+          <div class="agent" data-agent="content" data-state="idle"><div class="agent-num">STEP 04</div><div class="agent-name" data-i18n="agent.content">콘텐츠 작성 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
+          <div class="agent" data-agent="verify" data-state="idle"><div class="agent-num">STEP 05</div><div class="agent-name" data-i18n="agent.verify">근거 검증 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
+          <div class="agent" data-agent="i18n" data-state="idle"><div class="agent-num">STEP 06</div><div class="agent-name" data-i18n="agent.i18n">다국어 AI</div><div class="agent-state" data-i18n="state.idle">대기</div></div>
         </div>
+        <p class="agents-note" data-i18n="agents.note">진단을 시작하면 STEP 01 → 06 순서로 실행됩니다. 주제 분석·인용 모니터링·콘텐츠 개선·전환 분석은 데이터가 쌓인 뒤 별도 단계로 붙습니다.</p>
         <div class="runner-body">
           <p class="waiting" id="waiting" data-i18n="report.waiting">아직 진단하지 않았습니다. 위에 주소를 넣고 [무료 AI 진단]을 눌러 주세요.</p>
           <div class="err" id="err" role="alert"></div>
@@ -243,20 +238,20 @@
 
             <div class="grid-2">
               <div class="panel">
-                <h3><span class="num">⑥</span><span data-i18n="tech.title">기술 체크 (실측)</span></h3>
+                <h3><span class="num">01</span><span data-i18n="tech.title">기술 체크 (실측)</span></h3>
                 <ul class="tick" id="techList"></ul>
               </div>
               <div class="panel">
-                <h3><span class="num">①③</span><span data-i18n="ai.title">AI가 이해한 것 · 빠진 정보</span></h3>
+                <h3><span class="num">02·03</span><span data-i18n="ai.title">AI가 이해한 것 · 빠진 정보</span></h3>
                 <p id="aiUnderstanding"></p>
                 <ul class="tick" id="missingList" style="margin-top:12px"></ul>
               </div>
               <div class="panel">
-                <h3><span class="num">①</span><span data-i18n="q.title">고객이 AI에게 물어볼 질문 5개</span></h3>
+                <h3><span class="num">03</span><span data-i18n="q.title">고객이 AI에게 물어볼 질문 5개</span></h3>
                 <ol class="q-list" id="qList"></ol>
               </div>
               <div class="panel">
-                <h3><span class="num">④⑤</span><span data-i18n="pres.title">개선 처방 (근거 검증 통과)</span></h3>
+                <h3><span class="num">04·05</span><span data-i18n="pres.title">개선 처방 (근거 검증 통과)</span></h3>
                 <ul class="pr-list" id="prList"></ul>
                 <p class="note" data-i18n="note.disclaimer">확인되지 않은 수치·보장 문구는 근거 검증 단계에서 제거했습니다. AI 노출 순위는 각 AI가 정하며 이 진단은 순위를 보장하지 않습니다.</p>
               </div>
@@ -372,7 +367,7 @@
         </details>
         <details class="faq">
           <summary data-i18n="faq.q4">홈페이지가 없어도 진단받을 수 있나요?</summary>
-          <p data-i18n="faq.a4">상호만 넣어도 KAMF 매장 디렉토리나 기업 DB에서 공식 홈페이지를 찾아 실측 진단합니다. 찾지 못하면 예상 질문과 개선 처방을 드리고, 주소를 넣으면 16개 항목을 직접 확인합니다.</p>
+          <p data-i18n="faq.a4">상호만 넣어도 KAMF 공개 매장 디렉토리(국내외 약 318만 곳 · 해외 95개 도시)나 기업 DB에서 공식 홈페이지를 찾아 실측 진단합니다. 찾지 못하면 예상 질문과 개선 처방을 드리고, 주소를 넣으면 16개 항목을 직접 확인합니다.</p>
         </details>
         <details class="faq">
           <summary data-i18n="faq.q5">어떤 업종에 맞나요?</summary>
@@ -389,7 +384,7 @@
       <div>
         <h4>AIDODO GEO</h4>
         <p data-i18n="foot.desc">우리 가게·회사가 AI 검색에 읽히는지 실측하고, llms.txt·JSON-LD·AI FAQ를 자동으로 만듭니다. 운영: 주식회사 케이알시스 · 창업자이자 의장 이영도.</p>
-        <p class="mt-8"><a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+        <p class="mt-8"><a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a> · <a href="tel:+82215447668">02-1544-7668</a> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
       </div>
       <div>
         <h4 data-i18n="foot.h2">플랫폼</h4>
@@ -439,8 +434,8 @@
   </form>
 </dialog>
 
-<script src="assets/i18n.js?v=20261213b"></script>
-<script src="assets/geo.js?v=20261213b" defer></script>
+<script src="assets/i18n.js?v=20261213c"></script>
+<script src="assets/geo.js?v=20261213c" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
 <script>
 (function () {
