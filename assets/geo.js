@@ -382,9 +382,9 @@
       var area = (data.registry && data.registry.directory && data.registry.directory.area) || "";
       html += '<div class="found-head"><p class="found-k">' + esc(t("found.storeTitle")) + "</p>" +
         (area ? '<span class="found-sub">' + esc(area) + "</span>" : "") +
-        (dirs.length > 1 ? '<span class="found-more">' + esc(t("found.count").replace("{n}", String(dirs.length))) + "</span>" : "") +
+        (dirs.length > 6 ? '<span class="found-more">' + esc(t("found.count").replace("{n}", String(dirs.length))) + "</span>" : "") +
         '</div><div class="found-grid">';
-      html += dirs.slice(0, 3).map(function (s) {
+      html += dirs.slice(0, 6).map(function (s) {
         var consent = s.consent || {};
         var consentBadge = consent.registered
           ? '<span class="badge ok">' + esc(t("found.consentYes")) + "</span>"
