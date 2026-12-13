@@ -104,3 +104,9 @@
 - MCP Registry 항목(`kr.aidodo/aidodo-mcp`)은 v1.0.0으로 게시되어 있다 — v1.1.0 설명·툴 목록 갱신은 별도 절차(사용자 승인 필요).
 - GEO 2차 에이전트 4종(② 주제 분석·⑧ 인용 모니터링·⑨ 콘텐츠 개선·⑩ 전환 분석)은 데이터가 쌓인 뒤.
 - 구독 결제(29,900원~)는 AIDODO Pay 연동 전까지 접수만 받는다.
+
+## 2026-12-13 — AI 고객센터 임베드 챗봇 (cs.aidodo.kr)
+
+- `index.html` 끝에 한 줄: `<script src="https://cs.aidodo.kr/widget.js" data-site="geo" defer></script>` — 우측 하단 「AI 상담」 → GEO 상담 AI(11) 인사 → 상담 접수·전체 화면(`https://cs.aidodo.kr/?site=geo`).
+- 라이브 검증(Playwright 1440×900 · 390×844): 위젯 노출·전담 에이전트 인사말·콘솔 에러 0·페이지 오류 0·가로 넘침 0px(`scrollWidth == innerWidth`).
+- 스크린샷: `work/cs-aidodo/.qa/embed8/geo-*.png`
