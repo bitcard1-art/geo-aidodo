@@ -216,14 +216,24 @@
     reportBody.style.display = "block";
     var score = data.score || {};
     var value = score.value;
+    var readiness = data.kamf_readiness || null;
     var grade = $("grade");
     var scoreVal = $("scoreVal");
     var ring = $("ring");
 
     if (value === null || value === undefined) {
-      scoreVal.textContent = "—";
-      if (ring) ring.style.background = "conic-gradient(#E8EDF3 0deg,#E8EDF3 360deg)";
-      if (grade) { grade.textContent = t("warn.noscore"); grade.className = "grade low"; }
+      if (readiness) {
+        scoreVal.textContent = String(readiness.value);
+        if (ring) ring.style.background = "conic-gradient(var(--accent) " + Math.round(readiness.value * 3.6) + "deg,#E8EDF3 0deg)";
+        if (grade) {
+          grade.textContent = t("readiness.grade").replace("{v}", String(readiness.value)).replace("{g}", String(readiness.grade || ""));
+          grade.className = "grade" + (readiness.value < 50 ? " low" : "");
+        }
+      } else {
+        scoreVal.textContent = "—";
+        if (ring) ring.style.background = "conic-gradient(#E8EDF3 0deg,#E8EDF3 360deg)";
+        if (grade) { grade.textContent = t("warn.noscore"); grade.className = "grade low"; }
+      }
     } else {
       scoreVal.textContent = String(value);
       if (ring) ring.style.background = "conic-gradient(var(--accent) " + Math.round(value * 3.6) + "deg,#E8EDF3 0deg)";
@@ -237,12 +247,16 @@
     var name = data.name || data.input.url_or_name;
     var summary = $("summaryLine");
     if (summary) {
-      summary.innerHTML = value === null || value === undefined
-        ? esc(t("summary.nourl").replace("{name}", name))
-        : esc(t("summary.score").replace("{name}", name).replace("{v}", String(value)).replace("{g}", String(score.grade || "")));
+      if (value === null || value === undefined) {
+        summary.innerHTML = readiness
+          ? esc(t("summary.kamf").replace("{name}", name).replace("{v}", String(readiness.value)).replace("{g}", String(readiness.grade || "")))
+          : esc(t("summary.nourl").replace("{name}", name));
+      } else {
+        summary.innerHTML = esc(t("summary.score").replace("{name}", name).replace("{v}", String(value)).replace("{g}", String(score.grade || "")));
+      }
     }
 
-    // 칩 — 핵심 파일·크롤러
+    // 칩 — 핵심 파일·크롤러 / KAMF 준비도
     var chips = $("scoreChips");
     if (chips) {
       var out = [];
@@ -250,16 +264,22 @@
       function chip(label, ok, extra) {
         out.push('<span class="chip ' + (ok ? "ok" : "bad") + '">' + esc(label) + (extra ? " " + esc(extra) : "") + "</span>");
       }
-      if (tech.robots) chip("robots.txt", tech.robots.status === "ok");
-      if (tech.sitemap) chip("sitemap", tech.sitemap.status === "ok", tech.sitemap.url_count ? tech.sitemap.url_count + " URL" : "");
-      if (tech.llms) chip("llms.txt", tech.llms.status === "ok");
-      if (tech.llms_full) chip("llms-full", tech.llms_full.status === "ok");
-      if (tech.ai_crawlers) {
-        var c = tech.ai_crawlers;
-        var allowed = ["GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended"].filter(function (b) { return c[b] && c[b].allowed; }).length;
-        chip("AI crawler", allowed === 4, allowed + "/4");
+      if (readiness && (value === null || value === undefined) && (data.directory_matches || []).length) {
+        (readiness.items || []).forEach(function (item) {
+          out.push('<span class="chip ' + (item.status === "pass" ? "ok" : "bad") + '">' + esc(t("readiness.item." + item.key)) + " " + esc(item.status === "pass" ? t("readiness.pass") : t("readiness.missing")) + "</span>");
+        });
+      } else {
+        if (tech.robots) chip("robots.txt", tech.robots.status === "ok");
+        if (tech.sitemap) chip("sitemap", tech.sitemap.status === "ok", tech.sitemap.url_count ? tech.sitemap.url_count + " URL" : "");
+        if (tech.llms) chip("llms.txt", tech.llms.status === "ok");
+        if (tech.llms_full) chip("llms-full", tech.llms_full.status === "ok");
+        if (tech.ai_crawlers) {
+          var c = tech.ai_crawlers;
+          var allowed = ["GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended"].filter(function (b) { return c[b] && c[b].allowed; }).length;
+          chip("AI crawler", allowed === 4, allowed + "/4");
+        }
+        if (tech.jsonld) chip("JSON-LD", Boolean(tech.jsonld.has_organization), (tech.jsonld.types || []).slice(0, 2).join("·"));
       }
-      if (tech.jsonld) chip("JSON-LD", Boolean(tech.jsonld.has_organization), (tech.jsonld.types || []).slice(0, 2).join("·"));
       chips.innerHTML = out.join("");
     }
 
@@ -274,11 +294,14 @@
     var warn = $("warnbox");
     if (warn) {
       var msg = "";
-      if (data.mode === "name") msg = t("warn.name");
+      if (data.mode === "name" && !(data.directory_matches || []).length) msg = t("warn.name");
       else if (data.site && data.site.checked && !data.site.reachable) msg = t("warn.unreachable");
       warn.textContent = msg;
       warn.style.display = msg ? "block" : "none";
     }
+
+    renderResolution(data);
+    renderReadiness(data);
 
     // 기술 16항목
     var techList = $("techList");
@@ -336,6 +359,85 @@
     state.generated = null;
     var genBody = $("genBody");
     if (genBody) genBody.hidden = true;
+  }
+
+  /* ── 이름 진단: 찾은 공식 홈페이지 · KAMF 매장 카드 ── */
+  function renderResolution(data) {
+    var box = $("foundBox");
+    if (!box) return;
+    var res = data.resolution || null;
+    var dirs = data.directory_matches || [];
+    var html = "";
+
+    if (res && res.matched && res.website) {
+      var src = res.source || "";
+      html += '<div class="found-card db">' +
+        '<p class="found-k">' + esc(t("found.dbTitle")) + "</p>" +
+        '<p class="found-main"><a href="' + esc(res.website) + '" target="_blank" rel="noopener">' + esc(res.website) + "</a></p>" +
+        '<p class="found-sub">' + esc(src) + (res.name ? " · " + esc(res.name) : "") + "</p>" +
+        "</div>";
+    }
+
+    if (dirs.length) {
+      var area = (data.registry && data.registry.directory && data.registry.directory.area) || "";
+      html += '<div class="found-head"><p class="found-k">' + esc(t("found.storeTitle")) + "</p>" +
+        (area ? '<span class="found-sub">' + esc(area) + "</span>" : "") +
+        (dirs.length > 1 ? '<span class="found-more">' + esc(t("found.count").replace("{n}", String(dirs.length))) + "</span>" : "") +
+        '</div><div class="found-grid">';
+      html += dirs.slice(0, 3).map(function (s) {
+        var consent = s.consent || {};
+        var consentBadge = consent.registered
+          ? '<span class="badge ok">' + esc(t("found.consentYes")) + "</span>"
+          : consent.checked === false
+            ? '<span class="badge unknown">' + esc(t("found.consentUnknown")) + "</span>"
+            : '<span class="badge no">' + esc(t("found.consentNo")) + "</span>";
+        var siteBadge = s.website
+          ? '<span class="badge ok">' + esc(t("found.siteYes")) + "</span>"
+          : '<span class="badge no">' + esc(t("found.siteNo")) + "</span>";
+        var rows = "";
+        if (s.address) rows += '<p class="found-row"><span>' + esc(t("found.address")) + "</span><span>" + esc(s.address) + "</span></p>";
+        if (s.category) rows += '<p class="found-row"><span>' + esc(t("found.category")) + "</span><span>" + esc(s.category) + "</span></p>";
+        if (s.dong || s.area) rows += '<p class="found-row"><span>' + esc(t("found.region")) + "</span><span>" + esc([s.dong, s.area].filter(Boolean).join(" · ")) + "</span></p>";
+        return '<article class="found-card store">' +
+          '<p class="found-name">' + esc(s.store_name || "") + '<span class="badge ok">' + esc(t("found.kamf")) + "</span></p>" +
+          rows +
+          '<div class="found-tags">' + consentBadge + siteBadge + "</div>" +
+          (s.kamf_url ? '<a class="found-link" href="' + esc(s.kamf_url) + '" target="_blank" rel="noopener">' + esc(t("found.open")) + "</a>" : "") +
+          "</article>";
+      }).join("");
+      html += "</div>";
+    }
+
+    if (!html && res && res.matched === false) {
+      var note = state.lang === "ko" ? res.directory_note_ko || res.message_ko : res.directory_note_en || res.message_en;
+      html += '<div class="found-card none"><p class="found-k">' + esc(t("found.noneTitle")) + "</p>" +
+        (note ? '<p class="found-sub">' + esc(note) + "</p>" : "") + "</div>";
+    }
+
+    box.innerHTML = html;
+    box.hidden = !html;
+  }
+
+  function renderReadiness(data) {
+    var panel = $("readinessPanel");
+    var r = data.kamf_readiness;
+    if (!panel) return;
+    if (!r || !(r.items || []).length) {
+      panel.hidden = true;
+      return;
+    }
+    panel.hidden = false;
+    var score = $("readinessScore");
+    if (score) score.innerHTML = esc(String(r.value)) + "<small>/100 · " + esc(String(r.grade || "")) + "</small>";
+    var list = $("readinessList");
+    if (list) {
+      list.innerHTML = (r.items || []).map(function (item) {
+        var pass = item.status === "pass";
+        var detail = state.lang === "ko" ? item.detail_ko : item.detail_en;
+        return '<li class="' + (pass ? "pass" : "fail") + '"><span class="ic">' + (pass ? "✓" : "×") + "</span><span><b>" +
+          esc(t("readiness.item." + item.key)) + "</b><small>" + esc(detail || "") + "</small></span></li>";
+      }).join("");
+    }
   }
 
   /* ── 다음 단계 ── */
