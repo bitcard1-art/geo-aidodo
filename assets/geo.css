@@ -207,8 +207,8 @@ section[id]{scroll-margin-top:80px;}
 .tick .fail .ic{background:#C2410C;}
 .tick .partial .ic{background:#B45309;}
 .tick .skip .ic{background:#94A3B8;}
-.tick b{font-weight:750;color:var(--navy);}
-.tick small{color:var(--muted-2);font-size:11.5px;}
+.tick b{font-weight:750;color:var(--navy);display:block;}
+.tick small{display:block;color:var(--muted-2);font-size:11.5px;line-height:1.5;margin-top:1px;}
 .q-list{margin-top:12px;display:grid;gap:10px;counter-reset:q;}
 .q-list li{position:relative;padding-left:26px;}
 .q-list li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:6px;background:var(--soft-2);color:var(--navy);font-size:11px;font-weight:800;display:grid;place-items:center;}
