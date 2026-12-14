@@ -358,6 +358,12 @@
   }
 
   function markPicked(key) {
+    var list = state.candidates || [];
+    var sel = list.filter(function (c) { return c.key === key; })[0] || null;
+    if (list.length >= 2) {
+      renderPicker(list, state.candidateQuery, sel);
+      return;
+    }
     qsa("#pickGrid .pick-card").forEach(function (el) {
       el.setAttribute("data-on", String(Number(el.getAttribute("data-key")) === key));
     });
