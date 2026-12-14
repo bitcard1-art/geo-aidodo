@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GEO 2차 에이전트 — 인용 모니터링 · JSON-LD · llms.txt · 개선 제안 | AIDODO</title>
+<meta name="description" content="geo.aidodo.kr GEO 2차 에이전트 — AIDODO 패밀리 10개 사이트의 robots.txt·sitemap.xml·llms.txt·JSON-LD·hreflang 정합성을 12항목으로 실측하고, Schema.org JSON-LD와 llms.txt를 자동 생성하며, 바로 복사해 적용할 수 있는 개선 패치를 내놓습니다. 점검은 GitHub Actions가 매일 자동으로 돌립니다.">
+<meta name="author" content="이영도(Lino) · KRSYS Inc.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://geo.aidodo.kr/agents/">
+<link rel="alternate" hreflang="ko" href="https://geo.aidodo.kr/agents/">
+<link rel="alternate" hreflang="en" href="https://geo.aidodo.kr/agents/?lang=en">
+<link rel="alternate" hreflang="ja" href="https://geo.aidodo.kr/agents/?lang=ja">
+<link rel="alternate" hreflang="vi" href="https://geo.aidodo.kr/agents/?lang=vi">
+<link rel="alternate" hreflang="zh" href="https://geo.aidodo.kr/agents/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://geo.aidodo.kr/agents/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIDODO GEO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="GEO 2차 에이전트 — 10곳을 매일 점검하고 고칠 코드를 내놓습니다">
+<meta property="og:description" content="인용 모니터링 · JSON-LD 생성 · llms.txt 생성 · 개선 제안 4종. 12항목 실측 점수와 복사 가능한 패치, GitHub Actions 자동 점검.">
+<meta property="og:url" content="https://geo.aidodo.kr/agents/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GEO 2차 에이전트 · AIDODO">
+<meta name="twitter:description" content="10개 사이트 GEO 정합성 스코어보드 · JSON-LD · llms.txt · 개선 패치 자동 생성.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="../assets/geo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/geo.css?v=20261214a">
+<link rel="stylesheet" href="../assets/g2/agents.css?v=20261214a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://geo.aidodo.kr/agents/#page",
+      "url": "https://geo.aidodo.kr/agents/",
+      "name": "GEO 2차 에이전트 — 인용 모니터링 · JSON-LD · llms.txt · 개선 제안",
+      "inLanguage": ["ko", "en", "ja", "vi", "zh"],
+      "isPartOf": { "@type": "WebSite", "name": "AIDODO GEO", "url": "https://geo.aidodo.kr/" },
+      "about": { "@type": "Service", "name": "GEO 2차 자동화 (인용 모니터링·자산 생성·개선 제안)", "provider": { "@type": "Organization", "name": "KRSYS Inc. (주식회사 케이알시스)", "url": "https://www.krsys.net" } }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://geo.aidodo.kr/agents/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2차 에이전트는 무엇을 자동으로 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AIDODO 패밀리 10개 사이트의 robots.txt·sitemap.xml·llms.txt·llms-full.txt·JSON-LD·FAQ 구조화·제목/설명/OG·canonical·hreflang·연락처·html lang 을 같은 12항목 기준으로 실측해 100점으로 채점하고, Schema.org JSON-LD와 llms.txt를 생성하며, 누락된 FAQ·요금·위임 안내·다국어 태그를 찾아 복사 가능한 패치로 내놓습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "점검은 언제 돌아가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "GitHub Actions가 매일 06:00(KST)에 scripts/geo-monitor.mjs 를 실행해 data/geo-monitor.json 을 갱신합니다. 화면의 ‘지금 라이브 재실측’은 방문자 브라우저에서 곧바로 10곳을 다시 읽습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "점수는 어떻게 계산되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "12개 항목의 가중치 합이 100점입니다. AI 크롤러 허용 12·llms.txt 14·AI 인용 준비도 6항목(robots·크롤러·llms·llms-full·JSON-LD·FAQ). 값이 확인되지 않으면 점수를 만들지 않고 0으로 둡니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "생성한 파일을 그대로 올려도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모르는 값은 [확인 필요]로 남습니다. [확인 필요]가 0이고 오류가 없을 때만 게시할 수 있으며, 전화·요금·예약은 사장님(소유자) 확인을 받은 값만 넣습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="AIDODO GEO">
+      <img class="brand-mark" src="../assets/geo-mark.svg" alt="" width="26" height="26">
+      AIDODO GEO <small data-i18n="g2.brand.sub">2차 에이전트</small>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#monitor" data-i18n="g2.nav.mon">모니터링</a>
+      <a href="#jsonld" data-i18n="g2.nav.jsonld">JSON-LD</a>
+      <a href="#llms" data-i18n="g2.nav.llms">llms.txt</a>
+      <a href="#fix" data-i18n="g2.nav.fix">개선 제안</a>
+      <a href="../#diagnose" data-i18n="g2.nav.diag">1차 진단</a>
+      <a href="https://aidodo.kr/" data-i18n="g2.nav.hub">대표 허브</a>
+      <a href="https://cloud.aidodo.kr/account/?next=https%3A%2F%2Fgeo.aidodo.kr%2Fagents%2F" class="nav-account" data-i18n="nav.account">내 계정</a>
+    </nav>
+    <label class="lang-pick" aria-label="Language">
+      <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+      <select id="langSelect" aria-label="언어 선택 · Language">
+        <option value="ko">KO</option>
+        <option value="en">EN</option>
+        <option value="ja">JA</option>
+        <option value="vi">VI</option>
+        <option value="zh">ZH</option>
+      </select>
+    </label>
+    <div class="hdr-actions">
+      <div id="aidodoAccount" data-aidodo-account data-site="geo" data-theme="light"></div>
+      <a class="acct-fallback" href="https://cloud.aidodo.kr/account/?next=https%3A%2F%2Fgeo.aidodo.kr%2Fagents%2F" data-i18n="nav.account">내 계정</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="#monitor" data-i18n="g2.cta">라이브 실측</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-i18n="nav.menu">메뉴</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero g2-hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="g2.hero.eyebrow">GEO 2차 · 자동화 4종</p>
+        <h1 data-i18n-html="g2.hero.h1">진단을 넘어,<br><span class="hl">매일</span> 스스로 점검하고 고칩니다</h1>
+        <p class="hero-lead" data-i18n-html="g2.hero.lead">1차 진단이 <strong>한 번의 측정</strong>이었다면, 2차는 AIDODO 패밀리 <strong>10개 사이트</strong>를 같은 12항목으로 계속 감시하고 <strong>llms.txt·JSON-LD·개선 패치</strong>를 그 자리에서 만들어 냅니다. 점검은 GitHub Actions가 <strong>매일 06:00(KST)</strong>에 돌리고, 결과는 이 화면과 <code>data/geo-monitor.json</code>에 쌓입니다.</p>
+        <div class="hero-facts">
+          <div><b id="statSites">10</b><span data-i18n="g2.stat.sites">패밀리 사이트</span></div>
+          <div><b id="statAvg">—</b><span data-i18n="g2.stat.avg">평균 정합성</span></div>
+          <div><b id="statPass">—</b><span data-i18n="g2.stat.pass">항목 통과율</span></div>
+          <div><b id="statFix">—</b><span data-i18n="g2.stat.fix">개선 제안</span></div>
+        </div>
+        <p class="hero-note" id="statAt" data-i18n="g2.stat.loading">점검 결과를 불러오는 중…</p>
+      </div>
+      <aside class="g2-hero-card" aria-label="2차 에이전트 요약">
+        <p class="g2-hero-k">AGENTS · 4</p>
+        <ul class="g2-hero-list">
+          <li><span>01</span><b data-i18n="g2.tab.mon">인용 모니터링</b><em data-i18n="g2.tab.mon.sub">10곳 × 12항목</em></li>
+          <li><span>02</span><b data-i18n="g2.tab.jsonld">JSON-LD 생성기</b><em data-i18n="g2.tab.jsonld.sub">schema.org 검증</em></li>
+          <li><span>03</span><b data-i18n="g2.tab.llms">llms.txt 생성기</b><em data-i18n="g2.tab.llms.sub">7절 자동 작성</em></li>
+          <li><span>04</span><b data-i18n="g2.tab.fix">개선 제안</b><em data-i18n="g2.tab.fix.sub">복사해 바로 적용</em></li>
+        </ul>
+        <p class="g2-hero-note" data-i18n="g2.hero.card">점수는 실측값으로만 계산합니다. 확인되지 않은 값은 <code>[확인 필요]</code>로 남기고 지어내지 않습니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="g2-tabs" aria-label="에이전트 선택">
+    <div class="container g2-tabs-inner">
+      <button type="button" class="g2-tab" data-tab="monitor" aria-selected="true"><b>01</b><span data-i18n="g2.tab.mon">인용 모니터링</span></button>
+      <button type="button" class="g2-tab" data-tab="jsonld" aria-selected="false"><b>02</b><span data-i18n="g2.tab.jsonld">JSON-LD 생성기</span></button>
+      <button type="button" class="g2-tab" data-tab="llms" aria-selected="false"><b>03</b><span data-i18n="g2.tab.llms">llms.txt 생성기</span></button>
+      <button type="button" class="g2-tab" data-tab="fix" aria-selected="false"><b>04</b><span data-i18n="g2.tab.fix">개선 제안</span></button>
+    </div>
+  </nav>
+
+  <!-- ① 인용 모니터링 -->
+  <section class="section g2-panel" id="monitor" data-panel="monitor">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-kicker" data-i18n="g2.mon.kicker">AGENT 01 · 인용 모니터링</p>
+        <h2 data-i18n="g2.mon.h">AIDODO 패밀리 10곳 GEO 정합성 스코어보드</h2>
+        <p data-i18n="g2.mon.lead">robots.txt·AI 크롤러·sitemap.xml·llms.txt·llms-full.txt·JSON-LD·FAQPage·제목/설명/OG·canonical·hreflang·연락처·html lang — 12항목 100점. 카드를 누르면 항목별 근거가 열립니다.</p>
+      </div>
+      <div class="g2-bar">
+        <button class="btn btn-primary btn-sm" type="button" id="liveBtn" data-i18n="g2.mon.refresh">지금 라이브 재실측</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="snapBtn" data-i18n="g2.mon.snapshot">저장된 점검 결과</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="jsonBtn" data-i18n="g2.mon.download">JSON 내려받기</button>
+        <span class="g2-src" id="monSrc">—</span>
+      </div>
+      <div class="g2-sum" id="monSum"></div>
+      <div class="g2-table" id="monTable" role="table" aria-label="10개 사이트 점수"></div>
+      <p class="note" data-i18n="g2.mon.hint">점수는 실측값만으로 계산합니다. 읽지 못한 값은 0이고, 확인되지 않은 항목은 [확인 필요]로 둡니다. 이 점수는 AI 노출 순위가 아닙니다.</p>
+    </div>
+  </section>
+
+  <!-- ② JSON-LD 생성기 -->
+  <section class="section soft g2-panel" id="jsonld" data-panel="jsonld" hidden>
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-kicker" data-i18n="g2.jl.kicker">AGENT 02 · 구조화 데이터</p>
+        <h2 data-i18n="g2.jl.h">Schema.org JSON-LD 자동 생성·검증</h2>
+        <p data-i18n="g2.jl.lead">매장(LocalBusiness)·기업(Organization)·전문가(Person+Service)·서비스(Service) 중 고르면 필수 속성만으로 JSON-LD를 만들고, 게시 전 규칙(전화 공개 동의·예약 API·리뷰 평점 금지)을 검사합니다.</p>
+      </div>
+
+      <div class="g2-work">
+        <form class="g2-form" id="jlForm" autocomplete="off">
+          <div class="g2-frow">
+            <label class="field"><span data-i18n="g2.f.preset">모니터링한 사이트 값 불러오기</span>
+              <select id="jlPreset"><option value="" data-i18n="g2.f.presetPh">사이트 선택</option></select>
+            </label>
+            <label class="field"><span data-i18n="g2.f.type">유형</span>
+              <select id="jlType">
+                <option value="store" data-i18n="g2.jl.type.store">매장·소상공인 (LocalBusiness)</option>
+                <option value="company" data-i18n="g2.jl.type.company">기업 (Organization)</option>
+                <option value="expert" data-i18n="g2.jl.type.expert">전문가 (Person + Service)</option>
+                <option value="service" data-i18n="g2.jl.type.service">서비스 (Service + Offer)</option>
+              </select>
+            </label>
+          </div>
+          <div class="g2-frow" data-only="store">
+            <label class="field"><span data-i18n="g2.f.storeType">매장 업종</span>
+              <select id="jlStoreType">
+                <option value="restaurant" data-i18n="g2.st.restaurant">음식점</option>
+                <option value="cafe" data-i18n="g2.st.cafe">카페</option>
+                <option value="bakery" data-i18n="g2.st.bakery">베이커리</option>
+                <option value="beauty" data-i18n="g2.st.beauty">미용·뷰티</option>
+                <option value="hair" data-i18n="g2.st.hair">헤어살롱</option>
+                <option value="clinic" data-i18n="g2.st.clinic">의원·클리닉</option>
+                <option value="mart" data-i18n="g2.st.mart">마트·식자재</option>
+                <option value="retail" data-i18n="g2.st.retail">소매점</option>
+                <option value="academy" data-i18n="g2.st.academy">학원·교육</option>
+                <option value="lodging" data-i18n="g2.st.lodging">숙박</option>
+                <option value="pro" data-i18n="g2.st.pro">전문 서비스</option>
+                <option value="other" data-i18n="g2.st.other">기타</option>
+              </select>
+            </label>
+          </div>
+          <div class="g2-frow">
+            <label class="field"><span data-i18n="g2.f.name">이름</span><input id="jlName" maxlength="120"></label>
+            <label class="field"><span data-i18n="g2.f.url">URL</span><input id="jlUrl" type="url" placeholder="https://" maxlength="300"></label>
+          </div>
+          <label class="field"><span data-i18n="g2.f.desc">한 줄 설명</span><input id="jlDesc" maxlength="300"></label>
+          <div class="g2-frow" data-only="store company">
+            <label class="field"><span data-i18n="g2.f.street">도로명 주소</span><input id="jlStreet" maxlength="200"></label>
+            <label class="field"><span data-i18n="g2.f.locality">시·군·구</span><input id="jlLocality" maxlength="120"></label>
+          </div>
+          <div class="g2-frow" data-only="store company">
+            <label class="field"><span data-i18n="g2.f.region">시·도</span><input id="jlRegion" maxlength="120"></label>
+            <label class="field"><span data-i18n="g2.f.country">국가 코드</span><input id="jlCountry" maxlength="6" placeholder="KR"></label>
+          </div>
+          <div class="g2-frow" data-only="store">
+            <label class="field"><span data-i18n="g2.f.tel">전화</span><input id="jlTel" maxlength="40"></label>
+            <label class="field"><span data-i18n="g2.f.priceRange">요금대</span><input id="jlPriceRange" maxlength="40" placeholder="₩10,000~20,000"></label>
+          </div>
+          <label class="check g2-check" data-only="store company expert service"><input type="checkbox" id="jlConsent"><span data-i18n="g2.f.consent">전화·메일을 외부에 공개하는 데 동의했습니다(사장님 확인). 미동의면 JSON-LD에 넣지 않습니다.</span></label>
+          <div class="g2-frow" data-only="store">
+            <label class="field"><span data-i18n="g2.f.hours">영업시간 (예: mon-fri 11:00-21:00)</span><input id="jlHours" maxlength="200"></label>
+            <label class="field"><span data-i18n="g2.f.reserve">예약 받음</span>
+              <select id="jlReserve"><option value="" data-i18n="g2.f.reserve.no">아니오</option><option value="1" data-i18n="g2.f.reserve.yes">예, 예약 API가 켜져 있습니다</option></select>
+            </label>
+          </div>
+          <div class="g2-frow" data-only="expert">
+            <label class="field"><span data-i18n="g2.f.jobTitle">직함</span><input id="jlJobTitle" maxlength="80"></label>
+            <label class="field"><span data-i18n="g2.f.knowsAbout">전문 분야 (쉼표)</span><input id="jlKnows" maxlength="200"></label>
+          </div>
+          <div class="g2-frow" data-only="expert service">
+            <label class="field"><span data-i18n="g2.f.org">소속·운영</span><input id="jlOrg" maxlength="120"></label>
+            <label class="field"><span data-i18n="g2.f.area">서비스 지역</span><input id="jlArea" maxlength="120" placeholder="KR · Seoul"></label>
+          </div>
+          <div class="g2-frow" data-only="service">
+            <label class="field"><span data-i18n="g2.f.serviceName">서비스 이름</span><input id="jlServiceName" maxlength="120"></label>
+            <label class="field"><span data-i18n="g2.f.price">가격</span><input id="jlPrice" maxlength="30" placeholder="149"></label>
+          </div>
+          <label class="field"><span data-i18n="g2.f.faq">FAQ (한 줄에 하나 · 질문 ||| 답변)</span><textarea id="jlFaq" rows="4" placeholder="주차 되나요? ||| 가게 앞 2대 가능합니다"></textarea></label>
+        </form>
+
+        <div class="g2-out">
+          <div class="g2-verdict" id="jlVerdict"></div>
+          <ul class="tick" id="jlChecks"></ul>
+          <pre class="code" id="jlCode" tabindex="0"></pre>
+          <div class="gen-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="jlCopy" data-i18n="g2.res.copy">복사</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="jlDownload" data-i18n="g2.res.download">내려받기</button>
+            <span class="note" id="jlNote"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ llms.txt 생성기 -->
+  <section class="section g2-panel" id="llms" data-panel="llms" hidden>
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-kicker" data-i18n="g2.lm.kicker">AGENT 03 · llms.txt</p>
+        <h2 data-i18n="g2.lm.h">AI가 한 번에 읽는 llms.txt 자동 생성·갱신</h2>
+        <p data-i18n="g2.lm.lead">소개·서비스·위치·FAQ·링크·위임 안내·생성 고지 7절 고정. 확인되지 않은 값은 [확인 필요]로 남기고, 게시 전 검사 결과를 함께 보여 드립니다. 5개 언어로 만듭니다.</p>
+      </div>
+      <div class="g2-work">
+        <form class="g2-form" id="lmForm" autocomplete="off">
+          <div class="g2-frow">
+            <label class="field"><span data-i18n="g2.f.preset">모니터링한 사이트 값 불러오기</span>
+              <select id="lmPreset"><option value="" data-i18n="g2.f.presetPh">사이트 선택</option></select>
+            </label>
+            <label class="field"><span data-i18n="g2.f.lang">파일 언어</span>
+              <select id="lmLang">
+                <option value="ko">KO</option><option value="en">EN</option><option value="ja">JA</option><option value="vi">VI</option><option value="zh">ZH</option>
+              </select>
+            </label>
+          </div>
+          <div class="g2-frow">
+            <label class="field"><span data-i18n="g2.f.name">이름</span><input id="lmName" maxlength="120"></label>
+            <label class="field"><span data-i18n="g2.f.url">URL</span><input id="lmUrl" type="url" placeholder="https://" maxlength="300"></label>
+          </div>
+          <div class="g2-frow">
+            <label class="field"><span data-i18n="g2.f.tagline">한 줄 제목</span><input id="lmTagline" maxlength="120"></label>
+            <label class="field"><span data-i18n="g2.f.oneLine">한 줄 소개</span><input id="lmOneLine" maxlength="300"></label>
+          </div>
+          <label class="field"><span data-i18n="g2.f.services">제공 서비스 (줄바꿈으로 구분)</span><textarea id="lmServices" rows="3"></textarea></label>
+          <div class="g2-frow">
+            <label class="field"><span data-i18n="g2.f.address">주소</span><input id="lmAddress" maxlength="240"></label>
+            <label class="field"><span data-i18n="g2.f.hoursShort">운영시간</span><input id="lmHours" maxlength="120"></label>
+          </div>
+          <div class="g2-frow">
+            <label class="field"><span data-i18n="g2.f.tel">전화</span><input id="lmTel" maxlength="40"></label>
+            <label class="field"><span data-i18n="g2.f.email">이메일</span><input id="lmEmail" maxlength="160"></label>
+          </div>
+          <label class="field"><span data-i18n="g2.f.priceNote">요금·가격 안내 (확인된 값만)</span><input id="lmPriceNote" maxlength="200"></label>
+          <label class="field"><span data-i18n="g2.f.faq">FAQ (한 줄에 하나 · 질문 ||| 답변)</span><textarea id="lmFaq" rows="4"></textarea></label>
+        </form>
+
+        <div class="g2-out">
+          <div class="g2-verdict" id="lmVerdict"></div>
+          <ul class="tick" id="lmChecks"></ul>
+          <p class="g2-current" id="lmCurrent"></p>
+          <pre class="code" id="lmCode" tabindex="0"></pre>
+          <div class="gen-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="lmCopy" data-i18n="g2.res.copy">복사</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="lmDownload" data-i18n="g2.res.download">내려받기</button>
+            <span class="note" id="lmNote"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 개선 제안 -->
+  <section class="section soft g2-panel" id="fix" data-panel="fix" hidden>
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-kicker" data-i18n="g2.fx.kicker">AGENT 04 · 콘텐츠·SEO/GEO 개선</p>
+        <h2 data-i18n="g2.fx.h">빠진 FAQ·요금·위임 안내·다국어 태그를 찾아 패치로</h2>
+        <p data-i18n="g2.fx.lead">사이트별로 지금 비어 있는 것을 찾아, 그대로 붙여넣을 수 있는 코드로 만듭니다. 어떤 항목이 왜 필요한지와 함께 보여 드립니다.</p>
+      </div>
+      <div class="g2-bar">
+        <label class="g2-select"><span class="sr-only">사이트</span><select id="fxSite"><option value="" data-i18n="g2.fx.allSites">전체 사이트</option></select></label>
+        <div class="g2-sev" role="group" aria-label="심각도">
+          <button type="button" class="g2-sev-btn" data-sev="" aria-pressed="true" data-i18n="g2.fx.all">전체</button>
+          <button type="button" class="g2-sev-btn" data-sev="high" aria-pressed="false" data-i18n="g2.fx.high">높음</button>
+          <button type="button" class="g2-sev-btn" data-sev="mid" aria-pressed="false" data-i18n="g2.fx.mid">보통</button>
+          <button type="button" class="g2-sev-btn" data-sev="low" aria-pressed="false" data-i18n="g2.fx.low">낮음</button>
+        </div>
+      </div>
+      <div class="g2-fixes" id="fxList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <h4>AIDODO GEO · 2차 에이전트</h4>
+        <p data-i18n="g2.foot.desc">인용 모니터링 · 구조화 데이터 생성 · llms.txt 생성 · 개선 제안. 운영: 주식회사 케이알시스 · 창업자이자 의장 이영도.</p>
+        <p class="mt-8"><a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a> · <a href="tel:+82215447668">02-1544-7668</a> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+      </div>
+      <div>
+        <h4 data-i18n="g2.foot.h2">문서·데이터</h4>
+        <ul>
+          <li><a href="../">geo.aidodo.kr · 1차 진단</a></li>
+          <li><a href="../llms.txt">llms.txt</a></li>
+          <li><a href="../llms-full.txt">llms-full.txt</a></li>
+          <li><a href="../data/geo-monitor.json">data/geo-monitor.json</a></li>
+          <li><a href="https://github.com/bitcard1-art/geo-aidodo" target="_blank" rel="noopener">GitHub 저장소</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="g2.foot.h3">자동 점검</h4>
+        <p data-i18n="g2.foot.auto">GitHub Actions가 매일 06:00(KST)에 scripts/geo-monitor.mjs 를 실행해 10곳을 다시 읽고 data/geo-monitor.json 을 커밋합니다. 저장소가 바뀌면 GitHub Pages가 곧바로 다시 배포합니다.</p>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 KRSYS Inc. · AIDODO GEO 2차 에이전트</span>
+      <span data-i18n="g2.foot.disclaimer">점수는 실측값으로만 계산하며, AI 노출 순위를 보장하지 않습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/g2/core.js?v=20261214a"></script>
+<script src="../assets/g2/i18n2.js?v=20261214a"></script>
+<script src="../assets/g2/agents.js?v=20261214a" defer></script>
+<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
+<script>
+(function () {
+  var css = "@media (max-width:430px){.aw-btn{padding:0 9px;gap:0}.aw-lbl{display:inline;font-size:12px;letter-spacing:0}.aw-ico{display:none}}";
+  function fix() {
+    var host = document.querySelector("[data-aidodo-account]");
+    if (!host || !host.shadowRoot) return false;
+    if (!host.shadowRoot.querySelector("style[data-aw-label-fix]")) {
+      var st = document.createElement("style");
+      st.setAttribute("data-aw-label-fix", "");
+      st.textContent = css;
+      host.shadowRoot.appendChild(st);
+    }
+    return true;
+  }
+  if (!fix()) { var n = 0, t = setInterval(function () { n++; if (fix() || n > 60) clearInterval(t); }, 100); }
+})();
+</script>
+<script src="https://cs.aidodo.kr/widget.js" data-site="geo" defer></script>
+</body>
+</html>

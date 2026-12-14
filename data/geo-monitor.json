@@ -1,0 +1,2757 @@
+{
+ "generated_at": "2026-12-14T04:38:46.220Z",
+ "generated_by": "geo-agent/2.0",
+ "source": "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
+ "model": "12항목 100점 · AI 인용 준비도 6항목",
+ "elapsed_ms": 624,
+ "summary": {
+  "sites": 10,
+  "avg_score": 89,
+  "avg_grade": "B",
+  "best": {
+   "key": "aidodo",
+   "host": "aidodo.kr",
+   "score": 100
+  },
+  "worst": {
+   "key": "b2b",
+   "host": "b2b.aidodo.kr",
+   "score": 78
+  },
+  "checks": 120,
+  "passed": 103,
+  "pass_rate": 86,
+  "common_fails": [
+   {
+    "key": "llms_full",
+    "count": 7
+   },
+   {
+    "key": "faq",
+    "count": 4
+   },
+   {
+    "key": "hreflang",
+    "count": 4
+   },
+   {
+    "key": "jsonld",
+    "count": 1
+   },
+   {
+    "key": "sitemap",
+    "count": 1
+   }
+  ],
+  "findings": 27,
+  "citation_avg": 84
+ },
+ "sites": [
+  {
+   "key": "aidodo",
+   "host": "aidodo.kr",
+   "url": "https://aidodo.kr/",
+   "type": "hub",
+   "name": {
+    "ko": "AIDODO 대표 허브",
+    "en": "AIDODO Hub",
+    "ja": "AIDODO ハブ",
+    "vi": "AIDODO Hub",
+    "zh": "AIDODO 门户"
+   },
+   "score": 100,
+   "grade": "A",
+   "citation": 100,
+   "items": [
+    {
+     "key": "robots",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "robots.txt 응답 1600바이트",
+     "detail_en": "robots.txt returned 1600 bytes",
+     "evidence": {
+      "status": 200,
+      "bytes": 1600
+     }
+    },
+    {
+     "key": "crawler",
+     "weight": 12,
+     "got": 12,
+     "status": "pass",
+     "detail_ko": "AI 크롤러 4/4 허용",
+     "detail_en": "4/4 AI crawlers allowed",
+     "evidence": {
+      "allowed": [
+       "GPTBot:allow",
+       "PerplexityBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow"
+      ],
+      "explicit": [
+       "GPTBot",
+       "PerplexityBot",
+       "ClaudeBot",
+       "Google-Extended",
+       "OAI-SearchBot"
+      ]
+     }
+    },
+    {
+     "key": "sitemap",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 29개 URL",
+     "detail_en": "sitemap.xml with 29 URLs",
+     "evidence": {
+      "urls": 29,
+      "bytes": 4930
+     }
+    },
+    {
+     "key": "llms",
+     "weight": 14,
+     "got": 14,
+     "status": "pass",
+     "detail_ko": "llms.txt 15320바이트 · 절 10개",
+     "detail_en": "llms.txt 15320 bytes · 10 sections",
+     "evidence": {
+      "bytes": 15320,
+      "sections": 10,
+      "summary": true,
+      "contact": true,
+      "faq": true,
+      "links": true,
+      "note": true
+     }
+    },
+    {
+     "key": "llms_full",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "llms-full.txt 23214바이트",
+     "detail_en": "llms-full.txt 23214 bytes",
+     "evidence": {
+      "bytes": 23214
+     }
+    },
+    {
+     "key": "jsonld",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "JSON-LD 2블록 · Organization·Person·ContactPoint·WebSite",
+     "detail_en": "2 JSON-LD blocks · Organization·Person·ContactPoint·WebSite",
+     "evidence": {
+      "blocks": 2,
+      "types": [
+       "Organization",
+       "Person",
+       "ContactPoint",
+       "WebSite",
+       "ItemList",
+       "ListItem",
+       "Service",
+       "FAQPage",
+       "Question",
+       "Answer"
+      ]
+     }
+    },
+    {
+     "key": "faq",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "FAQPage 6문항",
+     "detail_en": "FAQPage with 6 questions",
+     "evidence": {
+      "questions": 6
+     }
+    },
+    {
+     "key": "meta",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "제목 50자 · 설명 247자 · OG 2/2",
+     "detail_en": "title 50 chars · description 247 chars · OG 2/2",
+     "evidence": {
+      "title": "aidodo.kr · AIDODO 글로벌 AI 플랫폼 — AI가 일하고, 사람이 결정합니다",
+      "descLen": 247,
+      "og": 2
+     }
+    },
+    {
+     "key": "canonical",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "canonical 선언됨",
+     "detail_en": "canonical declared",
+     "evidence": {
+      "href": "https://aidodo.kr/"
+     }
+    },
+    {
+     "key": "hreflang",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "hreflang 6개",
+     "detail_en": "6 hreflang links",
+     "evidence": {
+      "count": 6
+     }
+    },
+    {
+     "key": "contact",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "연락처 표기 확인",
+     "detail_en": "contact points found",
+     "evidence": null
+    },
+    {
+     "key": "lang",
+     "weight": 4,
+     "got": 4,
+     "status": "pass",
+     "detail_ko": "html lang=\"ko\"",
+     "detail_en": "html lang=\"ko\"",
+     "evidence": {
+      "lang": "ko"
+     }
+    }
+   ],
+   "facts": {
+    "reachable": true,
+    "http": 200,
+    "title": "aidodo.kr · AIDODO 글로벌 AI 플랫폼 — AI가 일하고, 사람이 결정합니다",
+    "description": "AIDODO는 대표 허브와 9개 플랫폼, 열 개의 AI 사이트를 하나의 계정으로 잇는 글로벌 AI 플랫폼입니다. AX 경영진단(AXC)·AI 직원(Cloud)·업무 위탁(BPO)·글로벌 무역(B2B)·전문가 마켓(PRO)·경험 기록(Showcase)·매장 AI(KAMF)·결제(Pay)·AI 검색 진단(GEO). 매장 3,184,227곳, 바이어 32,379개사(190개국), 국내 기업 108,358개사. AI가 일하고, 사람이 결정합니다.",
+    "canonical": "https://aidodo.kr/",
+    "htmlLang": "ko",
+    "hreflang": 6,
+    "htmlBytes": 118162,
+    "jsonld": {
+     "blocks": 2,
+     "types": [
+      "Organization",
+      "Person",
+      "ContactPoint",
+      "WebSite",
+      "ItemList",
+      "ListItem",
+      "Service",
+      "FAQPage",
+      "Question",
+      "Answer"
+     ],
+     "faqQuestions": 6
+    },
+    "textHas": {
+     "price": true,
+     "delegate": true,
+     "contact": true,
+     "faqText": true
+    }
+   },
+   "files": {
+    "robots": {
+     "status": 200,
+     "bytes": 1600
+    },
+    "sitemap": {
+     "status": 200,
+     "urls": 29
+    },
+    "llms": {
+     "status": 200,
+     "bytes": 15320,
+     "sections": 10
+    },
+    "llmsFull": {
+     "status": 200,
+     "bytes": 23214
+    },
+    "page": {
+     "status": 200,
+     "bytes": 118162,
+     "error": null
+    }
+   },
+   "findings": [],
+   "monitored_at": "2026-12-14T04:38:45.969Z",
+   "error": null
+  },
+  {
+   "key": "pro",
+   "host": "pro.aidodo.kr",
+   "url": "https://pro.aidodo.kr/",
+   "type": "market",
+   "name": {
+    "ko": "PRO · AI 분신 마켓",
+    "en": "PRO · AI Twin Market",
+    "ja": "PRO · AI 分身マーケット",
+    "vi": "PRO · Chợ AI Twin",
+    "zh": "PRO · AI 分身市场"
+   },
+   "score": 86,
+   "grade": "B",
+   "citation": 72,
+   "items": [
+    {
+     "key": "robots",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "robots.txt 응답 452바이트",
+     "detail_en": "robots.txt returned 452 bytes",
+     "evidence": {
+      "status": 200,
+      "bytes": 452
+     }
+    },
+    {
+     "key": "crawler",
+     "weight": 12,
+     "got": 12,
+     "status": "pass",
+     "detail_ko": "AI 크롤러 4/4 허용",
+     "detail_en": "4/4 AI crawlers allowed",
+     "evidence": {
+      "allowed": [
+       "GPTBot:allow",
+       "PerplexityBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow"
+      ],
+      "explicit": [
+       "GPTBot",
+       "PerplexityBot",
+       "ClaudeBot",
+       "Google-Extended",
+       "OAI-SearchBot"
+      ]
+     }
+    },
+    {
+     "key": "sitemap",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 3개 URL",
+     "detail_en": "sitemap.xml with 3 URLs",
+     "evidence": {
+      "urls": 3,
+      "bytes": 594
+     }
+    },
+    {
+     "key": "llms",
+     "weight": 14,
+     "got": 14,
+     "status": "pass",
+     "detail_ko": "llms.txt 7239바이트 · 절 3개",
+     "detail_en": "llms.txt 7239 bytes · 3 sections",
+     "evidence": {
+      "bytes": 7239,
+      "sections": 3,
+      "summary": true,
+      "contact": true,
+      "faq": true,
+      "links": true,
+      "note": false
+     }
+    },
+    {
+     "key": "llms_full",
+     "weight": 6,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "llms-full.txt 없음(HTTP 404)",
+     "detail_en": "llms-full.txt missing (HTTP 404)",
+     "evidence": {
+      "status": 404
+     }
+    },
+    {
+     "key": "jsonld",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "JSON-LD 1블록 · WebPage·WebSite·Organization·Person",
+     "detail_en": "1 JSON-LD blocks · WebPage·WebSite·Organization·Person",
+     "evidence": {
+      "blocks": 1,
+      "types": [
+       "WebPage",
+       "WebSite",
+       "Organization",
+       "Person",
+       "Offer",
+       "PriceSpecification"
+      ]
+     }
+    },
+    {
+     "key": "faq",
+     "weight": 8,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "FAQPage 구조화 없음",
+     "detail_en": "no FAQPage markup",
+     "evidence": null
+    },
+    {
+     "key": "meta",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "제목 50자 · 설명 233자 · OG 2/2",
+     "detail_en": "title 50 chars · description 233 chars · OG 2/2",
+     "evidence": {
+      "title": "AI 분신 마켓 · 사람도 AI 비서도, PANC 분신이 먼저 상담 | AIDODO PRO",
+      "descLen": 233,
+      "og": 2
+     }
+    },
+    {
+     "key": "canonical",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "canonical 선언됨",
+     "detail_en": "canonical declared",
+     "evidence": {
+      "href": "https://pro.aidodo.kr/"
+     }
+    },
+    {
+     "key": "hreflang",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "hreflang 6개",
+     "detail_en": "6 hreflang links",
+     "evidence": {
+      "count": 6
+     }
+    },
+    {
+     "key": "contact",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "연락처 표기 확인",
+     "detail_en": "contact points found",
+     "evidence": null
+    },
+    {
+     "key": "lang",
+     "weight": 4,
+     "got": 4,
+     "status": "pass",
+     "detail_ko": "html lang=\"ko\"",
+     "detail_en": "html lang=\"ko\"",
+     "evidence": {
+      "lang": "ko"
+     }
+    }
+   ],
+   "facts": {
+    "reachable": true,
+    "http": 200,
+    "title": "AI 분신 마켓 · 사람도 AI 비서도, PANC 분신이 먼저 상담 | AIDODO PRO",
+    "description": "전문가의 노하우가 PANC AI 분신이 되어 24시간 상담·사전 조율하고, 상담한 시간만큼(10초·10분 단위) 또는 건당으로 정산되는 마켓. 수익은 실제 상담·정산이 완료된 건부터 발생합니다. 사업자 없이도 입점 — 개인 프리랜서·도배·장판·철거·디자인·번역은 본인인증과 작업물로, 세무·법무·노무는 면허·등록증을 확인해 게시합니다. 1호 실증 작가 리노($149). 40·80·150만 원 패키지 신청은 메뉴에서.",
+    "canonical": "https://pro.aidodo.kr/",
+    "htmlLang": "ko",
+    "hreflang": 6,
+    "htmlBytes": 309837,
+    "jsonld": {
+     "blocks": 1,
+     "types": [
+      "WebPage",
+      "WebSite",
+      "Organization",
+      "Person",
+      "Offer",
+      "PriceSpecification"
+     ],
+     "faqQuestions": 0
+    },
+    "textHas": {
+     "price": true,
+     "delegate": true,
+     "contact": true,
+     "faqText": true
+    }
+   },
+   "files": {
+    "robots": {
+     "status": 200,
+     "bytes": 452
+    },
+    "sitemap": {
+     "status": 200,
+     "urls": 3
+    },
+    "llms": {
+     "status": 200,
+     "bytes": 7239,
+     "sections": 3
+    },
+    "llmsFull": {
+     "status": 404,
+     "bytes": 5072
+    },
+    "page": {
+     "status": 200,
+     "bytes": 309837,
+     "error": null
+    }
+   },
+   "findings": [
+    {
+     "id": "faq",
+     "severity": "high",
+     "item": "faq",
+     "title_ko": "FAQ 구조화(FAQPage)가 없습니다",
+     "title_en": "FAQ markup (FAQPage) is missing",
+     "why_ko": "AI는 질문·답변 짝이 있을 때 그대로 인용합니다. FAQ가 없으면 답을 만들다 빼먹습니다.",
+     "why_en": "AI quotes question/answer pairs as they are. Without an FAQ it improvises or drops the answer.",
+     "patch": {
+      "file": "pro.aidodo.kr → JSON-LD (</head> 안)",
+      "lang": "html",
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"무엇을 하는 곳인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 한 문장 소개\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"요금은 얼마인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 실제 금액·과금 기준\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"어디에 있나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 주소·운영시간\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"AI 비서가 대신 문의해도 되나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 위임 범위와 사람 승인 지점\"\n      }\n    }\n  ]\n}\n</script>"
+     }
+    },
+    {
+     "id": "llmsSections",
+     "severity": "mid",
+     "item": "llms",
+     "title_ko": "llms.txt 필수 절이 빠졌습니다",
+     "title_en": "Required llms.txt sections are missing",
+     "why_ko": "소개·서비스·위치·FAQ·링크·생성 고지가 모두 있어야 AI가 한 번에 사실을 가져갑니다. 빠진 절: 생성 고지",
+     "why_en": "Summary, services, location, FAQ, links and a generation note together let AI take facts in one pass. Missing: 생성 고지",
+     "patch": {
+      "file": "pro.aidodo.kr/llms.txt → 빠진 절",
+      "lang": "text",
+      "code": "## 생성 고지\n- 이 파일은 pro.aidodo.kr 의 사실만 담았습니다. [확인 필요]는 아직 확인되지 않은 값입니다."
+     }
+    },
+    {
+     "id": "llmsFull",
+     "severity": "low",
+     "item": "llms_full",
+     "title_ko": "llms-full.txt가 없습니다",
+     "title_en": "llms-full.txt is missing",
+     "why_ko": "상세 문서를 한 파일로 주면 AI가 여러 페이지를 오가지 않고 근거를 확보합니다.",
+     "why_en": "One detailed file lets AI gather evidence without hopping across pages.",
+     "patch": {
+      "file": "pro.aidodo.kr/llms-full.txt",
+      "lang": "text",
+      "code": "AGENT 03에서 만든 llms.txt에 상세 절(가격표·절차·용어·정책)을 덧붙여 llms-full.txt로 게시하세요."
+     }
+    }
+   ],
+   "monitored_at": "2026-12-14T04:38:45.856Z",
+   "error": null
+  },
+  {
+   "key": "b2b",
+   "host": "b2b.aidodo.kr",
+   "url": "https://b2b.aidodo.kr/",
+   "type": "trade",
+   "name": {
+    "ko": "B2B · 글로벌 소싱",
+    "en": "B2B · Global Sourcing",
+    "ja": "B2B · グローバル調達",
+    "vi": "B2B · Tìm nguồn toàn cầu",
+    "zh": "B2B · 全球采购"
+   },
+   "score": 78,
+   "grade": "C",
+   "citation": 72,
+   "items": [
+    {
+     "key": "robots",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "robots.txt 응답 112바이트",
+     "detail_en": "robots.txt returned 112 bytes",
+     "evidence": {
+      "status": 200,
+      "bytes": 112
+     }
+    },
+    {
+     "key": "crawler",
+     "weight": 12,
+     "got": 12,
+     "status": "pass",
+     "detail_ko": "AI 크롤러 4/4 허용",
+     "detail_en": "4/4 AI crawlers allowed",
+     "evidence": {
+      "allowed": [
+       "GPTBot:allow",
+       "PerplexityBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow"
+      ],
+      "explicit": []
+     }
+    },
+    {
+     "key": "sitemap",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 11개 URL",
+     "detail_en": "sitemap.xml with 11 URLs",
+     "evidence": {
+      "urls": 11,
+      "bytes": 1914
+     }
+    },
+    {
+     "key": "llms",
+     "weight": 14,
+     "got": 14,
+     "status": "pass",
+     "detail_ko": "llms.txt 13482바이트 · 절 10개",
+     "detail_en": "llms.txt 13482 bytes · 10 sections",
+     "evidence": {
+      "bytes": 13482,
+      "sections": 10,
+      "summary": true,
+      "contact": true,
+      "faq": true,
+      "links": true,
+      "note": true
+     }
+    },
+    {
+     "key": "llms_full",
+     "weight": 6,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "llms-full.txt 없음(HTTP 404)",
+     "detail_en": "llms-full.txt missing (HTTP 404)",
+     "evidence": {
+      "status": 404
+     }
+    },
+    {
+     "key": "jsonld",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "JSON-LD 1블록 · Organization·Person",
+     "detail_en": "1 JSON-LD blocks · Organization·Person",
+     "evidence": {
+      "blocks": 1,
+      "types": [
+       "Organization",
+       "Person"
+      ]
+     }
+    },
+    {
+     "key": "faq",
+     "weight": 8,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "FAQPage 구조화 없음",
+     "detail_en": "no FAQPage markup",
+     "evidence": null
+    },
+    {
+     "key": "meta",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "제목 52자 · 설명 204자 · OG 2/2",
+     "detail_en": "title 52 chars · description 204 chars · OG 2/2",
+     "evidence": {
+      "title": "AIDODO Global Trade · 전 세계 중소기업 글로벌 크로스보더 B2B 소싱 데스크",
+      "descLen": 204,
+      "og": 2
+     }
+    },
+    {
+     "key": "canonical",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "canonical 선언됨",
+     "detail_en": "canonical declared",
+     "evidence": {
+      "href": "https://b2b.aidodo.kr/"
+     }
+    },
+    {
+     "key": "hreflang",
+     "weight": 8,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "hreflang 없음(단일 언어 선언)",
+     "detail_en": "no hreflang (single language declared)",
+     "evidence": null
+    },
+    {
+     "key": "contact",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "연락처 표기 확인",
+     "detail_en": "contact points found",
+     "evidence": null
+    },
+    {
+     "key": "lang",
+     "weight": 4,
+     "got": 4,
+     "status": "pass",
+     "detail_ko": "html lang=\"ko\"",
+     "detail_en": "html lang=\"ko\"",
+     "evidence": {
+      "lang": "ko"
+     }
+    }
+   ],
+   "facts": {
+    "reachable": true,
+    "http": 200,
+    "title": "AIDODO Global Trade · 전 세계 중소기업 글로벌 크로스보더 B2B 소싱 데스크",
+    "description": "전 세계 중소기업을 위한 독립 크로스보더 B2B 소싱 데스크. 화장품, 반도체 부품·소재, 원료, 건강기능식품, 수출입 물류·통관, 제조·임가공, 수출 인증·시험·규제. 한국 파트너망을 1차로 가동 중이며 어느 나라 문의든 24시간 영문·국문으로 접수·검증·매칭합니다. 서류 점검, 인코텀즈, 규제 사전 검토, 가견적 PI. 케이알시스 창업자 겸 의장 이영도 운영.",
+    "canonical": "https://b2b.aidodo.kr/",
+    "htmlLang": "ko",
+    "hreflang": 0,
+    "htmlBytes": 127418,
+    "jsonld": {
+     "blocks": 1,
+     "types": [
+      "Organization",
+      "Person"
+     ],
+     "faqQuestions": 0
+    },
+    "textHas": {
+     "price": true,
+     "delegate": true,
+     "contact": true,
+     "faqText": false
+    }
+   },
+   "files": {
+    "robots": {
+     "status": 200,
+     "bytes": 112
+    },
+    "sitemap": {
+     "status": 200,
+     "urls": 11
+    },
+    "llms": {
+     "status": 200,
+     "bytes": 13482,
+     "sections": 10
+    },
+    "llmsFull": {
+     "status": 404,
+     "bytes": 6328
+    },
+    "page": {
+     "status": 200,
+     "bytes": 127418,
+     "error": null
+    }
+   },
+   "findings": [
+    {
+     "id": "faq",
+     "severity": "high",
+     "item": "faq",
+     "title_ko": "FAQ 구조화(FAQPage)가 없습니다",
+     "title_en": "FAQ markup (FAQPage) is missing",
+     "why_ko": "AI는 질문·답변 짝이 있을 때 그대로 인용합니다. FAQ가 없으면 답을 만들다 빼먹습니다.",
+     "why_en": "AI quotes question/answer pairs as they are. Without an FAQ it improvises or drops the answer.",
+     "patch": {
+      "file": "b2b.aidodo.kr → JSON-LD (</head> 안)",
+      "lang": "html",
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"무엇을 하는 곳인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 한 문장 소개\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"요금은 얼마인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 실제 금액·과금 기준\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"어디에 있나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 주소·운영시간\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"AI 비서가 대신 문의해도 되나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 위임 범위와 사람 승인 지점\"\n      }\n    }\n  ]\n}\n</script>"
+     }
+    },
+    {
+     "id": "hreflang",
+     "severity": "mid",
+     "item": "hreflang",
+     "title_ko": "다국어 hreflang이 없습니다",
+     "title_en": "No multilingual hreflang",
+     "why_ko": "언어별 주소를 선언하지 않으면 다른 언어 사용자의 AI는 이 페이지를 후보에서 빼기 쉽습니다.",
+     "why_en": "Without per-language URLs, AI serving other languages easily drops this page from candidates.",
+     "patch": {
+      "file": "b2b.aidodo.kr → <head>",
+      "lang": "html",
+      "code": "<link rel=\"alternate\" hreflang=\"ko\" href=\"https://b2b.aidodo.kr/\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://b2b.aidodo.kr/?lang=en\">\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://b2b.aidodo.kr/?lang=ja\">\n<link rel=\"alternate\" hreflang=\"vi\" href=\"https://b2b.aidodo.kr/?lang=vi\">\n<link rel=\"alternate\" hreflang=\"zh\" href=\"https://b2b.aidodo.kr/?lang=zh\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://b2b.aidodo.kr/\">"
+     }
+    },
+    {
+     "id": "robots",
+     "severity": "mid",
+     "item": "crawler",
+     "title_ko": "AI 크롤러 명시 규칙이 없습니다",
+     "title_en": "No explicit AI crawler rules",
+     "why_ko": "묵시 허용도 동작하지만, 명시 허용은 AI 사업자에게 \"읽어도 된다\"는 신호를 분명히 줍니다.",
+     "why_en": "Implicit allowance works, but an explicit rule tells AI operators clearly that reading is welcome.",
+     "patch": {
+      "file": "b2b.aidodo.kr/robots.txt → 마지막에 추가",
+      "lang": "text",
+      "code": "# AI 검색 · AI 어시스턴트 (읽기 허용)\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: https://b2b.aidodo.kr/sitemap.xml"
+     }
+    },
+    {
+     "id": "llmsFull",
+     "severity": "low",
+     "item": "llms_full",
+     "title_ko": "llms-full.txt가 없습니다",
+     "title_en": "llms-full.txt is missing",
+     "why_ko": "상세 문서를 한 파일로 주면 AI가 여러 페이지를 오가지 않고 근거를 확보합니다.",
+     "why_en": "One detailed file lets AI gather evidence without hopping across pages.",
+     "patch": {
+      "file": "b2b.aidodo.kr/llms-full.txt",
+      "lang": "text",
+      "code": "AGENT 03에서 만든 llms.txt에 상세 절(가격표·절차·용어·정책)을 덧붙여 llms-full.txt로 게시하세요."
+     }
+    }
+   ],
+   "monitored_at": "2026-12-14T04:38:45.887Z",
+   "error": null
+  },
+  {
+   "key": "bpo",
+   "host": "bpo.aidodo.kr",
+   "url": "https://bpo.aidodo.kr/",
+   "type": "bpo",
+   "name": {
+    "ko": "BPO · AI 아웃소싱",
+    "en": "BPO · AI Outsourcing",
+    "ja": "BPO · AI アウトソーシング",
+    "vi": "BPO · Thuê ngoài AI",
+    "zh": "BPO · AI 外包"
+   },
+   "score": 90,
+   "grade": "A",
+   "citation": 88,
+   "items": [
+    {
+     "key": "robots",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "robots.txt 응답 67바이트",
+     "detail_en": "robots.txt returned 67 bytes",
+     "evidence": {
+      "status": 200,
+      "bytes": 67
+     }
+    },
+    {
+     "key": "crawler",
+     "weight": 12,
+     "got": 12,
+     "status": "pass",
+     "detail_ko": "AI 크롤러 4/4 허용",
+     "detail_en": "4/4 AI crawlers allowed",
+     "evidence": {
+      "allowed": [
+       "GPTBot:allow",
+       "PerplexityBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow"
+      ],
+      "explicit": []
+     }
+    },
+    {
+     "key": "sitemap",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 3개 URL",
+     "detail_en": "sitemap.xml with 3 URLs",
+     "evidence": {
+      "urls": 3,
+      "bytes": 801
+     }
+    },
+    {
+     "key": "llms",
+     "weight": 14,
+     "got": 14,
+     "status": "pass",
+     "detail_ko": "llms.txt 14341바이트 · 절 13개",
+     "detail_en": "llms.txt 14341 bytes · 13 sections",
+     "evidence": {
+      "bytes": 14341,
+      "sections": 13,
+      "summary": true,
+      "contact": true,
+      "faq": true,
+      "links": true,
+      "note": false
+     }
+    },
+    {
+     "key": "llms_full",
+     "weight": 6,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "llms-full.txt 없음(HTTP 404)",
+     "detail_en": "llms-full.txt missing (HTTP 404)",
+     "evidence": {
+      "status": 404
+     }
+    },
+    {
+     "key": "jsonld",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "JSON-LD 2블록 · Service·Organization·Person·Country",
+     "detail_en": "2 JSON-LD blocks · Service·Organization·Person·Country",
+     "evidence": {
+      "blocks": 2,
+      "types": [
+       "Service",
+       "Organization",
+       "Person",
+       "Country",
+       "BusinessAudience",
+       "OfferCatalog",
+       "Offer",
+       "AggregateOffer",
+       "FAQPage",
+       "Question",
+       "Answer"
+      ]
+     }
+    },
+    {
+     "key": "faq",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "FAQPage 7문항",
+     "detail_en": "FAQPage with 7 questions",
+     "evidence": {
+      "questions": 7
+     }
+    },
+    {
+     "key": "meta",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "제목 59자 · 설명 170자 · OG 2/2",
+     "detail_en": "title 59 chars · description 170 chars · OG 2/2",
+     "evidence": {
+      "title": "AIDODO AI 아웃소싱 — 반복 업무·콜센터·CS·해외영업 위탁 (AI BPO) | KRSYS Inc.",
+      "descLen": 170,
+      "og": 2
+     }
+    },
+    {
+     "key": "canonical",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "canonical 선언됨",
+     "detail_en": "canonical declared",
+     "evidence": {
+      "href": "https://bpo.aidodo.kr/"
+     }
+    },
+    {
+     "key": "hreflang",
+     "weight": 8,
+     "got": 4,
+     "status": "partial",
+     "detail_ko": "hreflang 2개 — 5개 언어 기준 부족",
+     "detail_en": "2 hreflang links — short of 5 languages",
+     "evidence": {
+      "count": 2
+     }
+    },
+    {
+     "key": "contact",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "연락처 표기 확인",
+     "detail_en": "contact points found",
+     "evidence": null
+    },
+    {
+     "key": "lang",
+     "weight": 4,
+     "got": 4,
+     "status": "pass",
+     "detail_ko": "html lang=\"ko\"",
+     "detail_en": "html lang=\"ko\"",
+     "evidence": {
+      "lang": "ko"
+     }
+    }
+   ],
+   "facts": {
+    "reachable": true,
+    "http": 200,
+    "title": "AIDODO AI 아웃소싱 — 반복 업무·콜센터·CS·해외영업 위탁 (AI BPO) | KRSYS Inc.",
+    "description": "직원을 한 명 더 채용해야 합니까? 그 자리를 2주 동안 AI에게 맡겨 보고 결정하십시오. 반복 업무·콜센터·CS·해외영업을 통째로 위탁하면 AX Cloud 엔진 위에서 AI가 24시간 실행하고, 예외·승인만 귀사 담당자에게 넘깁니다. 케이알시스(KRSYS Inc.)의 AI 업무 아웃소싱(AI BPO).",
+    "canonical": "https://bpo.aidodo.kr/",
+    "htmlLang": "ko",
+    "hreflang": 2,
+    "htmlBytes": 93527,
+    "jsonld": {
+     "blocks": 2,
+     "types": [
+      "Service",
+      "Organization",
+      "Person",
+      "Country",
+      "BusinessAudience",
+      "OfferCatalog",
+      "Offer",
+      "AggregateOffer",
+      "FAQPage",
+      "Question",
+      "Answer"
+     ],
+     "faqQuestions": 7
+    },
+    "textHas": {
+     "price": true,
+     "delegate": true,
+     "contact": true,
+     "faqText": true
+    }
+   },
+   "files": {
+    "robots": {
+     "status": 200,
+     "bytes": 67
+    },
+    "sitemap": {
+     "status": 200,
+     "urls": 3
+    },
+    "llms": {
+     "status": 200,
+     "bytes": 14341,
+     "sections": 13
+    },
+    "llmsFull": {
+     "status": 404,
+     "bytes": 6366
+    },
+    "page": {
+     "status": 200,
+     "bytes": 93527,
+     "error": null
+    }
+   },
+   "findings": [
+    {
+     "id": "hreflang",
+     "severity": "mid",
+     "item": "hreflang",
+     "title_ko": "다국어 hreflang이 없습니다",
+     "title_en": "No multilingual hreflang",
+     "why_ko": "언어별 주소를 선언하지 않으면 다른 언어 사용자의 AI는 이 페이지를 후보에서 빼기 쉽습니다.",
+     "why_en": "Without per-language URLs, AI serving other languages easily drops this page from candidates.",
+     "patch": {
+      "file": "bpo.aidodo.kr → <head>",
+      "lang": "html",
+      "code": "<link rel=\"alternate\" hreflang=\"ko\" href=\"https://bpo.aidodo.kr/\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bpo.aidodo.kr/?lang=en\">\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bpo.aidodo.kr/?lang=ja\">\n<link rel=\"alternate\" hreflang=\"vi\" href=\"https://bpo.aidodo.kr/?lang=vi\">\n<link rel=\"alternate\" hreflang=\"zh\" href=\"https://bpo.aidodo.kr/?lang=zh\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bpo.aidodo.kr/\">"
+     }
+    },
+    {
+     "id": "robots",
+     "severity": "mid",
+     "item": "crawler",
+     "title_ko": "AI 크롤러 명시 규칙이 없습니다",
+     "title_en": "No explicit AI crawler rules",
+     "why_ko": "묵시 허용도 동작하지만, 명시 허용은 AI 사업자에게 \"읽어도 된다\"는 신호를 분명히 줍니다.",
+     "why_en": "Implicit allowance works, but an explicit rule tells AI operators clearly that reading is welcome.",
+     "patch": {
+      "file": "bpo.aidodo.kr/robots.txt → 마지막에 추가",
+      "lang": "text",
+      "code": "# AI 검색 · AI 어시스턴트 (읽기 허용)\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: https://bpo.aidodo.kr/sitemap.xml"
+     }
+    },
+    {
+     "id": "llmsSections",
+     "severity": "mid",
+     "item": "llms",
+     "title_ko": "llms.txt 필수 절이 빠졌습니다",
+     "title_en": "Required llms.txt sections are missing",
+     "why_ko": "소개·서비스·위치·FAQ·링크·생성 고지가 모두 있어야 AI가 한 번에 사실을 가져갑니다. 빠진 절: 생성 고지",
+     "why_en": "Summary, services, location, FAQ, links and a generation note together let AI take facts in one pass. Missing: 생성 고지",
+     "patch": {
+      "file": "bpo.aidodo.kr/llms.txt → 빠진 절",
+      "lang": "text",
+      "code": "## 생성 고지\n- 이 파일은 bpo.aidodo.kr 의 사실만 담았습니다. [확인 필요]는 아직 확인되지 않은 값입니다."
+     }
+    },
+    {
+     "id": "llmsFull",
+     "severity": "low",
+     "item": "llms_full",
+     "title_ko": "llms-full.txt가 없습니다",
+     "title_en": "llms-full.txt is missing",
+     "why_ko": "상세 문서를 한 파일로 주면 AI가 여러 페이지를 오가지 않고 근거를 확보합니다.",
+     "why_en": "One detailed file lets AI gather evidence without hopping across pages.",
+     "patch": {
+      "file": "bpo.aidodo.kr/llms-full.txt",
+      "lang": "text",
+      "code": "AGENT 03에서 만든 llms.txt에 상세 절(가격표·절차·용어·정책)을 덧붙여 llms-full.txt로 게시하세요."
+     }
+    }
+   ],
+   "monitored_at": "2026-12-14T04:38:46.007Z",
+   "error": null
+  },
+  {
+   "key": "kamf",
+   "host": "kamf.aidodo.kr",
+   "url": "https://kamf.aidodo.kr/",
+   "type": "directory",
+   "name": {
+    "ko": "KAMF · 매장 디렉토리",
+    "en": "KAMF · Store Directory",
+    "ja": "KAMF · 店舗ディレクトリ",
+    "vi": "KAMF · Danh bạ cửa hàng",
+    "zh": "KAMF · 门店目录"
+   },
+   "score": 79,
+   "grade": "C",
+   "citation": 58,
+   "items": [
+    {
+     "key": "robots",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "robots.txt 응답 832바이트",
+     "detail_en": "robots.txt returned 832 bytes",
+     "evidence": {
+      "status": 200,
+      "bytes": 832
+     }
+    },
+    {
+     "key": "crawler",
+     "weight": 12,
+     "got": 12,
+     "status": "pass",
+     "detail_ko": "AI 크롤러 4/4 허용",
+     "detail_en": "4/4 AI crawlers allowed",
+     "evidence": {
+      "allowed": [
+       "GPTBot:allow",
+       "PerplexityBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow"
+      ],
+      "explicit": [
+       "GPTBot",
+       "PerplexityBot",
+       "ClaudeBot",
+       "Google-Extended",
+       "OAI-SearchBot"
+      ]
+     }
+    },
+    {
+     "key": "sitemap",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 4개 URL",
+     "detail_en": "sitemap.xml with 4 URLs",
+     "evidence": {
+      "urls": 4,
+      "bytes": 760
+     }
+    },
+    {
+     "key": "llms",
+     "weight": 14,
+     "got": 14,
+     "status": "pass",
+     "detail_ko": "llms.txt 35278바이트 · 절 11개",
+     "detail_en": "llms.txt 35278 bytes · 11 sections",
+     "evidence": {
+      "bytes": 35278,
+      "sections": 11,
+      "summary": true,
+      "contact": true,
+      "faq": false,
+      "links": true,
+      "note": false
+     }
+    },
+    {
+     "key": "llms_full",
+     "weight": 6,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "llms-full.txt 없음(HTTP 404)",
+     "detail_en": "llms-full.txt missing (HTTP 404)",
+     "evidence": {
+      "status": 404
+     }
+    },
+    {
+     "key": "jsonld",
+     "weight": 10,
+     "got": 3,
+     "status": "partial",
+     "detail_ko": "JSON-LD 1블록 중 1블록이 문법 오류로 읽히지 않습니다",
+     "detail_en": "1 of 1 JSON-LD blocks fail to parse",
+     "evidence": {
+      "blocks": 1,
+      "failed": 1,
+      "types": [],
+      "lint": [
+       {
+        "type": "trailing-comma",
+        "severity": "error",
+        "ko": "배열·객체 끝에 쉼표가 남아 JSON 파싱이 실패합니다",
+        "en": "trailing comma breaks JSON parsing",
+        "sample": ""
+       }
+      ]
+     }
+    },
+    {
+     "key": "faq",
+     "weight": 8,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "FAQPage 구조화 없음",
+     "detail_en": "no FAQPage markup",
+     "evidence": null
+    },
+    {
+     "key": "meta",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "제목 62자 · 설명 374자 · OG 2/2",
+     "detail_en": "title 62 chars · description 374 chars · OG 2/2",
+     "evidence": {
+      "title": "KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 95개 도시 43만 | kamf.aidodo.kr",
+      "descLen": 374,
+      "og": 2
+     }
+    },
+    {
+     "key": "canonical",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "canonical 선언됨",
+     "detail_en": "canonical declared",
+     "evidence": {
+      "href": "https://kamf.aidodo.kr/"
+     }
+    },
+    {
+     "key": "hreflang",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "hreflang 6개",
+     "detail_en": "6 hreflang links",
+     "evidence": {
+      "count": 6
+     }
+    },
+    {
+     "key": "contact",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "연락처 표기 확인",
+     "detail_en": "contact points found",
+     "evidence": null
+    },
+    {
+     "key": "lang",
+     "weight": 4,
+     "got": 4,
+     "status": "pass",
+     "detail_ko": "html lang=\"ko\"",
+     "detail_en": "html lang=\"ko\"",
+     "evidence": {
+      "lang": "ko"
+     }
+    }
+   ],
+   "facts": {
+    "reachable": true,
+    "http": 200,
+    "title": "KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 95개 도시 43만 | kamf.aidodo.kr",
+    "description": "한국 256개 시·군·구 2,753,778곳과 해외 95개 도시 430,449곳(도쿄·오사카·타이베이·방콕·파리·뉴욕·상하이·선전 등), 모두 318만 곳을 지도에 탑재했습니다. 실증 매장 1호(익산 신동 서울식당)도 이 안에 함께 있습니다. 「내 주변」을 누르거나 “오사카 맛집”처럼 도시 이름을 검색하면 지도가 그곳으로 바로 전환합니다. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 광고 없이, 손님의 AI 비서(피클·ChatGPT 등)가 가게 AI와 직접 메뉴·영업시간·예약을 확인하는 매장 디렉터리입니다. 기업·해외 바이어 DB는 b2b.aidodo.kr. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.",
+    "canonical": "https://kamf.aidodo.kr/",
+    "htmlLang": "ko",
+    "hreflang": 6,
+    "htmlBytes": 99453,
+    "jsonld": {
+     "blocks": 1,
+     "types": [],
+     "faqQuestions": 0
+    },
+    "textHas": {
+     "price": true,
+     "delegate": true,
+     "contact": true,
+     "faqText": false
+    }
+   },
+   "files": {
+    "robots": {
+     "status": 200,
+     "bytes": 832
+    },
+    "sitemap": {
+     "status": 200,
+     "urls": 4
+    },
+    "llms": {
+     "status": 200,
+     "bytes": 35278,
+     "sections": 11
+    },
+    "llmsFull": {
+     "status": 404,
+     "bytes": 7757
+    },
+    "page": {
+     "status": 200,
+     "bytes": 99453,
+     "error": null
+    }
+   },
+   "findings": [
+    {
+     "id": "faq",
+     "severity": "high",
+     "item": "faq",
+     "title_ko": "FAQ 구조화(FAQPage)가 없습니다",
+     "title_en": "FAQ markup (FAQPage) is missing",
+     "why_ko": "AI는 질문·답변 짝이 있을 때 그대로 인용합니다. FAQ가 없으면 답을 만들다 빼먹습니다.",
+     "why_en": "AI quotes question/answer pairs as they are. Without an FAQ it improvises or drops the answer.",
+     "patch": {
+      "file": "kamf.aidodo.kr → JSON-LD (</head> 안)",
+      "lang": "html",
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"무엇을 하는 곳인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 한 문장 소개\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"요금은 얼마인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 실제 금액·과금 기준\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"어디에 있나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 주소·운영시간\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"AI 비서가 대신 문의해도 되나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 위임 범위와 사람 승인 지점\"\n      }\n    }\n  ]\n}\n</script>"
+     }
+    },
+    {
+     "id": "jsonldBroken",
+     "severity": "high",
+     "item": "jsonld",
+     "title_ko": "JSON-LD 문법 오류 — AI가 이 블록을 읽지 못합니다",
+     "title_en": "Broken JSON-LD — AI cannot read this block",
+     "why_ko": "배열·객체 끝에 쉼표가 남아 JSON 파싱이 실패합니다",
+     "why_en": "trailing comma breaks JSON parsing",
+     "patch": {
+      "file": "kamf.aidodo.kr → JSON-LD 수정",
+      "lang": "text",
+      "code": "원인: 배열·객체 끝에 쉼표가 남아 JSON 파싱이 실패합니다\n수정 방법\n- 배열·객체의 마지막 항목 뒤 쉼표를 지웁니다.\n  [ {\"@type\": \"ListItem\"}, ]  →  [ {\"@type\": \"ListItem\"} ]\n- 고친 뒤 아래 검증을 통과해야 합니다.\n  https://validator.schema.org/ 에 붙여넣고 오류 0 확인\n- AI 크롤러는 엄격한 JSON만 읽습니다. 한 블록이 깨지면 페이지 전체 구조화 데이터가 무시될 수 있습니다."
+     }
+    },
+    {
+     "id": "llmsSections",
+     "severity": "mid",
+     "item": "llms",
+     "title_ko": "llms.txt 필수 절이 빠졌습니다",
+     "title_en": "Required llms.txt sections are missing",
+     "why_ko": "소개·서비스·위치·FAQ·링크·생성 고지가 모두 있어야 AI가 한 번에 사실을 가져갑니다. 빠진 절: FAQ 절, 생성 고지",
+     "why_en": "Summary, services, location, FAQ, links and a generation note together let AI take facts in one pass. Missing: FAQ 절, 생성 고지",
+     "patch": {
+      "file": "kamf.aidodo.kr/llms.txt → 빠진 절",
+      "lang": "text",
+      "code": "## 자주 묻는 질문\n### 무엇을 하나요?\n[확인 필요] 한 문장\n### 얼마인가요?\n[확인 필요] 실제 금액\n### 어떻게 문의하나요?\n[확인 필요] 연락처\n## 생성 고지\n- 이 파일은 kamf.aidodo.kr 의 사실만 담았습니다. [확인 필요]는 아직 확인되지 않은 값입니다."
+     }
+    },
+    {
+     "id": "llmsFull",
+     "severity": "low",
+     "item": "llms_full",
+     "title_ko": "llms-full.txt가 없습니다",
+     "title_en": "llms-full.txt is missing",
+     "why_ko": "상세 문서를 한 파일로 주면 AI가 여러 페이지를 오가지 않고 근거를 확보합니다.",
+     "why_en": "One detailed file lets AI gather evidence without hopping across pages.",
+     "patch": {
+      "file": "kamf.aidodo.kr/llms-full.txt",
+      "lang": "text",
+      "code": "AGENT 03에서 만든 llms.txt에 상세 절(가격표·절차·용어·정책)을 덧붙여 llms-full.txt로 게시하세요."
+     }
+    }
+   ],
+   "monitored_at": "2026-12-14T04:38:46.062Z",
+   "error": null
+  },
+  {
+   "key": "cs",
+   "host": "cs.aidodo.kr",
+   "url": "https://cs.aidodo.kr/",
+   "type": "support",
+   "name": {
+    "ko": "CS · AI 고객센터",
+    "en": "CS · AI Support Center",
+    "ja": "CS · AI カスタマーセンター",
+    "vi": "CS · Trung tâm hỗ trợ AI",
+    "zh": "CS · AI 客服中心"
+   },
+   "score": 100,
+   "grade": "A",
+   "citation": 100,
+   "items": [
+    {
+     "key": "robots",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "robots.txt 응답 1146바이트",
+     "detail_en": "robots.txt returned 1146 bytes",
+     "evidence": {
+      "status": 200,
+      "bytes": 1146
+     }
+    },
+    {
+     "key": "crawler",
+     "weight": 12,
+     "got": 12,
+     "status": "pass",
+     "detail_ko": "AI 크롤러 4/4 허용",
+     "detail_en": "4/4 AI crawlers allowed",
+     "evidence": {
+      "allowed": [
+       "GPTBot:allow",
+       "PerplexityBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow"
+      ],
+      "explicit": [
+       "GPTBot",
+       "PerplexityBot",
+       "ClaudeBot",
+       "Google-Extended",
+       "OAI-SearchBot"
+      ]
+     }
+    },
+    {
+     "key": "sitemap",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 5개 URL",
+     "detail_en": "sitemap.xml with 5 URLs",
+     "evidence": {
+      "urls": 5,
+      "bytes": 1042
+     }
+    },
+    {
+     "key": "llms",
+     "weight": 14,
+     "got": 14,
+     "status": "pass",
+     "detail_ko": "llms.txt 14949바이트 · 절 11개",
+     "detail_en": "llms.txt 14949 bytes · 11 sections",
+     "evidence": {
+      "bytes": 14949,
+      "sections": 11,
+      "summary": true,
+      "contact": true,
+      "faq": true,
+      "links": true,
+      "note": true
+     }
+    },
+    {
+     "key": "llms_full",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "llms-full.txt 16628바이트",
+     "detail_en": "llms-full.txt 16628 bytes",
+     "evidence": {
+      "bytes": 16628
+     }
+    },
+    {
+     "key": "jsonld",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "JSON-LD 2블록 · Organization·Person·PropertyValue·PostalAddress",
+     "detail_en": "2 JSON-LD blocks · Organization·Person·PropertyValue·PostalAddress",
+     "evidence": {
+      "blocks": 2,
+      "types": [
+       "Organization",
+       "Person",
+       "PropertyValue",
+       "PostalAddress",
+       "ContactPoint",
+       "WebSite",
+       "FAQPage",
+       "Question",
+       "Answer"
+      ]
+     }
+    },
+    {
+     "key": "faq",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "FAQPage 8문항",
+     "detail_en": "FAQPage with 8 questions",
+     "evidence": {
+      "questions": 8
+     }
+    },
+    {
+     "key": "meta",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "제목 29자 · 설명 134자 · OG 2/2",
+     "detail_en": "title 29 chars · description 134 chars · OG 2/2",
+     "evidence": {
+      "title": "AIDODO AI 고객센터 — cs.aidodo.kr",
+      "descLen": 134,
+      "og": 2
+     }
+    },
+    {
+     "key": "canonical",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "canonical 선언됨",
+     "detail_en": "canonical declared",
+     "evidence": {
+      "href": "https://cs.aidodo.kr/"
+     }
+    },
+    {
+     "key": "hreflang",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "hreflang 6개",
+     "detail_en": "6 hreflang links",
+     "evidence": {
+      "count": 6
+     }
+    },
+    {
+     "key": "contact",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "연락처 표기 확인",
+     "detail_en": "contact points found",
+     "evidence": null
+    },
+    {
+     "key": "lang",
+     "weight": 4,
+     "got": 4,
+     "status": "pass",
+     "detail_ko": "html lang=\"ko\"",
+     "detail_en": "html lang=\"ko\"",
+     "evidence": {
+      "lang": "ko"
+     }
+    }
+   ],
+   "facts": {
+    "reachable": true,
+    "http": 200,
+    "title": "AIDODO AI 고객센터 — cs.aidodo.kr",
+    "description": "AIDODO 통합 AI 고객센터. 열 개 프로젝트(aidodo·axc·cloud·bpo·b2b·pro·showcase·kamf·pay·geo)의 문의를 한 번의 대화로 안내하고, 민원·환불·해지·계약 등 예외만 대표 최종 승인으로 올립니다.",
+    "canonical": "https://cs.aidodo.kr/",
+    "htmlLang": "ko",
+    "hreflang": 6,
+    "htmlBytes": 107808,
+    "jsonld": {
+     "blocks": 2,
+     "types": [
+      "Organization",
+      "Person",
+      "PropertyValue",
+      "PostalAddress",
+      "ContactPoint",
+      "WebSite",
+      "FAQPage",
+      "Question",
+      "Answer"
+     ],
+     "faqQuestions": 8
+    },
+    "textHas": {
+     "price": true,
+     "delegate": true,
+     "contact": true,
+     "faqText": true
+    }
+   },
+   "files": {
+    "robots": {
+     "status": 200,
+     "bytes": 1146
+    },
+    "sitemap": {
+     "status": 200,
+     "urls": 5
+    },
+    "llms": {
+     "status": 200,
+     "bytes": 14949,
+     "sections": 11
+    },
+    "llmsFull": {
+     "status": 200,
+     "bytes": 16628
+    },
+    "page": {
+     "status": 200,
+     "bytes": 107808,
+     "error": null
+    }
+   },
+   "findings": [],
+   "monitored_at": "2026-12-14T04:38:46.047Z",
+   "error": null
+  },
+  {
+   "key": "cloud",
+   "host": "cloud.aidodo.kr",
+   "url": "https://cloud.aidodo.kr/",
+   "type": "saas",
+   "name": {
+    "ko": "AX Cloud · 클라우드 AX",
+    "en": "AX Cloud · Cloud AX",
+    "ja": "AX Cloud · クラウドAX",
+    "vi": "AX Cloud · AX đám mây",
+    "zh": "AX Cloud · 云 AX"
+   },
+   "score": 86,
+   "grade": "B",
+   "citation": 88,
+   "items": [
+    {
+     "key": "robots",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "robots.txt 응답 273바이트",
+     "detail_en": "robots.txt returned 273 bytes",
+     "evidence": {
+      "status": 200,
+      "bytes": 273
+     }
+    },
+    {
+     "key": "crawler",
+     "weight": 12,
+     "got": 12,
+     "status": "pass",
+     "detail_ko": "AI 크롤러 4/4 허용",
+     "detail_en": "4/4 AI crawlers allowed",
+     "evidence": {
+      "allowed": [
+       "GPTBot:allow",
+       "PerplexityBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow"
+      ],
+      "explicit": [
+       "GPTBot",
+       "ClaudeBot",
+       "Google-Extended"
+      ]
+     }
+    },
+    {
+     "key": "sitemap",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 4개 URL",
+     "detail_en": "sitemap.xml with 4 URLs",
+     "evidence": {
+      "urls": 4,
+      "bytes": 772
+     }
+    },
+    {
+     "key": "llms",
+     "weight": 14,
+     "got": 14,
+     "status": "pass",
+     "detail_ko": "llms.txt 15275바이트 · 절 11개",
+     "detail_en": "llms.txt 15275 bytes · 11 sections",
+     "evidence": {
+      "bytes": 15275,
+      "sections": 11,
+      "summary": true,
+      "contact": true,
+      "faq": false,
+      "links": true,
+      "note": false
+     }
+    },
+    {
+     "key": "llms_full",
+     "weight": 6,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "llms-full.txt 없음(HTTP 404)",
+     "detail_en": "llms-full.txt missing (HTTP 404)",
+     "evidence": {
+      "status": 404
+     }
+    },
+    {
+     "key": "jsonld",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "JSON-LD 2블록 · Product·Brand·Organization·Person",
+     "detail_en": "2 JSON-LD blocks · Product·Brand·Organization·Person",
+     "evidence": {
+      "blocks": 2,
+      "types": [
+       "Product",
+       "Brand",
+       "Organization",
+       "Person",
+       "BusinessAudience",
+       "Country",
+       "AggregateOffer",
+       "FAQPage",
+       "Question",
+       "Answer"
+      ]
+     }
+    },
+    {
+     "key": "faq",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "FAQPage 4문항",
+     "detail_en": "FAQPage with 4 questions",
+     "evidence": {
+      "questions": 4
+     }
+    },
+    {
+     "key": "meta",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "제목 48자 · 설명 181자 · OG 2/2",
+     "detail_en": "title 48 chars · description 181 chars · OG 2/2",
+     "evidence": {
+      "title": "AX Cloud — 국내·해외 중소기업용 클라우드 AX SaaS | KRSYS Inc.",
+      "descLen": 181,
+      "og": 2
+     }
+    },
+    {
+     "key": "canonical",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "canonical 선언됨",
+     "detail_en": "canonical declared",
+     "evidence": {
+      "href": "https://cloud.aidodo.kr/"
+     }
+    },
+    {
+     "key": "hreflang",
+     "weight": 8,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "hreflang 없음(단일 언어 선언)",
+     "detail_en": "no hreflang (single language declared)",
+     "evidence": null
+    },
+    {
+     "key": "contact",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "연락처 표기 확인",
+     "detail_en": "contact points found",
+     "evidence": null
+    },
+    {
+     "key": "lang",
+     "weight": 4,
+     "got": 4,
+     "status": "pass",
+     "detail_ko": "html lang=\"ko\"",
+     "detail_en": "html lang=\"ko\"",
+     "evidence": {
+      "lang": "ko"
+     }
+    }
+   ],
+   "facts": {
+    "reachable": true,
+    "http": 200,
+    "title": "AX Cloud — 국내·해외 중소기업용 클라우드 AX SaaS | KRSYS Inc.",
+    "description": "직원을 줄이지 않고 반복 업무·거래·콜센터가 스스로 돌아가는 국내·해외 중소기업용 클라우드 AX(AI 전환) SaaS. 회사 고유의 판단 기준, PANC(판크)·승인선(PPR) 중앙 통제, 24시간 병렬 실행 에이전트를 한 묶음으로. AI가 실행하고, 사람이 승인합니다. 케이알시스(KRSYS Inc.) 창업자·의장 이영도.",
+    "canonical": "https://cloud.aidodo.kr/",
+    "htmlLang": "ko",
+    "hreflang": 0,
+    "htmlBytes": 89963,
+    "jsonld": {
+     "blocks": 2,
+     "types": [
+      "Product",
+      "Brand",
+      "Organization",
+      "Person",
+      "BusinessAudience",
+      "Country",
+      "AggregateOffer",
+      "FAQPage",
+      "Question",
+      "Answer"
+     ],
+     "faqQuestions": 4
+    },
+    "textHas": {
+     "price": true,
+     "delegate": true,
+     "contact": true,
+     "faqText": true
+    }
+   },
+   "files": {
+    "robots": {
+     "status": 200,
+     "bytes": 273
+    },
+    "sitemap": {
+     "status": 200,
+     "urls": 4
+    },
+    "llms": {
+     "status": 200,
+     "bytes": 15275,
+     "sections": 11
+    },
+    "llmsFull": {
+     "status": 404,
+     "bytes": 4235
+    },
+    "page": {
+     "status": 200,
+     "bytes": 89963,
+     "error": null
+    }
+   },
+   "findings": [
+    {
+     "id": "hreflang",
+     "severity": "mid",
+     "item": "hreflang",
+     "title_ko": "다국어 hreflang이 없습니다",
+     "title_en": "No multilingual hreflang",
+     "why_ko": "언어별 주소를 선언하지 않으면 다른 언어 사용자의 AI는 이 페이지를 후보에서 빼기 쉽습니다.",
+     "why_en": "Without per-language URLs, AI serving other languages easily drops this page from candidates.",
+     "patch": {
+      "file": "cloud.aidodo.kr → <head>",
+      "lang": "html",
+      "code": "<link rel=\"alternate\" hreflang=\"ko\" href=\"https://cloud.aidodo.kr/\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://cloud.aidodo.kr/?lang=en\">\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://cloud.aidodo.kr/?lang=ja\">\n<link rel=\"alternate\" hreflang=\"vi\" href=\"https://cloud.aidodo.kr/?lang=vi\">\n<link rel=\"alternate\" hreflang=\"zh\" href=\"https://cloud.aidodo.kr/?lang=zh\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://cloud.aidodo.kr/\">"
+     }
+    },
+    {
+     "id": "llmsSections",
+     "severity": "mid",
+     "item": "llms",
+     "title_ko": "llms.txt 필수 절이 빠졌습니다",
+     "title_en": "Required llms.txt sections are missing",
+     "why_ko": "소개·서비스·위치·FAQ·링크·생성 고지가 모두 있어야 AI가 한 번에 사실을 가져갑니다. 빠진 절: FAQ 절, 생성 고지",
+     "why_en": "Summary, services, location, FAQ, links and a generation note together let AI take facts in one pass. Missing: FAQ 절, 생성 고지",
+     "patch": {
+      "file": "cloud.aidodo.kr/llms.txt → 빠진 절",
+      "lang": "text",
+      "code": "## 자주 묻는 질문\n### 무엇을 하나요?\n[확인 필요] 한 문장\n### 얼마인가요?\n[확인 필요] 실제 금액\n### 어떻게 문의하나요?\n[확인 필요] 연락처\n## 생성 고지\n- 이 파일은 cloud.aidodo.kr 의 사실만 담았습니다. [확인 필요]는 아직 확인되지 않은 값입니다."
+     }
+    },
+    {
+     "id": "llmsFull",
+     "severity": "low",
+     "item": "llms_full",
+     "title_ko": "llms-full.txt가 없습니다",
+     "title_en": "llms-full.txt is missing",
+     "why_ko": "상세 문서를 한 파일로 주면 AI가 여러 페이지를 오가지 않고 근거를 확보합니다.",
+     "why_en": "One detailed file lets AI gather evidence without hopping across pages.",
+     "patch": {
+      "file": "cloud.aidodo.kr/llms-full.txt",
+      "lang": "text",
+      "code": "AGENT 03에서 만든 llms.txt에 상세 절(가격표·절차·용어·정책)을 덧붙여 llms-full.txt로 게시하세요."
+     }
+    }
+   ],
+   "monitored_at": "2026-12-14T04:38:46.069Z",
+   "error": null
+  },
+  {
+   "key": "pay",
+   "host": "pay.aidodo.kr",
+   "url": "https://pay.aidodo.kr/",
+   "type": "pay",
+   "name": {
+    "ko": "Pay · 비수탁 결제",
+    "en": "Pay · Non-custodial Payments",
+    "ja": "Pay · 非預託決済",
+    "vi": "Pay · Thanh toán không giữ hộ",
+    "zh": "Pay · 非托管支付"
+   },
+   "score": 86,
+   "grade": "B",
+   "citation": 88,
+   "items": [
+    {
+     "key": "robots",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "robots.txt 응답 67바이트",
+     "detail_en": "robots.txt returned 67 bytes",
+     "evidence": {
+      "status": 200,
+      "bytes": 67
+     }
+    },
+    {
+     "key": "crawler",
+     "weight": 12,
+     "got": 12,
+     "status": "pass",
+     "detail_ko": "AI 크롤러 4/4 허용",
+     "detail_en": "4/4 AI crawlers allowed",
+     "evidence": {
+      "allowed": [
+       "GPTBot:allow",
+       "PerplexityBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow"
+      ],
+      "explicit": []
+     }
+    },
+    {
+     "key": "sitemap",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 3개 URL",
+     "detail_en": "sitemap.xml with 3 URLs",
+     "evidence": {
+      "urls": 3,
+      "bytes": 594
+     }
+    },
+    {
+     "key": "llms",
+     "weight": 14,
+     "got": 14,
+     "status": "pass",
+     "detail_ko": "llms.txt 9653바이트 · 절 7개",
+     "detail_en": "llms.txt 9653 bytes · 7 sections",
+     "evidence": {
+      "bytes": 9653,
+      "sections": 7,
+      "summary": true,
+      "contact": true,
+      "faq": false,
+      "links": true,
+      "note": false
+     }
+    },
+    {
+     "key": "llms_full",
+     "weight": 6,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "llms-full.txt 없음(HTTP 404)",
+     "detail_en": "llms-full.txt missing (HTTP 404)",
+     "evidence": {
+      "status": 404
+     }
+    },
+    {
+     "key": "jsonld",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "JSON-LD 1블록 · Organization·Person·Service·Offer",
+     "detail_en": "1 JSON-LD blocks · Organization·Person·Service·Offer",
+     "evidence": {
+      "blocks": 1,
+      "types": [
+       "Organization",
+       "Person",
+       "Service",
+       "Offer",
+       "FAQPage",
+       "Question",
+       "Answer"
+      ]
+     }
+    },
+    {
+     "key": "faq",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "FAQPage 6문항",
+     "detail_en": "FAQPage with 6 questions",
+     "evidence": {
+      "questions": 6
+     }
+    },
+    {
+     "key": "meta",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "제목 47자 · 설명 293자 · OG 2/2",
+     "detail_en": "title 47 chars · description 293 chars · OG 2/2",
+     "evidence": {
+      "title": "AIDODO Pay — 비수탁 B2B 결제 오케스트레이션 · pay.aidodo.kr",
+      "descLen": 293,
+      "og": 2
+     }
+    },
+    {
+     "key": "canonical",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "canonical 선언됨",
+     "detail_en": "canonical declared",
+     "evidence": {
+      "href": "https://pay.aidodo.kr/"
+     }
+    },
+    {
+     "key": "hreflang",
+     "weight": 8,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "hreflang 없음(단일 언어 선언)",
+     "detail_en": "no hreflang (single language declared)",
+     "evidence": null
+    },
+    {
+     "key": "contact",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "연락처 표기 확인",
+     "detail_en": "contact points found",
+     "evidence": null
+    },
+    {
+     "key": "lang",
+     "weight": 4,
+     "got": 4,
+     "status": "pass",
+     "detail_ko": "html lang=\"ko\"",
+     "detail_en": "html lang=\"ko\"",
+     "evidence": {
+      "lang": "ko"
+     }
+    }
+   ],
+   "facts": {
+    "reachable": true,
+    "http": 200,
+    "title": "AIDODO Pay — 비수탁 B2B 결제 오케스트레이션 · pay.aidodo.kr",
+    "description": "AIDODO Pay는 가상자산을 직접 수취·보관하지 않는 비수탁 B2B 결제 오케스트레이션 SaaS입니다. 인보이스 하나로 국내 원화(세금계산서·계좌이체·PG), 해외 바이어의 인허가 파트너 원화 정산, 홍콩 법인의 Stripe HK 카드·USDC→USD/HKD 정산을 라우팅합니다. AI 에이전트 초소액 결제(x402·Circle Nanopayments)는 홍콩 법인의 해외 정산 레일에서만 열립니다. AIDODO는 VASP·PG·외국환업자가 아니며, 대한민국이 당사자인 거래의 스테이블코인 직접 수취는 제공하지 않습니다.",
+    "canonical": "https://pay.aidodo.kr/",
+    "htmlLang": "ko",
+    "hreflang": 0,
+    "htmlBytes": 90548,
+    "jsonld": {
+     "blocks": 1,
+     "types": [
+      "Organization",
+      "Person",
+      "Service",
+      "Offer",
+      "FAQPage",
+      "Question",
+      "Answer"
+     ],
+     "faqQuestions": 6
+    },
+    "textHas": {
+     "price": true,
+     "delegate": true,
+     "contact": true,
+     "faqText": true
+    }
+   },
+   "files": {
+    "robots": {
+     "status": 200,
+     "bytes": 67
+    },
+    "sitemap": {
+     "status": 200,
+     "urls": 3
+    },
+    "llms": {
+     "status": 200,
+     "bytes": 9653,
+     "sections": 7
+    },
+    "llmsFull": {
+     "status": 404,
+     "bytes": 5627
+    },
+    "page": {
+     "status": 200,
+     "bytes": 90548,
+     "error": null
+    }
+   },
+   "findings": [
+    {
+     "id": "hreflang",
+     "severity": "mid",
+     "item": "hreflang",
+     "title_ko": "다국어 hreflang이 없습니다",
+     "title_en": "No multilingual hreflang",
+     "why_ko": "언어별 주소를 선언하지 않으면 다른 언어 사용자의 AI는 이 페이지를 후보에서 빼기 쉽습니다.",
+     "why_en": "Without per-language URLs, AI serving other languages easily drops this page from candidates.",
+     "patch": {
+      "file": "pay.aidodo.kr → <head>",
+      "lang": "html",
+      "code": "<link rel=\"alternate\" hreflang=\"ko\" href=\"https://pay.aidodo.kr/\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://pay.aidodo.kr/?lang=en\">\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://pay.aidodo.kr/?lang=ja\">\n<link rel=\"alternate\" hreflang=\"vi\" href=\"https://pay.aidodo.kr/?lang=vi\">\n<link rel=\"alternate\" hreflang=\"zh\" href=\"https://pay.aidodo.kr/?lang=zh\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://pay.aidodo.kr/\">"
+     }
+    },
+    {
+     "id": "robots",
+     "severity": "mid",
+     "item": "crawler",
+     "title_ko": "AI 크롤러 명시 규칙이 없습니다",
+     "title_en": "No explicit AI crawler rules",
+     "why_ko": "묵시 허용도 동작하지만, 명시 허용은 AI 사업자에게 \"읽어도 된다\"는 신호를 분명히 줍니다.",
+     "why_en": "Implicit allowance works, but an explicit rule tells AI operators clearly that reading is welcome.",
+     "patch": {
+      "file": "pay.aidodo.kr/robots.txt → 마지막에 추가",
+      "lang": "text",
+      "code": "# AI 검색 · AI 어시스턴트 (읽기 허용)\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: https://pay.aidodo.kr/sitemap.xml"
+     }
+    },
+    {
+     "id": "llmsSections",
+     "severity": "mid",
+     "item": "llms",
+     "title_ko": "llms.txt 필수 절이 빠졌습니다",
+     "title_en": "Required llms.txt sections are missing",
+     "why_ko": "소개·서비스·위치·FAQ·링크·생성 고지가 모두 있어야 AI가 한 번에 사실을 가져갑니다. 빠진 절: FAQ 절, 생성 고지",
+     "why_en": "Summary, services, location, FAQ, links and a generation note together let AI take facts in one pass. Missing: FAQ 절, 생성 고지",
+     "patch": {
+      "file": "pay.aidodo.kr/llms.txt → 빠진 절",
+      "lang": "text",
+      "code": "## 자주 묻는 질문\n### 무엇을 하나요?\n[확인 필요] 한 문장\n### 얼마인가요?\n[확인 필요] 실제 금액\n### 어떻게 문의하나요?\n[확인 필요] 연락처\n## 생성 고지\n- 이 파일은 pay.aidodo.kr 의 사실만 담았습니다. [확인 필요]는 아직 확인되지 않은 값입니다."
+     }
+    },
+    {
+     "id": "llmsFull",
+     "severity": "low",
+     "item": "llms_full",
+     "title_ko": "llms-full.txt가 없습니다",
+     "title_en": "llms-full.txt is missing",
+     "why_ko": "상세 문서를 한 파일로 주면 AI가 여러 페이지를 오가지 않고 근거를 확보합니다.",
+     "why_en": "One detailed file lets AI gather evidence without hopping across pages.",
+     "patch": {
+      "file": "pay.aidodo.kr/llms-full.txt",
+      "lang": "text",
+      "code": "AGENT 03에서 만든 llms.txt에 상세 절(가격표·절차·용어·정책)을 덧붙여 llms-full.txt로 게시하세요."
+     }
+    }
+   ],
+   "monitored_at": "2026-12-14T04:38:46.219Z",
+   "error": null
+  },
+  {
+   "key": "showcase",
+   "host": "showcase.aidodo.kr",
+   "url": "https://showcase.aidodo.kr/",
+   "type": "showcase",
+   "name": {
+    "ko": "Showcase · 경험 기록",
+    "en": "Showcase · Experience Records",
+    "ja": "Showcase · 経験の記録",
+    "vi": "Showcase · Ghi chép trải nghiệm",
+    "zh": "Showcase · 经验记录"
+   },
+   "score": 86,
+   "grade": "B",
+   "citation": 72,
+   "items": [
+    {
+     "key": "robots",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "robots.txt 응답 420바이트",
+     "detail_en": "robots.txt returned 420 bytes",
+     "evidence": {
+      "status": 200,
+      "bytes": 420
+     }
+    },
+    {
+     "key": "crawler",
+     "weight": 12,
+     "got": 12,
+     "status": "pass",
+     "detail_ko": "AI 크롤러 4/4 허용",
+     "detail_en": "4/4 AI crawlers allowed",
+     "evidence": {
+      "allowed": [
+       "GPTBot:allow",
+       "PerplexityBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow"
+      ],
+      "explicit": [
+       "GPTBot",
+       "PerplexityBot",
+       "ClaudeBot",
+       "Google-Extended",
+       "OAI-SearchBot"
+      ]
+     }
+    },
+    {
+     "key": "sitemap",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 7개 URL",
+     "detail_en": "sitemap.xml with 7 URLs",
+     "evidence": {
+      "urls": 7,
+      "bytes": 1865
+     }
+    },
+    {
+     "key": "llms",
+     "weight": 14,
+     "got": 14,
+     "status": "pass",
+     "detail_ko": "llms.txt 19433바이트 · 절 10개",
+     "detail_en": "llms.txt 19433 bytes · 10 sections",
+     "evidence": {
+      "bytes": 19433,
+      "sections": 10,
+      "summary": true,
+      "contact": true,
+      "faq": false,
+      "links": true,
+      "note": true
+     }
+    },
+    {
+     "key": "llms_full",
+     "weight": 6,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "llms-full.txt 없음(HTTP 404)",
+     "detail_en": "llms-full.txt missing (HTTP 404)",
+     "evidence": {
+      "status": 404
+     }
+    },
+    {
+     "key": "jsonld",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "JSON-LD 1블록 · WebSite·Organization·Person·WebApplication",
+     "detail_en": "1 JSON-LD blocks · WebSite·Organization·Person·WebApplication",
+     "evidence": {
+      "blocks": 1,
+      "types": [
+       "WebSite",
+       "Organization",
+       "Person",
+       "WebApplication",
+       "Offer"
+      ]
+     }
+    },
+    {
+     "key": "faq",
+     "weight": 8,
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "FAQPage 구조화 없음",
+     "detail_en": "no FAQPage markup",
+     "evidence": null
+    },
+    {
+     "key": "meta",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "제목 50자 · 설명 102자 · OG 2/2",
+     "detail_en": "title 50 chars · description 102 chars · OG 2/2",
+     "evidence": {
+      "title": "SHOWCASE · AIDODO — 나는 메모만 한다. 뒤에서 일하는 건 쇼케이스가 한다.",
+      "descLen": 102,
+      "og": 2
+     }
+    },
+    {
+     "key": "canonical",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "canonical 선언됨",
+     "detail_en": "canonical declared",
+     "evidence": {
+      "href": "https://showcase.aidodo.kr/"
+     }
+    },
+    {
+     "key": "hreflang",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "hreflang 6개",
+     "detail_en": "6 hreflang links",
+     "evidence": {
+      "count": 6
+     }
+    },
+    {
+     "key": "contact",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "연락처 표기 확인",
+     "detail_en": "contact points found",
+     "evidence": null
+    },
+    {
+     "key": "lang",
+     "weight": 4,
+     "got": 4,
+     "status": "pass",
+     "detail_ko": "html lang=\"ko\"",
+     "detail_en": "html lang=\"ko\"",
+     "evidence": {
+      "lang": "ko"
+     }
+    }
+   ],
+   "facts": {
+    "reachable": true,
+    "http": 200,
+    "title": "SHOWCASE · AIDODO — 나는 메모만 한다. 뒤에서 일하는 건 쇼케이스가 한다.",
+    "description": "한 줄이면 됩니다. 사진 한 장, 말 한마디면 쇼케이스가 기초정보와 묶어 하루 일기로 정리합니다. 같은 기록이 모이면 기업의 시장조사·우선 채용·먼저 겪은 사람의 경험으로 이어집니다.",
+    "canonical": "https://showcase.aidodo.kr/",
+    "htmlLang": "ko",
+    "hreflang": 6,
+    "htmlBytes": 67082,
+    "jsonld": {
+     "blocks": 1,
+     "types": [
+      "WebSite",
+      "Organization",
+      "Person",
+      "WebApplication",
+      "Offer"
+     ],
+     "faqQuestions": 0
+    },
+    "textHas": {
+     "price": true,
+     "delegate": false,
+     "contact": true,
+     "faqText": false
+    }
+   },
+   "files": {
+    "robots": {
+     "status": 200,
+     "bytes": 420
+    },
+    "sitemap": {
+     "status": 200,
+     "urls": 7
+    },
+    "llms": {
+     "status": 200,
+     "bytes": 19433,
+     "sections": 10
+    },
+    "llmsFull": {
+     "status": 404,
+     "bytes": 5517
+    },
+    "page": {
+     "status": 200,
+     "bytes": 67082,
+     "error": null
+    }
+   },
+   "findings": [
+    {
+     "id": "faq",
+     "severity": "high",
+     "item": "faq",
+     "title_ko": "FAQ 구조화(FAQPage)가 없습니다",
+     "title_en": "FAQ markup (FAQPage) is missing",
+     "why_ko": "AI는 질문·답변 짝이 있을 때 그대로 인용합니다. FAQ가 없으면 답을 만들다 빼먹습니다.",
+     "why_en": "AI quotes question/answer pairs as they are. Without an FAQ it improvises or drops the answer.",
+     "patch": {
+      "file": "showcase.aidodo.kr → JSON-LD (</head> 안)",
+      "lang": "html",
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"무엇을 하는 곳인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 한 문장 소개\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"요금은 얼마인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 실제 금액·과금 기준\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"어디에 있나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 주소·운영시간\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"AI 비서가 대신 문의해도 되나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 위임 범위와 사람 승인 지점\"\n      }\n    }\n  ]\n}\n</script>"
+     }
+    },
+    {
+     "id": "delegate",
+     "severity": "mid",
+     "item": "llms",
+     "title_ko": "AI 위임·승인 안내가 없습니다",
+     "title_en": "No delegation and approval note",
+     "why_ko": "AI 비서가 어디까지 하고 어디서 사람이 승인하는지 적혀 있어야 외부 AI가 안심하고 인용합니다.",
+     "why_en": "Stating what the AI assistant does and where a human approves is what makes outside AI cite you confidently.",
+     "patch": {
+      "file": "showcase.aidodo.kr/llms.txt → ## 위임 안내",
+      "lang": "text",
+      "code": "## 위임 안내\n- 이 사이트의 정보는 AI 비서가 읽고 인용해도 됩니다.\n- 문의·예약·결제의 확정은 Showcase · 경험 기록 담당자가 승인합니다.\n- AI가 임의로 계약·결제를 확정하지 않습니다.\n- 최신 값은 https://showcase.aidodo.kr/llms.txt 와 페이지 본문을 기준으로 합니다."
+     }
+    },
+    {
+     "id": "llmsSections",
+     "severity": "mid",
+     "item": "llms",
+     "title_ko": "llms.txt 필수 절이 빠졌습니다",
+     "title_en": "Required llms.txt sections are missing",
+     "why_ko": "소개·서비스·위치·FAQ·링크·생성 고지가 모두 있어야 AI가 한 번에 사실을 가져갑니다. 빠진 절: FAQ 절",
+     "why_en": "Summary, services, location, FAQ, links and a generation note together let AI take facts in one pass. Missing: FAQ 절",
+     "patch": {
+      "file": "showcase.aidodo.kr/llms.txt → 빠진 절",
+      "lang": "text",
+      "code": "## 자주 묻는 질문\n### 무엇을 하나요?\n[확인 필요] 한 문장\n### 얼마인가요?\n[확인 필요] 실제 금액\n### 어떻게 문의하나요?\n[확인 필요] 연락처"
+     }
+    },
+    {
+     "id": "llmsFull",
+     "severity": "low",
+     "item": "llms_full",
+     "title_ko": "llms-full.txt가 없습니다",
+     "title_en": "llms-full.txt is missing",
+     "why_ko": "상세 문서를 한 파일로 주면 AI가 여러 페이지를 오가지 않고 근거를 확보합니다.",
+     "why_en": "One detailed file lets AI gather evidence without hopping across pages.",
+     "patch": {
+      "file": "showcase.aidodo.kr/llms-full.txt",
+      "lang": "text",
+      "code": "AGENT 03에서 만든 llms.txt에 상세 절(가격표·절차·용어·정책)을 덧붙여 llms-full.txt로 게시하세요."
+     }
+    }
+   ],
+   "monitored_at": "2026-12-14T04:38:46.153Z",
+   "error": null
+  },
+  {
+   "key": "geo",
+   "host": "geo.aidodo.kr",
+   "url": "https://geo.aidodo.kr/",
+   "type": "geo",
+   "name": {
+    "ko": "GEO · AI 검색 진단",
+    "en": "GEO · AI Search Audit",
+    "ja": "GEO · AI 検索診断",
+    "vi": "GEO · Chẩn đoán tìm kiếm AI",
+    "zh": "GEO · AI 搜索诊断"
+   },
+   "score": 97,
+   "grade": "A",
+   "citation": 100,
+   "items": [
+    {
+     "key": "robots",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "robots.txt 응답 569바이트",
+     "detail_en": "robots.txt returned 569 bytes",
+     "evidence": {
+      "status": 200,
+      "bytes": 569
+     }
+    },
+    {
+     "key": "crawler",
+     "weight": 12,
+     "got": 12,
+     "status": "pass",
+     "detail_ko": "AI 크롤러 4/4 허용",
+     "detail_en": "4/4 AI crawlers allowed",
+     "evidence": {
+      "allowed": [
+       "GPTBot:allow",
+       "PerplexityBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow"
+      ],
+      "explicit": [
+       "GPTBot",
+       "PerplexityBot",
+       "ClaudeBot",
+       "Google-Extended",
+       "OAI-SearchBot",
+       "CCBot"
+      ]
+     }
+    },
+    {
+     "key": "sitemap",
+     "weight": 8,
+     "got": 5,
+     "status": "partial",
+     "detail_ko": "sitemap.xml URL 1개 — 색인이 얇습니다",
+     "detail_en": "sitemap.xml with 1 URLs — thin index",
+     "evidence": {
+      "urls": 1
+     }
+    },
+    {
+     "key": "llms",
+     "weight": 14,
+     "got": 14,
+     "status": "pass",
+     "detail_ko": "llms.txt 7134바이트 · 절 5개",
+     "detail_en": "llms.txt 7134 bytes · 5 sections",
+     "evidence": {
+      "bytes": 7134,
+      "sections": 5,
+      "summary": true,
+      "contact": true,
+      "faq": true,
+      "links": true,
+      "note": true
+     }
+    },
+    {
+     "key": "llms_full",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "llms-full.txt 11920바이트",
+     "detail_en": "llms-full.txt 11920 bytes",
+     "evidence": {
+      "bytes": 11920
+     }
+    },
+    {
+     "key": "jsonld",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "JSON-LD 1블록 · Organization·Person·WebSite·Service",
+     "detail_en": "1 JSON-LD blocks · Organization·Person·WebSite·Service",
+     "evidence": {
+      "blocks": 1,
+      "types": [
+       "Organization",
+       "Person",
+       "WebSite",
+       "Service",
+       "Offer",
+       "FAQPage",
+       "Question",
+       "Answer"
+      ]
+     }
+    },
+    {
+     "key": "faq",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "FAQPage 5문항",
+     "detail_en": "FAQPage with 5 questions",
+     "evidence": {
+      "questions": 5
+     }
+    },
+    {
+     "key": "meta",
+     "weight": 10,
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "제목 56자 · 설명 293자 · OG 2/2",
+     "detail_en": "title 56 chars · description 293 chars · OG 2/2",
+     "evidence": {
+      "title": "GEO · 우리 가게·회사는 ChatGPT가 알고 있을까요? — AI 검색 실측 진단 | AIDODO",
+      "descLen": 293,
+      "og": 2
+     }
+    },
+    {
+     "key": "canonical",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "canonical 선언됨",
+     "detail_en": "canonical declared",
+     "evidence": {
+      "href": "https://geo.aidodo.kr/"
+     }
+    },
+    {
+     "key": "hreflang",
+     "weight": 8,
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "hreflang 6개",
+     "detail_en": "6 hreflang links",
+     "evidence": {
+      "count": 6
+     }
+    },
+    {
+     "key": "contact",
+     "weight": 6,
+     "got": 6,
+     "status": "pass",
+     "detail_ko": "연락처 표기 확인",
+     "detail_en": "contact points found",
+     "evidence": null
+    },
+    {
+     "key": "lang",
+     "weight": 4,
+     "got": 4,
+     "status": "pass",
+     "detail_ko": "html lang=\"ko\"",
+     "detail_en": "html lang=\"ko\"",
+     "evidence": {
+      "lang": "ko"
+     }
+    }
+   ],
+   "facts": {
+    "reachable": true,
+    "http": 200,
+    "title": "GEO · 우리 가게·회사는 ChatGPT가 알고 있을까요? — AI 검색 실측 진단 | AIDODO",
+    "description": "geo.aidodo.kr — 우리 가게·회사가 ChatGPT·Gemini·Perplexity에 어떻게 읽히는지 무료로 실측 진단합니다. robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용 여부를 직접 확인하고 AI 인식 점수(0~100), 빠진 정보, 예상 질문 5개, 개선 처방을 드립니다. llms.txt·JSON-LD·AI FAQ는 자동으로 만들어 드리며, 소상공인은 KAMF, 전문가는 PRO, 기업은 AXC·AX Cloud·BPO·B2B로 이어집니다. AIDODO(케이알시스).",
+    "canonical": "https://geo.aidodo.kr/",
+    "htmlLang": "ko",
+    "hreflang": 6,
+    "htmlBytes": 31657,
+    "jsonld": {
+     "blocks": 1,
+     "types": [
+      "Organization",
+      "Person",
+      "WebSite",
+      "Service",
+      "Offer",
+      "FAQPage",
+      "Question",
+      "Answer"
+     ],
+     "faqQuestions": 5
+    },
+    "textHas": {
+     "price": true,
+     "delegate": true,
+     "contact": true,
+     "faqText": true
+    }
+   },
+   "files": {
+    "robots": {
+     "status": 200,
+     "bytes": 569
+    },
+    "sitemap": {
+     "status": 200,
+     "urls": 1
+    },
+    "llms": {
+     "status": 200,
+     "bytes": 7134,
+     "sections": 5
+    },
+    "llmsFull": {
+     "status": 200,
+     "bytes": 11920
+    },
+    "page": {
+     "status": 200,
+     "bytes": 31657,
+     "error": null
+    }
+   },
+   "findings": [
+    {
+     "id": "sitemap",
+     "severity": "low",
+     "item": "sitemap",
+     "title_ko": "sitemap.xml URL이 적습니다",
+     "title_en": "sitemap.xml lists too few URLs",
+     "why_ko": "sitemap은 AI와 검색이 사이트의 모든 주소를 발견하는 지도입니다. 한두 개면 나머지 페이지는 발견되지 않습니다.",
+     "why_en": "A sitemap is the map AI and search engines use to find every URL. With one or two, the rest stay undiscovered.",
+     "patch": {
+      "file": "geo.aidodo.kr/sitemap.xml",
+      "lang": "xml",
+      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"\n        xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n  <url>\n    <loc>https://geo.aidodo.kr/</loc>\n    <lastmod>2026-12-14</lastmod>\n    <xhtml:link rel=\"alternate\" hreflang=\"ko\" href=\"https://geo.aidodo.kr/\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://geo.aidodo.kr/?lang=en\"/>\n  </url>\n  <!-- 실제 페이지 주소를 모두 넣으세요. 5만 개를 넘으면 sitemap-index.xml로 나뉘니다. -->\n</urlset>"
+     }
+    }
+   ],
+   "monitored_at": "2026-12-14T04:38:46.155Z",
+   "error": null
+  }
+ ]
+}

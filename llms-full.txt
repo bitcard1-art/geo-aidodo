@@ -145,3 +145,52 @@
 - PRO(전문가 마켓): https://pro.aidodo.kr/
 - Showcase(경험 기록): https://showcase.aidodo.kr/
 - MCP 서버: https://b2b-aidodo-api.onrender.com/mcp
+
+## 9. GEO 2차 에이전트 (2026-12-14 추가)
+
+한 번의 진단(16항목)만으로는 사이트가 계속 좋은 상태인지 알 수 없습니다. `/agents/`는 1차를 넘어 **매일 스스로 점검하고 고칠 것을 만들어 내는** 4종 자동화입니다.
+
+### 9.1 4종 에이전트
+
+| 단계 | 이름 | 하는 일 | 산출물 |
+|---|---|---|---|
+| AGENT 01 | 인용 모니터링 | AIDODO 패밀리 10개 사이트의 robots.txt·AI 크롤러·sitemap.xml·llms.txt·llms-full.txt·JSON-LD·FAQPage·제목/설명/OG·canonical·hreflang·연락처·html lang 12항목을 실측·채점 | 사이트별 100점·등급·AI 인용 준비도·항목별 근거 |
+| AGENT 02 | JSON-LD 생성·검증 | 매장(LocalBusiness)·기업(Organization)·전문가(Person+Service)·서비스(Service+Offer)별 Schema.org JSON-LD 생성과 게시 전 규칙 검사 | `application/ld+json` 블록(오류 0·`[확인 필요]` 0이면 게시 가능) |
+| AGENT 03 | llms.txt 생성·갱신 | 소개·서비스·위치·FAQ·링크·위임 안내·생성 고지 7절을 5개 언어로 생성 | `llms.txt`(절 수·바이트·`[확인 필요]` 수 표시) |
+| AGENT 04 | 콘텐츠·SEO/GEO 개선 제안 | 빠진 FAQ·요금·위임 안내·다국어 태그·robots 규칙·sitemap·canonical·연락처를 찾아 패치로 제공 | 복사 가능한 HTML·JSON·텍스트 패치 |
+
+### 9.2 12항목 100점 (2차 정합성)
+
+robots.txt 8 · AI 크롤러 허용 12(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) · sitemap.xml 8 · llms.txt 14 · llms-full.txt 6 · JSON-LD 10 · FAQPage 8 · 제목·설명·OG 10 · canonical 6 · hreflang 8 · 연락처 6 · html lang 4.
+AI 인용 준비도 = robots·AI 크롤러·llms.txt·llms-full.txt·JSON-LD·FAQPage(58점)의 달성률을 100%로 환산.
+
+### 9.3 라이브 실측 결과 (2026-12-14 · 10곳)
+
+| 사이트 | 정합성 | 등급 | AI 인용 준비도 | 미통과 항목 | 개선 제안 |
+|---|---|---|---|---|---|
+| aidodo.kr | 100 | A | 100% | 0 | 0 |
+| pro.aidodo.kr | 86 | B | 72% | 2 | 3 |
+| b2b.aidodo.kr | 78 | C | 72% | 3 | 4 |
+| bpo.aidodo.kr | 90 | A | 88% | 2 | 4 |
+| kamf.aidodo.kr | 79 | C | 58% | 3 | 4 |
+| cs.aidodo.kr | 100 | A | 100% | 0 | 0 |
+| cloud.aidodo.kr | 86 | B | 88% | 2 | 3 |
+| pay.aidodo.kr | 86 | B | 88% | 2 | 4 |
+| showcase.aidodo.kr | 86 | B | 72% | 2 | 4 |
+| geo.aidodo.kr | 97 | A | 100% | 1 | 1 |
+
+- 평균 **89/100 B** · 항목 통과 **103/120 (86%)** · AI 인용 준비도 평균 **84%** · 개선 제안 **27건**
+- 공통 미통과: llms_full 7곳, faq 4곳, hreflang 4곳, jsonld 1곳, sitemap 1곳
+
+### 9.4 자동화 (GitHub Actions)
+
+- 워크플로: `.github/workflows/geo-monitor.yml` — 매일 06:00(KST, 21:00 UTC)과 수동 실행(`workflow_dispatch`)
+- 실행: `node scripts/geo-monitor.mjs` → 10곳 실측 → `data/geo-monitor.json` 갱신 → 변경 시 자동 커밋 → GitHub Pages 재배포
+- 화면의 [지금 라이브 재실측]은 방문자 브라우저에서 10곳을 즉시 다시 읽습니다(CORS 공개 응답 기준).
+
+### 9.5 원칙
+
+- **점수는 실측값으로만** 계산합니다. 읽지 못한 값은 0입니다.
+- **사실은 원장·페이지에서만** 가져옵니다. 없으면 `[확인 필요]`.
+- **`[확인 필요]` 0·오류 0** 이어야 게시할 수 있습니다.
+- 전화·이메일은 소유자가 공개에 동의한 경우에만, `aggregateRating`은 실제 리뷰 원장이 있을 때만 넣습니다.
