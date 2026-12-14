@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-14T04:53:38.459Z",
+ "generated_at": "2026-12-14T21:02:43.813Z",
  "generated_by": "geo-agent/2.0",
  "source": "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
  "model": "12항목 100점 · AI 인용 준비도 6항목",
- "elapsed_ms": 466,
+ "elapsed_ms": 3901,
  "summary": {
   "sites": 10,
-  "avg_score": 89,
-  "avg_grade": "B",
+  "avg_score": 90,
+  "avg_grade": "A",
   "best": {
    "key": "aidodo",
    "host": "aidodo.kr",
@@ -19,8 +19,8 @@
    "score": 78
   },
   "checks": 120,
-  "passed": 104,
-  "pass_rate": 87,
+  "passed": 105,
+  "pass_rate": 88,
   "common_fails": [
    {
     "key": "llms_full",
@@ -33,14 +33,10 @@
    {
     "key": "hreflang",
     "count": 4
-   },
-   {
-    "key": "jsonld",
-    "count": 1
    }
   ],
-  "findings": 26,
-  "citation_avg": 84
+  "findings": 24,
+  "citation_avg": 85
  },
  "sites": [
   {
@@ -111,11 +107,11 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 15320바이트 · 절 10개",
-     "detail_en": "llms.txt 15320 bytes · 10 sections",
+     "detail_ko": "llms.txt 17110바이트 · 절 11개",
+     "detail_en": "llms.txt 17110 bytes · 11 sections",
      "evidence": {
-      "bytes": 15320,
-      "sections": 10,
+      "bytes": 17110,
+      "sections": 11,
       "summary": true,
       "contact": true,
       "faq": true,
@@ -128,10 +124,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 23214바이트",
-     "detail_en": "llms-full.txt 23214 bytes",
+     "detail_ko": "llms-full.txt 24741바이트",
+     "detail_en": "llms-full.txt 24741 bytes",
      "evidence": {
-      "bytes": 23214
+      "bytes": 24741
      }
     },
     {
@@ -232,7 +228,7 @@
     "canonical": "https://aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 118162,
+    "htmlBytes": 118252,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -267,21 +263,21 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 15320,
-     "sections": 10
+     "bytes": 17110,
+     "sections": 11
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 23214
+     "bytes": 24741
     },
     "page": {
      "status": 200,
-     "bytes": 118162,
+     "bytes": 118252,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-14T04:53:38.200Z",
+   "monitored_at": "2026-12-14T21:02:40.751Z",
    "error": null
   },
   {
@@ -352,10 +348,10 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 7239바이트 · 절 3개",
-     "detail_en": "llms.txt 7239 bytes · 3 sections",
+     "detail_ko": "llms.txt 8230바이트 · 절 3개",
+     "detail_en": "llms.txt 8230 bytes · 3 sections",
      "evidence": {
-      "bytes": 7239,
+      "bytes": 8230,
       "sections": 3,
       "summary": true,
       "contact": true,
@@ -408,10 +404,10 @@
      "weight": 10,
      "got": 10,
      "status": "pass",
-     "detail_ko": "제목 50자 · 설명 233자 · OG 2/2",
-     "detail_en": "title 50 chars · description 233 chars · OG 2/2",
+     "detail_ko": "제목 41자 · 설명 233자 · OG 2/2",
+     "detail_en": "title 41 chars · description 233 chars · OG 2/2",
      "evidence": {
-      "title": "AI 분신 마켓 · 사람도 AI 비서도, PANC 분신이 먼저 상담 | AIDODO PRO",
+      "title": "AI 전문가 바로 연결 · PANC AI 분신 마켓 | AIDODO PRO",
       "descLen": 233,
       "og": 2
      }
@@ -462,12 +458,12 @@
    "facts": {
     "reachable": true,
     "http": 200,
-    "title": "AI 분신 마켓 · 사람도 AI 비서도, PANC 분신이 먼저 상담 | AIDODO PRO",
+    "title": "AI 전문가 바로 연결 · PANC AI 분신 마켓 | AIDODO PRO",
     "description": "전문가의 노하우가 PANC AI 분신이 되어 24시간 상담·사전 조율하고, 상담한 시간만큼(10초·10분 단위) 또는 건당으로 정산되는 마켓. 수익은 실제 상담·정산이 완료된 건부터 발생합니다. 사업자 없이도 입점 — 개인 프리랜서·도배·장판·철거·디자인·번역은 본인인증과 작업물로, 세무·법무·노무는 면허·등록증을 확인해 게시합니다. 1호 실증 작가 리노($149). 40·80·150만 원 패키지 신청은 메뉴에서.",
     "canonical": "https://pro.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 374898,
+    "htmlBytes": 441320,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -498,7 +494,7 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 7239,
+     "bytes": 8230,
      "sections": 3
     },
     "llmsFull": {
@@ -507,7 +503,7 @@
     },
     "page": {
      "status": 200,
-     "bytes": 374898,
+     "bytes": 441320,
      "error": null
     }
    },
@@ -555,7 +551,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:53:38.237Z",
+   "monitored_at": "2026-12-14T21:02:41.601Z",
    "error": null
   },
   {
@@ -827,7 +823,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:53:38.250Z",
+   "monitored_at": "2026-12-14T21:02:41.751Z",
    "error": null
   },
   {
@@ -1121,7 +1117,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:53:38.303Z",
+   "monitored_at": "2026-12-14T21:02:42.080Z",
    "error": null
   },
   {
@@ -1136,9 +1132,9 @@
     "vi": "KAMF · Danh bạ cửa hàng",
     "zh": "KAMF · 门店目录"
    },
-   "score": 79,
-   "grade": "C",
-   "citation": 58,
+   "score": 86,
+   "grade": "B",
+   "citation": 72,
    "items": [
     {
      "key": "robots",
@@ -1192,11 +1188,11 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 35278바이트 · 절 11개",
-     "detail_en": "llms.txt 35278 bytes · 11 sections",
+     "detail_ko": "llms.txt 41118바이트 · 절 12개",
+     "detail_en": "llms.txt 41118 bytes · 12 sections",
      "evidence": {
-      "bytes": 35278,
-      "sections": 11,
+      "bytes": 41118,
+      "sections": 12,
       "summary": true,
       "contact": true,
       "faq": false,
@@ -1218,22 +1214,28 @@
     {
      "key": "jsonld",
      "weight": 10,
-     "got": 3,
-     "status": "partial",
-     "detail_ko": "JSON-LD 1블록 중 1블록이 문법 오류로 읽히지 않습니다",
-     "detail_en": "1 of 1 JSON-LD blocks fail to parse",
+     "got": 10,
+     "status": "pass",
+     "detail_ko": "JSON-LD 1블록 · WebSite·CollectionPage·ItemList·ListItem",
+     "detail_en": "1 JSON-LD blocks · WebSite·CollectionPage·ItemList·ListItem",
      "evidence": {
       "blocks": 1,
-      "failed": 1,
-      "types": [],
-      "lint": [
-       {
-        "type": "trailing-comma",
-        "severity": "error",
-        "ko": "배열·객체 끝에 쉼표가 남아 JSON 파싱이 실패합니다",
-        "en": "trailing comma breaks JSON parsing",
-        "sample": ""
-       }
+      "types": [
+       "WebSite",
+       "CollectionPage",
+       "ItemList",
+       "ListItem",
+       "Organization",
+       "Person",
+       "Service",
+       "Country",
+       "Restaurant",
+       "PostalAddress",
+       "GeoCoordinates",
+       "OpeningHoursSpecification",
+       "MenuItem",
+       "Offer",
+       "HealthAndBeautyBusiness"
       ]
      }
     },
@@ -1310,10 +1312,26 @@
     "canonical": "https://kamf.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 99453,
+    "htmlBytes": 110575,
     "jsonld": {
      "blocks": 1,
-     "types": [],
+     "types": [
+      "WebSite",
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "Organization",
+      "Person",
+      "Service",
+      "Country",
+      "Restaurant",
+      "PostalAddress",
+      "GeoCoordinates",
+      "OpeningHoursSpecification",
+      "MenuItem",
+      "Offer",
+      "HealthAndBeautyBusiness"
+     ],
      "faqQuestions": 0
     },
     "textHas": {
@@ -1334,8 +1352,8 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 35278,
-     "sections": 11
+     "bytes": 41118,
+     "sections": 12
     },
     "llmsFull": {
      "status": 404,
@@ -1343,7 +1361,7 @@
     },
     "page": {
      "status": 200,
-     "bytes": 99453,
+     "bytes": 110575,
      "error": null
     }
    },
@@ -1360,20 +1378,6 @@
       "file": "kamf.aidodo.kr → JSON-LD (</head> 안)",
       "lang": "html",
       "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"무엇을 하는 곳인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 한 문장 소개\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"요금은 얼마인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 실제 금액·과금 기준\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"어디에 있나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 주소·운영시간\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"AI 비서가 대신 문의해도 되나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 위임 범위와 사람 승인 지점\"\n      }\n    }\n  ]\n}\n</script>"
-     }
-    },
-    {
-     "id": "jsonldBroken",
-     "severity": "high",
-     "item": "jsonld",
-     "title_ko": "JSON-LD 문법 오류 — AI가 이 블록을 읽지 못합니다",
-     "title_en": "Broken JSON-LD — AI cannot read this block",
-     "why_ko": "배열·객체 끝에 쉼표가 남아 JSON 파싱이 실패합니다",
-     "why_en": "trailing comma breaks JSON parsing",
-     "patch": {
-      "file": "kamf.aidodo.kr → JSON-LD 수정",
-      "lang": "text",
-      "code": "원인: 배열·객체 끝에 쉼표가 남아 JSON 파싱이 실패합니다\n수정 방법\n- 배열·객체의 마지막 항목 뒤 쉼표를 지웁니다.\n  [ {\"@type\": \"ListItem\"}, ]  →  [ {\"@type\": \"ListItem\"} ]\n- 고친 뒤 아래 검증을 통과해야 합니다.\n  https://validator.schema.org/ 에 붙여넣고 오류 0 확인\n- AI 크롤러는 엄격한 JSON만 읽습니다. 한 블록이 깨지면 페이지 전체 구조화 데이터가 무시될 수 있습니다."
      }
     },
     {
@@ -1405,7 +1409,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:53:38.312Z",
+   "monitored_at": "2026-12-14T21:02:42.267Z",
    "error": null
   },
   {
@@ -1429,11 +1433,11 @@
      "weight": 8,
      "got": 8,
      "status": "pass",
-     "detail_ko": "robots.txt 응답 1146바이트",
-     "detail_en": "robots.txt returned 1146 bytes",
+     "detail_ko": "robots.txt 응답 1396바이트",
+     "detail_en": "robots.txt returned 1396 bytes",
      "evidence": {
       "status": 200,
-      "bytes": 1146
+      "bytes": 1396
      }
     },
     {
@@ -1476,11 +1480,11 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 14949바이트 · 절 11개",
-     "detail_en": "llms.txt 14949 bytes · 11 sections",
+     "detail_ko": "llms.txt 17139바이트 · 절 12개",
+     "detail_en": "llms.txt 17139 bytes · 12 sections",
      "evidence": {
-      "bytes": 14949,
-      "sections": 11,
+      "bytes": 17139,
+      "sections": 12,
       "summary": true,
       "contact": true,
       "faq": true,
@@ -1493,10 +1497,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 16628바이트",
-     "detail_en": "llms-full.txt 16628 bytes",
+     "detail_ko": "llms-full.txt 18257바이트",
+     "detail_en": "llms-full.txt 18257 bytes",
      "evidence": {
-      "bytes": 16628
+      "bytes": 18257
      }
     },
     {
@@ -1537,11 +1541,11 @@
      "weight": 10,
      "got": 10,
      "status": "pass",
-     "detail_ko": "제목 29자 · 설명 134자 · OG 2/2",
-     "detail_en": "title 29 chars · description 134 chars · OG 2/2",
+     "detail_ko": "제목 41자 · 설명 149자 · OG 2/2",
+     "detail_en": "title 41 chars · description 149 chars · OG 2/2",
      "evidence": {
-      "title": "AIDODO AI 고객센터 — cs.aidodo.kr",
-      "descLen": 134,
+      "title": "AIDODO 도리(Dori) — AI 상담·접수 | cs.aidodo.kr",
+      "descLen": 149,
       "og": 2
      }
     },
@@ -1591,12 +1595,12 @@
    "facts": {
     "reachable": true,
     "http": 200,
-    "title": "AIDODO AI 고객센터 — cs.aidodo.kr",
-    "description": "AIDODO 통합 AI 고객센터. 열 개 프로젝트(aidodo·axc·cloud·bpo·b2b·pro·showcase·kamf·pay·geo)의 문의를 한 번의 대화로 안내하고, 민원·환불·해지·계약 등 예외만 대표 최종 승인으로 올립니다.",
+    "title": "AIDODO 도리(Dori) — AI 상담·접수 | cs.aidodo.kr",
+    "description": "도리(Dori)는 AIDODO의 AI 상담·접수 창구입니다. 열 개 프로젝트(aidodo·axc·cloud·bpo·b2b·pro·showcase·kamf·pay·geo)의 문의를 한 번의 대화로 안내하고, 민원·환불·해지·계약 등 예외만 대표 최종 승인으로 올립니다.",
     "canonical": "https://cs.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 107808,
+    "htmlBytes": 109923,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1622,7 +1626,7 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1146
+     "bytes": 1396
     },
     "sitemap": {
      "status": 200,
@@ -1630,21 +1634,21 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 14949,
-     "sections": 11
+     "bytes": 17139,
+     "sections": 12
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 16628
+     "bytes": 18257
     },
     "page": {
      "status": 200,
-     "bytes": 107808,
+     "bytes": 109923,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-14T04:53:38.319Z",
+   "monitored_at": "2026-12-14T21:02:42.639Z",
    "error": null
   },
   {
@@ -1924,7 +1928,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:53:38.370Z",
+   "monitored_at": "2026-12-14T21:02:42.849Z",
    "error": null
   },
   {
@@ -2208,7 +2212,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:53:38.382Z",
+   "monitored_at": "2026-12-14T21:02:43.360Z",
    "error": null
   },
   {
@@ -2279,10 +2283,10 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 19433바이트 · 절 10개",
-     "detail_en": "llms.txt 19433 bytes · 10 sections",
+     "detail_ko": "llms.txt 24298바이트 · 절 10개",
+     "detail_en": "llms.txt 24298 bytes · 10 sections",
      "evidence": {
-      "bytes": 19433,
+      "bytes": 24298,
       "sections": 10,
       "summary": true,
       "contact": true,
@@ -2393,7 +2397,7 @@
     "canonical": "https://showcase.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 67082,
+    "htmlBytes": 74792,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -2407,7 +2411,7 @@
     },
     "textHas": {
      "price": true,
-     "delegate": false,
+     "delegate": true,
      "contact": true,
      "faqText": false
     }
@@ -2423,7 +2427,7 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 19433,
+     "bytes": 24298,
      "sections": 10
     },
     "llmsFull": {
@@ -2432,7 +2436,7 @@
     },
     "page": {
      "status": 200,
-     "bytes": 67082,
+     "bytes": 74792,
      "error": null
     }
    },
@@ -2449,20 +2453,6 @@
       "file": "showcase.aidodo.kr → JSON-LD (</head> 안)",
       "lang": "html",
       "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"무엇을 하는 곳인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 한 문장 소개\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"요금은 얼마인가요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 실제 금액·과금 기준\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"어디에 있나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 주소·운영시간\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"AI 비서가 대신 문의해도 되나요?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"[확인 필요] 위임 범위와 사람 승인 지점\"\n      }\n    }\n  ]\n}\n</script>"
-     }
-    },
-    {
-     "id": "delegate",
-     "severity": "mid",
-     "item": "llms",
-     "title_ko": "AI 위임·승인 안내가 없습니다",
-     "title_en": "No delegation and approval note",
-     "why_ko": "AI 비서가 어디까지 하고 어디서 사람이 승인하는지 적혀 있어야 외부 AI가 안심하고 인용합니다.",
-     "why_en": "Stating what the AI assistant does and where a human approves is what makes outside AI cite you confidently.",
-     "patch": {
-      "file": "showcase.aidodo.kr/llms.txt → ## 위임 안내",
-      "lang": "text",
-      "code": "## 위임 안내\n- 이 사이트의 정보는 AI 비서가 읽고 인용해도 됩니다.\n- 문의·예약·결제의 확정은 Showcase · 경험 기록 담당자가 승인합니다.\n- AI가 임의로 계약·결제를 확정하지 않습니다.\n- 최신 값은 https://showcase.aidodo.kr/llms.txt 와 페이지 본문을 기준으로 합니다."
      }
     },
     {
@@ -2494,7 +2484,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:53:38.390Z",
+   "monitored_at": "2026-12-14T21:02:43.595Z",
    "error": null
   },
   {
@@ -2685,7 +2675,7 @@
     "canonical": "https://geo.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 34828,
+    "htmlBytes": 36446,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -2727,12 +2717,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 34828,
+     "bytes": 36446,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-14T04:53:38.458Z",
+   "monitored_at": "2026-12-14T21:02:43.812Z",
    "error": null
   }
  ]
