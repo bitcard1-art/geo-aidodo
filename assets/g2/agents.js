@@ -202,7 +202,7 @@
       return '<div class="g2-row' + (open ? " open" : "") + '">' +
         '<button class="g2-row-head" type="button" data-site="' + esc(s.key) + '" aria-expanded="' + open + '">' +
           '<span class="g2-site"><b>' + esc(siteName(s)) + '</b><small>' + esc(s.host) + "</small></span>" +
-          '<span class="g2-score"><b>' + (s.score == null ? "—" : s.score) + "</b><small>/100</small></span>" +
+          '<span class="g2-score"><b class="sc-' + esc(grade) + '">' + (s.score == null ? "—" : s.score) + "</b><small>/100</small></span>" +
           '<span class="g2-grade g-' + esc(grade) + '">' + esc(grade) + " · " + esc(gradeName(grade)) + "</span>" +
           '<span class="g2-cite"><b>' + (s.citation == null ? "—" : s.citation + "%") + "</b><small>AI citation</small></span>" +
           dots(s.items || []) +

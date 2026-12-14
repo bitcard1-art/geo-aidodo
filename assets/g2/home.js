@@ -53,7 +53,7 @@
         return '<span class="g2-bar-row" title="' + esc(s.host + " · " + s.score + "/100") + '">' +
           '<em>' + esc(s.host.replace(".aidodo.kr", "").replace("aidodo.kr", "hub")) + "</em>" +
           '<span class="g2-bar-track"><span class="g2-bar-fill ' + cls + '" style="width:' + w + '%"></span></span>' +
-          '<b>' + s.score + "</b></span>";
+          '<b class="' + cls + '">' + s.score + "</b></span>";
       }).join("");
     }
   }

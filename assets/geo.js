@@ -4,7 +4,10 @@
 
   var API = String(window.AIDODO_GEO_API || window.AIDODO_API_BASE || "https://api.aidodo.kr").replace(/\/+$/, "");
   var LANGS = ["ko", "en", "ja", "vi", "zh"];
-  var state = { lang: "ko", type: "store", last: null, generated: null, file: "llms_txt", busy: false };
+  var state = {
+    lang: "ko", type: "store", last: null, generated: null, file: "llms_txt", busy: false,
+    candidates: [], candidateQuery: "", picked: null, areas: null
+  };
 
   function $(id) { return document.getElementById(id); }
   function qs(sel, root) { return (root || document).querySelector(sel); }
@@ -45,6 +48,7 @@
     });
     if (langSelect) langSelect.value = state.lang;
     renderPlans();
+    if (state.candidates.length >= 2) renderPicker(state.candidates, state.candidateQuery, state.picked);
     renderNextSteps(state.last ? state.last.next_steps : null, state.last ? state.last.input.business_type : state.type);
     if (state.last) renderReport(state.last);
   }
@@ -142,25 +146,30 @@
     errBox.classList.remove("show");
   }
 
-  async function runAudit(value) {
+  async function runAudit(value, opts) {
+    opts = opts || {};
     if (state.busy) return;
     var q = String(value || "").trim();
     if (q.length < 2) { showError(t("err.input")); return; }
+    var businessType = opts.type || state.type;
+    var picked = opts.picked || null;
     state.busy = true;
     clearError();
+    if (!picked) { hidePicker(); hideAreaBox(); state.candidates = []; state.picked = null; }
     runBtn.disabled = true;
     runBtn.textContent = "…";
-    waiting.textContent = t("runner.running") + "…";
-    waiting.style.display = "block";
-    reportBody.style.display = "none";
-    runnerStatus.textContent = t("runner.running") + " · " + q;
+    waiting.textContent = (picked ? t("pick.runTitle").replace("{name}", picked.name) : t("runner.running")) + "…";
+    waiting.style.display = picked && state.candidates.length >= 2 ? "none" : "block";
+    if (picked) markPicked(picked.key);
+    if (!picked) reportBody.style.display = "none";
+    runnerStatus.textContent = t("runner.running") + " · " + (picked ? picked.name : q);
     animateAgents();
 
     try {
       var res = await fetch(API + "/v1/geo/audit", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ url_or_name: q, business_type: state.type, lang: state.lang })
+        body: JSON.stringify({ url_or_name: q, business_type: businessType, lang: state.lang })
       });
       var data = await res.json().catch(function () { return null; });
       if (!res.ok) {
@@ -173,10 +182,37 @@
         return;
       }
       state.last = data;
+      state.picked = picked;
       applyAgentStates(data.agents);
-      waiting.style.display = "none";
       runnerStatus.textContent = t("runner.done") + " · " + (data.elapsed_ms || 0) + "ms";
-      renderReport(data);
+
+      if (picked) {
+        // 후보를 고른 경우 — 목록은 그대로 두고 그 대상의 리포트를 펼친다.
+        waiting.style.display = "none";
+        hideAreaBox();
+        renderReport(data);
+        scrollToReport();
+        return;
+      }
+
+      var list = buildCandidates(data);
+      state.candidates = list;
+      state.candidateQuery = q;
+
+      if (list.length >= 2) {
+        // 2곳 이상이면 바로 한 곳으로 끝내지 않고 고르게 한다.
+        hideAreaBox();
+        waiting.style.display = "none";
+        reportBody.style.display = "none";
+        renderPicker(list, q, null);
+        runnerStatus.textContent = t("pick.status").replace("{n}", String(list.length));
+      } else {
+        hidePicker();
+        waiting.style.display = "none";
+        renderReport(data);
+        if (!list.length) showAreaBox(q);
+        else hideAreaBox();
+      }
     } catch (e) {
       resetAgents();
       waiting.style.display = "block";
@@ -188,6 +224,222 @@
       runBtn.disabled = false;
       runBtn.textContent = t("hero.btn");
     }
+  }
+
+  /* ── 상호명 검색: 후보 목록 만들기 ──
+     기업(공식 도메인 목록·기업 DB) + KAMF 디렉토리 매장을 한 목록으로 모은다.
+     같은 이름·주소는 한 번만. 홈페이지가 확인된 기업만 URL을 싣는다. */
+  function buildCandidates(data) {
+    var out = [];
+    var seen = {};
+    function add(c) {
+      var name = String(c.name || "").trim();
+      if (!name) return;
+      var key = (name + "|" + (c.address || c.area || "") + "|" + (c.website || "")).toLowerCase();
+      if (seen[key]) return;
+      seen[key] = 1;
+      c.key = out.length;
+      c.name = name;
+      out.push(c);
+    }
+    var res = data.resolution || null;
+    if (res && res.matched && res.kind === "company" && res.website) {
+      add({ kind: "company", name: res.name || res.website, website: res.website, category: res.industry, area: res.region, source: res.source });
+    }
+    var reg = data.registry || {};
+    var companies = (reg.companies && reg.companies.matches) || [];
+    companies.forEach(function (c) {
+      add({
+        kind: "company",
+        name: c.company_name,
+        website: c.website && /^https?:\/\//i.test(c.website) ? c.website : null,
+        category: c.industry,
+        area: c.region,
+        source: reg.companies && reg.companies.source
+      });
+    });
+    (data.directory_matches || []).forEach(function (s) {
+      add({
+        kind: "store",
+        name: s.store_name,
+        branch: s.branch || null,
+        address: s.address || null,
+        area: s.area || null,
+        dong: s.dong || null,
+        category: s.category || null,
+        website: s.website || null,
+        kamf_url: s.kamf_url || null,
+        registered: Boolean(s.kamf_registered),
+        consent: s.consent || null,
+        source: s.source || null
+      });
+    });
+    return out;
+  }
+
+  function hostOf(url) {
+    try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return String(url || ""); }
+  }
+
+  function pickCard(c, selected) {
+    var isStore = c.kind === "store";
+    var stateBadges = "";
+    if (isStore) {
+      stateBadges += c.website
+        ? '<span class="badge ok">' + esc(t("pick.siteYes")) + "</span>"
+        : '<span class="badge no">' + esc(t("pick.siteNo")) + "</span>";
+      if (c.registered) stateBadges += '<span class="badge ok">' + esc(t("found.kamf")) + "</span>";
+      var consent = c.consent || {};
+      stateBadges += consent.registered
+        ? '<span class="badge ok">' + esc(t("found.consentYes")) + "</span>"
+        : consent.checked === false
+          ? '<span class="badge unknown">' + esc(t("found.consentUnknown")) + "</span>"
+          : '<span class="badge unknown">' + esc(t("found.consentNo")) + "</span>";
+    } else {
+      stateBadges += c.website
+        ? '<span class="badge ok">' + esc(t("pick.siteYes")) + "</span>"
+        : '<span class="badge unknown">' + esc(t("pick.siteUnknown")) + "</span>";
+    }
+
+    var rows = "";
+    if (c.address) rows += '<p class="pick-row"><span>' + esc(t("pick.address")) + "</span><span>" + esc(c.address) + "</span></p>";
+    if (!c.address && c.area) rows += '<p class="pick-row"><span>' + esc(t("pick.area")) + "</span><span>" + esc(c.area) + "</span></p>";
+    if (c.category) rows += '<p class="pick-row"><span>' + esc(t("pick.category")) + "</span><span>" + esc(c.category) + "</span></p>";
+    if (c.website) {
+      rows += '<p class="pick-row"><span>' + esc(t("pick.domain")) + '</span><span><a href="' + esc(c.website) + '" target="_blank" rel="noopener">' + esc(hostOf(c.website)) + "</a></span></p>";
+    } else if (c.kamf_url) {
+      rows += '<p class="pick-row"><span>' + esc(t("pick.domain")) + '</span><span>' + esc(t("pick.noDomain")) + "</span></p>";
+    }
+
+    var note = !isStore || c.website ? "" : '<p class="pick-note">' + esc(t("pick.noSiteNote")) + "</p>";
+    var btnLabel = selected ? t("pick.btnOn") : t("pick.btn");
+    return '<article class="pick-card" data-key="' + c.key + '"' + (selected ? ' data-on="1"' : "") + ">" +
+      '<div class="pick-top"><span class="pick-badge' + (isStore ? "" : " company") + '">' + esc(isStore ? t("pick.store") : t("pick.company")) + "</span>" +
+      (c.dong ? '<span class="pick-dong">' + esc(c.dong) + "</span>" : "") + "</div>" +
+      '<p class="pick-name">' + esc(c.name) + "</p>" + rows +
+      '<div class="pick-state">' + stateBadges + "</div>" + note +
+      '<button class="btn ' + (selected ? "btn-dark" : "btn-primary") + ' btn-sm pick-btn" type="button" data-pick="' + c.key + '">' + esc(btnLabel) + "</button>" +
+      "</article>";
+  }
+
+  function renderPicker(list, query, selected) {
+    var box = $("pickBox");
+    if (!box) return;
+    var title = $("pickTitle");
+    var sub = $("pickSub");
+    if (title) title.textContent = t("pick.title").replace("{n}", String(list.length));
+    if (sub) {
+      var area = (list[0] && list[0].area) || "";
+      sub.textContent = t("pick.sub").replace("{q}", query || "").replace("{area}", area);
+    }
+    var grid = $("pickGrid");
+    if (grid) {
+      grid.innerHTML = list.map(function (c) { return pickCard(c, Boolean(selected && selected.key === c.key)); }).join("");
+      qsa("[data-pick]", grid).forEach(function (b) {
+        b.addEventListener("click", function () { pickCandidate(Number(b.getAttribute("data-pick"))); });
+      });
+    }
+    var more = $("pickMore");
+    if (more) {
+      more.hidden = false;
+      more.textContent = t("pick.more");
+    }
+    box.hidden = false;
+  }
+
+  function hidePicker() {
+    var box = $("pickBox");
+    if (!box) return;
+    box.hidden = true;
+    var grid = $("pickGrid");
+    if (grid) grid.innerHTML = "";
+    var more = $("pickMore");
+    if (more) { more.hidden = true; more.textContent = ""; }
+  }
+
+  function markPicked(key) {
+    qsa("#pickGrid .pick-card").forEach(function (el) {
+      el.setAttribute("data-on", String(Number(el.getAttribute("data-key")) === key));
+    });
+  }
+
+  function scrollToReport() {
+    if (!reportBody) return;
+    try { reportBody.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    catch (e) { window.scrollTo(0, reportBody.offsetTop - 76); }
+  }
+
+  /* 후보를 API 검색어로 — 홈페이지가 있으면 그 주소, 없으면 '시·군·구 + 상호'.
+     API 는 지역 이름(시·군·구·도시)이 들어 있을 때 그 지역 파일만 읽으므로, 시·도는 빼고 시·군·구만 붙인다. */
+  function targetQuery(c) {
+    if (c.website) return c.website;
+    var area = String(c.area || "").trim();
+    var token = area ? area.split(/\s+/).pop() : "";
+    return ((token || "") + " " + c.name).trim();
+  }
+
+  function pickCandidate(key) {
+    var c = (state.candidates || []).filter(function (x) { return x.key === key; })[0];
+    if (!c || state.busy) return;
+    runAudit(targetQuery(c), { type: c.kind === "store" ? "store" : "company", picked: c });
+  }
+
+  /* ── 이름만으로 못 찾았을 때: 지역(시·군·구) 고르기 ── */
+  var areaBox = $("areaBox");
+  var areaSido = $("areaSido");
+  var areaSigungu = $("areaSigungu");
+  var areaBtn = $("areaBtn");
+  var areaNote = $("areaNote");
+
+  function loadAreas() {
+    if (state.areas) return Promise.resolve(state.areas);
+    return fetch("data/kamf-regions.json", { cache: "force-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+      .then(function (d) { state.areas = d; return d; });
+  }
+
+  function fillAreaSelects() {
+    var d = state.areas;
+    if (!d || !areaSido) return;
+    areaSido.innerHTML = '<option value="">' + esc(t("area.pickSido")) + "</option>" +
+      (d.sido || []).map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.name) + "</option>"; }).join("");
+    areaSigungu.innerHTML = '<option value="">' + esc(t("area.pickSigungu")) + "</option>";
+  }
+
+  function fillSigungu() {
+    var d = state.areas;
+    if (!d || !areaSido || !areaSigungu) return;
+    var sido = d.sido.filter(function (s) { return s.name === areaSido.value; })[0];
+    areaSigungu.innerHTML = '<option value="">' + esc(t("area.pickSigungu")) + "</option>" +
+      ((sido && sido.sigungu) || []).map(function (u) { return '<option value="' + esc(u.name) + '">' + esc(u.name) + "</option>"; }).join("");
+  }
+
+  function showAreaBox(q) {
+    if (!areaBox) return;
+    areaBox.hidden = false;
+    if (areaNote) areaNote.textContent = "";
+    loadAreas().then(function () { fillAreaSelects(); }).catch(function () {
+      if (areaNote) areaNote.textContent = t("area.fail");
+    });
+  }
+
+  function hideAreaBox() {
+    if (areaBox) areaBox.hidden = true;
+  }
+
+  if (areaSido) areaSido.addEventListener("change", fillSigungu);
+  if (areaBtn) {
+    areaBtn.addEventListener("click", function () {
+      var name = ($("q") && $("q").value || "").trim();
+      var sg = areaSigungu && areaSigungu.value;
+      if (!sg) {
+        if (areaNote) areaNote.textContent = t("area.need");
+        return;
+      }
+      if (name.length < 2) { showError(t("err.input")); return; }
+      if (areaNote) areaNote.textContent = "";
+      runAudit(sg + " " + name, { type: state.type });
+    });
   }
 
   function gradeText(g) {
@@ -251,7 +503,8 @@
       }
       if (readiness && (value === null || value === undefined) && (data.directory_matches || []).length) {
         (readiness.items || []).forEach(function (item) {
-          out.push('<span class="chip ' + (item.status === "pass" ? "ok" : "bad") + '">' + esc(t("readiness.item." + item.key)) + " " + esc(item.status === "pass" ? t("readiness.pass") : t("readiness.missing")) + "</span>");
+          var pass = item.status === "pass";
+          out.push('<span class="chip ' + (pass ? "ok" : "bad") + '">' + esc(t("readiness.item." + item.key)) + (pass ? " ✓" : " ×") + "</span>");
         });
       } else {
         if (tech.robots) chip("robots.txt", tech.robots.status === "ok");
@@ -285,7 +538,13 @@
       warn.style.display = msg ? "block" : "none";
     }
 
-    renderResolution(data);
+    // 후보 목록을 보여 주는 중에는 같은 내용을 두 번 그리지 않는다(목록이 곧 후보 카드).
+    if ((state.candidates || []).length >= 2) {
+      var foundBox = $("foundBox");
+      if (foundBox) { foundBox.innerHTML = ""; foundBox.hidden = true; }
+    } else {
+      renderResolution(data);
+    }
     renderReadiness(data);
 
     // 기술 16항목
