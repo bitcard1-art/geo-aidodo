@@ -19,7 +19,7 @@
 
 ### 2) 자동 점검 (자동 배포)
 
-- `scripts/geo-monitor.mjs` → 10곳 실측 → `data/geo-monitor.json`(약 80KB, 사이트별 12항목·근거·개선 패치).
+- `scripts/geo-monitor.mjs` → 10곳 실측 → `data/geo-monitor.json`(약 80KB, 사이트별 12항목·근거·개선 패치) + 사람이 읽는 `reports/geo-monitor-latest.md`(점수표·공통 미통과·사이트별 제안·점수 규칙).
 - `scripts/geo-monitor.workflow.yml` = GitHub Actions 워크플로 사본(매일 21:00 UTC = **06:00 KST**, `workflow_dispatch` 포함). **이 저장소에 연결된 GitHub App 에 `workflows` 권한이 없어 푸시가 거절**되었습니다(`refusing to allow a GitHub App to create or update workflow`). 권한이 생기면 `.github/workflows/geo-monitor.yml` 로 복사해 커밋하면 그때부터 매일 자동 실행·자동 커밋·Pages 재배포가 됩니다.
 - 그때까지의 대체 경로: 워크스페이스 예약 작업(`scheduled-actions/geo-2차-인용-모니터링/`)이 같은 스크립트를 돌려 `data/geo-monitor.json` 을 커밋합니다.
 

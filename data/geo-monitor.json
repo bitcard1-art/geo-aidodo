@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-14T04:51:35.581Z",
+ "generated_at": "2026-12-14T04:53:38.459Z",
  "generated_by": "geo-agent/2.0",
  "source": "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
  "model": "12항목 100점 · AI 인용 준비도 6항목",
- "elapsed_ms": 1169,
+ "elapsed_ms": 466,
  "summary": {
   "sites": 10,
   "avg_score": 89,
@@ -281,7 +281,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-14T04:51:34.605Z",
+   "monitored_at": "2026-12-14T04:53:38.200Z",
    "error": null
   },
   {
@@ -555,7 +555,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:51:34.697Z",
+   "monitored_at": "2026-12-14T04:53:38.237Z",
    "error": null
   },
   {
@@ -827,7 +827,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:51:34.639Z",
+   "monitored_at": "2026-12-14T04:53:38.250Z",
    "error": null
   },
   {
@@ -1121,7 +1121,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:51:34.685Z",
+   "monitored_at": "2026-12-14T04:53:38.303Z",
    "error": null
   },
   {
@@ -1405,7 +1405,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:51:35.579Z",
+   "monitored_at": "2026-12-14T04:53:38.312Z",
    "error": null
   },
   {
@@ -1644,7 +1644,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-14T04:51:35.009Z",
+   "monitored_at": "2026-12-14T04:53:38.319Z",
    "error": null
   },
   {
@@ -1924,7 +1924,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:51:35.104Z",
+   "monitored_at": "2026-12-14T04:53:38.370Z",
    "error": null
   },
   {
@@ -2105,7 +2105,7 @@
     "canonical": "https://pay.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 0,
-    "htmlBytes": 97402,
+    "htmlBytes": 97752,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -2146,7 +2146,7 @@
     },
     "page": {
      "status": 200,
-     "bytes": 97402,
+     "bytes": 97752,
      "error": null
     }
    },
@@ -2208,7 +2208,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:51:35.146Z",
+   "monitored_at": "2026-12-14T04:53:38.382Z",
    "error": null
   },
   {
@@ -2494,7 +2494,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:51:35.478Z",
+   "monitored_at": "2026-12-14T04:53:38.390Z",
    "error": null
   },
   {
@@ -2732,7 +2732,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-14T04:51:35.580Z",
+   "monitored_at": "2026-12-14T04:53:38.458Z",
    "error": null
   }
  ]
