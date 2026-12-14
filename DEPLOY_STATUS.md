@@ -1,5 +1,69 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-14 — GEO 2차 4종 에이전트 · 자동 점검 (`/agents/`)
+
+1차 진단(16항목·6 에이전트)은 **한 번의 측정**입니다. 2차는 AIDODO 패밀리 **10개 사이트를 같은 12항목으로 계속 감시**하고, 생성기와 개선 패치를 그 자리에서 내놓습니다.
+
+### 1) 4종 에이전트
+
+| 에이전트 | 화면 | 하는 일 |
+|---|---|---|
+| AGENT 01 인용 모니터링 | `/agents/#monitor` | 10곳 robots.txt·AI 크롤러·sitemap.xml·llms.txt·llms-full.txt·JSON-LD(문법 포함)·FAQPage·제목/설명/OG·canonical·hreflang·연락처·html lang → 12항목 100점, 항목별 근거 |
+| AGENT 02 JSON-LD 생성·검증 | `/agents/#jsonld` | 매장(LocalBusiness 12업종)·기업(Organization)·전문가(Person+Service)·서비스(Service+Offer) · 전화 공개 동의·예약 API·리뷰 평점 금지 규칙 검사, 오류 0·`[확인 필요]` 0 판정, 복사·내려받기 |
+| AGENT 03 llms.txt 생성 | `/agents/#llms` | 소개·서비스·위치·FAQ·링크·위임 안내·생성 고지 **7절**을 **5개 언어**로 생성, 절·바이트·`[확인 필요]` 수 표시 |
+| AGENT 04 개선 제안 | `/agents/#fix` | 빠진 FAQ·요금·위임 안내·다국어 태그·robots 규칙·sitemap·canonical·연락처·깨진 JSON-LD를 **복사 가능한 패치**로 |
+
+- 엔진: `assets/g2/core.js` — **브라우저와 Node가 같은 코드**를 씁니다(UMD). 점수는 실측값으로만 계산하며, 읽지 못한 값은 0, 확인되지 않은 값은 `[확인 필요]`입니다.
+- 화면: `agents/index.html` + `assets/g2/agents.js` + `assets/g2/agents.css` + `assets/g2/i18n2.js`(5개국어 175키). 저장된 점검 결과(`data/geo-monitor.json`)를 즉시 그려 주고, **[지금 라이브 재실측]** 은 방문자 브라우저에서 10곳을 직접 다시 읽습니다(모든 패밀리 사이트가 `access-control-allow-origin: *`).
+- 첫 화면: `#g2` 섹션(10곳 미니 스코어보드, `assets/g2/home.js`)과 내비 `2차 에이전트` 링크. `llms.txt`·`llms-full.txt`(9절)·`sitemap.xml`(6 URL, /agents/ 포함) 갱신.
+
+### 2) 자동 점검 (자동 배포)
+
+- `scripts/geo-monitor.mjs` → 10곳 실측 → `data/geo-monitor.json`(약 80KB, 사이트별 12항목·근거·개선 패치).
+- `scripts/geo-monitor.workflow.yml` = GitHub Actions 워크플로 사본(매일 21:00 UTC = **06:00 KST**, `workflow_dispatch` 포함). **이 저장소에 연결된 GitHub App 에 `workflows` 권한이 없어 푸시가 거절**되었습니다(`refusing to allow a GitHub App to create or update workflow`). 권한이 생기면 `.github/workflows/geo-monitor.yml` 로 복사해 커밋하면 그때부터 매일 자동 실행·자동 커밋·Pages 재배포가 됩니다.
+- 그때까지의 대체 경로: 워크스페이스 예약 작업(`scheduled-actions/geo-2차-인용-모니터링/`)이 같은 스크립트를 돌려 `data/geo-monitor.json` 을 커밋합니다.
+
+### 3) 라이브 10곳 실측 (배포 후 · 2026-12-14 04:51 UTC)
+
+| 사이트 | 정합성 | 등급 | AI 인용 준비도 | 미통과 항목 | 개선 제안 |
+|---|---|---|---|---|---|
+| `aidodo.kr` | 100 | A | 100% | — | 0 |
+| `pro.aidodo.kr` | 86 | B | 72% | llms_full, faq | 3 |
+| `b2b.aidodo.kr` | 78 | C | 72% | llms_full, faq, hreflang | 4 |
+| `bpo.aidodo.kr` | 90 | A | 88% | llms_full, hreflang | 4 |
+| `kamf.aidodo.kr` | 79 | C | 58% | llms_full, jsonld, faq | 4 |
+| `cs.aidodo.kr` | 100 | A | 100% | — | 0 |
+| `cloud.aidodo.kr` | 86 | B | 88% | llms_full, hreflang | 3 |
+| `pay.aidodo.kr` | 86 | B | 88% | llms_full, hreflang | 4 |
+| `showcase.aidodo.kr` | 86 | B | 72% | llms_full, faq | 4 |
+| `geo.aidodo.kr` | 100 | A | 100% | — | 0 |
+
+- 평균 **89/100 B** · 항목 통과 **104/120 (87%)** · AI 인용 준비도 평균 **84%** · 개선 제안 **26건**
+- 최하점 `b2b.aidodo.kr` 78 C(FAQPage·hreflang 없음, robots AI 규칙 미명시) · 최고점 `aidodo.kr`·`cs.aidodo.kr`·`geo.aidodo.kr` 100 A
+- 실제로 잡힌 결함: **`kamf.aidodo.kr` JSON-LD 문법 오류** — `itemListElement` 배열 마지막 쉼표(`,]`) 때문에 AI 크롤러가 홈의 구조화 데이터 전체를 읽지 못합니다(수정 전 79 C · 인용 58%). KAMF 저장소 수정 필요(이 저장소 범위 밖).
+- `llms-full.txt` 7곳 없음 · `FAQPage` 4곳 없음 · `hreflang` 4곳 없음 · `sitemap.xml` URL 3개 미만 1곳(`geo` → 이번에 6개로 확장).
+
+### 4) 검증 (Playwright · 라이브 https://geo.aidodo.kr/·/agents/)
+
+| 항목 | 1440×900 | 390×844 | 320×640 |
+|---|---|---|---|
+| 가로 넘침 | 0px | 0px | 0px |
+| 콘솔 에러(로드) | 0 | 0 | 0 |
+| 헤더 요소 겹침 | 없음 | 없음 | 없음 |
+
+- `/agents/` 스코어보드 10행 · KPI 4장 · 개선 제안 26장 · 4탭 전환 시 넘침 0.
+- **[지금 라이브 재실측]**: 10곳 32초 실측 → 평균 89/100, 행 10, 제안 26 → 콘솔에 사이트별 **404 네트워크 로그**(예: 없는 `/llms-full.txt`)가 남습니다. 이는 측정 결과 자체이며 페이지 오류가 아닙니다(로드 시에는 0).
+- 5개국어(ko·en·ja·vi·zh): `html lang`·히어로·탭·스코어보드·점검 시각 문구가 각 언어로 출력, 넘침 0.
+- JSON-LD 생성기: 자사 `geo` 프리셋 → `Service`+`WebSite`+`Offer` 생성, 오류 0·`[확인 필요]` 1(`price`) → **게시 보류** 표시(설계대로). 전화 공개 동의 미체크 시 `telephone` 경고.
+- llms.txt 생성기: `geo` 프리셋 → 7절 생성, `[확인 필요]` 개수·바이트 표시.
+- 스크린샷: `work/geo-shots/geo2-live/` (`home-1440|390.png`, `home-g2-1440|390.png`, `agents-1440|390.png`, `agents-jsonld|llms|fix-*.png`, `agents-live-1440.png`, `agents-lang-*-1440.png`).
+
+### 5) 남은 일
+
+- GitHub App `workflows` 권한 → `.github/workflows/geo-monitor.yml` 커밋(매일 자동 점검 가동).
+- `kamf.aidodo.kr` JSON-LD 쉼표 수정(별도 저장소) · `b2b/bpo/pay` robots.txt 에 AI 크롤러 명시 규칙 추가.
+- `llms-full.txt`·`FAQPage`·`hreflang` 미비 7/4/4곳은 AGENT 04 패치를 각 저장소에 적용.
+
 ## 2026-12-13 — 모바일 왼쪽 여백·에이전트 번호 정비 · 언어 드롭다운 통일 · 대표 전화 표기
 
 - **모바일 여백(원인)**: `.hero-grid`가 `padding:66px 0 60px`로 `.container`의 가로 패딩을 덮어써 히어로 제목·리드·진단 폼이 화면 왼쪽 끝(0px)에 붙어 있었다. `padding-top`/`padding-bottom`만 쓰도록 고쳐 컨테이너 여백을 살렸고, ≤640px 컨테이너 20px·≤380px 18px, 러너 헤더/본문·에이전트 칸 패딩도 넉넉히 올렸다.

@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-14T04:38:46.220Z",
+ "generated_at": "2026-12-14T04:51:35.581Z",
  "generated_by": "geo-agent/2.0",
  "source": "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
  "model": "12항목 100점 · AI 인용 준비도 6항목",
- "elapsed_ms": 624,
+ "elapsed_ms": 1169,
  "summary": {
   "sites": 10,
   "avg_score": 89,
@@ -19,8 +19,8 @@
    "score": 78
   },
   "checks": 120,
-  "passed": 103,
-  "pass_rate": 86,
+  "passed": 104,
+  "pass_rate": 87,
   "common_fails": [
    {
     "key": "llms_full",
@@ -37,13 +37,9 @@
    {
     "key": "jsonld",
     "count": 1
-   },
-   {
-    "key": "sitemap",
-    "count": 1
    }
   ],
-  "findings": 27,
+  "findings": 26,
   "citation_avg": 84
  },
  "sites": [
@@ -285,7 +281,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-14T04:38:45.969Z",
+   "monitored_at": "2026-12-14T04:51:34.605Z",
    "error": null
   },
   {
@@ -471,7 +467,7 @@
     "canonical": "https://pro.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 309837,
+    "htmlBytes": 374898,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -511,7 +507,7 @@
     },
     "page": {
      "status": 200,
-     "bytes": 309837,
+     "bytes": 374898,
      "error": null
     }
    },
@@ -559,7 +555,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:38:45.856Z",
+   "monitored_at": "2026-12-14T04:51:34.697Z",
    "error": null
   },
   {
@@ -831,7 +827,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:38:45.887Z",
+   "monitored_at": "2026-12-14T04:51:34.639Z",
    "error": null
   },
   {
@@ -1125,7 +1121,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:38:46.007Z",
+   "monitored_at": "2026-12-14T04:51:34.685Z",
    "error": null
   },
   {
@@ -1409,7 +1405,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:38:46.062Z",
+   "monitored_at": "2026-12-14T04:51:35.579Z",
    "error": null
   },
   {
@@ -1648,7 +1644,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-14T04:38:46.047Z",
+   "monitored_at": "2026-12-14T04:51:35.009Z",
    "error": null
   },
   {
@@ -1928,7 +1924,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:38:46.069Z",
+   "monitored_at": "2026-12-14T04:51:35.104Z",
    "error": null
   },
   {
@@ -2109,7 +2105,7 @@
     "canonical": "https://pay.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 0,
-    "htmlBytes": 90548,
+    "htmlBytes": 97402,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -2150,7 +2146,7 @@
     },
     "page": {
      "status": 200,
-     "bytes": 90548,
+     "bytes": 97402,
      "error": null
     }
    },
@@ -2212,7 +2208,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:38:46.219Z",
+   "monitored_at": "2026-12-14T04:51:35.146Z",
    "error": null
   },
   {
@@ -2498,7 +2494,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-14T04:38:46.153Z",
+   "monitored_at": "2026-12-14T04:51:35.478Z",
    "error": null
   },
   {
@@ -2513,7 +2509,7 @@
     "vi": "GEO · Chẩn đoán tìm kiếm AI",
     "zh": "GEO · AI 搜索诊断"
    },
-   "score": 97,
+   "score": 100,
    "grade": "A",
    "citation": 100,
    "items": [
@@ -2556,12 +2552,13 @@
     {
      "key": "sitemap",
      "weight": 8,
-     "got": 5,
-     "status": "partial",
-     "detail_ko": "sitemap.xml URL 1개 — 색인이 얇습니다",
-     "detail_en": "sitemap.xml with 1 URLs — thin index",
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 6개 URL",
+     "detail_en": "sitemap.xml with 6 URLs",
      "evidence": {
-      "urls": 1
+      "urls": 6,
+      "bytes": 3343
      }
     },
     {
@@ -2569,11 +2566,11 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 7134바이트 · 절 5개",
-     "detail_en": "llms.txt 7134 bytes · 5 sections",
+     "detail_ko": "llms.txt 11616바이트 · 절 10개",
+     "detail_en": "llms.txt 11616 bytes · 10 sections",
      "evidence": {
-      "bytes": 7134,
-      "sections": 5,
+      "bytes": 11616,
+      "sections": 10,
       "summary": true,
       "contact": true,
       "faq": true,
@@ -2586,10 +2583,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 11920바이트",
-     "detail_en": "llms-full.txt 11920 bytes",
+     "detail_ko": "llms-full.txt 15372바이트",
+     "detail_en": "llms-full.txt 15372 bytes",
      "evidence": {
-      "bytes": 11920
+      "bytes": 15372
      }
     },
     {
@@ -2688,7 +2685,7 @@
     "canonical": "https://geo.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 31657,
+    "htmlBytes": 34828,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -2717,40 +2714,25 @@
     },
     "sitemap": {
      "status": 200,
-     "urls": 1
+     "urls": 6
     },
     "llms": {
      "status": 200,
-     "bytes": 7134,
-     "sections": 5
+     "bytes": 11616,
+     "sections": 10
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 11920
+     "bytes": 15372
     },
     "page": {
      "status": 200,
-     "bytes": 31657,
+     "bytes": 34828,
      "error": null
     }
    },
-   "findings": [
-    {
-     "id": "sitemap",
-     "severity": "low",
-     "item": "sitemap",
-     "title_ko": "sitemap.xml URL이 적습니다",
-     "title_en": "sitemap.xml lists too few URLs",
-     "why_ko": "sitemap은 AI와 검색이 사이트의 모든 주소를 발견하는 지도입니다. 한두 개면 나머지 페이지는 발견되지 않습니다.",
-     "why_en": "A sitemap is the map AI and search engines use to find every URL. With one or two, the rest stay undiscovered.",
-     "patch": {
-      "file": "geo.aidodo.kr/sitemap.xml",
-      "lang": "xml",
-      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"\n        xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n  <url>\n    <loc>https://geo.aidodo.kr/</loc>\n    <lastmod>2026-12-14</lastmod>\n    <xhtml:link rel=\"alternate\" hreflang=\"ko\" href=\"https://geo.aidodo.kr/\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://geo.aidodo.kr/?lang=en\"/>\n  </url>\n  <!-- 실제 페이지 주소를 모두 넣으세요. 5만 개를 넘으면 sitemap-index.xml로 나뉘니다. -->\n</urlset>"
-     }
-    }
-   ],
-   "monitored_at": "2026-12-14T04:38:46.155Z",
+   "findings": [],
+   "monitored_at": "2026-12-14T04:51:35.580Z",
    "error": null
   }
  ]
