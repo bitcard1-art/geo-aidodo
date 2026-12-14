@@ -58,7 +58,14 @@
 - llms.txt 생성기: `geo` 프리셋 → 7절 생성, `[확인 필요]` 개수·바이트 표시.
 - 스크린샷: `work/geo-shots/geo2-live/` (`home-1440|390.png`, `home-g2-1440|390.png`, `agents-1440|390.png`, `agents-jsonld|llms|fix-*.png`, `agents-live-1440.png`, `agents-lang-*-1440.png`).
 
-### 5) 남은 일
+### 5) 커밋
+
+- `7ed2147` feat(geo): GEO 2차 4종 에이전트 — 인용 모니터링·JSON-LD 생성·llms.txt 생성·개선 제안 (/agents/)
+- `16dfe71` docs(geo): 배포·검증 기록 + 배포 후 10곳 재실측(geo 97→100 A, KAMF JSON-LD 문법 오류 확인)
+- `417ef8c` feat(geo): `reports/geo-monitor-latest.md` 자동 생성·문서 링크
+- `55ab963` chore(geo): 캐시 무효화 쿼리 `v=20261214c` — 배포 직후 10분 CDN 캐시(`max-age=600`) 때문에 이전 `core.js` 가 로드되던 것을 확인하고 올림(영업시간 범위 확장이 라이브에서 동작함을 재확인)
+
+### 6) 남은 일
 
 - GitHub App `workflows` 권한 → `.github/workflows/geo-monitor.yml` 커밋(매일 자동 점검 가동).
 - `kamf.aidodo.kr` JSON-LD 쉼표 수정(별도 저장소) · `b2b/bpo/pay` robots.txt 에 AI 크롤러 명시 규칙 추가.
