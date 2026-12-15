@@ -90,7 +90,8 @@
       "g2.fx.show": "패치 코드 보기", "g2.fx.hide": "접기", "g2.fx.copy": "이 패치 복사",
       "g2.fx.empty": "이 조건에 해당하는 제안이 없습니다.",
       "g2.fx.why": "왜 필요한가", "g2.fx.file": "적용 위치",
-      "g2.foot.desc": "인용 모니터링 · 구조화 데이터 생성 · llms.txt 생성 · 개선 제안. 운영: 주식회사 케이알시스 · 창업자이자 의장 이영도.",
+      "g2.foot.desc": "인용 모니터링 · 구조화 데이터 생성 · llms.txt 생성 · 개선 제안. 운영: 주식회사 케이알시스 · GEO AI검색·플랫폼 기술 본부 (본부장 문서아 · 23년 차).",
+      "g2.foot.panc": "판크 명함 — 문서아 본부장 ↗",
       "g2.foot.h2": "문서·데이터", "g2.foot.h3": "자동 점검",
       "g2.foot.auto": "GitHub Actions가 매일 06:00(KST)에 scripts/geo-monitor.mjs 를 실행해 10곳을 다시 읽고 data/geo-monitor.json 을 커밋합니다. 저장소가 바뀌면 GitHub Pages가 곧바로 다시 배포합니다.",
       "g2.foot.disclaimer": "점수는 실측값으로만 계산하며, AI 노출 순위를 보장하지 않습니다."
@@ -184,7 +185,8 @@
       "g2.fx.show": "Show patch", "g2.fx.hide": "Hide", "g2.fx.copy": "Copy patch",
       "g2.fx.empty": "No fixes match this filter.",
       "g2.fx.why": "Why it matters", "g2.fx.file": "Where to apply",
-      "g2.foot.desc": "Citation monitoring · structured data · llms.txt · fix suggestions. Operated by KRSYS Inc., founder and chairman Youngdo Lee.",
+      "g2.foot.desc": "Citation monitoring · structured data · llms.txt · fix suggestions. Operated by KRSYS Inc. · GEO & Platform Technology Division (head: Moon Seo-a, 23 years).",
+      "g2.foot.panc": "PANC card — head Moon Seo-a ↗",
       "g2.foot.h2": "Docs and data", "g2.foot.h3": "Automatic scan",
       "g2.foot.auto": "GitHub Actions runs scripts/geo-monitor.mjs at 06:00 KST daily, re-reads the 10 sites and commits data/geo-monitor.json. Any change to the repository redeploys GitHub Pages immediately.",
       "g2.foot.disclaimer": "Scores use measured values only; AI visibility rank is not guaranteed."
@@ -278,7 +280,8 @@
       "g2.fx.show": "パッチを見る", "g2.fx.hide": "閉じる", "g2.fx.copy": "パッチをコピー",
       "g2.fx.empty": "この条件に合う提案はありません。",
       "g2.fx.why": "なぜ必要か", "g2.fx.file": "適用場所",
-      "g2.foot.desc": "引用モニタリング · 構造化データ生成 · llms.txt 生成 · 改善提案。運営: 株式会社ケイアールシス · 創業者兼会長 イ・ヨンド。",
+      "g2.foot.desc": "引用モニタリング · 構造化データ生成 · llms.txt 生成 · 改善提案。運営: KRSYS Inc. · GEO AI検索・プラットフォーム技術本部（本部長：Moon Seo-a、23年目）。",
+      "g2.foot.panc": "PANC名刺 — 本部長 Moon Seo-a ↗",
       "g2.foot.h2": "文書・データ", "g2.foot.h3": "自動点検",
       "g2.foot.auto": "GitHub Actions が毎日 06:00(KST) に scripts/geo-monitor.mjs を実行し、10サイトを再読して data/geo-monitor.json をコミットします。リポジトリが変わると GitHub Pages がすぐ再配備します。",
       "g2.foot.disclaimer": "点数は実測値のみで計算し、AI 露出順位を保証しません。"
@@ -372,7 +375,8 @@
       "g2.fx.show": "Xem bản vá", "g2.fx.hide": "Thu gọn", "g2.fx.copy": "Sao chép bản vá",
       "g2.fx.empty": "Không có đề xuất nào khớp điều kiện này.",
       "g2.fx.why": "Vì sao cần", "g2.fx.file": "Nơi áp dụng",
-      "g2.foot.desc": "Giám sát trích dẫn · dữ liệu có cấu trúc · llms.txt · đề xuất sửa. Vận hành: KRSYS Inc. · nhà sáng lập kiêm chủ tịch Youngdo Lee.",
+      "g2.foot.desc": "Giám sát trích dẫn · dữ liệu có cấu trúc · llms.txt · đề xuất sửa. Vận hành: KRSYS Inc. · Ban GEO AI & công nghệ nền tảng (Trưởng ban Moon Seo-a, 23 năm).",
+      "g2.foot.panc": "Danh thiếp PANC — Trưởng ban Moon Seo-a ↗",
       "g2.foot.h2": "Tài liệu · dữ liệu", "g2.foot.h3": "Kiểm tra tự động",
       "g2.foot.auto": "GitHub Actions chạy scripts/geo-monitor.mjs lúc 06:00(KST) mỗi ngày, đọc lại 10 site và commit data/geo-monitor.json. Kho thay đổi thì GitHub Pages triển khai lại ngay.",
       "g2.foot.disclaimer": "Điểm chỉ tính từ giá trị đo được; không bảo đảm thứ hạng hiển thị AI."
@@ -466,7 +470,8 @@
       "g2.fx.show": "查看补丁", "g2.fx.hide": "收起", "g2.fx.copy": "复制补丁",
       "g2.fx.empty": "没有符合该条件的建议。",
       "g2.fx.why": "为什么需要", "g2.fx.file": "应用位置",
-      "g2.foot.desc": "引用监测 · 结构化数据生成 · llms.txt 生成 · 改进建议。运营: KRSYS Inc. · 创始人兼会长 李永道。",
+      "g2.foot.desc": "引用监测 · 结构化数据生成 · llms.txt 生成 · 改进建议。运营: KRSYS Inc. · GEO AI搜索·平台技术本部（本部长 Moon Seo-a，23年）。",
+      "g2.foot.panc": "PANC 名片 — 本部长 Moon Seo-a ↗",
       "g2.foot.h2": "文档·数据", "g2.foot.h3": "自动检查",
       "g2.foot.auto": "GitHub Actions 每天 06:00(KST) 运行 scripts/geo-monitor.mjs，重新读取 10 个站点并提交 data/geo-monitor.json。仓库一变，GitHub Pages 立即重新部署。",
       "g2.foot.disclaimer": "分数只按实测值计算，不保证 AI 曝光排名。"

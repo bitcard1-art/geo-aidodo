@@ -5,7 +5,7 @@
 
 - canonical: https://geo.aidodo.kr/
 - languages: ko(기본) · en · ja · vi · zh — `?lang=ko|en|ja|vi|zh` 또는 헤더의 언어 버튼. 같은 페이지의 언어 버전입니다.
-- operator: 주식회사 케이알시스 (KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노, Lino) · ydlee@krsys.net · https://www.krsys.net
+- operator: 주식회사 케이알시스 (KRSYS Inc.) · GEO AI검색·플랫폼 기술 본부 (본부장 문서아, 23년 차) · godori@aidodo.kr · 판크 명함 https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp · https://www.krsys.net
 - parent hub: https://aidodo.kr/
 - last-updated: 2026-12-13
 

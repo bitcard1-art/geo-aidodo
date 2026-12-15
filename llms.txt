@@ -6,7 +6,7 @@
 - 2차 에이전트(자동 점검·생성·개선): https://geo.aidodo.kr/agents/
 - 자동 점검 데이터(JSON): https://geo.aidodo.kr/data/geo-monitor.json
 - 언어: 한국어(기본) · English · 日本語 · Tiếng Việt · 中文 — `?lang=en|ja|vi|zh` 또는 헤더의 KO/EN/JA/VI/ZH 버튼(같은 페이지의 언어 버전)
-- 문의: ydlee@krsys.net · https://www.krsys.net
+- 문의: godori@aidodo.kr · 판크 명함(문서아 본부장) https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp · https://www.krsys.net
 - AIDODO 생태계(같은 사람·같은 엔진): https://aidodo.kr/ · https://axc.aidodo.kr/ · https://cloud.aidodo.kr/ · https://b2b.aidodo.kr/ · https://bpo.aidodo.kr/ · https://pay.aidodo.kr/ · https://kamf.aidodo.kr/ · https://pro.aidodo.kr/ · https://showcase.aidodo.kr/
 
 ## 무엇을 하나요
