@@ -1,5 +1,12 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-15 — 운영 담당·문의 창구를 문서아 본부장으로 (커밋 `dceeff2`)
+
+- **담당**: 문서아 · **GEO AI검색·플랫폼 기술 본부장 (23년 차)** · 판크 명함 https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp · godori@aidodo.kr
+- **교체 범위**: 문의 메일 `ydlee@krsys.net` → `godori@aidodo.kr`(index·agents·i18n.js 5개국어 오류 문구·llms), 푸터 운영 주체 「운영: 주식회사 케이알시스 · GEO AI검색·플랫폼 기술 본부 (본부장 문서아 · 23년 차)」 + 「판크 명함 — 문서아 본부장 ↗」 링크(홈·agents, KO/EN/JA/VI/ZH 사전 키 `foot.desc`·`foot.panc`·`g2.foot.*` 동기), llms.txt 문의·llms-full.txt operator.
+- **유지**: 법적 사업자 표기, JSON-LD founder(이영도) — 사이트 정체성 정보.
+- **라이브 검증(2026-12-15)**: `/`·`/agents/` × 1440×900·390×844 = **4회 로드 전부 200 · 콘솔 에러 0 · 페이지 가로 넘침 0px**, 본부장 이름·판크 링크 노출. 다국어 라이브 확인: `?lang=ja`·`?lang=zh` 푸터 「運営：KRSYS Inc. · GEO AI検索・プラットフォーム技術本部（本部長：Moon Seo-a、23年目）」 · 「运营：…（本部长 Moon Seo-a，23年）」 정상. `ydlee@krsys.net` 잔존 0건.
+
 ## 2026-12-14 — 상호명 후보 선택 진단 · 모바일 잘림·점수 가독성 (`53f3ec9`)
 
 대표님 지시: "검색에서 한글·영어 등 홈페이지 주소를 안 치더라도 나올 수 있게, 중복이 있으면 여러 개를 표시해 고를 수 있게" · "1차·2차 에이전트 점수가 다 똑같던데".
