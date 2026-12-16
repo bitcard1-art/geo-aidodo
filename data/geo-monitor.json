@@ -2,7 +2,7 @@
  "generated_at": "2026-12-16T21:05:49.352Z",
  "generated_by": "geo-agent/2.0",
  "source": "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
- "model": "12항목 100점 · AI 인용 준비도 6항목",
+ "model": "12항목 100점 · AI 인용 기술 준비도 6항목",
  "elapsed_ms": 3783,
  "summary": {
   "sites": 10,

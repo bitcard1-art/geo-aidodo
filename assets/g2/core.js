@@ -40,7 +40,7 @@
       name: { ko: "Showcase · 경험 기록", en: "Showcase · Experience Records", ja: "Showcase · 経験の記録", vi: "Showcase · Ghi chép trải nghiệm", zh: "Showcase · 经验记录" },
       category: "Organization", expectLangs: 5 },
     { key: "geo", host: "geo.aidodo.kr", url: "https://geo.aidodo.kr/", type: "geo",
-      name: { ko: "GEO · AI 검색 진단", en: "GEO · AI Search Audit", ja: "GEO · AI 検索診断", vi: "GEO · Chẩn đoán tìm kiếm AI", zh: "GEO · AI 搜索诊断" },
+      name: { ko: "GEO · AI 검색 기술 준비도 진단", en: "GEO · AI Search Technical Readiness", ja: "GEO · AI検索技術準備度診断", vi: "GEO · Chẩn đoán kỹ thuật tìm kiếm AI", zh: "GEO · AI 搜索技术就绪度诊断" },
       category: "Service", expectLangs: 5 }
   ];
 

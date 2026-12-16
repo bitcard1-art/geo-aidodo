@@ -61,7 +61,7 @@ const snapshot = {
   generated_at: new Date().toISOString(),
   generated_by: core.VERSION,
   source: "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
-  model: "12항목 100점 · AI 인용 준비도 6항목",
+  model: "12항목 100점 · AI 인용 기술 준비도 6항목",
   elapsed_ms: Date.now() - started,
   summary,
   sites: trimmed
@@ -76,9 +76,9 @@ const md = [];
 md.push("# AIDODO 패밀리 10곳 GEO 정합성 리포트 (2차 인용 모니터링)");
 md.push("");
 md.push(`- 점검 시각: **${snapshot.generated_at.replace("T", " ").slice(0, 16)} UTC** · 생성: \`${core.VERSION}\` · ${trimmed.length}곳 × 12항목`);
-md.push(`- 평균 **${summary.avg_score}/100 ${summary.avg_grade}** · 항목 통과 **${summary.passed}/${summary.checks} (${summary.pass_rate}%)** · AI 인용 준비도 평균 **${summary.citation_avg}%** · 개선 제안 **${summary.findings}건**`);
+md.push(`- 평균 **${summary.avg_score}/100 ${summary.avg_grade}** · 항목 통과 **${summary.passed}/${summary.checks} (${summary.pass_rate}%)** · AI 인용 기술 준비도 평균 **${summary.citation_avg}%** · 개선 제안 **${summary.findings}건**`);
 md.push("");
-md.push("| 사이트 | 정합성 | 등급 | AI 인용 준비도 | 미통과 항목 | 제안 |");
+md.push("| 사이트 | 기술 정합성 | 등급 | AI 인용 기술 준비도 | 미통과 항목 | 제안 |");
 md.push("|---|---|---|---|---|---|");
 for (const s of trimmed) {
   const fails = s.items.filter((i) => i.status !== "pass").map((i) => `${core.tx("ko", "item." + i.key)}(${i.got}/${i.weight})`);
@@ -103,7 +103,7 @@ for (const s of trimmed) {
 }
 md.push("## 점수 규칙 (12항목 100점)");
 md.push("");
-md.push("| 항목 | 배점 | AI 인용 준비도 반영 |");
+md.push("| 항목 | 배점 | AI 인용 기술 준비도 반영 |");
 md.push("|---|---|---|");
 for (const i of core.ITEMS) md.push(`| ${core.tx("ko", "item." + i.key)} | ${i.w} | ${i.citation ? "○" : "—"} |`);
 md.push("");
@@ -111,7 +111,7 @@ mkdirSync(dirname(mdPath), { recursive: true });
 writeFileSync(mdPath, md.join("\n") + "\n", "utf8");
 
 if (!quiet) {
-  console.log(`✅ ${trimmed.length}곳 · 평균 ${summary.avg_score}/100 ${summary.avg_grade} · 통과 ${summary.passed}/${summary.checks} (${summary.pass_rate}%) · AI 인용 준비도 ${summary.citation_avg}%`);
+  console.log(`✅ ${trimmed.length}곳 · 평균 ${summary.avg_score}/100 ${summary.avg_grade} · 통과 ${summary.passed}/${summary.checks} (${summary.pass_rate}%) · AI 인용 기술 준비도 ${summary.citation_avg}%`);
   trimmed.forEach((s) => console.log(`  ${s.host.padEnd(20)} ${String(s.score).padStart(3)} ${s.grade}  인용 ${String(s.citation).padStart(3)}%  제안 ${s.findings.length}건`));
   if (summary.common_fails.length) {
     console.log("  공통 미통과: " + summary.common_fails.slice(0, 5).map((c) => `${c.key}(${c.count})`).join(", "));
