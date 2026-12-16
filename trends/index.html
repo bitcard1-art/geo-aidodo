@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>업종별 AI 검색 인용 · 질문 트렌드 — 5대 업종 실측 | AIDODO GEO</title>
+<meta name="description" content="geo.aidodo.kr — K-뷰티 OEM·나트랑/다낭 관광·반도체 정밀가공·AI BPO·공공 무인수납기 5개 업종에서 사람들이 실제로 치는 질문(Google·DuckDuckGo 자동완성), 공개 검색 상위 인용 도메인(Daum), Gemini가 실제로 답한 추천 브랜드를 한 화면에서 실측합니다. AIDODO·KAMF 인용 여부와 공략 키워드, JSON·CSV 다운로드.">
+<meta name="author" content="이영도(Lino) · KRSYS Inc.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://geo.aidodo.kr/trends/">
+<link rel="alternate" hreflang="ko" href="https://geo.aidodo.kr/trends/">
+<link rel="alternate" hreflang="x-default" href="https://geo.aidodo.kr/trends/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIDODO GEO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="업종별 AI 검색 인용 · 질문 트렌드 — 5대 업종 실측">
+<meta property="og:description" content="5개 업종의 실제 검색 질문·공개 검색 인용 도메인·AI 추천 브랜드·AIDODO 인용 여부를 실측한 라이브 대시보드.">
+<meta property="og:url" content="https://geo.aidodo.kr/trends/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="../assets/geo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/geo.css?v=20261216t">
+<link rel="stylesheet" href="app.css?v=20261216t">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://geo.aidodo.kr/trends/#page",
+      "url": "https://geo.aidodo.kr/trends/",
+      "name": "업종별 AI 검색 인용 · 질문 트렌드",
+      "inLanguage": "ko",
+      "isPartOf": { "@type": "WebSite", "name": "AIDODO GEO", "url": "https://geo.aidodo.kr/" },
+      "publisher": { "@type": "Organization", "name": "KRSYS Inc. (주식회사 케이알시스)", "url": "https://www.krsys.net" }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://geo.aidodo.kr/trends/#dataset",
+      "name": "업종별 AI 검색 인용 · 질문 트렌드 (5대 업종 실측)",
+      "description": "K-뷰티·화장품 OEM, 나트랑·다낭 관광/마사지/한식당, 반도체·정밀가공·소재, AI 고객센터·BPO, 공공기관 무인수납기·AX 5개 업종의 검색 질문(자동완성), 공개 검색 인용 도메인(Daum), AI 응답과 추천 브랜드(Gemini), AIDODO/KAMF 인용 여부를 같은 시각에 실측한 스냅샷.",
+      "url": "https://geo.aidodo.kr/trends/",
+      "isAccessibleForFree": true,
+      "creator": { "@type": "Organization", "name": "KRSYS Inc. (주식회사 케이알시스)" },
+      "license": "https://geo.aidodo.kr/trends/",
+      "distribution": [
+        { "@type": "DataDownload", "contentUrl": "https://geo.aidodo.kr/data/industry-trends.json", "encodingFormat": "application/json" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="AIDODO GEO">
+      <img class="brand-mark" src="../assets/geo-mark.svg" alt="" width="26" height="26">
+      <span>AIDODO GEO <small>업종 트렌드</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="../">진단</a>
+      <a href="../agents/">2차 에이전트</a>
+      <a href="./" aria-current="page" class="is-on">업종 트렌드</a>
+      <a href="https://aidodo.kr/">대표 허브</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero-t">
+    <div class="container">
+      <p class="kicker">LIVE · 실측 대시보드</p>
+      <h1>🔍 업종별 <span class="hl">AI 검색 인용</span> · 질문 트렌드</h1>
+      <p class="lead-t">
+        다섯 업종에서 <strong>사람들이 실제로 검색창에 치는 질문</strong>, <strong>공개 검색 상위에 실제로 오르는 도메인</strong>,
+        <strong>AI가 실제로 답한 추천 브랜드</strong>를 같은 시각에 재서 한 화면에 모았습니다.
+        추측값은 넣지 않았고, 측정하지 못한 칸은 <em>미실측</em>으로 남깁니다.
+      </p>
+      <div class="meta-strip">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="stamp">데이터 불러오는 중…</span>
+        <span class="sep">·</span>
+        <span id="srcCount">출처 5개</span>
+        <span class="sep">·</span>
+        <a href="#method">수집 방법과 한계</a>
+      </div>
+      <div class="dl-row">
+        <a class="btn btn-dark btn-sm" id="dlJson" href="../data/industry-trends.json" download>JSON 내려받기</a>
+        <button class="btn btn-ghost btn-sm" id="dlQ" type="button">질문 CSV</button>
+        <button class="btn btn-ghost btn-sm" id="dlCite" type="button">인용 도메인 CSV</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container stats" id="stats" aria-label="요약 지표"></section>
+
+  <section class="container" id="tabsWrap">
+    <div class="tabs" id="tabs" role="tablist" aria-label="업종 선택"></div>
+    <div id="panels"></div>
+  </section>
+
+  <section class="container" id="overview">
+    <h2 class="h2t">5개 업종 한눈 비교</h2>
+    <p class="subt">같은 시각에 잰 값입니다. ‘우리 노출’은 브랜드 결합 질의 중 상위 결과에 우리 도메인·케이알시스가 잡힌 비율입니다.</p>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>업종</th><th>질문</th><th>인용 도메인</th><th>AI 추천 브랜드</th><th>우리 노출</th><th>착지 사이트</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="container method" id="method">
+    <h2 class="h2t">수집 방법과 한계</h2>
+    <div class="method-grid">
+      <div class="m-card">
+        <h3>어디서 가져왔나</h3>
+        <ul id="srcList"></ul>
+      </div>
+      <div class="m-card">
+        <h3>무엇을 주장하지 않나</h3>
+        <ul id="caveatList"></ul>
+      </div>
+    </div>
+    <p class="m-run" id="runInfo"></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div>
+      <h4>AIDODO GEO · 업종 트렌드</h4>
+      <p>업종별 AI 검색 인용·질문 실측. 운영: 주식회사 케이알시스 · GEO AI검색·플랫폼 기술 본부(본부장 문서아).</p>
+      <p class="mt-8"><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:+82215447668">02-1544-7668</a> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+    </div>
+    <div>
+      <h4>문서 · 데이터</h4>
+      <ul>
+        <li><a href="../">geo.aidodo.kr · 1차 진단</a></li>
+        <li><a href="../agents/">2차 에이전트</a></li>
+        <li><a href="../data/industry-trends.json">data/industry-trends.json</a></li>
+        <li><a href="https://github.com/bitcard1-art/geo-aidodo" target="_blank" rel="noopener">GitHub 저장소</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js?v=20261216t" defer></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
   var KO = {
     "brand.sub": "AI 검색 진단",
     "nav.diagnose": "진단", "nav.report": "리포트", "nav.plans": "요금", "nav.connect": "연결", "nav.faq": "FAQ",
-    "nav.hub": "대표 허브", "nav.account": "내 계정", "nav.cta": "무료 진단", "nav.menu": "메뉴",
+    "nav.trends": "업종 트렌드", "nav.hub": "대표 허브", "nav.account": "내 계정", "nav.cta": "무료 진단", "nav.menu": "메뉴",
     "hero.eyebrow": "AIDODO GEO · 실측 진단",
     "hero.h1": "우리 가게·회사는<br><span class=\"hl\">ChatGPT가</span> 알고 있을까요?",
     "hero.lead": "홈페이지 주소를 넣으면 <strong>30초 안에</strong> 실제 페이지를 열어 <strong>robots.txt · llms.txt · JSON-LD · AI 크롤러 허용</strong>을 직접 확인하고, <strong>AI 인식 점수(0~100)</strong>와 빠진 정보·예상 질문·개선 처방을 드립니다. 점수는 AI가 아니라 <strong>실측값</strong>으로만 계산합니다.",
@@ -123,7 +123,7 @@
   var EN = {
     "brand.sub": "AI search audit",
     "nav.diagnose": "Audit", "nav.report": "Report", "nav.plans": "Plans", "nav.connect": "Connect", "nav.faq": "FAQ",
-    "nav.hub": "Main hub", "nav.account": "My account", "nav.cta": "Free audit", "nav.menu": "Menu",
+    "nav.trends": "Industry trends", "nav.hub": "Main hub", "nav.account": "My account", "nav.cta": "Free audit", "nav.menu": "Menu",
     "hero.eyebrow": "AIDODO GEO · measured audit",
     "hero.h1": "Does <span class=\"hl\">ChatGPT</span><br>know your shop or company?",
     "hero.lead": "Enter your web address and within <strong>30 seconds</strong> we open the real page, check <strong>robots.txt · llms.txt · JSON-LD · AI crawler access</strong>, and return an <strong>AI readiness score (0–100)</strong>, the gaps, five expected questions and fixes. The score comes from <strong>measured facts</strong>, never from a model.",
@@ -243,7 +243,7 @@
   var JA = {
     "brand.sub": "AI検索診断",
     "nav.diagnose": "診断", "nav.report": "レポート", "nav.plans": "料金", "nav.connect": "連携", "nav.faq": "FAQ",
-    "nav.hub": "代表ハブ", "nav.account": "マイアカウント", "nav.cta": "無料診断", "nav.menu": "メニュー",
+    "nav.trends": "業種トレンド", "nav.hub": "代表ハブ", "nav.account": "マイアカウント", "nav.cta": "無料診断", "nav.menu": "メニュー",
     "hero.eyebrow": "AIDODO GEO · 実測診断",
     "hero.h1": "あなたのお店・会社を<br><span class=\"hl\">ChatGPT</span>は知っていますか？",
     "hero.lead": "ホームページの住所を入れると、<strong>30秒以内</strong>に実際のページを開いて <strong>robots.txt・llms.txt・JSON-LD・AIクローラー许可</strong>を確認し、<strong>AI認識スコア（0〜100）</strong>と不足情報・想定質問・改善処方を返します。スコアはAIではなく<strong>実測値</strong>だけで計算します。",
@@ -363,7 +363,7 @@
   var VI = {
     "brand.sub": "Chẩn đoán AI",
     "nav.diagnose": "Chẩn đoán", "nav.report": "Báo cáo", "nav.plans": "Gói", "nav.connect": "Kết nối", "nav.faq": "FAQ",
-    "nav.hub": "Cổng chính", "nav.account": "Tài khoản", "nav.cta": "Chẩn đoán miễn phí", "nav.menu": "Menu",
+    "nav.trends": "Xu hướng ngành", "nav.hub": "Cổng chính", "nav.account": "Tài khoản", "nav.cta": "Chẩn đoán miễn phí", "nav.menu": "Menu",
     "hero.eyebrow": "AIDODO GEO · đo thực tế",
     "hero.h1": "Cửa hàng·công ty của bạn<br>có được <span class=\"hl\">ChatGPT</span> biết đến?",
     "hero.lead": "Nhập địa chỉ website, trong <strong>30 giây</strong> chúng tôi mở trang thật và kiểm tra <strong>robots.txt · llms.txt · JSON-LD · quyền truy cập của trình thu thập AI</strong>, trả về <strong>điểm sẵn sàng AI (0–100)</strong>, thông tin còn thiếu, 5 câu hỏi dự kiến và cách sửa. Điểm chỉ tính từ <strong>dữ liệu đo được</strong>, không do AI tạo.",
@@ -483,7 +483,7 @@
   var ZH = {
     "brand.sub": "AI 搜索诊断",
     "nav.diagnose": "诊断", "nav.report": "报告", "nav.plans": "方案", "nav.connect": "连接", "nav.faq": "FAQ",
-    "nav.hub": "主站", "nav.account": "我的账户", "nav.cta": "免费诊断", "nav.menu": "菜单",
+    "nav.trends": "行业趋势", "nav.hub": "主站", "nav.account": "我的账户", "nav.cta": "免费诊断", "nav.menu": "菜单",
     "hero.eyebrow": "AIDODO GEO · 实测诊断",
     "hero.h1": "你的店铺·公司<br><span class=\"hl\">ChatGPT</span> 知道吗？",
     "hero.lead": "输入网址，<strong>30 秒内</strong>打开真实页面，检查 <strong>robots.txt · llms.txt · JSON-LD · AI 爬虫许可</strong>，给出 <strong>AI 认知分数（0~100）</strong>、缺失信息、5 个预计问题和改进处方。分数只用<strong>实测数据</strong>计算，不由 AI 编造。",
