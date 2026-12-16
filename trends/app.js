@@ -57,6 +57,13 @@
     host.appendChild(stat((s.brand_query_hits || 0) + "/" + (s.brand_queries || 0), "우리 브랜드 노출 (결합 질의 " + (s.brand_queries || 0) + "건)", (s.brand_query_hits || 0) === 0));
   }
 
+  function aiReason(a) {
+    var reason = String(a.error || "");
+    if (/402|quota|크레딧|RESOURCE_EXHAUSTED/i.test(reason)) return "AI 무료 크레딧이 소진되어 이번에는 재지 못했습니다. 다음 실행에서 자동으로 다시 시도하며, 그때까지 이 칸은 비워 둡니다.";
+    if (reason) return "AI 호출이 실패했습니다(원인은 수집 로그에 기록). 추정값으로 채우지 않습니다.";
+    return "이번 수집에서 AI 질의를 실행하지 않았습니다.";
+  }
+
   function intentTag(q) {
     return el("span", { class: "tag i-" + (q.intent || "info"), text: q.intent_label || "" });
   }
@@ -85,7 +92,7 @@
     var items = (a.questions || []).map(function (t) { return el("li", { text: t }); });
     var body = items.length
       ? el("ul", { class: "aiq" }, items)
-      : el("div", { class: "empt" }, [el("b", { text: "미실측" }), document.createTextNode(a.error ? "이번 수집에서 AI 질의가 실패했습니다: " + String(a.error).slice(0, 120) : "AI 예상 질문이 응답에 없었습니다.")]);
+      : el("div", { class: "empt" }, [el("b", { text: "미실측" }), document.createTextNode(items.length ? "" : aiReason(a))]);
     return el("div", { class: "card" }, [
       el("h3", {}, [el("span", { text: "AI가 예상하는 질문" }), el("span", { class: "pill gray", text: items.length ? items.length + "개" : "미실측" })]),
       el("p", { class: "cap", text: items.length ? "AI(" + (a.model || "—") + ")에 업종 질문을 넣었을 때 함께 제시한 예상 질문입니다. 자동완성과 겹치면 수요가 두 곳에서 확인된 것입니다." : "AI 응답을 받지 못한 업종입니다." }),
@@ -149,10 +156,7 @@
 
     var body;
     if (!has) {
-      var reason = String(a.error || "");
-      var why = /402|quota|크레딧|RESOURCE_EXHAUSTED/i.test(reason)
-        ? "AI 무료 크레딧이 소진되어 이 업종의 AI 응답은 이번에 재지 못했습니다. 다음 실행에서 자동으로 다시 시도하며, 그때까지 이 칸은 비워 둡니다."
-        : (reason ? "원인: " + reason.slice(0, 160) : "이번 수집에서 AI 질의를 실행하지 않았습니다.");
+      var why = aiReason(a);
       body = el("div", { class: "empt" }, [
         el("b", { text: "미실측 — 값을 지어내지 않습니다" }),
         document.createTextNode(why),

@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-16T14:31:15.591Z",
+ "generated_at": "2026-12-16T14:36:06.167Z",
  "generated_by": "industry-trends/1.0",
  "title": "업종별 AI 검색 인용 · 질문 트렌드",
- "elapsed_ms": 128011,
+ "elapsed_ms": 129090,
  "method": {
   "note": "추측·하드코딩 없이 4개 공개 소스를 실시간 호출한 결과만 담았습니다. 값이 없는 칸은 비워 두고 화면에도 '미실측'으로 표시합니다.",
   "sources": [
@@ -602,8 +602,8 @@
      "evidence": "AI 답변 근거: 코스메카코리아(cosmecca.com)"
     }
    ],
-   "collected_at": "2026-12-16T14:29:07.594Z",
-   "elapsed_ms": 26549
+   "collected_at": "2026-12-16T14:33:57.093Z",
+   "elapsed_ms": 26940
   },
   {
    "key": "nhatrang",
@@ -1114,8 +1114,8 @@
      "evidence": "AI 응답 모델: Gemini 2.5 Flash · 질의 2건 실측"
     }
    ],
-   "collected_at": "2026-12-16T14:29:34.146Z",
-   "elapsed_ms": 24847
+   "collected_at": "2026-12-16T14:34:24.033Z",
+   "elapsed_ms": 24401
   },
   {
    "key": "semiconductor",
@@ -1572,8 +1572,8 @@
      "evidence": "AI 응답 모델: Gemini 2.5 Flash · 질의 2건 실측"
     }
    ],
-   "collected_at": "2026-12-16T14:29:58.993Z",
-   "elapsed_ms": 23225
+   "collected_at": "2026-12-16T14:34:48.434Z",
+   "elapsed_ms": 22356
   },
   {
    "key": "ai_bpo",
@@ -2056,8 +2056,8 @@
      "evidence": "AI 답변 근거: 유베이스(ubase.co.kr), 메타넷엠플랫폼(metanet.co.kr)"
     }
    ],
-   "collected_at": "2026-12-16T14:30:22.219Z",
-   "elapsed_ms": 37659
+   "collected_at": "2026-12-16T14:35:10.791Z",
+   "elapsed_ms": 39721
   },
   {
    "key": "public_kiosk",
@@ -2484,7 +2484,7 @@
     "checked": 2
    },
    "ai_answer": {
-    "asked_at": "2026-12-16T14:31:15.189Z",
+    "asked_at": "2026-12-16T14:36:05.766Z",
     "model": "gemini-2.5-flash",
     "question": "지방자치단체가 도입할 만한 무인수납기·무인민원발급기·키오스크 솔루션 업체를 추천해줘. 회사명과 홈페이지 도메인을 알려줘.",
     "answer_text": "",
@@ -2541,13 +2541,13 @@
      "evidence": "krsys.tistory.com(4회 노출) · allcompany.co.kr(2회 노출) · sudadot.com(2회 노출) · life-finance-lab.tistory.com(2회 노출)"
     },
     {
-     "title": "우리 도메인은 일부 질의에서만 잡힙니다 — 질의별로 고르게 노출시켜야 합니다",
+     "title": "케이알시스 블로그만 잡힙니다 — 대표 도메인으로 연결해야 합니다",
      "body": "검색 인용 12개 도메인 중 우리 도메인 0개 · 케이알시스 블로그 1개(krsys.tistory.com), 브랜드 결합 질의 2건 중 노출 1건, AI 응답 인용 없음입니다.",
      "evidence": "AI 응답 모델: gemini-2.5-flash · 질의 2건 실측"
     }
    ],
-   "collected_at": "2026-12-16T14:30:59.878Z",
-   "elapsed_ms": 15713
+   "collected_at": "2026-12-16T14:35:50.522Z",
+   "elapsed_ms": 15645
   }
  ]
 }

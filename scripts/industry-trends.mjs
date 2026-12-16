@@ -573,9 +573,13 @@ async function collectIndustry(ind, idx, total) {
   const ourCited = cited_sites.filter((s) => s.our);
   const affCited = cited_sites.filter((s) => s.affiliate);
   strategy.push({
-    title: ourCited.length || (brand_presence.hits > 0) || ai.mentions_aidodo
+    title: ourCited.length
       ? "우리 도메인은 일부 질의에서만 잡힙니다 — 질의별로 고르게 노출시켜야 합니다"
-      : "이 업종 질의에서 우리 도메인은 아직 상위에 없습니다",
+      : (affCited.length
+        ? "케이알시스 블로그만 잡힙니다 — 대표 도메인으로 연결해야 합니다"
+        : ((brand_presence.hits > 0) || ai.mentions_aidodo
+          ? "우리 이름은 브랜드 질의에서만 잡힙니다 — 업종 질의로 넓혀야 합니다"
+          : "이 업종 질의에서 우리 도메인은 아직 상위에 없습니다")),
     body: `검색 인용 ${cited_sites.length}개 도메인 중 우리 도메인 ${ourCited.length}개${affCited.length ? ` · 케이알시스 블로그 ${affCited.length}개(${affCited.map((a) => a.host).join(", ")})` : ""}, 브랜드 결합 질의 ${brand_presence.checked}건 중 노출 ${brand_presence.hits}건, AI 응답 인용 ${ai.mentions_aidodo ? "있음" : "없음"}입니다.`,
     evidence: `AI 응답 모델: ${ai.model || "미실행"} · 질의 ${brand_presence.checked}건 실측`
   });
