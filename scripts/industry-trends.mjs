@@ -357,9 +357,18 @@ async function domainStatus(domain) {
   if (!domain) return { status: 0, ok: false, state: "no_domain" };
   const d = String(domain).replace(/^https?:\/\//, "").replace(/\/.*$/, "").trim();
   if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(d)) return { status: 0, ok: false, state: "no_domain" };
-  const r = await req("https://" + d + "/", { headers: { "User-Agent": UA_DESKTOP }, timeout: 12000 }, 1);
-  const state = r.ok ? "ok" : (r.status >= 400 && r.status < 500 ? "blocked" : (r.status ? "error" : "unreachable"));
-  return { status: r.status, ok: r.ok, state };
+  /* http→https, www 유무를 모두 시도해 '응답 없음' 오판을 줄입니다. */
+  const hosts = d.startsWith("www.") ? [d] : [d, "www." + d];
+  let last = { status: 0, ok: false };
+  for (const h of hosts) {
+    for (const scheme of ["https", "http"]) {
+      const r = await req(scheme + "://" + h + "/", { headers: { "User-Agent": UA_DESKTOP }, timeout: 12000 }, 1);
+      if (r.status) { last = { status: r.status, ok: r.ok }; break; }
+    }
+    if (last.status) break;
+  }
+  const state = last.ok ? "ok" : (last.status >= 400 && last.status < 500 ? "blocked" : (last.status ? "error" : "unreachable"));
+  return { status: last.status, ok: last.ok, state };
 }
 
 /* ── 질문 의도 분류(규칙 기반, 문구는 데이터 그대로) ── */
@@ -679,7 +688,7 @@ const snapshot = {
     caveats: [
       "AI 응답은 Gemini 2.5 Flash 에 업종별 질문 1회를 실제로 물은 샘플입니다. 모델·시점·문구에 따라 달라지며, ChatGPT·Perplexity 등 다른 AI의 인용 순위를 대표하지 않습니다.",
       "자동완성은 '사람들이 치는 말'이지 AI가 받은 질문 로그가 아닙니다. 그래서 AI 응답의 질문 목록과 교차 확인한 항목을 따로 표시합니다.",
-      "브랜드 도메인은 HTTP 응답으로 존재만 확인했고, 추천의 적합성·시장 점유율은 검증하지 않았습니다.",
+      "브랜드 도메인은 HTTP 응답으로 존재만 확인했고, 추천의 적합성·시장 점유율은 검증하지 않았습니다. 도메인 '확인 실패'는 도메인이 없다는 뜻이 아니라 우리 요청에 응답하지 않았다는 뜻입니다(해외 IP 차단·일시 오류 포함).",
       "Daum 상위 결과는 검색엔진 개인화·시점에 따라 달라집니다. 수집 시각과 질의를 함께 남깁니다."
     ]
   },

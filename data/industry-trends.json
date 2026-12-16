@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-16T14:36:06.167Z",
+ "generated_at": "2026-12-16T14:44:21.664Z",
  "generated_by": "industry-trends/1.0",
  "title": "업종별 AI 검색 인용 · 질문 트렌드",
- "elapsed_ms": 129090,
+ "elapsed_ms": 178016,
  "method": {
   "note": "추측·하드코딩 없이 4개 공개 소스를 실시간 호출한 결과만 담았습니다. 값이 없는 칸은 비워 두고 화면에도 '미실측'으로 표시합니다.",
   "sources": [
@@ -40,7 +40,7 @@
   "caveats": [
    "AI 응답은 Gemini 2.5 Flash 에 업종별 질문 1회를 실제로 물은 샘플입니다. 모델·시점·문구에 따라 달라지며, ChatGPT·Perplexity 등 다른 AI의 인용 순위를 대표하지 않습니다.",
    "자동완성은 '사람들이 치는 말'이지 AI가 받은 질문 로그가 아닙니다. 그래서 AI 응답의 질문 목록과 교차 확인한 항목을 따로 표시합니다.",
-   "브랜드 도메인은 HTTP 응답으로 존재만 확인했고, 추천의 적합성·시장 점유율은 검증하지 않았습니다.",
+   "브랜드 도메인은 HTTP 응답으로 존재만 확인했고, 추천의 적합성·시장 점유율은 검증하지 않았습니다. 도메인 '확인 실패'는 도메인이 없다는 뜻이 아니라 우리 요청에 응답하지 않았다는 뜻입니다(해외 IP 차단·일시 오류 포함).",
    "Daum 상위 결과는 검색엔진 개인화·시점에 따라 달라집니다. 수집 시각과 질의를 함께 남깁니다."
   ]
  },
@@ -53,7 +53,7 @@
   "brand_query_hits": 1,
   "brand_queries": 10,
   "ai_brands": 13,
-  "ai_brands_verified": 3,
+  "ai_brands_verified": 5,
   "ai_errors": 1
  },
  "industries": [
@@ -80,7 +80,7 @@
      "intent_label": "정보·기타"
     },
     {
-     "text": "화장품 oem odm 업체",
+     "text": "화장품 oem odm 업체 순위",
      "hits": 2,
      "best_rank": 4,
      "sources": [
@@ -101,11 +101,21 @@
      "intent_label": "조건·자격"
     },
     {
-     "text": "화장품 oem",
+     "text": "화장품 oem 업체 순위",
      "hits": 1,
      "best_rank": 1,
      "sources": [
       "google_suggest",
+      "duckduckgo_suggest"
+     ],
+     "intent": "recommend",
+     "intent_label": "추천·순위"
+    },
+    {
+     "text": "화장품 oem",
+     "hits": 1,
+     "best_rank": 1,
+     "sources": [
       "duckduckgo_suggest"
      ],
      "intent": "info",
@@ -167,7 +177,17 @@
      "intent_label": "정보·기타"
     },
     {
-     "text": "화장품 oem 업체 순위",
+     "text": "화장품 oem/ 소량생산",
+     "hits": 1,
+     "best_rank": 2,
+     "sources": [
+      "google_suggest"
+     ],
+     "intent": "info",
+     "intent_label": "정보·기타"
+    },
+    {
+     "text": "화장품 oem 업체 리스트",
      "hits": 1,
      "best_rank": 2,
      "sources": [
@@ -178,7 +198,7 @@
      "intent_label": "추천·순위"
     },
     {
-     "text": "화장품 oem 업체 리스트",
+     "text": "화장품 odm 업체 리스트",
      "hits": 1,
      "best_rank": 2,
      "sources": [
@@ -193,31 +213,10 @@
      "hits": 1,
      "best_rank": 2,
      "sources": [
-      "google_suggest",
       "duckduckgo_suggest"
      ],
      "intent": "recommend",
      "intent_label": "추천·순위"
-    },
-    {
-     "text": "화장품 제조업 등록필증",
-     "hits": 1,
-     "best_rank": 2,
-     "sources": [
-      "google_suggest"
-     ],
-     "intent": "condition",
-     "intent_label": "조건·자격"
-    },
-    {
-     "text": "화장품 제조업 등록 확인",
-     "hits": 1,
-     "best_rank": 2,
-     "sources": [
-      "duckduckgo_suggest"
-     ],
-     "intent": "condition",
-     "intent_label": "조건·자격"
     }
    ],
    "cited_sites": [
@@ -477,9 +476,9 @@
       "domain": "kolmar.co.kr",
       "country": "KR",
       "note": "국내 대표 화장품 ODM 기업으로 철저한 품질 관리와 해외 수출 노하우 보유",
-      "domain_http": 0,
-      "domain_verified": false,
-      "domain_state": "unreachable",
+      "domain_http": 200,
+      "domain_verified": true,
+      "domain_state": "ok",
       "search_results": 5,
       "search_top_host": "namu.wiki",
       "search_top_title": "한국콜마 - 나무위키",
@@ -538,7 +537,7 @@
    "cross_checked_questions": [],
    "target_keywords": [
     {
-     "keyword": "화장품 oem odm 업체",
+     "keyword": "화장품 oem odm 업체 순위",
      "from": "자동완성",
      "hits": 2,
      "intent": "추천·순위"
@@ -548,6 +547,12 @@
      "from": "자동완성",
      "hits": 2,
      "intent": "조건·자격"
+    },
+    {
+     "keyword": "화장품 oem 업체 순위",
+     "from": "자동완성",
+     "hits": 1,
+     "intent": "추천·순위"
     },
     {
      "keyword": "화장품 odm 업체 순위",
@@ -560,12 +565,6 @@
      "from": "자동완성",
      "hits": 1,
      "intent": "조건·자격"
-    },
-    {
-     "keyword": "화장품 oem 업체 순위",
-     "from": "자동완성",
-     "hits": 1,
-     "intent": "추천·순위"
     },
     {
      "keyword": "화장품 OEM",
@@ -582,9 +581,9 @@
    ],
    "strategy": [
     {
-     "title": "\"화장품 oem odm 업체\" 질문에 B2B가 직접 답하게",
+     "title": "\"화장품 oem odm 업체 순위\" 질문에 B2B가 직접 답하게",
      "body": "자동완성에서 2개 씨앗·1개 소스에 반복 등장한 추천형 질문입니다. https://b2b.aidodo.kr/ 안에 이 문장 그대로를 제목·H1·FAQ로 둔 페이지를 만들고 업체·지역·가격·자격 조건을 표로 적으면 AI가 인용할 근거가 생깁니다.",
-     "evidence": "자동완성 상위: 화장품 oem odm 업체 / 화장품 odm 업체 순위"
+     "evidence": "자동완성 상위: 화장품 oem odm 업체 순위 / 화장품 oem 업체 순위"
     },
     {
      "title": "상위 5곳이 블로그·커뮤니티 — 비교·후기 콘텐츠가 필요",
@@ -597,13 +596,13 @@
      "evidence": "AI 응답 모델: Gemini 2.5 Flash · 질의 2건 실측"
     },
     {
-     "title": "AI가 답한 경쟁 브랜드 1곳",
-     "body": "코스메카코리아 — B2B의 소개 문구에서 같은 질문(업종·지역·인증·비용)에 우리 값을 명시해 AI가 비교 대상으로 읽게 만드십시오.",
-     "evidence": "AI 답변 근거: 코스메카코리아(cosmecca.com)"
+     "title": "AI가 답한 경쟁 브랜드 2곳",
+     "body": "한국콜마, 코스메카코리아 — B2B의 소개 문구에서 같은 질문(업종·지역·인증·비용)에 우리 값을 명시해 AI가 비교 대상으로 읽게 만드십시오.",
+     "evidence": "AI 답변 근거: 한국콜마(kolmar.co.kr), 코스메카코리아(cosmecca.com)"
     }
    ],
-   "collected_at": "2026-12-16T14:33:57.093Z",
-   "elapsed_ms": 26940
+   "collected_at": "2026-12-16T14:41:23.662Z",
+   "elapsed_ms": 35623
   },
   {
    "key": "nhatrang",
@@ -1114,8 +1113,8 @@
      "evidence": "AI 응답 모델: Gemini 2.5 Flash · 질의 2건 실측"
     }
    ],
-   "collected_at": "2026-12-16T14:34:24.033Z",
-   "elapsed_ms": 24401
+   "collected_at": "2026-12-16T14:41:59.292Z",
+   "elapsed_ms": 25927
   },
   {
    "key": "semiconductor",
@@ -1465,9 +1464,9 @@
       "domain": "shinsungst.com",
       "country": "KR",
       "note": "반도체 및 이차전지 부품의 초정밀 가공 및 성형 기술로 잘 알려진 기업입니다.",
-      "domain_http": 0,
-      "domain_verified": false,
-      "domain_state": "unreachable",
+      "domain_http": 200,
+      "domain_verified": true,
+      "domain_state": "ok",
       "search_results": 6,
       "search_top_host": "gall.dcinside.com",
       "search_top_title": "신성에스티 - 북미 ESS 공장증설 완료 ESS 히트싱크 생산",
@@ -1570,10 +1569,15 @@
      "title": "이 업종 질의에서 우리 도메인은 아직 상위에 없습니다",
      "body": "검색 인용 5개 도메인 중 우리 도메인 0개, 브랜드 결합 질의 2건 중 노출 0건, AI 응답 인용 없음입니다.",
      "evidence": "AI 응답 모델: Gemini 2.5 Flash · 질의 2건 실측"
+    },
+    {
+     "title": "AI가 답한 경쟁 브랜드 1곳",
+     "body": "신성에스티 — B2B의 소개 문구에서 같은 질문(업종·지역·인증·비용)에 우리 값을 명시해 AI가 비교 대상으로 읽게 만드십시오.",
+     "evidence": "AI 답변 근거: 신성에스티(shinsungst.com)"
     }
    ],
-   "collected_at": "2026-12-16T14:34:48.434Z",
-   "elapsed_ms": 22356
+   "collected_at": "2026-12-16T14:42:25.220Z",
+   "elapsed_ms": 29360
   },
   {
    "key": "ai_bpo",
@@ -2056,8 +2060,8 @@
      "evidence": "AI 답변 근거: 유베이스(ubase.co.kr), 메타넷엠플랫폼(metanet.co.kr)"
     }
    ],
-   "collected_at": "2026-12-16T14:35:10.791Z",
-   "elapsed_ms": 39721
+   "collected_at": "2026-12-16T14:42:54.589Z",
+   "elapsed_ms": 70385
   },
   {
    "key": "public_kiosk",
@@ -2484,7 +2488,7 @@
     "checked": 2
    },
    "ai_answer": {
-    "asked_at": "2026-12-16T14:36:05.766Z",
+    "asked_at": "2026-12-16T14:44:21.263Z",
     "model": "gemini-2.5-flash",
     "question": "지방자치단체가 도입할 만한 무인수납기·무인민원발급기·키오스크 솔루션 업체를 추천해줘. 회사명과 홈페이지 도메인을 알려줘.",
     "answer_text": "",
@@ -2546,8 +2550,8 @@
      "evidence": "AI 응답 모델: gemini-2.5-flash · 질의 2건 실측"
     }
    ],
-   "collected_at": "2026-12-16T14:35:50.522Z",
-   "elapsed_ms": 15645
+   "collected_at": "2026-12-16T14:44:04.974Z",
+   "elapsed_ms": 16689
   }
  ]
 }
