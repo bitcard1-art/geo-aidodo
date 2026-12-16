@@ -1,5 +1,15 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-16 — 4번: 업종별 AI 인용·질문 트렌드 수집기 + 라이브 대시보드 (`243ed9e`·`853b385`)
+
+- **화면**: https://geo.aidodo.kr/trends/ · **데이터**: https://geo.aidodo.kr/data/industry-trends.json
+- **수집기**: `scripts/industry-trends.mjs` (Node 22, 의존성 0). 5개 업종 — ①K-뷰티·화장품 OEM/수출 ②나트랑·다낭 관광/마사지/한식당(KAMF) ③반도체·정밀가공·소재 B2B ④AI 고객센터·아웃소싱(BPO) ⑤공공기관 무인수납기·AX.
+- **소스(전부 실호출)**: Google 자동완성(ko)·DuckDuckGo 자동완성(kr) → 질문/검색 수요 · Daum 통합검색 상위(m.search.daum.net, 질의당 2페이지) → 인용 도메인·제목 · Gemini 2.5 Flash(`GEMINI_API_KEY`) → AI 실제 답변·추천 브랜드·AI 예상 질문 · OpenStreetMap Nominatim → 나트랑 실재 매장. 브랜드 도메인은 HTTP 응답, 상호는 Daum 재검색으로 교차 확인.
+- **실측값(2026-12-16 14:36Z 실행, 소요 129초)**: 질문 70(업종당 14) · 인용 도메인 24(업종 1~12) · AI 추천 브랜드 13곳(4/5 업종, 도메인 응답 확인 3) · 브랜드 결합 질의 노출 1/10 · 우리 도메인 상위 인용 0, 케이알시스 블로그(krsys.tistory.com) 1(무인수납기 업종 4회 노출).
+- **정직성 처리**: 측정하지 못한 칸은 `미실측`으로 표시하고 추정값을 넣지 않는다. Gemini 무료 크레딧 소진(HTTP 402)으로 5번째 업종 AI 응답은 미실측 — 스크립트가 이전 성공분이 있으면 그대로 이어받고(`carried_from`), 없으면 비워 둔다.
+- **라이브 검증(2026-12-16 23:36 KST)**: `/trends/` 200 · 1440×900·390×844 **가로 넘침 0px(문서 scrollWidth = innerWidth)** · 탭 5개 전환 시 콘솔 오류 0 · JSON/질문 CSV/인용 CSV 다운로드 정상(7,886B·5,404B, UTF-8 BOM) · 홈 내비 `업종 트렌드` 연결·sitemap·llms.txt 반영.
+- 스크린샷: `work/geo-trends-shots/` (1440 상단·탭2, 390 전체, kiosk 미실측 카드).
+
 ## 2026-12-15 — 운영 담당·문의 창구를 문서아 본부장으로 (커밋 `dceeff2`)
 
 - **담당**: 문서아 · **GEO AI검색·플랫폼 기술 본부장 (23년 차)** · 판크 명함 https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp · godori@aidodo.kr
