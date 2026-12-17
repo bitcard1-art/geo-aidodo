@@ -46,6 +46,10 @@
       var v = t(el.getAttribute("data-i18n-ph"));
       if (v) el.setAttribute("placeholder", v);
     });
+    qsa("[data-i18n-alt]").forEach(function (el) {
+      var v = t(el.getAttribute("data-i18n-alt"));
+      if (v) el.setAttribute("alt", v);
+    });
     if (langSelect) langSelect.value = state.lang;
     renderPlans();
     if (state.candidates.length >= 2) renderPicker(state.candidates, state.candidateQuery, state.picked);

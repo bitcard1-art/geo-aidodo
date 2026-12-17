@@ -1,5 +1,16 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-17 — 🎨 geo.aidodo.kr 판크(문서아 본부장) + 🥒 피클 연동 · 3줄 이용 가이드
+
+- **헤더 🥒 버튼**: `☰ · 로고 · 🥒 피클 연동 · 🌐 KO · 통합 계정 · 무료 진단` 한 줄. 데스크톱은 「피클 연동 Pickle」 알약, 모바일(≤560px)은 로고·☰·버튼·언어를 한 단계 줄여 **390px에서도 라벨까지 보이고 가로 넘침 0px**. ≤374px에서는 🥒 아이콘만(aria-label·title 유지). `body.has-rail .brand{margin-right:auto}` 구조는 그대로 두고 `.site-header .pickle-btn{margin-left:auto}`로 오른쪽 묶음의 첫 칸에 붙였다.
+- **`#panc-pickle` 섹션(요금 ↔ 다음 단계 사이)**: ①판크 AI 명함에게 먼저 묻기 ②내 피클에 위임 키·도도 MCP 연결 ③중요한 최종 결정만 내 승인 — 3줄 가이드 + **문서아 본부장(GEO AI검색·플랫폼 기술 본부 · 23년 차) 판크 카드**(`https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp`, 사진 `assets/munseoa-panc.webp` 400×400) + **내 AI 비서(피클) 카드**(연결 버튼·MCP 주소·키로 할 수 있는 일/없는 일) + 「피클이 없어도 웹 폼·진단 버튼으로 바로 이용」 안내. 드로어 「왜 GEO·요금」 묶음에 `판크 · 피클 3줄 가이드`(`#panc-pickle`) 링크 추가.
+- **시트(`assets/geo-pickle.js`)**: cloud·pay와 같은 규격. SSO면 `dt_` 위임 토큰을 조용히 미리 발급(`scopes:["*"]`·`unlimited:true`·`approval_channel:"geo.aidodo.kr"`) → 큰 버튼 하나로 **연결 한 줄 복사**(legacyCopy 폴백) → 접이식 고급에서 재발급·폐기·**연동 테스트(읽기 전용, `POST /v1/delegation/verify`, `b2b:rfq` 도입 문의 범위 판정)**. 금액·계약·게시 권한은 발급 단계에서 서버가 거부(finance·contract). 시트 문구는 **KO·EN·VI·JA·ZH 5개국어**(`L5`, kamf 순서)이고 연결 한 줄도 5개 언어로 나간다.
+- **5개국어 페이지 문구**: `assets/i18n.js`에 `pp.*` 24개 + `rail.pancpk` 키를 KO·EN·JA·VI·ZH 사전에 추가(총 25키 × 5언어). 사진 alt는 `data-i18n-alt`(geo.js `applyLang`에 처리 3줄 추가)로 언어 전환 시 함께 바뀐다. 마크업이 있는 문장은 `data-i18n-html`(굵게·판크 링크·MCP 코드), 텍스트 문장은 `data-i18n` — 텍스트 키에는 `&`를 그대로 쓴다(대문자 변환 시 `&AMP;`로 보이던 문제 수정).
+- **무손상**: 전 화면 `☰` 접힘형 드로어·4개 테마 메뉴·진단 폼·6개 에이전트·요금 카드 5·상담 다이얼로그·FAQ 5 그대로. `scripts/geo-audit.mjs` 재측정 **monitor 100/100 · audit 100/100**(title 60자·JSON-LD·hreflang·감점 0).
+- **로컬 검증(`127.0.0.1:8131`, `work/_geo_panc_pickle_qa.py`)**: 1440×900 · 390×844 × KO/EN — 가로 넘침 0px(상단·섹션·시트·드로어 메뉴 클릭 후·언어 전환 5회 모두), 시트 열기/닫기 3경로(✕·베일·ESC) 전부 성공, `body overflow` 잠금·해제 정상, 드로어 열림/메뉴 클릭 닫힘·`#panc-pickle` 이동, 콘솔/페이지 에러 0(로컬 오리진 `api.aidodo.kr` CORS 프로브만 — 라이브 0).
+- **회원 상태 렌더(`work/_geo_pickle_member_qa.py`)**: SSO 스텁 + localStorage 키로 ①회원·키 없음(큰 복사 버튼·고급 접이식) ②회원·키 있음(`● 연결 준비 완료`, 연결 한 줄에 `dt_` 삽입, 재발급·폐기·연동 테스트 버튼, 예시 3개) 확인. 발급·검증 실호출은 라이브에서 확인.
+- 스크린샷: `downloads/geo-panc-pickle-1440.png` · `geo-panc-pickle-1440-en.png` · `geo-panc-pickle-390.png` · `geo-pickle-sheet-1440.png` · `geo-pickle-sheet-390.png` · `geo-pickle-sheet-1440-ja/vi/zh.png` · `geo-pickle-sheet-member-1440.png` · `geo-pickle-sheet-advanced-1440.png` · `geo-pickle-pill-390.png`
+
 ## 2026-12-17 — 🎨 전 화면 ☰ 접힘형 통일 (좌측 레일 기본 접힘 + 드로어)
 
 - **무엇**: 데스크톱에서 1120px 이상 고정 노출되던 좌측 레일(`#geoRail`, 264px)을 **모든 화면 폭에서 기본 접힘(collapsed)** 으로 바꿨다. 본문은 `padding-left:0`으로 전체 폭을 쓰고, 헤더 좌측 상단 **☰ 버튼**을 누르면 좌측에서 테마별 드로어(300px, `min(300px,86vw)`)가 열린다. 헤더에는 ☰ · 로고 · 🌐 KO · 통합 계정 · 무료 진단이 남는다(데스크톱에서 숨기던 헤더 로고 복원).

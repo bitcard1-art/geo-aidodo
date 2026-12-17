@@ -479,3 +479,196 @@ body.rail-open #aidodoAccount{display:none;}
 @media (prefers-reduced-motion:reduce){
   .geo-rail{transition:none;}
 }
+
+/* ============================================================
+   🥒 피클 연동 — 헤더 버튼 · 시트 (geo.aidodo.kr, 2026-12-17)
+   cloud.aidodo.kr · pay.aidodo.kr 과 같은 규격. GEO 토큰만 다르다.
+   ============================================================ */
+.pickle-btn{
+  appearance:none;display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;white-space:nowrap;cursor:pointer;
+  padding:8px 12px;border-radius:999px;border:1px solid #CFE3D0;background:#F2F9F2;color:#14532D;
+  font-family:inherit;font-size:12.6px;font-weight:800;line-height:1;letter-spacing:-0.01em;
+  transition:border-color .15s,background .15s,box-shadow .15s;box-shadow:var(--shadow-sm);
+}
+.pickle-btn:hover{border-color:#22A447;background:#E9F6EA;}
+.pickle-btn .pickle-e{font-size:14px;line-height:1;flex:0 0 auto;}
+.pickle-btn .pickle-l{display:inline-flex;align-items:baseline;gap:4px;}
+.pickle-btn .pickle-l i{font-style:normal;font-size:9.6px;font-weight:700;color:#4B7A57;letter-spacing:.04em;text-transform:uppercase;}
+/* 🥒 는 오른쪽 묶음의 첫 칸 — 브랜드 뒤 빈칸을 이 버튼이 받고 언어 선택은 붙여 둔다 */
+.site-header .pickle-btn{margin-left:auto;}
+.site-header .lang-pick{margin-left:0;}
+
+/* ---------- 🥒 피클 연동 시트 ---------- */
+.pk-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;}
+.pk-modal[hidden]{display:none;}
+.pk-veil{position:absolute;inset:0;background:rgba(11,18,32,.5);}
+.pk-card{
+  position:relative;width:min(560px,100%);max-height:min(90vh,760px);overflow:auto;background:#fff;
+  border-radius:18px;box-shadow:0 30px 80px -30px rgba(15,23,42,.55);padding:22px 22px 20px;
+}
+.pk-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.pk-head h3{margin:0;font-size:18px;color:var(--navy);letter-spacing:-0.02em;}
+.pk-head p{margin:6px 0 0;font-size:12.8px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;}
+.pk-x{
+  margin-left:auto;appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);
+  width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:14px;line-height:1;flex:0 0 auto;
+}
+.pk-x:hover{border-color:#C9D4E2;color:var(--navy);}
+.pk-loading{font-size:13px;color:var(--muted);}
+.pk-hero{display:grid;gap:14px;}
+.pk-top{display:flex;align-items:center;gap:11px;}
+.pk-av{font-size:19px;line-height:1.25;flex:0 0 auto;}
+.pk-name{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.pk-name b{font-size:14.5px;color:var(--navy);}
+.pk-name b span{font-size:10.5px;font-weight:700;color:#9AA6B6;letter-spacing:.06em;text-transform:uppercase;}
+.pk-name > span{font-size:12.4px;line-height:1.55;color:var(--muted);}
+.pk-badge{margin-left:auto;flex:0 0 auto;font-size:10.4px;font-weight:800;letter-spacing:.06em;color:#14532D;background:#E9F6EA;border:1px solid #CFE3D0;border-radius:999px;padding:4px 9px;}
+.pk-connect{display:grid;gap:9px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);}
+.pk-state{display:flex;align-items:center;gap:7px;margin:0;font-size:12.4px;font-weight:700;color:var(--slate);}
+.pk-state .pk-dot{width:8px;height:8px;border-radius:50%;background:#9AA6B6;flex:0 0 auto;}
+.pk-state[data-state="on"] .pk-dot{background:#22A447;box-shadow:0 0 0 3px rgba(34,164,71,.16);}
+.pk-state[data-state="busy"] .pk-dot{background:#D9A62E;}
+.pk-state[data-state="fail"] .pk-dot{background:#B42318;}
+.pk-acct{margin:0;font-size:11.8px;color:var(--muted);word-break:break-all;}
+.pk-big{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;cursor:pointer;
+  padding:14px 16px;border-radius:12px;border:0;background:var(--navy);color:#fff;
+  font-family:inherit;font-size:14.4px;font-weight:800;line-height:1.3;text-align:center;
+}
+.pk-big:hover{background:#1A2742;}
+.pk-big:disabled{opacity:.62;cursor:default;}
+.pk-big.is-copied{background:#14532D;}
+.pk-big.is-copyfail{background:#7A3B12;}
+.pk-big-ic{font-size:14px;flex:0 0 auto;}
+.pk-hint{margin:0;font-size:11.6px;line-height:1.55;color:var(--muted-2);overflow-wrap:anywhere;}
+.pk-more{margin-top:12px;border-top:1px solid var(--line-2);padding-top:11px;}
+.pk-more > summary{cursor:pointer;font-size:12.4px;font-weight:750;color:var(--slate);}
+.pk-more > summary:hover{color:var(--navy);}
+.pk-token{margin-top:11px;display:grid;gap:8px;}
+.pk-token-h{margin:0;font-size:11.6px;font-weight:750;color:var(--slate);}
+.pk-token-v{
+  display:block;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--soft);
+  font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--navy);
+  word-break:break-all;-webkit-user-select:all;user-select:all;
+}
+.pk-token-acts{display:flex;flex-wrap:wrap;gap:7px;}
+.pk-copy,.pk-ghost{
+  appearance:none;cursor:pointer;padding:8px 11px;border-radius:8px;font-family:inherit;font-size:11.8px;font-weight:700;
+}
+.pk-copy{background:var(--navy);color:#fff;border:1px solid var(--navy);}
+.pk-ghost{background:#fff;color:var(--slate);border:1px solid var(--line);}
+.pk-ghost:hover{border-color:var(--navy);color:var(--navy);}
+.pk-ghost:disabled{opacity:.55;cursor:default;}
+.pk-res{margin-top:10px;padding:11px 12px;border-radius:10px;border:1px solid #CFE3D0;background:#F5FBF5;}
+.pk-res[data-state="err"]{border-color:#E8C4B8;background:#FDF3F0;}
+.pk-res-h{display:flex;align-items:center;gap:7px;font-size:12.4px;font-weight:800;color:var(--navy);}
+.pk-res-h time{margin-left:auto;font-size:10.6px;font-weight:600;color:var(--muted-2);}
+.pk-res-list{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:4px;}
+.pk-res-list li{display:flex;gap:6px;font-size:11.8px;line-height:1.55;color:var(--slate);overflow-wrap:anywhere;}
+.pk-res-n{margin:7px 0 0;font-size:11.2px;line-height:1.55;color:var(--muted-2);}
+.pk-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;}
+.pk-chip{
+  appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--slate);font-family:inherit;font-size:11.4px;font-weight:600;text-align:left;
+}
+.pk-chip:hover{border-color:var(--navy);color:var(--navy);}
+.pk-others{margin-top:13px;padding-top:11px;border-top:1px solid var(--line-2);}
+.pk-others-h{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin:0;font-size:11.6px;color:var(--muted);}
+.pk-others-h b{color:var(--slate);font-size:11.8px;}
+.pk-others-note{margin:5px 0 0;font-size:11px;color:var(--muted-2);word-break:break-all;}
+.pk-toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:130;max-width:min(92vw,520px);
+  background:var(--navy);color:#fff;padding:11px 15px;border-radius:11px;font-size:12.4px;line-height:1.5;
+  box-shadow:0 18px 40px -18px rgba(15,23,42,.6);
+}
+.pk-toast[hidden]{display:none;}
+@media (max-width:900px){
+  .pickle-btn{padding:8px 11px;}
+}
+@media (max-width:560px){
+  /* 390px 한 줄: ☰ · 로고 · 🥒 피클 연동 · 🌐 KO — 로고·버튼을 한 단계 줄여 자리를 만든다 */
+  .header-inner{gap:7px;}
+  .brand{font-size:13.5px;gap:6px;}
+  .brand-mark{width:22px;height:22px;}
+  .rail-toggle{width:34px;height:34px;}
+  .pickle-btn{padding:7px 9px;gap:5px;font-size:11.6px;}
+  .pickle-btn .pickle-e{font-size:13.5px;}
+  .pickle-btn .pickle-l i{display:none;}
+  .lang-pick{height:30px;padding:0 20px 0 8px;gap:4px;}
+  .lang-pick::after{right:9px;}
+  .pk-top{align-items:flex-start;}
+  .pk-modal{padding:12px;}
+  .pk-card{padding:18px 16px 16px;border-radius:16px;}
+}
+@media (max-width:374px){
+  .pickle-btn .pickle-l{display:none;}
+}
+@media (max-width:400px){
+  .pickle-btn .pickle-e{font-size:14px;}
+}
+
+/* ============================================================
+   판크 × 피클 — GEO 3줄 이용 가이드 + 진입점 (geo.aidodo.kr, 2026-12-17)
+   ============================================================ */
+#panc-pickle .sec-head{max-width:52em;}
+.pp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;padding:0;list-style:none;}
+.pp-step{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 18px 17px;box-shadow:var(--shadow-sm);}
+.pp-n{
+  width:28px;height:28px;border-radius:9px;background:var(--gold-soft);color:#7A5321;border:1px solid rgba(176,131,68,.32);
+  font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;
+}
+.pp-step h3{margin-top:10px;font-size:15.5px;color:var(--navy);letter-spacing:-.02em;line-height:1.4;}
+.pp-step p{margin-top:7px;font-size:13.2px;line-height:1.72;color:var(--muted);overflow-wrap:anywhere;}
+.pp-step p b{color:var(--slate);font-weight:750;}
+.pp-step p a{color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:2px;}
+.pp-code{
+  display:inline-block;margin-top:4px;padding:2px 6px;border-radius:6px;background:var(--soft-2);
+  font-family:var(--mono);font-size:11.4px;color:var(--navy);word-break:break-all;
+}
+.pp-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:20px;margin-top:22px;align-items:start;}
+.pp-panc{
+  display:grid;grid-template-columns:108px 1fr;gap:16px;align-items:start;text-decoration:none;
+  border:1px solid var(--line);border-radius:16px;padding:20px;
+  background:linear-gradient(160deg,#FBF7F1,#FFFFFF 60%);transition:border-color .15s,box-shadow .15s;
+}
+.pp-panc:hover{border-color:var(--gold);box-shadow:var(--shadow);}
+.pp-photo{display:block;border-radius:12px;overflow:hidden;border:1px solid rgba(176,131,68,.28);background:var(--gold-soft);}
+.pp-photo img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover;}
+.pp-body{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.pp-k{font-size:10.4px;letter-spacing:.13em;text-transform:uppercase;color:#9A7742;font-weight:800;}
+.pp-name{margin-top:3px;font-size:19px;font-weight:780;color:var(--navy);letter-spacing:-.02em;}
+.pp-name > span + span{margin-left:6px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;}
+.pp-role{font-size:12.6px;font-weight:650;color:#8A6B3B;}
+.pp-d{margin-top:7px;font-size:12.8px;line-height:1.68;color:var(--muted);}
+.pp-a{margin-top:10px;font-size:12.5px;font-weight:750;color:var(--accent);}
+.pp-pickle{
+  border-radius:16px;padding:20px;background:linear-gradient(160deg,#0F172A,#1A2740 68%,#22304C);color:#E6EBF2;
+  display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);
+}
+.pp-pk-k{font-size:10.4px;letter-spacing:.13em;text-transform:uppercase;color:#8FE3B4;font-weight:800;}
+.pp-pk-h{font-size:17px;font-weight:760;color:#fff;letter-spacing:-.02em;line-height:1.35;}
+.pp-pk-p{font-size:12.8px;line-height:1.7;color:#AEBBD0;}
+.pp-pk-p b{color:#E6EBF2;}
+.pp-pk-btn{
+  margin-top:4px;appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 16px;border-radius:11px;border:1px solid #2F7D4F;background:#123424;color:#EAF7EE;
+  font-family:inherit;font-size:13.6px;font-weight:800;line-height:1.3;transition:background .15s,border-color .15s;
+}
+.pp-pk-btn:hover{background:#18472F;border-color:#3C9B62;}
+.pp-pk-btn > span[aria-hidden]{flex:0 0 auto;line-height:1;}
+.pp-pk-mcp{margin-top:2px;font-family:var(--mono);font-size:11.2px;color:#9FB3CC;word-break:break-all;}
+.pp-pk-note{font-size:11.4px;line-height:1.6;color:#8C9AAE;}
+.pp-note{
+  margin-top:18px;padding:13px 16px;border-radius:12px;border:1px solid #F1DFB6;background:#FFF8E8;
+  font-size:12.6px;line-height:1.7;color:#6B4E12;
+}
+.pp-note b{color:#5A400C;}
+@media (max-width:900px){
+  .pp-steps{grid-template-columns:1fr;gap:12px;}
+  .pp-grid{grid-template-columns:1fr;gap:14px;}
+}
+@media (max-width:560px){
+  .pp-panc{grid-template-columns:84px 1fr;gap:13px;padding:16px;}
+  .pp-name{font-size:17px;}
+  .pp-pickle{padding:16px;}
+}

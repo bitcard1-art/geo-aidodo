@@ -27,7 +27,7 @@
 <link rel="icon" href="assets/geo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/geo.css?v=20261217c">
+<link rel="stylesheet" href="assets/geo.css?v=20261217d">
 <link rel="stylesheet" href="assets/g2/agents.css?v=20261214d">
 <script type="application/ld+json">
 {
@@ -128,6 +128,7 @@
       <a class="rail-a" href="#why" data-rail-spy><span data-i18n="rail.why">왜 GEO인가</span></a>
       <a class="rail-a" href="#plans" data-rail-spy><span data-i18n="rail.plans">요금 · 구독</span></a>
       <a class="rail-a" href="#connect" data-rail-spy><span data-i18n="rail.connect">다음 단계 · 연결</span></a>
+      <a class="rail-a" href="#panc-pickle" data-rail-spy><span data-i18n="rail.pancpk">판크 · 피클 3줄 가이드</span></a>
       <a class="rail-a" href="#faq" data-rail-spy><span data-i18n="rail.faq">자주 묻는 질문</span></a>
     </div>
     <div class="rail-grp">
@@ -174,6 +175,10 @@
       <img class="brand-mark" src="assets/geo-mark.svg" alt="" width="26" height="26">
       AIDODO GEO <small data-i18n="brand.sub">AI 검색 기술 진단</small>
     </a>
+    <button class="pickle-btn" type="button" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal"
+            aria-label="피클 연동 · 내 AI 비서 연결" title="피클 연동 · 내 AI 비서 연결">
+      <span class="pickle-e" aria-hidden="true">🥒</span><span class="pickle-l" data-pickle-label>피클 연동<i>Pickle</i></span>
+    </button>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="#diagnose" data-i18n="nav.diagnose">진단</a>
       <a href="#report" data-i18n="nav.report">리포트</a>
@@ -203,6 +208,21 @@
     </div>
   </div>
 </header>
+<div class="pk-modal" id="pickleModal" role="dialog" aria-modal="true" aria-labelledby="pickleTitle" hidden>
+  <div class="pk-veil" data-pickle-close></div>
+  <div class="pk-card" role="document">
+    <div class="pk-head">
+      <div>
+        <h3 id="pickleTitle" data-i18n="pk.title">피클 연동 · 내 AI 비서 연결</h3>
+        <p id="pickleLead" data-i18n="pk.lead">내 피클(또는 다른 AI 비서)이 이 GEO 진단 사이트를 내 계정으로 씁니다 — AI 검색 기술 진단 실행과 빠진 항목 정리, 도입 문의 접수와 진행 확인. 유료 구독 결제·계약 승인은 사람 몫입니다.</p>
+      </div>
+      <button class="pk-x" type="button" data-pickle-close aria-label="닫기 · Close">✕</button>
+    </div>
+    <div class="pk-body" id="pickleBody">
+      <p class="pk-loading">연결 상태를 확인하는 중… · Checking the link…</p>
+    </div>
+  </div>
+</div>
 
 <main id="top">
   <section class="hero" id="diagnose">
@@ -462,6 +482,57 @@
     </div>
   </section>
 
+  <!-- ============ 판크 × 피클 — 3줄 이용 가이드 · 진입점 ============ -->
+  <section class="section" id="panc-pickle" aria-labelledby="ppTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-kicker" data-i18n="pp.kicker">판크 × 피클 · PANC × Pickle</p>
+        <h2 id="ppTitle" data-i18n-html="pp.h2">GEO 진단·요금은 담당 판크에게 먼저 묻고,<br>반복되는 확인은 내 피클이 합니다</h2>
+        <p data-i18n-html="pp.lead">AI 검색 진단 조건은 GEO AI검색·플랫폼 기술 본부의 <b>판크 AI 명함</b>이 24시간 1차 응대하고, 진단 실행·리포트 정리·도입 문의 진행 확인은 <b>내 AI 비서(피클)</b>가 위임 토큰과 도도 MCP로 대신합니다. 유료 구독·계약처럼 되돌리기 어려운 결정만 사람 승인으로 남깁니다.</p>
+      </div>
+      <ol class="pp-steps">
+        <li class="pp-step">
+          <span class="pp-n" aria-hidden="true">1</span>
+          <h3 data-i18n="pp.s1h">담당 판크 AI 명함에게 먼저 묻습니다</h3>
+          <p data-i18n-html="pp.s1p">진단 범위·요금·구독 조건이 궁금하면 <a href="https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp" target="_blank" rel="noopener noreferrer">판크(panc.krsys.net)</a>의 GEO AI검색·플랫폼 기술 본부 명함에 먼저 물어보세요. <b>AI가 24시간 1차 응대</b>하고, 계약·견적처럼 사람이 정할 것만 사람에게 넘깁니다.</p>
+        </li>
+        <li class="pp-step">
+          <span class="pp-n" aria-hidden="true">2</span>
+          <h3 data-i18n="pp.s2h">내 피클에 위임 키 · 도도 MCP를 연결합니다</h3>
+          <p data-i18n-html="pp.s2p">헤더의 <b>🥒 피클 연동</b>에서 연결 한 줄을 복사해 피클 채팅창에 붙여넣으면, 피클이 내 계정으로 GEO 진단을 돌리고 빠진 항목·처방을 정리하며 도입 문의 접수와 진행을 확인합니다. 실행은 <b>내 계정(통합회원) 권한</b>으로 이뤄지고, MCP 주소는 <span class="pp-code">https://api.aidodo.kr/mcp</span> 하나입니다.</p>
+        </li>
+        <li class="pp-step">
+          <span class="pp-n" aria-hidden="true">3</span>
+          <h3 data-i18n="pp.s3h">중요한 최종 결정만 내 승인으로 확정합니다</h3>
+          <p data-i18n-html="pp.s3p">유료 구독 결제·계약·자동 반영(내 사이트에 llms.txt·JSON-LD 게시)은 위임 키로 열리지 않습니다. 서버가 finance·contract 권한을 발급 단계에서 거부하고, <b>내 승인</b>이 있어야 결제·계약이 진행됩니다.</p>
+        </li>
+      </ol>
+      <div class="pp-grid">
+        <a class="pp-panc" href="https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp" target="_blank" rel="noopener noreferrer" aria-label="문서아 — GEO AI검색·플랫폼 기술 본부장 판크 AI 명함">
+          <span class="pp-photo"><img src="assets/munseoa-panc.webp" width="400" height="400" loading="lazy" decoding="async" alt="문서아 — GEO AI검색·플랫폼 기술 본부장" data-i18n-alt="pp.alt"></span>
+          <span class="pp-body">
+            <span class="pp-k" data-i18n="pp.pk">판크(PANC) · GEO AI검색·플랫폼 기술 본부 · 24시간</span>
+            <span class="pp-name"><span data-i18n="pp.name">문서아</span><span data-i18n="pp.head">본부장</span></span>
+            <span class="pp-role" data-i18n="pp.role">GEO AI검색·플랫폼 기술 본부장 · 23년 차</span>
+            <span class="pp-d" data-i18n="pp.d">AI 검색 실측 진단(GEO 16항목)과 MCP·AI 검색 최적화 자동 에이전트를 운영합니다. 진단 범위·요금·구독 조건을 명함에서 바로 물어보세요.</span>
+            <span class="pp-a" data-i18n="pp.a">panc.krsys.net 에서 바로 묻기 ↗</span>
+          </span>
+        </a>
+        <div class="pp-pickle">
+          <span class="pp-pk-k" data-i18n="pp.plk">내 AI 비서 · 피클</span>
+          <span class="pp-pk-h" data-i18n="pp.ph">GEO 진단 결과와 도입 문의, 피클이 대신 확인합니다</span>
+          <span class="pp-pk-p" data-i18n-html="pp.pp">로그인 한 번이면 <b>만료 없는 위임 키</b>가 발급되고, 연결 한 줄을 피클에 붙여넣는 것으로 끝납니다. 다른 AI 비서(ChatGPT·Claude·Gemini)도 같은 한 줄을 그대로 씁니다.</span>
+          <button class="pp-pk-btn" type="button" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal">
+            <span aria-hidden="true">🥒</span><span data-i18n="pp.pbtn">피클 연결 · GEO 진단·문의 연동</span>
+          </button>
+          <span class="pp-pk-mcp">MCP · https://api.aidodo.kr/mcp</span>
+          <span class="pp-pk-note" data-i18n="pp.pnote">위임 키로 할 수 있는 일 — 도입 문의 접수와 진행 확인, AIDODO 전 사이트 업무(예약·견적·업무 접수) 접수. GEO 진단 실행은 키 없이도 됩니다. 할 수 없는 일 — 유료 구독 결제·계약·사이트 게시.</span>
+        </div>
+      </div>
+      <p class="pp-note" data-i18n-html="pp.note"><b>피클이 없어도 그대로 쓸 수 있습니다.</b> 위 <b>무료 AI 진단</b> 버튼과 요금표의 <b>상담 신청</b> 폼으로 지금 바로 진단·문의가 됩니다. 피클 연동은 반복되는 확인을 대신 맡기는 선택 사항입니다.</p>
+    </div>
+  </section>
+
   <section class="section soft" id="connect">
     <div class="container">
       <div class="sec-head">
@@ -573,12 +644,13 @@
   </form>
 </dialog>
 
-<script src="assets/i18n.js?v=20261217b"></script>
+<script src="assets/i18n.js?v=20261217c"></script>
 <script src="assets/g2/i18n2.js?v=20261217a"></script>
 <script src="assets/g2/core.js?v=20261217a"></script>
 <script src="assets/geo.js?v=20261214e" defer></script>
 <script src="assets/g2/home.js?v=20261214d" defer></script>
 <script src="assets/rail.js?v=20261217c" defer></script>
+<script src="assets/geo-pickle.js?v=20261217a" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
 <script>
 (function () {
