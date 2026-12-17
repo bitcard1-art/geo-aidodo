@@ -116,3 +116,35 @@
 .vis-exec .opts a{font-size:13px;font-weight:750;color:var(--navy);text-decoration:underline;}
 .vis-empty{border:1px dashed var(--line);border-radius:12px;padding:16px;font-size:13px;color:var(--muted);background:#fff;margin-top:16px;}
 .vis-disclaimer{margin-top:22px;font-size:12px;color:var(--muted-2);overflow-wrap:anywhere;}
+
+/* 2026-12-18 — 주 1회 20문항 루틴 안내 · 데이터 개방 설정 · MCP 데이터 통로 초안 */
+.vis-routine{margin:14px 0 0;padding:11px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:#fff;font-size:13px;font-weight:650;color:var(--slate);line-height:1.55;}
+.do-form{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;padding:18px;box-shadow:var(--shadow-sm);display:grid;gap:16px;}
+.do-form .vis-field select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;color:var(--ink);background:#fff;}
+.do-fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;min-width:0;margin:0;}
+.do-fieldset legend{font-size:13px;font-weight:850;color:var(--navy);padding:0 6px;}
+.do-note{margin:0 0 10px;font-size:12.5px;color:var(--slate);font-weight:600;line-height:1.5;}
+.do-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.do-public{border-color:rgba(14,124,102,.28);}
+.do-protected{border-color:rgba(180,83,9,.3);background:#fffbf5;}
+.do-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;}
+.do-check{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:650;color:var(--ink);line-height:1.4;cursor:pointer;}
+.do-check input{margin-top:3px;width:16px;height:16px;accent-color:var(--accent);flex:none;}
+.do-protected .do-check input{accent-color:#b45309;}
+.do-principle{margin:14px 0 0;font-size:12.5px;color:var(--slate);font-weight:600;}
+.do-result{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;padding:18px;box-shadow:var(--shadow-sm);}
+.do-summary{margin:0 0 6px;font-size:14.5px;font-weight:800;color:var(--navy);line-height:1.5;}
+.do-subject{margin:0 0 8px;font-size:12px;color:var(--slate);font-weight:650;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+.do-warn{margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-size:13px;font-weight:700;}
+.do-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px;}
+.do-tabs .gen-tab.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.dc{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;padding:18px;box-shadow:var(--shadow-sm);}
+.dc h3{margin:4px 0 6px;font-size:18px;letter-spacing:-.02em;color:var(--navy);}
+.dc-lead{margin:0 0 12px;font-size:13.5px;color:var(--slate);line-height:1.55;}
+.dc-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0;}
+.dc-tier{border:1px solid var(--line);border-radius:12px;padding:12px;background:#f8fafc;display:grid;gap:4px;min-width:0;}
+.dc-tier b{font-size:12.5px;color:var(--accent);}
+.dc-tier span{font-size:12px;color:var(--slate);font-weight:650;}
+.dc-tier strong{font-size:13.5px;color:var(--navy);overflow-wrap:anywhere;}
+@media (max-width:820px){.do-groups{grid-template-columns:1fr;}.dc-tiers{grid-template-columns:1fr 1fr;}}
+@media (max-width:460px){.do-checks{grid-template-columns:1fr;}.dc-tiers{grid-template-columns:1fr;}}

@@ -30,7 +30,7 @@
 
 모델을 쓸 수 없을 때(키 없음·한도·타임아웃)는 같은 항목을 규칙 기반 폴백으로 채우고 `source: "fallback"`으로 표시합니다. 500 오류로 끝나지 않습니다.
 
-**상호만 입력한 경우**: 먼저 AIDODO 기업 DB(`sales_accounts.website`)·자사 도메인 목록·KAMF 공개 디렉토리에서 공식 홈페이지나 매장을 찾습니다. 기업 홈페이지가 확인되면 `mode: "url"` 로 바꿔 16항목을 실제로 실측하고 `resolution` 에 "DB에서 공식 홈페이지(…)를 찾아 실측 진단했습니다"를 남깁니다. 홈페이지 없는 KAMF 매장은 `directory_matches`(상호·주소·업종·지역·동의 여부·홈페이지 유무)와 `kamf_readiness`(매장 정보·디렉토리 등록·사장님 동의·홈페이지·메뉴·영업시간·예약)으로 리포트하며 점수(`score.value`)는 만들지 않습니다. 아무것도 찾지 못하면 `resolution.matched: false` 와 함께 주소를 넣으라고 화면에 명시합니다.
+**상호만 입력한 경우**: 먼저 AIDODO 기업 DB(`sales_accounts.website`)·자사 도메인 목록·KAMF 공개 디렉토리에서 공식 홈페이지나 매장을 찾습니다. 기업 홈페이지가 확인되면 `mode: "url"` 로 바꿔 19항목을 실제로 실측하고 `resolution` 에 "DB에서 공식 홈페이지(…)를 찾아 실측 진단했습니다"를 남깁니다. 홈페이지 없는 KAMF 매장은 `directory_matches`(상호·주소·업종·지역·동의 여부·홈페이지 유무)와 `kamf_readiness`(매장 정보·디렉토리 등록·사장님 동의·홈페이지·메뉴·영업시간·예약)으로 리포트하며 점수(`score.value`)는 만들지 않습니다. 아무것도 찾지 못하면 `resolution.matched: false` 와 함께 주소를 넣으라고 화면에 명시합니다.
 
 **사이트를 열지 못한 경우**: HTTP 상태와 오류를 그대로 표시하고 점수를 만들지 않습니다. 모델 문장 대신 "페이지를 열지 못했다"는 안내를 씁니다.
 
@@ -58,32 +58,39 @@
 
 | 키 | 항목 | 배점 | 통과 기준 |
 |---|---|---|---|
-| robots | robots.txt | 8 | 200 응답이고 내용이 있음 |
-| sitemap | sitemap.xml | 8 | 200 응답(robots.txt 선언 또는 /sitemap.xml) |
-| llms | llms.txt | 12 | 200 응답이고 내용이 있음 |
+| robots | robots.txt | 6 | 200 응답이고 내용이 있음 |
+| sitemap | sitemap.xml | 6 | 200 응답(robots.txt 선언 또는 /sitemap.xml) |
+| llms | llms.txt | 10 | 200 응답이고 내용이 있음 |
 | llms_full | llms-full.txt | 4 | 200 응답이고 내용이 있음 |
-| ai_crawlers | AI 크롤러 허용 | 16 | GPTBot·PerplexityBot·ClaudeBot·Google-Extended 각 4점 |
-| jsonld_entity | 조직·업체 구조화 | 10 | Organization/LocalBusiness 계열 @type (다른 JSON-LD만 있으면 4점) |
+| ai_crawlers | AI 크롤러 허용 | 13 | GPTBot·PerplexityBot·ClaudeBot·Google-Extended 허용 비율 |
+| jsonld_entity | 조직·업체 구조화 | 8 | Organization/LocalBusiness 계열 @type (다른 JSON-LD만 있으면 3점) |
 | jsonld_faq | FAQ 구조화 | 6 | FAQPage |
+| jsonld_consistency | JSON-LD 정합성 | 4 | JSON-LD의 name·telephone·address·url·email 이 페이지에 적힌 값과 일치 |
 | og | OG 미리보기 | 4 | og:title 또는 og:description |
-| title | 페이지 제목 | 6 | title 존재 |
-| description | 메타 설명 | 6 | meta description 존재 |
+| title | 페이지 제목 | 5 | title 존재 |
+| description | 메타 설명 | 5 | meta description 존재 |
 | h1 | 대표 제목 | 4 | H1 1개 이상 |
 | canonical | 대표 URL | 2 | link rel=canonical |
-| body | 본문 정보량 | 6 | 1,200자 이상 6점 · 400자 이상 3점 |
+| body | 본문 정보량 | 4 | 1,200자 이상 4점 · 400자 이상 2점 |
+| body_extract | AI 본문 추출 품질 | 6 | 광고·내비게이션·헤더·푸터를 걷어낸 본문 비율 55% 이상·400자 이상 만점(35%·200자 이상 부분) |
+| semantic_terms | 의미 색인 표현(동의어·전문용어 병기) | 5 | 동의어·전문용어 병기(예: 국밥(pork soup))·alternateName·keywords |
 | contact | 연락처·주소 | 4 | 페이지 텍스트에 전화 또는 이메일 |
 | lang | 언어 선언 | 2 | html lang |
 | hreflang | 다국어 연결 | 2 | hreflang 1개 이상 |
 
-합계 100점. 등급 A(85~) B(70~) C(50~) D(30~) E(그 미만).
+합계 100점(19항목, 2026-12-18 보강). 등급 A(85~) B(70~) C(50~) D(30~) E(그 미만).
+
+- `body_extract`: `<nav>·<header>·<footer>·<aside>`·ARIA role·class/id 광고·메뉴 표지를 걷어낸 뒤 `main_ratio`·`noise_chars`·`nav_links`·문단·문장 평균 길이를 실측합니다.
+- `jsonld_consistency`: JSON-LD 개체의 `name·telephone·address·url·email` 을 페이지에 적힌 값과 대조하고 불일치 필드를 `mismatches` 로 표시합니다.
+- `semantic_terms`: 괄호 병기 한글↔영문, `aka·일명·약칭`, `alternateName`, `keywords` 를 신호로 셉니다. 없으면 폴백 처방에 `no_semantic_terms` 가 붙습니다.
 
 ## 3. 요금 (부가세 별도 · 2026년 12월 기준 · AIDODO 통합회원 20% 할인)
 
 | 플랜 | id | 금액 | 통합회원 20% 할인 | 내용 |
 |---|---|---|---|---|
-| 무료 기술 진단 | free | 0원 · 1회 | — | 16항목 기술 구조화 실측 진단 1회 · AI 비서(피클·메타 뮤즈) 준비도 점검 · 유료 구독 맛보기 안내 |
+| 무료 기술 진단 | free | 0원 · 1회 | — | 19항목 기술 구조화 실측 진단 1회(본문 추출 품질·의미 색인·JSON-LD 정합성 포함) · AI 비서(피클·메타 뮤즈) 준비도 점검 · 유료 구독 맛보기 안내 |
 | 기술 유지 구독 | store | 월 29,900원 | 월 23,900원 | llms.txt·JSON-LD·robots.txt 등 기술 구조화 유지 · 변경 사항 업데이트 관리 · 월 1회 재진단 리포트 |
-| AI 인용 추적·자동 처방 | expert | 월 99,000원 | 월 79,000원 | 검색 AI(Gemini·ChatGPT·Perplexity·Claude 등) 정기 인용 실측 · 경쟁사 비교 추적 · 미인용 AI 맞춤 처방 패치 · 판크×피클 사전 조율·실행 연결 |
+| AI 인용 추적·자동 처방 | expert | 월 99,000원 | 월 79,000원 | 주 1회 20문항 인용 추적(ChatGPT·Perplexity·Gemini·네이버) · 경쟁사 비교 추적 · 미인용 AI 맞춤 처방 패치 · 판크×피클 사전 조율·실행 연결 |
 | 기업 구축·턴키 / MCP | basic | 월 290,000원~ 또는 맞춤 견적 | 할인 적용 가능 | 기술 유지·인용 추적 전체 포함 · 다중 도메인 · MCP/API 연동 · 전담 구축·운영 |
 
 - **결제 방법**: 신청은 `POST /v1/geo/lead`로 상담 접수만 하며, 이 사이트에서는 결제가 일어나지 않고 신청 시 메일도 자동 발송하지 않습니다. 온라인 자동결제가 아니며, 담당자 회신으로 범위·계약을 확정한 뒤 세금계산서 발행과 계좌이체(또는 계약서에 정한 방법)로 결제합니다.
@@ -103,9 +110,11 @@
   - 요청: `{ "url": "https://example.com/", "business_name": "서울식당", "summary": "종로의 국밥집", "category": "한식", "lang": "ko" }`
   - 응답: `{ ok, files:{ llms_txt{filename,content,bytes}, jsonld{filename,content,types}, faq{filename,content,items} }, facts_source:"live_page"|"input_only", notes[] }`
 - `POST /v1/geo/lead` — `{ plan, company, name?, email or phone, message?, consent:true, lang }` → `201 { ok, id, mail_sent:false }`
-- `GET /v1/geo/plans` · `GET /v1/geo/health`
-- `POST /v1/geo/visibility-check` — `{ url, brandName, queries?: string[≤3], competitors?: string[≤3], engines?, business_type?, lang? }`
-  → `engines[]`(Gemini·ChatGPT·Perplexity·Claude·Grok·네이버·assistant_ready 별 `status`·`cited`·`recommended`·`rank`·`excerpt`·`other_brands`·`sources`·질문별 `answer` 원문) · `competition.rows[]`(우리+경쟁사 최대 3) · `summary` · `patches[]`(미인용 AI별 llms.txt 절·JSON-LD FAQ·홈페이지 Q&A) · `handoff`(판크 문서아 본부장·🥒 피클·KAMF/PRO/B2B 실행 연결)
+- `GET /v1/geo/plans` · `GET /v1/geo/health` · `GET /v1/geo/catalog` · `GET /v1/geo/mcp-pricing`
+- `GET /v1/geo/data-openness/schema` · `POST /v1/geo/data-openness/preview` · `POST /v1/geo/data-openness`(저장: 통합 로그인·관리자 키) · `GET /v1/geo/data-openness/:subjectType/:subjectKey` — 데이터 개방 설정(공개 정보 ↔ 비공개 보호 항목)
+- `POST /v1/geo/visibility-check` 의 `routine:true` — 주 1회 20문항 인용 추적(ChatGPT·Perplexity·Gemini·네이버)
+- `POST /v1/geo/visibility-check` — `{ url, brandName, queries?: string[≤3] (routine:true 면 ≤20), routine?, competitors?: string[≤3], engines?, business_type?, lang? }`
+  → `engines[]`(Gemini·ChatGPT·Perplexity·Claude·Grok·네이버·assistant_ready 별 `status`·`cited`·`recommended`·`rank`·`excerpt`·`other_brands`·`sources`·질문별 `answer` 원문) · `competition.rows[]`(우리+경쟁사 최대 3) · `summary` · `patches[]`(미인용 AI별 llms.txt 절·JSON-LD FAQ·홈페이지 Q&A + 본문 추출·동의어 병기 지침) · `handoff`(판크 문서아 본부장·🥒 피클·KAMF/PRO/B2B 실행 연결)
   → 키가 없는 AI는 `not_configured`, 네이버는 `not_measured`로 남고 인용률 분모에서 제외합니다(더미 수치 없음). 어떤 답이 나올지는 각 AI가 정합니다.
 - CORS: `https://geo.aidodo.kr` 포함 AIDODO 9개 도메인 허용.
 
@@ -120,14 +129,21 @@
   - `geo_audit_site` — 사이트 GEO 실측 진단(이 사이트와 같은 엔진)
   - `kamf_search_stores` — 지역·업종으로 KAMF 매장 검색(국내 256개 시·군·구, 해외 95개 도시, 등록 매장 국내외 3,184,227곳)
 - 원칙: 접수는 계약이 아니며, 가격·납기·계약은 사람의 회신으로만 확정됩니다. GEO 점수는 순위를 보장하지 않습니다. KAMF 매장의 메뉴·영업시간·예약은 사장님 연결 전 '미등록'입니다.
+- **MCP 데이터 통로 초안(2026-12-18)** — 판크 공개 명함·KAMF 매장 데이터를 MCP로 외부 AI에 건네는 통로: 파일럿 월 100건 무료 · 표준 1,000건당 6,900원($4.9) · 볼륨 월 10,000건 이상 1,000건당 4,900원($3.5) · 엔터프라이즈 별도 협의. 참고 사례 Exa 1,000건당 $4~7 · Parallel $1~5. 초안이며 계약 전 확정되지 않고 인용·노출·매출·무제한을 보장하지 않습니다. 데이터 개방 설정을 먼저 따르며 개인 연락처·내부 단가 등 비공개 보호 항목은 고객이 직접 켜지 않는 한 제공하지 않습니다.
 
 ## 6. 자주 묻는 질문 (요약)
 
-1. **점수는 어떻게 계산하나요?** — 페이지에서 확인한 16개 항목의 합계입니다(2절). AI가 점수를 만들지 않습니다.
+1. **점수는 어떻게 계산하나요?** — 페이지에서 확인한 19개 항목의 합계입니다(2절). AI가 점수를 만들지 않습니다.
 2. **ChatGPT 노출 순위가 올라가나요?** — 보장하지 않습니다. 순위는 각 AI가 정합니다. 이 진단은 AI가 읽고 이해할 조건을 갖추게 합니다.
 3. **llms.txt·JSON-LD가 무엇인가요?** — llms.txt는 AI에게 주는 사이트 공식 요약, JSON-LD는 조직·업체·FAQ를 기계가 읽는 형식으로 적은 구조화 데이터입니다.
 4. **홈페이지가 없어도 되나요?** — 예상 질문·처방은 받을 수 있지만 실측 점수는 없습니다. KAMF 매장 등록처럼 AI가 읽을 페이지를 먼저 만드는 길을 안내합니다.
 5. **어떤 업종에 맞나요?** — 소상공인·매장(KAMF), 전문가(PRO), 기업(AXC·AX Cloud·BPO·B2B)으로 이어집니다.
+
+## 6-1. 데이터 개방 설정 · MCP 데이터 통로 (2026-12-18 추가)
+
+- **데이터 개방 설정**: 고객이 자기 명함·매장 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정합니다. 기본은 공개 정보(상호·소개·업종·영업시간·위치·홈페이지) 열림, 비공개 보호 항목(개인 연락처·내부 단가·내부 메모·매출·방문자 수·계약 문서) 닫힘입니다. 비공개 항목을 직접 켜면 `protected_opened` 와 경고로 표시합니다. 산출물은 `llms.txt` 절·`robots.txt`·에이전트 정책 JSON(`aidodo:data-openness/1`)입니다. 미리보기·복사는 로그인 없이, 저장은 통합 로그인(또는 관리자 키) 후에 됩니다.
+- **MCP 데이터 통로(초안)**: 판크 공개 명함·KAMF 매장 데이터를 MCP로 외부 AI에 건넵니다. 1,000건당 과금 구조 초안 — 파일럿 월 100건 무료 · 표준 1,000건당 6,900원($4.9) · 볼륨 월 10,000건 이상 1,000건당 4,900원($3.5) · 엔터프라이즈 별도 협의. 참고 사례 Exa $4~7 · Parallel $1~5 /1,000건. 청구 근거는 `mcp_tool_calls` 1콜=1조회입니다.
+- **주 1회 20문항 인용 추적**: ChatGPT·Perplexity·Gemini·네이버에 같은 20문항을 주 1회 물어 측정 → 처방 → 판크×피클 → 실행 4단계에 붙입니다(`routine:true`).
 
 ## 7. 하지 않는 것
 
@@ -152,7 +168,7 @@
 
 ## 9. GEO 2차 에이전트 (2026-12-14 추가)
 
-한 번의 진단(16항목)만으로는 사이트가 계속 좋은 상태인지 알 수 없습니다. `/agents/`는 1차를 넘어 **매일 스스로 점검하고 고칠 것을 만들어 내는** 4종 자동화입니다.
+한 번의 진단(19항목)만으로는 사이트가 계속 좋은 상태인지 알 수 없습니다. `/agents/`는 1차를 넘어 **매일 스스로 점검하고 고칠 것을 만들어 내는** 4종 자동화입니다.
 
 ### 9.1 4종 에이전트
 

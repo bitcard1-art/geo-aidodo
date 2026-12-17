@@ -1,6 +1,6 @@
 # AIDODO GEO — AI 검색 기술 준비도 진단 (Technical Readiness, geo.aidodo.kr)
 
-> geo.aidodo.kr은 우리 가게·회사가 ChatGPT·Gemini·Perplexity에 어떻게 읽히는지 **실측**해 주는 AIDODO의 GEO(Generative Engine Optimization) 허브입니다. 홈페이지 주소를 넣으면 실제 페이지를 열어 robots.txt·sitemap.xml·llms.txt·llms-full.txt·JSON-LD와 AI 크롤러(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) 허용 여부를 확인하고, **AI 검색 기술 준비도 점수(Technical Readiness, 0~100 — 실제 AI 검색 노출 순위가 아니라 기술 항목 점검)**, AI가 이해한 내용, 빠진 정보, 예상 질문 5개와 초안, 개선 처방을 돌려줍니다. 이어서 해당 사업장용 **llms.txt · JSON-LD(LocalBusiness/Organization + FAQPage) · AI Q&A 5문답** 초안을 자동으로 만들어 복사·다운로드하게 해 줍니다. 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노, Lino).
+> geo.aidodo.kr은 우리 가게·회사가 ChatGPT·Gemini·Perplexity에 어떻게 읽히는지 **실측**해 주는 AIDODO의 GEO(Generative Engine Optimization) 허브입니다. 홈페이지 주소를 넣으면 실제 페이지를 열어 robots.txt·sitemap.xml·llms.txt·llms-full.txt·JSON-LD와 AI 크롤러(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) 허용 여부를 확인하고, **AI 검색 기술 준비도 점수(Technical Readiness, 0~100 — 실제 AI 검색 노출 순위가 아니라 기술 항목 점검)**, AI가 이해한 내용, 빠진 정보, 예상 질문 5개와 초안, 개선 처방을 돌려줍니다. AI가 본문을 제대로 읽는지(광고·내비게이션을 걷어낸 본문 비율·가독성), `llms.txt`, `JSON-LD` 정합성, 의미 색인에 걸리는 동의어·전문용어 병기까지 19항목으로 실측합니다. 이어서 해당 사업장용 **llms.txt · JSON-LD(LocalBusiness/Organization + FAQPage) · AI Q&A 5문답** 초안을 자동으로 만들어 복사·다운로드하게 해 줍니다. 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노, Lino).
 
 - 사이트: https://geo.aidodo.kr/
 - 2차 에이전트(자동 점검·생성·개선): https://geo.aidodo.kr/agents/
@@ -29,27 +29,31 @@
    - AGENT 04 개선 제안: 빠진 FAQ·요금·위임 안내·다국어 태그·robots 규칙·sitemap·canonical을 찾아 붙여넣을 수 있는 패치 코드로 제공.
    - 자동 점검: GitHub Actions가 매일 06:00(KST)에 `scripts/geo-monitor.mjs`를 실행해 10곳을 다시 읽고 `data/geo-monitor.json`을 커밋합니다. 저장소가 바뀌면 GitHub Pages가 다시 배포합니다.
 4. **다음 단계 연결** — 업종에 따라 KAMF(매장 AI)·PRO(전문가 AI 분신)·AXC(AX 경영진단)·AX Cloud·BPO(AI 업무 위탁)·B2B(해외 소싱)로 이어집니다. 모두 AIDODO 통합 계정(https://cloud.aidodo.kr/account/) 하나로 이어집니다.
-5. **AI별 실제 인용 시험 · 자동 처방** (`/#visibility`, 2026-12-17 추가) — 같은 질문 세트를 Gemini·ChatGPT·Perplexity·Claude·Grok·네이버에 실제로 물어 답변에 상호·도메인이 나오는지 셉니다. 피클·메타 뮤즈 같은 AI 비서가 이 사이트로 실제 일을 할 수 있는지(llms.txt·llms-full.txt·JSON-LD 액션·예약·문의 폼·API·MCP)도 모델 없이 실측합니다. 경쟁사 최대 3곳과 같은 질문으로 비교하고, 인용되지 않은 AI에는 그 AI가 읽는 형식에 맞춘 llms.txt 추가 절·JSON-LD FAQ 패치·홈페이지 Q&A 문구를 만들어 줍니다. 서버 키가 없거나 측정할 수 없는 AI는 '키 연결 대기'·'미측정'으로 표시하고 비율에서 제외합니다(더미 수치 없음). 어떤 답이 나올지는 각 AI가 정합니다.
+5. **AI별 실제 인용 시험 · 자동 처방** (`/#visibility`, 2026-12-17 추가) — 같은 질문 세트를 Gemini·ChatGPT·Perplexity·Claude·Grok·네이버에 실제로 물어 답변에 상호·도메인이 나오는지 셉니다. 피클·메타 뮤즈 같은 AI 비서가 이 사이트로 실제 일을 할 수 있는지(llms.txt·llms-full.txt·JSON-LD 액션·예약·문의 폼·API·MCP)도 모델 없이 실측합니다. 경쟁사 최대 3곳과 같은 질문으로 비교하고, 인용되지 않은 AI에는 그 AI가 읽는 형식에 맞춘 llms.txt 추가 절·JSON-LD FAQ 패치·홈페이지 Q&A 문구와 본문 추출·동의어 병기 지침을 만들어 줍니다. 서버 키가 없거나 측정할 수 없는 AI는 '키 연결 대기'·'미측정'으로 표시하고 비율에서 제외합니다(더미 수치 없음). 어떤 답이 나올지는 각 AI가 정합니다.
+   - **정기 추적(주 1회 · 20문항)** — ChatGPT·Perplexity·Gemini·네이버에 같은 20문항을 주 1회 물어 인용 여부를 추적하고, 측정 → 처방 → 판크×피클 → 실행 4단계에 그대로 붙입니다. API는 `routine:true` 로 20문항을 받습니다. 인용·노출·매출은 보장하지 않습니다.
 
 ## AI 검색 기술 준비도(Technical Readiness) 점수는 어떻게 계산되나요
 
-이 점수는 **실제 AI 검색 노출 순위가 아니라** llms.txt·JSON-LD·robots.txt·메타 등 사이트의 기술 항목을 점검한 값입니다. 점수는 **페이지에서 실측한 값만**으로 계산합니다(모델이 점수를 만들지 않습니다). 16개 항목의 합계가 100점입니다.
+이 점수는 **실제 AI 검색 노출 순위가 아니라** llms.txt·JSON-LD·robots.txt·메타 등 사이트의 기술 항목을 점검한 값입니다. 점수는 **페이지에서 실측한 값만**으로 계산합니다(모델이 점수를 만들지 않습니다). 19개 항목의 합계가 100점입니다(2026-12-18 AI 검색 대응 보강 — 본문 추출 품질·JSON-LD 정합성·의미 색인 표현 3항목 추가).
 
 | 항목 | 배점 | 확인 내용 |
 |---|---|---|
-| robots.txt | 8 | 존재 여부 |
-| sitemap.xml | 8 | 존재·URL 수(sitemapindex면 자식 수) |
-| llms.txt | 12 | 존재·크기 |
+| robots.txt | 6 | 존재 여부 |
+| sitemap.xml | 6 | 존재·URL 수(sitemapindex면 자식 수) |
+| llms.txt | 10 | 존재·크기 |
 | llms-full.txt | 4 | 존재 |
-| AI 크롤러 허용 | 16 | GPTBot·PerplexityBot·ClaudeBot·Google-Extended 각 4점 |
-| JSON-LD 조직·업체 | 10 | Organization·LocalBusiness 등 |
+| AI 크롤러 허용 | 13 | GPTBot·PerplexityBot·ClaudeBot·Google-Extended 허용 비율 |
+| JSON-LD 조직·업체 | 8 | Organization·LocalBusiness 등 |
 | JSON-LD FAQ | 6 | FAQPage |
+| JSON-LD 정합성 | 4 | JSON-LD의 name·telephone·address·url·email 이 페이지에 적힌 값과 일치 |
 | OG 미리보기 | 4 | og:title·og:description |
-| 페이지 제목 | 6 | title 존재 |
-| 메타 설명 | 6 | meta description |
+| 페이지 제목 | 5 | title 존재 |
+| 메타 설명 | 5 | meta description |
 | 대표 제목 H1 | 4 | H1 존재 |
 | canonical | 2 | 대표 URL |
-| 본문 정보량 | 6 | 1,200자 이상 6점 · 400자 이상 3점 |
+| 본문 정보량 | 4 | 1,200자 이상 4점 · 400자 이상 2점 |
+| AI 본문 추출 품질 | 6 | 광고·내비게이션·헤더·푸터를 걷어낸 본문 비율(55% 이상·400자 이상 만점)과 문단·문장 길이 |
+| 의미 색인 표현 | 5 | 동의어·전문용어 병기(예: 국밥(pork soup))·alternateName·keywords |
 | 연락처·주소 | 4 | 페이지에 전화·이메일·주소 텍스트 |
 | 언어 선언 | 2 | html lang |
 | 다국어 연결 | 2 | hreflang |
@@ -62,9 +66,9 @@
 
 | 플랜 | 금액 | 통합회원 20% 할인 | 내용 |
 |---|---|---|---|
-| 무료 기술 진단 | 0원 (1회) | — | 16항목 기술 구조화 실측 진단 1회 · AI 비서(피클·메타 뮤즈) 준비도 점검 · 유료 구독 맛보기 안내 |
+| 무료 기술 진단 | 0원 (1회) | — | 19항목 기술 구조화 실측 진단 1회(본문 추출 품질·의미 색인·JSON-LD 정합성 포함) · AI 비서(피클·메타 뮤즈) 준비도 점검 · 유료 구독 맛보기 안내 |
 | 기술 유지 구독 | 월 29,900원 | 월 23,900원 | llms.txt·JSON-LD·robots.txt 등 기술 구조화 유지 · 변경 사항 업데이트 관리 · 월 1회 재진단 리포트 |
-| AI 인용 추적·자동 처방 | 월 99,000원 | 월 79,000원 | 검색 AI(Gemini·ChatGPT·Perplexity·Claude 등) 정기 인용 실측 · 경쟁사 비교 추적 · 미인용 AI 맞춤 처방 패치 · 판크×피클 사전 조율·실행 연결 |
+| AI 인용 추적·자동 처방 | 월 99,000원 | 월 79,000원 | 주 1회 20문항 인용 추적(ChatGPT·Perplexity·Gemini·네이버) · 경쟁사 비교 추적 · 미인용 AI 맞춤 처방 패치 · 판크×피클 사전 조율·실행 연결 |
 | 기업 구축·턴키 / MCP | 월 290,000원~ 또는 맞춤 견적 | 할인 적용 가능 | 기술 유지·인용 추적 전체 포함 · 다중 도메인 · MCP/API 연동 · 전담 구축·운영 |
 
 - **결제 방법**: 이 사이트의 신청은 상담 접수만 합니다. 온라인 자동결제가 아니며, 담당자 회신으로 범위·계약을 확정한 뒤 세금계산서 발행과 계좌이체(또는 계약서에 정한 방법)로 결제합니다. 모든 금액은 부가세 별도입니다.
@@ -94,7 +98,7 @@ AI 인용 기술 준비도는 위 12항목 중 robots·AI 크롤러·llms.txt·l
 ## 자주 묻는 질문
 
 ### AI 검색 기술 준비도 점수와 2차 기술 정합성 점수는 무엇이 다른가요?
-1차(홈 화면)는 한 사이트의 기술 항목 16개를 진단하는 `POST /v1/geo/audit`입니다. 2차(`/agents/`)는 AIDODO 패밀리 10개 사이트를 12항목으로 같은 시각에 비교하는 기술 모니터링이며, 점검 결과가 `data/geo-monitor.json`에 쌓입니다. 두 점수 모두 실제 AI 검색 노출 순위가 아니라 기술 항목 점검입니다.
+1차(홈 화면)는 한 사이트의 기술 항목 19개를 진단하는 `POST /v1/geo/audit`입니다. 2차(`/agents/`)는 AIDODO 패밀리 10개 사이트를 12항목으로 같은 시각에 비교하는 기술 모니터링이며, 점검 결과가 `data/geo-monitor.json`에 쌓입니다. 두 점수 모두 실제 AI 검색 노출 순위가 아니라 기술 항목 점검입니다.
 
 ### 생성한 llms.txt·JSON-LD를 그대로 올려도 되나요?
 아니요. 확인되지 않은 값은 `[확인 필요]`로 남습니다. `[확인 필요]` 0·오류 0일 때만 게시할 수 있고, 전화·요금·예약은 소유자 확인을 받은 값만 넣습니다.
@@ -108,6 +112,33 @@ AI 인용 기술 준비도는 위 12항목 중 robots·AI 크롤러·llms.txt·l
 ### 점검은 언제 다시 돌아가나요?
 GitHub Actions가 매일 06:00(KST)에 실행합니다. 화면의 [지금 라이브 재실측]은 방문자 브라우저에서 즉시 10곳을 다시 읽습니다.
 
+## 데이터 개방 설정 (공개 범위 ↔ 비공개 보호 항목, 2026-12-18 추가)
+
+고객(매장·명함 소유자)이 자기 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정합니다. 미리보기·복사는 로그인 없이, 저장은 통합 로그인(또는 관리자 키) 후에 됩니다.
+
+- **대상**: 검색 AI 크롤러(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) · AI 비서·에이전트(MCP) · KAMF·판크 공개 디렉토리
+- **공개 정보(기본 열림)**: 상호·매장명 · 소개 · 업종 · 영업시간 · 위치·주소 · 홈페이지·예약 링크
+- **비공개 보호 항목(기본 닫힘)**: 개인 연락처(휴대폰·개인 이메일·담당자 직통) · 내부 단가(원가·하한가·공급가) · 내부 메모 · 매출·방문자 수 · 계약·정산 문서
+- 비공개 항목을 직접 켜면 `protected_opened` 와 경고로 그대로 표시합니다. 산출물은 `llms.txt` 절 · `robots.txt`(크롤러 Allow/Disallow) · 에이전트 정책 JSON(`aidodo:data-openness/1`)입니다.
+- 원칙: 인용·노출·매출 보장 없음 · 비회원 연락처 저장·전달 금지(edu 모의고사 채점 기준과 동일) · 확인되지 않은 값은 만들지 않음.
+- API: `GET /v1/geo/data-openness/schema` · `POST /v1/geo/data-openness/preview` · `POST /v1/geo/data-openness`(저장) · `GET /v1/geo/data-openness/:subjectType/:subjectKey`
+
+## 판크·KAMF MCP 데이터 통로 — 조회당·1,000건당 과금 (초안, 2026-12-18 추가)
+
+판크 공개 명함·KAMF 매장 데이터를 MCP(`https://api.aidodo.kr/mcp`)로 외부 AI에게 직접 건네는 통로의 요금 초안입니다. **상품화 초안이며 계약 전 확정되지 않습니다.**
+
+| 구간 | 한도 | 금액 |
+|---|---|---|
+| 파일럿(평가) | 월 100건 | 무료 |
+| 표준(종량) | 1,000건 단위 | 1,000건당 6,900원 ($4.9) |
+| 볼륨(월 정액) | 월 10,000건 이상 | 1,000건당 4,900원 ($3.5) |
+| 엔터프라이즈 | 별도 협의 | 맞춤 견적 |
+
+- 참고 사례: Exa 1,000건당 $4~7 · Parallel $1~5 (공개 보도 기준, 실제 가격은 바뀔 수 있음).
+- 청구 근거는 MCP 도구 호출 1건 = 조회 1회(`mcp_tool_calls`). 데이터 개방 설정을 먼저 따르며 개인 연락처·내부 단가 등 비공개 보호 항목은 고객이 직접 켜지 않는 한 제공하지 않습니다.
+- 인용·노출·매출을 보장하지 않으며 '무제한·무조건' 표현을 쓰지 않습니다. 비회원 연락처는 저장·전달하지 않습니다.
+- API: `GET /v1/geo/mcp-pricing` · `GET /v1/geo/catalog` · MCP `aidodo_list_services` 의 `mcp_data_channel`
+
 ## 주요 링크
 
 - 홈(1차 진단): https://geo.aidodo.kr/
@@ -116,6 +147,8 @@ GitHub Actions가 매일 06:00(KST)에 실행합니다. 화면의 [지금 라이
 - 업종 트렌드: https://geo.aidodo.kr/trends/
 - 업종 트렌드 데이터: https://geo.aidodo.kr/data/industry-trends.json
 - AI별 실제 인용 시험·자동 처방: https://geo.aidodo.kr/#visibility
+- 데이터 개방 설정: https://geo.aidodo.kr/#data-openness
+- MCP 데이터 통로 요금 초안: https://api.aidodo.kr/v1/geo/mcp-pricing
 - 상세 문서: https://geo.aidodo.kr/llms-full.txt
 - 저장소: https://github.com/bitcard1-art/geo-aidodo
 - AIDODO 대표 허브: https://aidodo.kr/
@@ -131,7 +164,10 @@ GitHub Actions가 매일 06:00(KST)에 실행합니다. 화면의 [지금 라이
 - API (JSON, POST) `https://api.aidodo.kr`
   - `POST /v1/geo/audit` — `{url_or_name, business_type?: store|company|expert, lang?: ko|en|ja|vi|zh}` → 실측 점수·기술 체크·AI 이해·질문·처방·에이전트 상태
   - `POST /v1/geo/generate` — `{url, business_name, summary, category, lang}` → `llms.txt`·`JSON-LD`·AI FAQ 초안
-  - `POST /v1/geo/visibility-check` — `{url, brandName, queries?: string[≤3], competitors?: string[≤3], engines?, business_type?, lang?}` → AI별 `cited`·`rank`·`excerpt`·`sources`·질문별 답변 원문, 경쟁사 비교(`competition`), 미인용 AI 처방 패치(`patches`), 판크×피클·KAMF/PRO/B2B 연결(`handoff`)
+  - `POST /v1/geo/visibility-check` — `{url, brandName, queries?: string[≤3] (routine:true 면 ≤20), routine?, competitors?: string[≤3], engines?, business_type?, lang?}` → AI별 `cited`·`rank`·`excerpt`·`sources`·질문별 답변 원문, 경쟁사 비교(`competition`), 미인용 AI 처방 패치(`patches`), 판크×피클·KAMF/PRO/B2B 연결(`handoff`), 주 1회 20문항 루틴 메타(`routine`)
+  - `GET /v1/geo/catalog` — 4단계 흐름·주 1회 20문항 루틴·19항목·데이터 개방·MCP 데이터 통로
+  - `GET /v1/geo/mcp-pricing` — 판크·KAMF MCP 데이터 통로 요금 초안(1,000건당)
+  - `GET /v1/geo/data-openness/schema` · `POST /v1/geo/data-openness/preview` · `POST /v1/geo/data-openness` · `GET /v1/geo/data-openness/:subjectType/:subjectKey` — 데이터 개방 설정
   - `POST /v1/geo/lead` — 플랜 신청(상호·연락처·동의 필요, 메일 발송 없음)
   - `GET /v1/geo/plans` · `GET /v1/geo/health`
 - MCP 서버 `https://api.aidodo.kr/mcp` (aidodo-mcp **v1.7.0**) — 도구 29개 (`geo_audit_site`·`geo_visibility_check` 포함)
@@ -154,5 +190,5 @@ GitHub Actions가 매일 06:00(KST)에 실행합니다. 화면의 [지금 라이
 ## 생성 고지
 
 - 이 파일은 geo.aidodo.kr의 GEO 파일이며, 값은 사이트 실측과 운영 기록에서만 가져왔습니다. `[확인 필요]`는 아직 확인되지 않은 값입니다.
-- 생성: geo-agent/2.0 · 갱신 2026-12-14
+- 생성: geo-agent/2.1 · 갱신 2026-12-18
 EOF

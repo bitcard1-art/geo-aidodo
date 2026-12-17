@@ -27,8 +27,8 @@
 <link rel="icon" href="assets/geo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/geo.css?v=20261217d">
-<link rel="stylesheet" href="assets/visibility.css?v=20261217a">
+<link rel="stylesheet" href="assets/geo.css?v=20261218a">
+<link rel="stylesheet" href="assets/visibility.css?v=20261218a">
 <link rel="stylesheet" href="assets/g2/agents.css?v=20261214d">
 <script type="application/ld+json">
 {
@@ -63,7 +63,7 @@
       "areaServed": "Worldwide",
       "description": "홈페이지를 직접 열어 robots.txt·sitemap.xml·llms.txt·JSON-LD·메타·본문과 AI 크롤러(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) 허용 여부를 실측하고 AI 검색 기술 준비도 점수(Technical Readiness, 0~100), 빠진 정보, 예상 질문 5개, 개선 처방을 제공합니다. 이 점수는 실제 AI 검색 노출 순위가 아니라 기술 항목 점검이며, 실측값으로만 계산하고 AI 노출 순위를 보장하지 않습니다.",
       "offers": [
-        { "@type": "Offer", "name": "무료 기술 진단", "price": "0", "priceCurrency": "KRW", "description": "16항목 기술 구조화 실측 진단 1회, AI 비서(피클·메타 뮤즈) 준비도 점검, 유료 구독 맛보기 안내 · 부가세 별도" },
+        { "@type": "Offer", "name": "무료 기술 진단", "price": "0", "priceCurrency": "KRW", "description": "19항목 기술 구조화 실측 진단 1회(본문 추출 품질·의미 색인 표현·JSON-LD 정합성 포함), AI 비서(피클·메타 뮤즈) 준비도 점검, 유료 구독 맛보기 안내 · 부가세 별도" },
         { "@type": "Offer", "name": "기술 유지 구독", "price": "29900", "priceCurrency": "KRW", "description": "월 29,900원 · 부가세 별도 · llms.txt·JSON-LD·robots.txt 등 기술 구조화 유지·업데이트 관리, 월 1회 재진단 · AIDODO 통합회원 20% 할인 월 23,900원 · 상담 접수 후 계약·결제" },
         { "@type": "Offer", "name": "AI 인용 추적·자동 처방 구독", "price": "99000", "priceCurrency": "KRW", "description": "월 99,000원 · 부가세 별도 · 검색 AI(Gemini·ChatGPT·Perplexity·Claude 등) 정기 인용 실측, 경쟁사 비교 추적, 미인용 AI 맞춤 처방 패치, 판크×피클 사전 조율 · AIDODO 통합회원 20% 할인 월 79,000원 · 상담 접수 후 계약·결제" },
         { "@type": "Offer", "name": "기업 구축·턴키 / MCP", "price": "290000", "priceCurrency": "KRW", "description": "월 290,000원~ 또는 맞춤 견적 · 부가세 별도 · 다중 도메인, MCP/API 연동, 전담 구축·운영 · AIDODO 통합회원 20% 할인 적용 가능 · 상담 접수 후 계약·결제" }
@@ -75,7 +75,7 @@
         {
           "@type": "Question",
           "name": "AI 검색 기술 준비도 점수는 어떻게 계산되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "AI 검색 기술 준비도(Technical Readiness) 점수는 실제 AI 검색 노출 순위가 아니라 페이지에서 확인한 기술 항목의 점수입니다. 페이지에서 실제로 확인한 값만으로 계산합니다. robots.txt·sitemap.xml·llms.txt·llms-full.txt의 존재, AI 크롤러(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) 허용 여부, JSON-LD(조직·업체·FAQ), 제목·메타 설명·H1·canonical·OG, 본문 정보량, 연락처, 언어 선언·hreflang — 16개 항목의 합계가 100점입니다. AI가 점수를 만들지 않습니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "AI 검색 기술 준비도(Technical Readiness) 점수는 실제 AI 검색 노출 순위가 아니라 페이지에서 확인한 기술 항목의 점수입니다. 페이지에서 실제로 확인한 값만으로 계산합니다. robots.txt·sitemap.xml·llms.txt·llms-full.txt의 존재, AI 크롤러(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) 허용 여부, JSON-LD(조직·업체·FAQ·정합성), 제목·메타 설명·H1·canonical·OG, 본문 정보량, AI 본문 추출 품질(광고·내비게이션 제거 후 본문 비율·가독성), 의미 색인 표현(동의어·전문용어 병기), 연락처, 언어 선언·hreflang — 19개 항목의 합계가 100점입니다. AI가 점수를 만들지 않습니다." }
         },
         {
           "@type": "Question",
@@ -90,12 +90,22 @@
         {
           "@type": "Question",
           "name": "홈페이지가 없어도 진단받을 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "상호만 넣어도 KAMF 공개 매장 디렉토리(국내외 약 318만 곳 · 해외 95개 도시)나 기업 DB에서 공식 홈페이지를 찾아 실측 진단합니다. 찾지 못하면 예상 질문과 개선 처방을 드리고, 주소를 넣으면 16개 항목을 직접 확인합니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "상호만 넣어도 KAMF 공개 매장 디렉토리(국내외 약 318만 곳 · 해외 95개 도시)나 기업 DB에서 공식 홈페이지를 찾아 실측 진단합니다. 찾지 못하면 예상 질문과 개선 처방을 드리고, 주소를 넣으면 19개 항목을 직접 확인합니다." }
         },
         {
           "@type": "Question",
           "name": "어떤 업종에 맞나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "소상공인·매장은 KAMF(매장 AI 등록·동의), 전문가는 PRO(전문가 AI 분신), 기업은 AXC(AX 경영진단)·AX Cloud·BPO(AI 업무 위탁)·B2B(해외 소싱)로 이어집니다. 진단 결과의 업종 구분에 따라 다음 단계를 안내합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "데이터 개방 설정은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "고객이 자기 명함·매장 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정하는 설정입니다. 기본값은 공개 정보(상호·소개·업종·영업시간·위치·홈페이지)만 열고, 비공개 보호 항목(개인 연락처·내부 단가·내부 메모·매출·계약 문서)은 닫아 둡니다. 선택에 따라 llms.txt 절·robots.txt·에이전트 정책 JSON을 만들어 주고, 저장은 통합 로그인 후 할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "판크·KAMF 데이터를 MCP로 쓰는 요금은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "판크 공개 명함·KAMF 매장 데이터를 MCP로 외부 AI에 건네는 통로의 요금 초안입니다. 파일럿 월 100건 무료, 표준 1,000건당 6,900원($4.9), 볼륨 월 10,000건 이상 1,000건당 4,900원($3.5), 엔터프라이즈 별도 협의입니다. 참고 사례는 Exa 1,000건당 $4~7, Parallel $1~5입니다. 초안이며 계약 전 확정되지 않고 인용·노출·매출을 보장하지 않습니다." }
         }
       ]
     }
@@ -120,6 +130,7 @@
       <a class="rail-a" href="#diagnose" data-rail-spy><b>01</b><span data-i18n="rail.diagnose">무료 진단</span></a>
       <a class="rail-a" href="#report" data-rail-spy><b>02</b><span data-i18n="rail.report">실측 리포트</span></a>
       <a class="rail-a" href="#visibility" data-rail-spy><b>03</b><span data-i18n="rail.visibility">AI 인용 시험</span></a>
+      <a class="rail-a" href="#data-openness" data-rail-spy><span data-i18n="rail.openness">데이터 개방 설정</span></a>
       <a class="rail-a" href="#g2" data-rail-spy><b>04</b><span data-i18n="rail.g2">2차 에이전트 4종</span></a>
       <a class="rail-a" href="agents/"><b>05</b><span data-i18n="rail.agents">에이전트 콘솔</span></a>
       <a class="rail-a" href="trends/"><b>06</b><span data-i18n="rail.trends">업종 트렌드</span></a>
@@ -248,7 +259,7 @@
           <p class="diag-hint" data-i18n="hero.note">로그인 없이 무료 · 상호만 넣어도 KAMF·기업 DB에서 공식 페이지·매장을 찾아 진단합니다.</p>
         </form>
         <div class="hero-facts">
-          <div><b>16</b><span data-i18n="hero.f1">실측 항목</span></div>
+          <div><b>19</b><span data-i18n="hero.f1">실측 항목</span></div>
           <div><b>6</b><span data-i18n="hero.f2">자동 에이전트</span></div>
           <div><b>5</b><span data-i18n="hero.f3">언어</span></div>
           <div><b>0원</b><span data-i18n="hero.f4">진단 비용</span></div>
@@ -407,6 +418,7 @@
         <li><b>STEP 3</b><span data-i18n="vis.flow3">판크 × 피클 사전 조율·미팅</span></li>
         <li><b>STEP 4</b><span data-i18n="vis.flow4">예약·견적 실행 연결</span></li>
       </ol>
+      <p class="vis-routine" data-i18n="vis.routine">정기 추적: 주 1회 · 20문항 × ChatGPT·Perplexity·Gemini·네이버 — 측정 → 처방 → 판크×피클 → 실행 4단계에 그대로 붙습니다. 인용·노출·매출은 보장하지 않습니다.</p>
 
       <form class="vis-form" id="visForm" novalidate>
         <div class="vis-row">
@@ -455,6 +467,73 @@
     </div>
   </section>
 
+  <!-- ============ 데이터 개방 설정 — 공개 범위 ↔ 비공개 보호 항목 ============ -->
+  <section class="section" id="data-openness" aria-labelledby="doTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-kicker" data-i18n="do.kicker">데이터 개방 설정</p>
+        <h2 id="doTitle" data-i18n="do.h2">내 명함·매장 데이터를 AI 크롤러·에이전트에 어디까지 열어줄까요?</h2>
+        <p data-i18n="do.lead">기본값은 공개 정보(상호·소개·업종·영업시간·위치)만 열고, 개인 연락처·내부 단가 같은 비공개 보호 항목은 닫아 둡니다. 선택에 따라 llms.txt 절·robots.txt·에이전트 정책 JSON을 만들어 드립니다. 미리보기·복사는 로그인 없이 되고, 저장은 통합 로그인 후에 됩니다.</p>
+      </div>
+      <form class="do-form" id="doForm" novalidate>
+        <div class="vis-row">
+          <div class="vis-field">
+            <label for="doType" data-i18n="do.type">대상 종류</label>
+            <select id="doType">
+              <option value="store" data-i18n="do.type.store">매장(KAMF)</option>
+              <option value="card" data-i18n="do.type.card">판크 명함</option>
+              <option value="company" data-i18n="do.type.company">기업</option>
+            </select>
+          </div>
+          <div class="vis-field">
+            <label for="doKey" data-i18n="do.key">대상 키(매장·명함 식별자)</label>
+            <input id="doKey" type="text" maxlength="120" placeholder="seoul-sikdang" data-i18n-ph="do.keyPh">
+          </div>
+        </div>
+        <fieldset class="do-fieldset">
+          <legend data-i18n="do.aud">어디에 열어줄까요</legend>
+          <div class="do-checks">
+            <label class="do-check"><input type="checkbox" id="doAudSearch" checked><span data-i18n="do.aud.search">검색 AI 크롤러 (GPTBot·PerplexityBot·ClaudeBot·Google-Extended)</span></label>
+            <label class="do-check"><input type="checkbox" id="doAudAssist" checked><span data-i18n="do.aud.assistants">AI 비서·에이전트 (MCP)</span></label>
+            <label class="do-check"><input type="checkbox" id="doAudDir" checked><span data-i18n="do.aud.directory">KAMF·판크 공개 디렉토리</span></label>
+          </div>
+        </fieldset>
+        <div class="do-groups">
+          <fieldset class="do-fieldset do-public">
+            <legend data-i18n="do.pub">공개 정보 — 기본 열림</legend>
+            <p class="do-note" data-i18n="do.pub.note">상호·소개·업종·영업시간·위치처럼 이미 손님에게 공개된 정보입니다.</p>
+            <div class="do-checks">
+              <label class="do-check"><input type="checkbox" data-do-field="business_name" checked><span data-i18n="do.f.business_name">상호·매장명</span></label>
+              <label class="do-check"><input type="checkbox" data-do-field="intro" checked><span data-i18n="do.f.intro">소개·한 줄 설명</span></label>
+              <label class="do-check"><input type="checkbox" data-do-field="category" checked><span data-i18n="do.f.category">업종·분류</span></label>
+              <label class="do-check"><input type="checkbox" data-do-field="hours" checked><span data-i18n="do.f.hours">영업시간</span></label>
+              <label class="do-check"><input type="checkbox" data-do-field="location" checked><span data-i18n="do.f.location">위치·주소</span></label>
+              <label class="do-check"><input type="checkbox" data-do-field="website" checked><span data-i18n="do.f.website">홈페이지·예약 링크</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="do-fieldset do-protected">
+            <legend data-i18n="do.prot">비공개 보호 항목 — 기본 닫힘</legend>
+            <p class="do-note" data-i18n="do.prot.note">개인 연락처·내부 단가처럼 기본 비공개입니다. 직접 켜지 않는 한 AI에게 제공하지 않습니다.</p>
+            <div class="do-checks">
+              <label class="do-check"><input type="checkbox" data-do-field="personal_contact"><span data-i18n="do.f.personal_contact">개인 연락처(휴대폰·개인 이메일·담당자 직통)</span></label>
+              <label class="do-check"><input type="checkbox" data-do-field="internal_price"><span data-i18n="do.f.internal_price">내부 단가(원가·하한가·공급가)</span></label>
+              <label class="do-check"><input type="checkbox" data-do-field="internal_notes"><span data-i18n="do.f.internal_notes">내부 메모(상담·평가 기록)</span></label>
+              <label class="do-check"><input type="checkbox" data-do-field="revenue_metrics"><span data-i18n="do.f.revenue_metrics">매출·방문자 수</span></label>
+              <label class="do-check"><input type="checkbox" data-do-field="contract_documents"><span data-i18n="do.f.contract_documents">계약·정산 문서</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="vis-actions">
+          <button class="btn btn-primary" type="submit" id="doRun" data-i18n="do.run">설정 미리보기</button>
+          <span class="vis-hint" data-i18n="do.hint">로그인 없이 미리보기·복사 · 저장은 통합 로그인 후</span>
+        </div>
+      </form>
+      <p class="vis-status" id="doStatus" role="status" aria-live="polite"></p>
+      <div id="doResult" hidden></div>
+      <p class="do-principle" data-i18n="do.principle">인용·노출·매출은 보장하지 않습니다 · 비회원 연락처는 저장·전달하지 않습니다 · 확인되지 않은 값은 만들지 않습니다.</p>
+    </div>
+  </section>
+
   <section class="section" id="g2" data-g2-home>
     <div class="container">
       <div class="sec-head">
@@ -472,7 +551,7 @@
           </div>
           <a class="btn btn-dark btn-sm" href="agents/" data-i18n="g2.home.cta">2차 에이전트 열기 →</a>
         </div>
-        <p class="g2-mini-legend" data-i18n="g2.mini.legend">1차 진단 = 내 사업 1곳을 16항목으로 정밀 진단 · 2차 에이전트 = AIDODO 패밀리 10곳을 매일 감시·보수</p>
+        <p class="g2-mini-legend" data-i18n="g2.mini.legend">1차 진단 = 내 사업 1곳을 19항목으로 정밀 진단 · 2차 에이전트 = AIDODO 패밀리 10곳을 매일 감시·보수</p>
         <div class="g2-mini-bars" id="g2Bars" aria-hidden="true"></div>
       </div>
       <div class="flow g2-home-cards">
@@ -543,6 +622,20 @@
         <p data-i18n-html="plans.terms.refund"><b>환불</b> 계약 전 접수 단계에는 비용이 없습니다. 서비스 개시 전에는 전액 환불하고, 개시 후에는 디지털 서비스 특성상 제공된 기간을 공제한 금액만 환불합니다(회사의 귀책으로 제공되지 않은 경우 전액 환불).</p>
       </div>
       <p class="note mt-16" data-i18n="plans.note">신청은 상담 접수만 합니다. 이 화면에서는 결제가 일어나지 않으며, 담당자 회신으로 범위·계약을 확정한 뒤 세금계산서 발행과 결제를 진행합니다. 결제 방법·해지·환불 조건은 요금표 아래 안내를 따릅니다.</p>
+      <div class="dc" id="mcp-data-channel">
+        <p class="sec-kicker" data-i18n="dc.kicker">MCP 데이터 통로</p>
+        <h3 data-i18n="dc.h3">판크·KAMF MCP 데이터 통로 — 조회당·1,000건당 과금 (초안)</h3>
+        <p class="dc-lead" data-i18n="dc.lead">판크 공개 명함과 KAMF 매장 데이터를 MCP로 외부 AI에 직접 건넵니다. 요금은 상품화 초안이며 계약 전 확정되지 않고, 인용·노출·매출을 보장하지 않습니다.</p>
+        <div class="dc-tiers">
+          <div class="dc-tier"><b data-i18n="dc.tier.pilot.name">파일럿(평가)</b><span data-i18n="dc.tier.pilot.quota">월 100건</span><strong data-i18n="dc.tier.pilot.price">무료</strong></div>
+          <div class="dc-tier"><b data-i18n="dc.tier.standard.name">표준(종량)</b><span data-i18n="dc.tier.standard.quota">1,000건 단위</span><strong data-i18n="dc.tier.standard.price">1,000건당 6,900원 ($4.9)</strong></div>
+          <div class="dc-tier"><b data-i18n="dc.tier.volume.name">볼륨(월 정액)</b><span data-i18n="dc.tier.volume.quota">월 10,000건 이상</span><strong data-i18n="dc.tier.volume.price">1,000건당 4,900원 ($3.5)</strong></div>
+          <div class="dc-tier"><b data-i18n="dc.tier.enterprise.name">엔터프라이즈</b><span data-i18n="dc.tier.enterprise.quota">별도 협의</span><strong data-i18n="dc.tier.enterprise.price">맞춤 견적</strong></div>
+        </div>
+        <p class="note" data-i18n="dc.ref">참고 사례: Exa 1,000건당 $4~7 · Parallel $1~5 — 공개 보도 기준이며 실제 가격은 바뀔 수 있습니다. 청구 근거는 MCP 도구 호출 1건 = 조회 1회입니다.</p>
+        <p class="note" data-i18n="dc.pro">데이터 개방 설정을 먼저 따르며, 개인 연락처·내부 단가 등 비공개 보호 항목은 고객이 직접 켜지 않는 한 제공하지 않습니다.</p>
+        <p class="note"><a href="https://api.aidodo.kr/v1/geo/mcp-pricing" target="_blank" rel="noopener" data-i18n="dc.link">MCP 요금 API 보기 →</a></p>
+      </div>
     </div>
   </section>
 
@@ -578,7 +671,7 @@
             <span class="pp-k" data-i18n="pp.pk">판크(PANC) · GEO AI검색·플랫폼 기술 본부 · 24시간</span>
             <span class="pp-name"><span data-i18n="pp.name">문서아</span><span data-i18n="pp.head">본부장</span></span>
             <span class="pp-role" data-i18n="pp.role">GEO AI검색·플랫폼 기술 본부장 · 23년 차</span>
-            <span class="pp-d" data-i18n="pp.d">AI 검색 실측 진단(GEO 16항목)과 MCP·AI 검색 최적화 자동 에이전트를 운영합니다. 진단 범위·요금·구독 조건을 명함에서 바로 물어보세요.</span>
+            <span class="pp-d" data-i18n="pp.d">AI 검색 실측 진단(GEO 19항목)과 MCP·AI 검색 최적화 자동 에이전트를 운영합니다. 진단 범위·요금·구독 조건을 명함에서 바로 물어보세요.</span>
             <span class="pp-a" data-i18n="pp.a">panc.krsys.net 에서 바로 묻기 ↗</span>
           </span>
         </a>
@@ -629,7 +722,7 @@
       <div class="mt-24">
         <details class="faq" open>
           <summary data-i18n="faq.q1">AI 검색 기술 준비도 점수는 어떻게 계산되나요?</summary>
-          <p data-i18n="faq.a1">AI 검색 기술 준비도(Technical Readiness) 점수는 실제 AI 검색 노출 순위가 아니라 페이지에서 확인한 기술 항목의 점수입니다. 페이지에서 실제로 확인한 값만으로 계산합니다. robots.txt·sitemap.xml·llms.txt·llms-full.txt의 존재, AI 크롤러(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) 허용 여부, JSON-LD(조직·업체·FAQ), 제목·메타 설명·H1·canonical·OG, 본문 정보량, 연락처, 언어 선언·hreflang — 16개 항목의 합계가 100점입니다. AI가 점수를 만들지 않습니다.</p>
+          <p data-i18n="faq.a1">AI 검색 기술 준비도(Technical Readiness) 점수는 실제 AI 검색 노출 순위가 아니라 페이지에서 확인한 기술 항목의 점수입니다. 페이지에서 실제로 확인한 값만으로 계산합니다. robots.txt·sitemap.xml·llms.txt·llms-full.txt의 존재, AI 크롤러(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) 허용 여부, JSON-LD(조직·업체·FAQ·정합성), 제목·메타 설명·H1·canonical·OG, 본문 정보량, AI 본문 추출 품질(광고·내비게이션 제거 후 본문 비율·가독성), 의미 색인 표현(동의어·전문용어 병기), 연락처, 언어 선언·hreflang — 19개 항목의 합계가 100점입니다. AI가 점수를 만들지 않습니다.</p>
         </details>
         <details class="faq">
           <summary data-i18n="faq.q2">이 진단으로 ChatGPT 노출 순위가 올라가나요?</summary>
@@ -641,11 +734,19 @@
         </details>
         <details class="faq">
           <summary data-i18n="faq.q4">홈페이지가 없어도 진단받을 수 있나요?</summary>
-          <p data-i18n="faq.a4">상호만 넣어도 KAMF 공개 매장 디렉토리(국내외 약 318만 곳 · 해외 95개 도시)나 기업 DB에서 공식 홈페이지를 찾아 실측 진단합니다. 찾지 못하면 예상 질문과 개선 처방을 드리고, 주소를 넣으면 16개 항목을 직접 확인합니다.</p>
+          <p data-i18n="faq.a4">상호만 넣어도 KAMF 공개 매장 디렉토리(국내외 약 318만 곳 · 해외 95개 도시)나 기업 DB에서 공식 홈페이지를 찾아 실측 진단합니다. 찾지 못하면 예상 질문과 개선 처방을 드리고, 주소를 넣으면 19개 항목을 직접 확인합니다.</p>
         </details>
         <details class="faq">
           <summary data-i18n="faq.q5">어떤 업종에 맞나요?</summary>
           <p data-i18n="faq.a5">소상공인·매장은 KAMF(매장 AI 등록·동의), 전문가는 PRO(전문가 AI 분신), 기업은 AXC(AX 경영진단)·AX Cloud·BPO(AI 업무 위탁)·B2B(해외 소싱)로 이어집니다. 진단 결과의 업종 구분에 따라 다음 단계를 안내합니다.</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="faq.q6">데이터 개방 설정은 무엇인가요?</summary>
+          <p data-i18n="faq.a6">고객이 자기 명함·매장 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정하는 설정입니다. 기본값은 공개 정보(상호·소개·업종·영업시간·위치·홈페이지)만 열고, 비공개 보호 항목(개인 연락처·내부 단가·내부 메모·매출·계약 문서)은 닫아 둡니다. 선택에 따라 llms.txt 절·robots.txt·에이전트 정책 JSON을 만들어 주고, 저장은 통합 로그인 후 할 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="faq.q7">판크·KAMF 데이터를 MCP로 쓰는 요금은 얼마인가요?</summary>
+          <p data-i18n="faq.a7">판크 공개 명함·KAMF 매장 데이터를 MCP로 외부 AI에 건네는 통로의 요금 초안입니다. 파일럿 월 100건 무료, 표준 1,000건당 6,900원($4.9), 볼륨 월 10,000건 이상 1,000건당 4,900원($3.5), 엔터프라이즈 별도 협의입니다. 참고 사례는 Exa 1,000건당 $4~7, Parallel $1~5입니다. 초안이며 계약 전 확정되지 않고 인용·노출·매출을 보장하지 않습니다.</p>
         </details>
       </div>
     </div>
@@ -708,14 +809,15 @@
   </form>
 </dialog>
 
-<script src="assets/i18n.js?v=20261217d"></script>
+<script src="assets/i18n.js?v=20261218a"></script>
 <script src="assets/g2/i18n2.js?v=20261217a"></script>
 <script src="assets/g2/core.js?v=20261217a"></script>
-<script src="assets/geo.js?v=20261217e" defer></script>
+<script src="assets/geo.js?v=20261218a" defer></script>
 <script src="assets/g2/home.js?v=20261214d" defer></script>
 <script src="assets/rail.js?v=20261217c" defer></script>
 <script src="assets/geo-pickle.js?v=20261217a" defer></script>
-<script src="assets/visibility.js?v=20261217a" defer></script>
+<script src="assets/visibility.js?v=20261218a" defer></script>
+<script src="assets/openness.js?v=20261218a" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
 <script>
 (function () {
