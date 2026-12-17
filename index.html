@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/geo.css?v=20261217d">
+<link rel="stylesheet" href="assets/visibility.css?v=20261217a">
 <link rel="stylesheet" href="assets/g2/agents.css?v=20261214d">
 <script type="application/ld+json">
 {
@@ -119,9 +120,10 @@
       <p class="rail-h" data-i18n="railh.audit">진단 · 자동 점검</p>
       <a class="rail-a" href="#diagnose" data-rail-spy><b>01</b><span data-i18n="rail.diagnose">무료 진단</span></a>
       <a class="rail-a" href="#report" data-rail-spy><b>02</b><span data-i18n="rail.report">실측 리포트</span></a>
-      <a class="rail-a" href="#g2" data-rail-spy><b>03</b><span data-i18n="rail.g2">2차 에이전트 4종</span></a>
-      <a class="rail-a" href="agents/"><b>04</b><span data-i18n="rail.agents">에이전트 콘솔</span></a>
-      <a class="rail-a" href="trends/"><b>05</b><span data-i18n="rail.trends">업종 트렌드</span></a>
+      <a class="rail-a" href="#visibility" data-rail-spy><b>03</b><span data-i18n="rail.visibility">AI 인용 시험</span></a>
+      <a class="rail-a" href="#g2" data-rail-spy><b>04</b><span data-i18n="rail.g2">2차 에이전트 4종</span></a>
+      <a class="rail-a" href="agents/"><b>05</b><span data-i18n="rail.agents">에이전트 콘솔</span></a>
+      <a class="rail-a" href="trends/"><b>06</b><span data-i18n="rail.trends">업종 트렌드</span></a>
     </div>
     <div class="rail-grp">
       <p class="rail-h" data-i18n="railh.why">왜 GEO · 요금</p>
@@ -391,6 +393,69 @@
     </div>
   </section>
 
+  <!-- ============ AI별 실제 인용 시험 · 자동 처방 (4단계) ============ -->
+  <section class="section soft" id="visibility" aria-labelledby="visTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-kicker" data-i18n="vis.kicker">AI 인용 시험 · 자동 처방</p>
+        <h2 id="visTitle" data-i18n="vis.h2">AI 6종에 직접 물어보고, 안 나오는 AI만 골라 처방합니다</h2>
+        <p data-i18n="vis.lead">같은 질문으로 Gemini · ChatGPT · Perplexity · Claude · Grok · 네이버에 실제로 물어 답변에 상호·도메인이 나오는지 셉니다. 피클·메타 뮤즈 같은 AI 비서가 이 사이트로 실제 일을 할 수 있는지도 모델 없이 실측합니다. 키가 없거나 측정할 수 없는 AI는 '키 연결 대기'·'미측정'으로 그대로 보여 주고 비율에서 빼며, 어떤 답이 나올지는 각 AI가 정합니다.</p>
+      </div>
+
+      <ol class="vis-flow" aria-label="4단계">
+        <li><b>STEP 1</b><span data-i18n="vis.flow1">AI별 실제 인용 시험</span></li>
+        <li><b>STEP 2</b><span data-i18n="vis.flow2">안 나오는 AI 자동 처방</span></li>
+        <li><b>STEP 3</b><span data-i18n="vis.flow3">판크 × 피클 사전 조율·미팅</span></li>
+        <li><b>STEP 4</b><span data-i18n="vis.flow4">예약·견적 실행 연결</span></li>
+      </ol>
+
+      <form class="vis-form" id="visForm" novalidate>
+        <div class="vis-row">
+          <div class="vis-field">
+            <label for="visUrl" data-i18n="vis.url">사이트 주소</label>
+            <input id="visUrl" name="url" type="text" autocomplete="url" maxlength="300" placeholder="seoul-sikdang.kr" data-i18n-ph="vis.urlPh">
+          </div>
+          <div class="vis-field">
+            <label for="visBrand" data-i18n="vis.brand">상호·회사명</label>
+            <input id="visBrand" name="brand" type="text" maxlength="120" placeholder="서울식당" data-i18n-ph="vis.brandPh">
+          </div>
+        </div>
+        <div class="vis-q">
+          <div class="vis-field">
+            <label for="visQ1" data-i18n="vis.q1">질문 1</label>
+            <input id="visQ1" type="text" maxlength="200" placeholder="서울식당 맛집 추천">
+          </div>
+          <div class="vis-field">
+            <label for="visQ2" data-i18n="vis.q2">질문 2</label>
+            <input id="visQ2" type="text" maxlength="200" placeholder="서울식당 어디에 있나요">
+          </div>
+          <div class="vis-field">
+            <label for="visQ3" data-i18n="vis.q3">질문 3</label>
+            <input id="visQ3" type="text" maxlength="200" placeholder="서울식당 예약 방법">
+          </div>
+        </div>
+        <details class="vis-more">
+          <summary data-i18n="vis.comp.summary">경쟁사 3곳과 비교하기 (선택)</summary>
+          <div class="vis-q">
+            <div class="vis-field"><label for="visC1" data-i18n="vis.c1">경쟁사 1</label><input id="visC1" type="text" maxlength="120" placeholder="부산식당"></div>
+            <div class="vis-field"><label for="visC2" data-i18n="vis.c2">경쟁사 2</label><input id="visC2" type="text" maxlength="120"></div>
+            <div class="vis-field"><label for="visC3" data-i18n="vis.c3">경쟁사 3</label><input id="visC3" type="text" maxlength="120"></div>
+          </div>
+        </details>
+        <div class="vis-actions">
+          <button class="btn btn-primary" type="submit" id="visRun" data-i18n="vis.run">AI 6종 + AI 비서에 물어보기</button>
+          <span class="vis-hint" data-i18n="vis.hint">무료 · 로그인 없음 · 질문 3개까지 · 실제 API 호출이라 20초 안팎 걸립니다.</span>
+        </div>
+      </form>
+      <p class="vis-status" id="visStatus" role="status" aria-live="polite"></p>
+
+      <div id="visSteps" hidden>
+        <div id="visResult"></div>
+      </div>
+      <p class="vis-disclaimer" data-i18n="vis.disclaimer">인용 여부는 각 AI가 실제로 답한 문장에서 상호·도메인이 나오는지만 셉니다. 이름이 나와도 '확인되지 않습니다' 같은 부정 문맥이면 추천으로 세지 않습니다. AI 비서 준비도는 llms.txt·llms-full.txt·JSON-LD·예약·문의 폼·API를 직접 열어 센 값입니다.</p>
+    </div>
+  </section>
+
   <section class="section" id="g2" data-g2-home>
     <div class="container">
       <div class="sec-head">
@@ -644,13 +709,14 @@
   </form>
 </dialog>
 
-<script src="assets/i18n.js?v=20261217c"></script>
+<script src="assets/i18n.js?v=20261217d"></script>
 <script src="assets/g2/i18n2.js?v=20261217a"></script>
 <script src="assets/g2/core.js?v=20261217a"></script>
-<script src="assets/geo.js?v=20261214e" defer></script>
+<script src="assets/geo.js?v=20261217e" defer></script>
 <script src="assets/g2/home.js?v=20261214d" defer></script>
 <script src="assets/rail.js?v=20261217c" defer></script>
 <script src="assets/geo-pickle.js?v=20261217a" defer></script>
+<script src="assets/visibility.js?v=20261217a" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
 <script>
 (function () {

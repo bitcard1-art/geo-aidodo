@@ -187,6 +187,8 @@
       }
       state.last = data;
       state.picked = picked;
+      // AI별 인용 시험(#visibility) 폼이 진단 결과의 주소·상호를 이어받는다.
+      try { document.dispatchEvent(new CustomEvent("geoaudit", { detail: data })); } catch (e) {}
       applyAgentStates(data.agents);
       runnerStatus.textContent = t("runner.done") + " · " + (data.elapsed_ms || 0) + "ms";
 

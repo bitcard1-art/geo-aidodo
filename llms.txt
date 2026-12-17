@@ -29,6 +29,7 @@
    - AGENT 04 개선 제안: 빠진 FAQ·요금·위임 안내·다국어 태그·robots 규칙·sitemap·canonical을 찾아 붙여넣을 수 있는 패치 코드로 제공.
    - 자동 점검: GitHub Actions가 매일 06:00(KST)에 `scripts/geo-monitor.mjs`를 실행해 10곳을 다시 읽고 `data/geo-monitor.json`을 커밋합니다. 저장소가 바뀌면 GitHub Pages가 다시 배포합니다.
 4. **다음 단계 연결** — 업종에 따라 KAMF(매장 AI)·PRO(전문가 AI 분신)·AXC(AX 경영진단)·AX Cloud·BPO(AI 업무 위탁)·B2B(해외 소싱)로 이어집니다. 모두 AIDODO 통합 계정(https://cloud.aidodo.kr/account/) 하나로 이어집니다.
+5. **AI별 실제 인용 시험 · 자동 처방** (`/#visibility`, 2026-12-17 추가) — 같은 질문 세트를 Gemini·ChatGPT·Perplexity·Claude·Grok·네이버에 실제로 물어 답변에 상호·도메인이 나오는지 셉니다. 피클·메타 뮤즈 같은 AI 비서가 이 사이트로 실제 일을 할 수 있는지(llms.txt·llms-full.txt·JSON-LD 액션·예약·문의 폼·API·MCP)도 모델 없이 실측합니다. 경쟁사 최대 3곳과 같은 질문으로 비교하고, 인용되지 않은 AI에는 그 AI가 읽는 형식에 맞춘 llms.txt 추가 절·JSON-LD FAQ 패치·홈페이지 Q&A 문구를 만들어 줍니다. 서버 키가 없거나 측정할 수 없는 AI는 '키 연결 대기'·'미측정'으로 표시하고 비율에서 제외합니다(더미 수치 없음). 어떤 답이 나올지는 각 AI가 정합니다.
 
 ## AI 검색 기술 준비도(Technical Readiness) 점수는 어떻게 계산되나요
 
@@ -115,6 +116,7 @@ GitHub Actions가 매일 06:00(KST)에 실행합니다. 화면의 [지금 라이
 - 자동 점검 데이터: https://geo.aidodo.kr/data/geo-monitor.json
 - 업종 트렌드: https://geo.aidodo.kr/trends/
 - 업종 트렌드 데이터: https://geo.aidodo.kr/data/industry-trends.json
+- AI별 실제 인용 시험·자동 처방: https://geo.aidodo.kr/#visibility
 - 상세 문서: https://geo.aidodo.kr/llms-full.txt
 - 저장소: https://github.com/bitcard1-art/geo-aidodo
 - AIDODO 대표 허브: https://aidodo.kr/
@@ -130,9 +132,10 @@ GitHub Actions가 매일 06:00(KST)에 실행합니다. 화면의 [지금 라이
 - API (JSON, POST) `https://api.aidodo.kr`
   - `POST /v1/geo/audit` — `{url_or_name, business_type?: store|company|expert, lang?: ko|en|ja|vi|zh}` → 실측 점수·기술 체크·AI 이해·질문·처방·에이전트 상태
   - `POST /v1/geo/generate` — `{url, business_name, summary, category, lang}` → `llms.txt`·`JSON-LD`·AI FAQ 초안
+  - `POST /v1/geo/visibility-check` — `{url, brandName, queries?: string[≤3], competitors?: string[≤3], engines?, business_type?, lang?}` → AI별 `cited`·`rank`·`excerpt`·`sources`·질문별 답변 원문, 경쟁사 비교(`competition`), 미인용 AI 처방 패치(`patches`), 판크×피클·KAMF/PRO/B2B 연결(`handoff`)
   - `POST /v1/geo/lead` — 플랜 신청(상호·연락처·동의 필요, 메일 발송 없음)
   - `GET /v1/geo/plans` · `GET /v1/geo/health`
-- MCP 서버 `https://b2b-aidodo-api.onrender.com/mcp` (aidodo-mcp **v1.1.0**) — 도구 6개
+- MCP 서버 `https://api.aidodo.kr/mcp` (aidodo-mcp **v1.7.0**) — 도구 29개 (`geo_audit_site`·`geo_visibility_check` 포함)
   - `aidodo_list_services` — 9개 플랫폼 서비스·가격
   - `aidodo_get_requirements` — 접수 항목·서류
   - `aidodo_submit_request` — 문의 접수(사람의 회사·담당자·이메일이 확인된 경우에만)

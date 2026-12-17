@@ -105,9 +105,12 @@
   - 응답: `{ ok, files:{ llms_txt{filename,content,bytes}, jsonld{filename,content,types}, faq{filename,content,items} }, facts_source:"live_page"|"input_only", notes[] }`
 - `POST /v1/geo/lead` — `{ plan, company, name?, email or phone, message?, consent:true, lang }` → `201 { ok, id, mail_sent:false }`
 - `GET /v1/geo/plans` · `GET /v1/geo/health`
+- `POST /v1/geo/visibility-check` — `{ url, brandName, queries?: string[≤3], competitors?: string[≤3], engines?, business_type?, lang? }`
+  → `engines[]`(Gemini·ChatGPT·Perplexity·Claude·Grok·네이버·assistant_ready 별 `status`·`cited`·`recommended`·`rank`·`excerpt`·`other_brands`·`sources`·질문별 `answer` 원문) · `competition.rows[]`(우리+경쟁사 최대 3) · `summary` · `patches[]`(미인용 AI별 llms.txt 절·JSON-LD FAQ·홈페이지 Q&A) · `handoff`(판크 문서아 본부장·🥒 피클·KAMF/PRO/B2B 실행 연결)
+  → 키가 없는 AI는 `not_configured`, 네이버는 `not_measured`로 남고 인용률 분모에서 제외합니다(더미 수치 없음). 어떤 답이 나올지는 각 AI가 정합니다.
 - CORS: `https://geo.aidodo.kr` 포함 AIDODO 9개 도메인 허용.
 
-## 5. MCP 서버 (aidodo-mcp v1.1.0)
+## 5. MCP 서버 (aidodo-mcp v1.7.0 · 도구 29개)
 
 - endpoint: `https://b2b-aidodo-api.onrender.com/mcp` (Streamable HTTP · JSON-RPC 2.0)
 - tools (6):
@@ -146,7 +149,7 @@
 - KAMF(매장 AI): https://kamf.aidodo.kr/
 - PRO(전문가 마켓): https://pro.aidodo.kr/
 - Showcase(경험 기록): https://showcase.aidodo.kr/
-- MCP 서버: https://b2b-aidodo-api.onrender.com/mcp
+- MCP 서버: https://api.aidodo.kr/mcp
 
 ## 9. GEO 2차 에이전트 (2026-12-14 추가)
 

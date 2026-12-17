@@ -1,5 +1,16 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-17 — 🔎 AI별 실제 인용 시험 · 자동 처방 (`#visibility`, 4단계)
+
+- **무엇**: 진단 리포트 바로 아래에 `#visibility` 섹션을 붙였다. 같은 질문 세트로 **검색 AI 6종(Gemini·ChatGPT·Perplexity·Claude·Grok·네이버)** 에 실제로 물어 답변에 상호·도메인이 나오는지 세고, **AI 비서(피클·메타 뮤즈) 준비도**를 모델 없이(llms.txt·llms-full.txt·JSON-LD 액션·예약·문의 폼·API·MCP) 실측한다. 4단계 흐름: ① AI별 실측 카드 → ② 미인용 AI 맞춤 처방(`llms.txt` 절·`JSON-LD` FAQ·홈페이지 Q&A, 복사 버튼) → ③ 판크(문서아 본부장)×피클 사전 조율·미팅 → ④ KAMF/PRO/B2B 실행 연결.
+- **정직 표시**: 서버 키가 없는 AI는 `키 연결 대기`, 네이버는 `미측정`, 호출 실패는 `호출 실패`로 그대로 보이고 **인용률 분모에서 제외**한다(더미 수치 없음). 이름이 나와도 '확인되지 않습니다' 같은 부정 문맥이면 `이름만 나옴 · 추천 아님`으로 구분한다.
+- **경쟁사 비교**: 입력한 경쟁사 최대 3곳과 같은 질문으로 `브랜드 / 인용률 / 인용한 AI` 표를 그린다.
+- **API**: `POST https://api.aidodo.kr/v1/geo/visibility-check` (geo-visibility 1.0.0 · API v1.2.0). 응답에 엔진별 답변 원문·출처 URL·질문별 결과가 남는다.
+- **파일**: `index.html`(`#visibility` 섹션·레일 「03 AI 인용 시험」) · `assets/visibility.css` · `assets/visibility.js` · `assets/i18n.js`(KO·EN·JA·VI·ZH 5개 언어, `vis.*` + `rail.visibility`) · `assets/geo.js`(진단 결과를 `geoaudit` 이벤트로 넘겨 폼 자동 채움) · `llms.txt`·`llms-full.txt`(새 API·MCP v1.7.0 반영).
+- **무손상**: `geo-audit` 재측정 **monitor 100/100 · audit 100/100**(title 60자·JSON-LD·hreflang 유지), 전 화면 `☰` 접힘형 드로어·헤더 `🥒 피클 연동`·`#panc-pickle`·요금표(`#plans`) 그대로.
+- **로컬 검증(`127.0.0.1:8131`, `work/geo-aidodo/var-vis-qa.py`)**: 1440×900 · 390×844 × KO/EN — 가로 넘침 **0px**(기본·드로어 후·실행 후·언어 전환 후 모두), 드로어 「AI 인용 시험」 클릭 시 섹션 이동·드로어 닫힘, 실행 후 엔진 카드 7 · 패치 6 · 비서 체크 6 · 경쟁사 3행 · 복사 버튼 6 정상, KO↔EN 양방향 재렌더(상태 문구 포함) 확인. 콘솔 오류 0(로컬 오리진 `api.aidodo.kr` CORS 프로브 1건은 로컬 한정).
+- 스크린샷: `downloads/geo-visibility-top-1440-ko.png` · `geo-visibility-1440-en.png` · `geo-visibility-390-ko.png` · `geo-visibility-390-en.png` · `geo-visibility-cards-390.png` · `geo-visibility-patch-390.png`
+
 ## 2026-12-17 — 🎨 geo.aidodo.kr 판크(문서아 본부장) + 🥒 피클 연동 · 3줄 이용 가이드
 
 - **헤더 🥒 버튼**: `☰ · 로고 · 🥒 피클 연동 · 🌐 KO · 통합 계정 · 무료 진단` 한 줄. 데스크톱은 「피클 연동 Pickle」 알약, 모바일(≤560px)은 로고·☰·버튼·언어를 한 단계 줄여 **390px에서도 라벨까지 보이고 가로 넘침 0px**. ≤374px에서는 🥒 아이콘만(aria-label·title 유지). `body.has-rail .brand{margin-right:auto}` 구조는 그대로 두고 `.site-header .pickle-btn{margin-left:auto}`로 오른쪽 묶음의 첫 칸에 붙였다.
