@@ -8,6 +8,15 @@
   var API = String(window.AIDODO_GEO_API || window.AIDODO_API_BASE || "https://api.aidodo.kr").replace(/\/+$/, "");
   var state = { lang: "ko", type: "store", busy: false, last: null, queriesTouched: false, audit: null, statusKey: null, statusBad: false };
   var PANC_URL = "https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp";
+  var ENGINE_NAME = {
+    gemini: "Gemini",
+    openai: "ChatGPT",
+    perplexity: "Perplexity",
+    claude: "Claude",
+    grok: "Grok",
+    naver: "네이버 AI 브리핑 / Naver",
+    assistant_ready: "피클 · 메타 뮤즈 / Pickle · Meta Muse",
+  };
 
   function $(id) { return document.getElementById(id); }
   function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -161,7 +170,7 @@
     patches.forEach(function (p, i) {
       var kindKey = p.kind === "llms_txt" ? "vis.patch.kind.llms" : p.kind === "jsonld_faq" ? "vis.patch.kind.jsonld" : "vis.patch.kind.qa";
       html.push('<article class="vis-patch"><div class="vis-patch-head">');
-      html.push('<span class="vis-tag">' + esc(p.engine) + '</span><span class="vis-tag kind">' + esc(t(kindKey)) + "</span>");
+      html.push('<span class="vis-tag">' + esc(ENGINE_NAME[p.engine] || p.engine) + '</span><span class="vis-tag kind">' + esc(t(kindKey)) + "</span>");
       html.push("<h4>" + esc(state.lang === "ko" ? p.title_ko : p.title_en) + "</h4></div>");
       html.push("<p>" + esc(state.lang === "ko" ? p.why_ko : p.why_en) + "</p>");
       html.push('<pre tabindex="0">' + esc(p.content) + "</pre>");
