@@ -9,7 +9,10 @@
 - **실측으로 잡은 실제 감점(원인 진단)**: 2026-12-17 커밋 `db9a0a3`(점수명 'AI 검색 기술 준비도(Technical Readiness)' 반영)에서 `<title>` 이 56자 → **82자**가 되어 70자 초과 → `meta` 10점 → 9점, **사이트 100 → 99**. 2차 리포트에는 `미통과 항목 —` 로만 보여 원인이 드러나지 않던 건(숨은 감점)이다.
 - **처방·검증·배포**: 제목에서 `(Technical Readiness)` 만 지워 **60자**로 축약(새 문구를 쓰지 않고 지우기만 함) → 스테이징 재측정 **99 → 100**(12항목) 확인 후 라이브 반영. 같은 영문 표기는 description·OG·JSON-LD·본문·FAQ 에 그대로 남아 있다.
 - **자체 검증(`--selftest`, 7케이스)**: llms-full.txt 삭제 93→100 · FAQPage 삭제 81→100 · hreflang 삭제 91→100 · OG 삭제 96→100 · sitemap 삭제 91→100 · robots 삭제 87→100 · 제목 82자 99→100 — 전부 무결 기준선 회복. 거짓 패치 5종(가짜 요금·최상급·100% 보장·없는 수치·출처 없는 문장) 전부 차단, 원문 문장은 통과, dry-run 원본 무변경.
-- **남은 일(제안)**: 패밀리 다른 9곳은 이 엔진이 고치지 않는다(읽기 전용). 처방서는 `.qa/selfimprove/proposals/<host>/PRESCRIPTION.md`.
+- **다른 사이트에도 같은 루프가 도는지(읽기 전용 스테이징 검증)**: `pro.aidodo.kr` 사본에 돌려 **86→100**(12항목)·**84→100**(16항목). 적용 패치 3종 — ①페이지의 실제 접이식 FAQ(`details/summary`) 원문으로 FAQPage JSON-LD(2문항) ②llms.txt 전문+페이지 발췌로 llms-full.txt ③기존 JSON-LD에 Organization 블록(조직 엔티티가 없어 4/10이던 항목). pro 저장소에는 **쓰지 않았다**(다른 저장소는 읽기 전용 원칙). 실행 기록: `GEO_IMPROVE_LOG.md`.
+- **입력 경로 2종**: ①`--from-snapshot` 2차 모니터링 JSON(10곳 처방서) ②`--audit-json` `POST /v1/geo/audit` 응답(홈 1차 진단 결과). 라이브 API로 geo 100/100·pro 90/100 실측 확인 후 입력으로 사용.
+- **되돌림 검증**: 이득이 없는 패치는 스테이징에서 자동 되돌림(selftest 케이스).
+- **남은 일(제안)**: 패밀리 다른 9곳은 이 엔진이 고치지 않는다(읽기 전용). 처방서는 `.qa/selfimprove/proposals/<host>/PRESCRIPTION.md`. 2차 리포트(`/agents/`)가 `status=pass` 인데 `got<max` 인 **숨은 감점**을 표시하지 않는 문제는 별도 수정 후보.
 
 ## 2026-12-17 — 점수·상품명을 'AI 검색 기술 준비도(Technical Readiness)'로, 요금 결제·해지·환불 조건 (커밋 `db9a0a3`)
 

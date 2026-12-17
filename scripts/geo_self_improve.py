@@ -154,7 +154,7 @@ class Ledger:
         return m.group(1) if m else ""
 
     def section_pairs(self, heading_re: str) -> list[tuple[str, str]]:
-        """llms.txt / llms-full.txt 의 '### 질문 + 다음 문단' 쌍을 그대로 뽑는다(원문 보존)."""
+        """FAQ 문답을 원문에서 그대로 뽑는다(llms.txt·llms-full.txt 의 '### 질문' 절 → 없으면 페이지의 details/h3 블록)."""
         out: list[tuple[str, str]] = []
         for src in (self.llms, self.llms_full):
             if not src:
@@ -168,7 +168,18 @@ class Ledger:
                 ans = " ".join(l for l in lines[1:] if not l.startswith(("|", "-", "*", ">")))[:600].strip()
                 if q.endswith("?") and len(ans) >= 20 and norm(ans) in self._blob:
                     out.append((q, ans))
-        # 같은 질문 중복 제거
+        # 페이지의 접이식 FAQ( details > summary + p ) — 원문 그대로
+        for m in re.finditer(r"<details[^>]*>[\s\S]*?<summary[^>]*>([\s\S]{3,200}?)</summary>([\s\S]*?)</details>", self.page, flags=re.I):
+            q = strip_tags(m.group(1)).strip()
+            ans = strip_tags(m.group(2)).strip()[:600]
+            if q.endswith("?") and len(ans) >= 20 and norm(ans) in self._blob and "확인 필요" not in ans:
+                out.append((q, ans))
+        # h3 질문 + 다음 <p>
+        for m in re.finditer(r"<h3[^>]*>([^<]{4,200}\?)</h3>([\s\S]{0,1500}?)(?=<h3|<section|\Z)", self.page, flags=re.I):
+            q = strip_tags(m.group(1)).strip()
+            ans = strip_tags(m.group(2)).strip()[:600]
+            if len(ans) >= 20 and norm(ans) in self._blob and "확인 필요" not in ans:
+                out.append((q, ans))
         seen, uniq = set(), []
         for q, a in out:
             k = norm(q)
@@ -303,6 +314,30 @@ def snapshot_defects(snapshot_path: Path) -> dict[str, list[dict]]:
     return out
 
 
+def deficits_from_external(data: dict) -> list[dict]:
+    """`POST /v1/geo/audit` 응답(또는 그 사본)에서 감점을 읽는다 — 이미 진단된 결과를 입력으로 받는 경로.
+    기대 형식: {score:{value,breakdown:[{key,max,points,status,detail_ko}]}} (홈 1차 진단 응답)
+    """
+    canon = {k: v for k, v in {
+        "robots": "robots", "sitemap": "sitemap", "llms": "llms", "llms_full": "llms_full",
+        "ai_crawlers": "crawler", "jsonld_entity": "jsonld", "jsonld_faq": "faq", "og": "meta",
+        "title": "meta", "description": "meta", "h1": "body", "canonical": "canonical",
+        "body": "body", "contact": "contact", "lang": "lang", "hreflang": "hreflang",
+    }.items()}
+    rows = ((data.get("score") or {}).get("breakdown")) or data.get("breakdown") or []
+    merged: dict[str, dict] = {}
+    for r in rows:
+        got, mx = int(r.get("points", r.get("got", 0)) or 0), int(r.get("max", 0) or 0)
+        if got >= mx:
+            continue
+        name = canon.get(r.get("key"), r.get("key"))
+        row = merged.setdefault(name, {"defect": name, "deficit": 0, "models": []})
+        row["deficit"] += mx - got
+        row["models"].append({"model": "api", "key": r.get("key"), "got": got, "max": mx,
+                              "status": r.get("status"), "detail": r.get("detail_ko") or r.get("detail")})
+    return sorted(merged.values(), key=lambda r: -r["deficit"])
+
+
 # ────────────────────────────────────────────────────────────
 # 4. 패치 — 감점 항목별 처방
 # ────────────────────────────────────────────────────────────
@@ -346,9 +381,9 @@ def candidate_patches(defect: dict, ledger: Ledger, site_dir: Path) -> list[Patc
         if pairs:
             block = build_faq_jsonld(pairs[:8])
             out.append(Patch(
-                id="faq", defect=name, title=f"FAQPage JSON-LD 추가({len(pairs[:8])}문항, llms.txt 원문)",
+                id="faq", defect=name, title=f"FAQPage JSON-LD 추가({len(pairs[:8])}문항, 사이트 원문)",
                 ops=[("insert_head", "index.html", block)], added_text=human_text_of_jsonld(block),
-                why="AI는 질문·답변 짝을 그대로 인용합니다.", evidence=f"llms.txt 문답 {len(pairs)}쌍에서 추출"))
+                why="AI는 질문·답변 짝을 그대로 인용합니다.", evidence=f"사이트 원문 FAQ {len(pairs)}쌍에서 추출(llms.txt 또는 페이지 details)"))
         else:
             out.append(Patch(
                 id="faq_manual", defect=name, title="FAQ 문답 원문이 없어 사람이 답을 채워야 함",
@@ -365,6 +400,14 @@ def candidate_patches(defect: dict, ledger: Ledger, site_dir: Path) -> list[Patc
                 ops=[("insert_head", "index.html", block)], added_text="",
                 why="언어별 주소를 선언하지 않으면 다른 언어 사용자의 AI가 이 페이지를 후보에서 뺍니다.",
                 evidence="사이트 안에서 확인된 언어 링크: " + ", ".join(f"{c}" for c, _ in langs)))
+        else:
+            out.append(Patch(
+                id="hreflang_no_langs", defect=name,
+                title="단일 언어 사이트 — 언어 버전이 생기면 hreflang 선언",
+                ops=[], risk="consent",
+                why="사이트에 언어 버전 페이지가 없습니다. 없는 언어 주소를 hreflang으로 선언하면 거짓 표기가 되므로 만들지 않습니다. "
+                    "다국어 페이지(예: ?lang=en)를 먼저 만든 뒤 선언해야 이 항목이 오릅니다.",
+                evidence="사이트·llms.txt에서 다른 언어 링크를 찾지 못했습니다"))
 
     # meta → (a) OG 누락 보강 (b) 제목 70자 초과는 '지우기만 하는' 축약
     if name == "meta":
@@ -435,14 +478,23 @@ def candidate_patches(defect: dict, ledger: Ledger, site_dir: Path) -> list[Patc
                 why="소개·연락처·링크·갱신 고지가 있어야 AI가 한 번에 사실을 가져갑니다.",
                 evidence="description·연락처·페이지 목록 등 사이트 원문에서만 채움"))
 
-    # JSON-LD 없음 → Organization (원문 사실만, 모르는 값은 [확인 필요])
+    # JSON-LD 없음/조직 없음 → Organization (원문 사실만, 모르는 값은 [확인 필요])
     if name == "jsonld":
-        if not re.search(r'application/ld\+json', ledger.page, re.I):
+        types = jsonld_types(ledger.page)
+        has_org = any(re.search(r"Organization|LocalBusiness|Store|Restaurant|ProfessionalService|Corporation", t, re.I) for t in types)
+        if not types:
             block = build_org_jsonld(ledger, base)
             out.append(Patch(
                 id="jsonld_org", defect=name, title="Organization JSON-LD 생성",
                 ops=[("insert_head", "index.html", block)], added_text=human_text_of_jsonld(block),
                 why="AI가 사업 주체·서비스·연락처를 구조로 읽습니다.", evidence="title·description·llms.txt 값만 사용"))
+        elif not has_org:
+            block = build_org_jsonld(ledger, base)
+            out.append(Patch(
+                id="jsonld_org_add", defect=name, title="기존 JSON-LD에 Organization(조직) 블록 추가",
+                ops=[("insert_head", "index.html", block)], added_text=human_text_of_jsonld(block),
+                why="JSON-LD가 있어도 조직·업체 엔티티가 없으면 AI가 '누구의 서비스인지'를 구조로 붙이지 못합니다.",
+                evidence=f"기존 블록 타입: {', '.join(types[:6])} — 조직 엔티티 없음"))
         else:
             out.append(Patch(
                 id="jsonld_lint", defect=name, title="기존 JSON-LD 문법 오류 — 사람이 고쳐야 함",
@@ -463,6 +515,11 @@ def candidate_patches(defect: dict, ledger: Ledger, site_dir: Path) -> list[Patc
                 id="html_lang", defect=name, title=f'<html lang="{code}"> 선언',
                 ops=[("replace", "index.html", "<html>", f'<html lang="{code}">')], added_text="",
                 why="언어 선언이 없으면 AI가 페이지 언어를 추정합니다.", evidence=f"llms.txt 언어 표기에서 {code} 확인"))
+        else:
+            out.append(Patch(
+                id="lang_manual", defect=name, title="페이지 언어를 확정하지 못함 — 사람이 확인 필요",
+                ops=[], risk="consent",
+                why="본문이 거의 없거나 언어 표기가 없어 lang 값을 단정하지 않았습니다. 추정값을 넣지 않습니다."))
     return out
 
 
@@ -498,6 +555,31 @@ def extract_page_sections(html: str) -> list[tuple[str, str]]:
         if head and len(body) >= 40:
             out.append((head, body[:1200]))
     return out
+
+
+def jsonld_types(html: str) -> list[str]:
+    """페이지의 JSON-LD 블록에서 @type 만 모은다(파싱 실패 블록은 세지 않는다)."""
+    types: list[str] = []
+    for m in re.finditer(r'<script[^>]+application/ld\+json[^>]*>([\s\S]*?)</script>', html, flags=re.I):
+        raw = re.sub(r"^\s*/\*[\s\S]*?\*/", "", m.group(1)).strip()
+        try:
+            data = json.loads(raw)
+        except Exception:
+            continue
+
+        def walk(n):
+            if isinstance(n, list):
+                for x in n:
+                    walk(x)
+            elif isinstance(n, dict):
+                t = n.get("@type")
+                if t:
+                    types.extend(t if isinstance(t, list) else [t])
+                for k in ("@graph", "mainEntity", "mainEntityOfPage"):
+                    if k in n:
+                        walk(n[k])
+        walk(data)
+    return [str(t) for t in types]
 
 
 def build_faq_jsonld(pairs: list[tuple[str, str]]) -> str:
@@ -998,6 +1080,24 @@ def selftest(max_cases: int | None = None) -> dict:
     results["guards"].append({"label": "원문 문장(정상)", "blocked": not g.ok, "reasons": g.reasons, "expect": "통과"})
     log(f"  {'✓' if g.ok else '✗'} 원문 그대로인 패치는 통과: {'통과' if g.ok else '거부됨 — 문제!'}")
 
+    # 되돌림(revert) 경로 — 이득이 없는 패치는 적용하지 않는다
+    tmp = Path(tempfile.mkdtemp(prefix="geoselft-revert-"))
+    root = tmp / "site"
+    shutil.copytree(REPO, root, ignore=shutil.ignore_patterns(*COPY_IGNORE))
+    degrade(root, "sitemap_missing")          # 감점을 만들어 루프가 돌게 한다
+    orig_plan = globals()["candidate_patches"]
+    globals()["candidate_patches"] = lambda d, l, s: [Patch(
+        id="noop", defect=d["defect"], title="아무것도 바꾸지 않는 패치(되돌림 검증용)",
+        ops=[("write", "robots.txt", read_text(s / "robots.txt"))])]
+    try:
+        rep = run_loop(root, None, apply_to_site=False, max_cycles=1, verbose=False)
+    finally:
+        globals()["candidate_patches"] = orig_plan
+        shutil.rmtree(tmp, ignore_errors=True)
+    reverted = [r for r in rep.rejected if r["id"] == "noop" and r["status"] == "no_gain_or_regression"]
+    results["revert"] = {"reverted": bool(reverted), "applied": len(rep.applied)}
+    log(f"  {'✓' if reverted else '✗'} 이득 없는 패치 되돌림: {'되돌림' if reverted else '적용됨 — 문제!'}")
+
     # dry-run 무변경 검증
     import hashlib
     def digest(p: Path) -> str:
@@ -1012,6 +1112,7 @@ def selftest(max_cases: int | None = None) -> dict:
     results["baseline"] = baseline
     results["passed"] = (all(c.get("passed") for c in results["cases"] if "skipped" not in c)
                          and all(g["blocked"] for g in results["guards"] if "expect" not in g)
+                         and results["revert"]["reverted"]
                          and results["dry_run"]["unchanged"])
     log(f"selftest: {'통과' if results['passed'] else '실패'}")
     return results
@@ -1030,7 +1131,7 @@ def append_log(rep: RunReport, extra: dict | None = None) -> None:
     rows = ""
     if body.startswith("# GEO AI 인용 자가 최적화 로그") and "|---|---|---|---|---|---|---|---|" in body:
         after = body.split("|---|---|---|---|---|---|---|---|", 1)[1].split("\n---\n", 1)
-        rows = after[0]
+        rows = after[0].strip("\n")
         body = "---\n" + after[1] if len(after) > 1 else ""
     b_mon = (rep.baseline.get("monitor") or {}).get("score")
     b_aud = (rep.baseline.get("audit") or {}).get("score")
@@ -1068,7 +1169,7 @@ def append_log(rep: RunReport, extra: dict | None = None) -> None:
         for k, v in extra.items():
             sec.append(f"- {k}: {v}")
     sec.append("")
-    write_text(LOG_PATH, head + rows + body + "\n---\n" + "\n".join(sec).lstrip("\n"))
+    write_text(LOG_PATH, head + rows + "\n" + body + "\n---\n" + "\n".join(sec).lstrip("\n"))
 
 
 # ────────────────────────────────────────────────────────────
@@ -1109,6 +1210,7 @@ def main(argv=None) -> int:
     ap.add_argument("--site-dir", default=str(REPO), help="패치할 사이트 폴더(기본: 이 저장소)")
     ap.add_argument("--apply", action="store_true", help="검증된 안전 패치를 실제 폴더에 쓴다(기본은 dry-run)")
     ap.add_argument("--cycles", type=int, default=3, help="최대 개선 주기(기본 3)")
+    ap.add_argument("--audit-json", default="", help="POST /v1/geo/audit 응답 JSON(또는 사본)을 진단 입력으로 읽는다")
     ap.add_argument("--selftest", action="store_true", help="모의 감점 케이스로 루프·가드 자체 검증")
     ap.add_argument("--from-snapshot", action="store_true", help="data/geo-monitor.json 기준 패밀리 10곳 처방서 생성(쓰기 없음)")
     ap.add_argument("--live", action="store_true", help="--target 라이브 실측 요약을 함께 기록")
@@ -1140,6 +1242,14 @@ def main(argv=None) -> int:
     if args.from_snapshot:
         out["proposals"] = proposals_doc(SNAPSHOT, REPO / ".qa" / "selfimprove" / "proposals")
         log(f"처방서 {len(out['proposals'])}곳: " + ", ".join(f"{h}(-{v['deficit']})" for h, v in out["proposals"].items()))
+
+    if args.audit_json:
+        ext = json.loads(read_text(Path(args.audit_json)))
+        ext_defects = deficits_from_external(ext)
+        out["audit_json"] = {"path": args.audit_json, "score": (ext.get("score") or {}).get("value"), "deficits": ext_defects}
+        log(f"입력 진단({args.audit_json}): {len(ext_defects)}종 감점 · 점수 {(ext.get('score') or {}).get('value')}")
+        for d in ext_defects:
+            log(f"  감점 {d['defect']} −{d['deficit']}점 — " + "; ".join(f"{m['key']} {m['got']}/{m['max']}" for m in d["models"]))
 
     rep = run_loop(site_dir, args.target, apply_to_site=args.apply, max_cycles=args.cycles,
                    verbose=not args.quiet)
