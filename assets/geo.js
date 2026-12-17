@@ -816,10 +816,12 @@
       var period = p.period === "once" ? " · " + t("plans.once") : p.price !== null ? " / " + t(periodKey) : "";
       var member = "";
       if (p.member) {
-        var memVal = typeof p.member === "number" ? won(p.member) : t("plans.discount");
-        member = '<p class="price-mem"><span class="pm-tag">' + esc(t("plans.memberTag")) + "</span>" +
+        var isNum = typeof p.member === "number";
+        var memVal = isNum ? won(p.member) : t("plans.discount");
+        var memTag = isNum ? t("plans.memberTag") : t("plans.memberTagShort");
+        member = '<p class="price-mem"><span class="pm-tag">' + esc(memTag) + "</span>" +
           "<b>" + esc(memVal) + "</b>" +
-          (typeof p.member === "number" ? "<small>" + esc(" / " + t(periodKey)) + "</small>" : "") + "</p>";
+          (isNum ? "<small>" + esc(" / " + t(periodKey)) + "</small>" : "") + "</p>";
       }
       var quote = p.from ? '<p class="tiny">' + esc(t("plans.quote")) + "</p>" : "";
       return '<article class="plan' + (p.hot ? " hot" : "") + '">' +
