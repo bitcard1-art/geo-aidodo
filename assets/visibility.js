@@ -106,7 +106,7 @@
       (engine.checks || []).forEach(function (c) {
         html.push(
           '<li class="' + (c.ok ? "pass" : "fail") + '"><span class="ic" aria-hidden="true">' + (c.ok ? "✓" : "✕") + "</span><span>" +
-            esc(state.lang === "ko" ? c.label_ko : c.label_en) + "<em>" + esc(c.evidence || "") + "</em></span></li>",
+            esc(state.lang === "ko" ? c.label_ko : c.label_en) + "<em>" + esc((state.lang === "ko" ? c.evidence : c.evidence_en || c.evidence) || "") + "</em></span></li>",
         );
       });
       html.push("</ul>");
