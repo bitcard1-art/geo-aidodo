@@ -500,6 +500,13 @@ def candidate_patches(defect: dict, ledger: Ledger, site_dir: Path) -> list[Patc
                 id="jsonld_lint", defect=name, title="기존 JSON-LD 문법 오류 — 사람이 고쳐야 함",
                 ops=[], risk="consent", why="깨진 블록은 자동 수정하면 의미가 바뀔 수 있어 제안만 남깁니다."))
 
+    # 본문 정보량·H1 — 콘텐츠 작성이 필요하므로 제안만
+    if name == "body":
+        out.append(Patch(
+            id="body_content", defect=name, title="본문 정보량·대표 제목(H1) 보강 필요",
+            ops=[], risk="consent",
+            why="본문이 1,200자 미만이거나 H1이 없습니다. 문장을 새로 지어내지 않고, 실제 내용(서비스 범위·요금·절차·FAQ)을 덧붙이는 일은 사람이 씁니다."))
+
     # contact — 방문자에게 보이는 문구 추가는 제안만
     if name == "contact" and ledger.emails:
         out.append(Patch(
@@ -882,7 +889,8 @@ def run_loop(site_dir: Path, target_url: str | None, apply_to_site: bool, max_cy
             kept_this_cycle = 0
             for patch in planned:
                 if not patch.ops:
-                    report.proposals.append({**patch_meta(patch), "status": "needs_consent"})
+                    if patch.id not in {p["id"] for p in report.proposals}:
+                        report.proposals.append({**patch_meta(patch), "status": "needs_consent"})
                     continue
                 g = guard_check(patch.added_text, ledger) if patch.added_text else GuardResult(True)
                 if not g.ok:
