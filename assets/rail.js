@@ -1,4 +1,4 @@
-/* geo.aidodo.kr — 좌측 테마 레일: 모바일 ☰ 서랍 · 스크롤 위치에 따른 활성 메뉴. 2026-12-17
+/* geo.aidodo.kr — 좌측 테마 레일: 전 화면 공통 ☰ 서랍(기본 접힘) · 스크롤 위치에 따른 활성 메뉴. 2026-12-17
    aidodo.kr · b2b.aidodo.kr · bpo.aidodo.kr 와 같은 동작. 외부 라이브러리 없음. */
 (function () {
   "use strict";
@@ -20,7 +20,7 @@
     body.classList.add("rail-open");
     sync();
     var first = rail.querySelector('.rail-a[aria-current="true"]') || rail.querySelector(".rail-a");
-    if (first && window.innerWidth < 1120) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
   }
   function closeRail() { body.classList.remove("rail-open"); sync(); }
 
@@ -30,12 +30,8 @@
   /* 서랍에서 메뉴를 누르면 닫는다 — 같은 페이지 안 앵커도 포함 */
   rail.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a") : null;
-    if (a && window.innerWidth < 1120) closeRail();
+    if (a) closeRail();
   });
-  var mq = window.matchMedia("(min-width:1120px)");
-  var onChange = function () { if (mq.matches) closeRail(); };
-  if (mq.addEventListener) mq.addEventListener("change", onChange);
-  else if (mq.addListener) mq.addListener(onChange);
   sync();
 
   /* ---------- 스크롤 활성 메뉴 ---------- */

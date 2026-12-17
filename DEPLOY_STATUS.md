@@ -1,5 +1,15 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-17 — 🎨 전 화면 ☰ 접힘형 통일 (좌측 레일 기본 접힘 + 드로어)
+
+- **무엇**: 데스크톱에서 1120px 이상 고정 노출되던 좌측 레일(`#geoRail`, 264px)을 **모든 화면 폭에서 기본 접힘(collapsed)** 으로 바꿨다. 본문은 `padding-left:0`으로 전체 폭을 쓰고, 헤더 좌측 상단 **☰ 버튼**을 누르면 좌측에서 테마별 드로어(300px, `min(300px,86vw)`)가 열린다. 헤더에는 ☰ · 로고 · 🌐 KO · 통합 계정 · 무료 진단이 남는다(데스크톱에서 숨기던 헤더 로고 복원).
+- **동작(전 화면 공통)**: `assets/rail.js` — ☰ 열기/닫기, 베일(바깥) 클릭·✕·ESC 닫기, 메뉴(앵커) 클릭 시 자동 닫힘, `aria-expanded` 동기화, 스크롤 활성 메뉴(`aria-current`) 유지. 1120px 기준 `matchMedia` 자동 닫힘·폭 조건 분기를 삭제해 데스크톱과 모바일이 같은 코드 경로를 쓴다.
+- **CSS**: `assets/geo.css` 끝 레일 블록에서 `@media (min-width:1120px){body.has-rail{padding-left:264px} …}` 를 제거하고, 드로어 규칙(왼쪽 -320px → `body.rail-open`에서 0, `visibility`, 그림자, `body.rail-open{overflow:hidden}`)을 미디어쿼리 밖으로 올렸다. `≤1119px`에는 헤더 패딩(14px)만 남긴다. `<noscript>`는 레일·베일·☰만 숨기고 상단 메뉴·로고를 되살린다(자바스크립트 없이도 메뉴 사용 가능).
+- **무손상 확인**: 4개 테마군 메뉴(진단·자동 점검 / 왜 GEO·요금 / AIDODO 플랫폼 / 계정·문의), 5개국어 번역(KO·EN·JA·VI·ZH), 진단 폼·업종 칩·2차 미니 통계·요금 카드 5·상담 다이얼로그·FAQ 5 그대로. `scripts/geo-audit.mjs` 재측정 **monitor 100/100 · audit 100/100**(감점 0).
+- **로컬 검증(`127.0.0.1:8125`, `work/_geo_drawer_qa.py`)**: 1440×900 · 390×844 × KO/EN — 기본 상태 레일 왼쪽 -320px·`body padding-left 0px`·본문 1440/1120 폭, ☰ 클릭 후 드로어 left 0·폭 300·베일 표시·`aria-expanded=true`, 닫기 4경로(베일·✕·ESC·메뉴 클릭) 전부 성공, 메뉴 클릭 시 앵커 상단 80px·활성 메뉴 이동·오버플로 해제, **가로 넘침 0px**(열림/닫힘/언어 전환 모두), 페이지 에러 0·콘솔 에러 0(로컬 오리진 CORS 프로브 1건은 로컬 한정, 라이브 0).
+- **폭 스윕(`work/_geo_rail_sweep.py`)**: 320·360·390·430·600·768·1024·1119·1120·1280·1440·1920 × KO/EN 24회 — 가로 넘침 0px·헤더 마지막 요소가 뷰포트 안·브랜드 표시·레일 -320px 유지, 오류 0.
+- 스크린샷: `downloads/geo-drawer-1440.png`(기본 접힘) · `geo-drawer-1440-drawer.png`(드로어 열림) · `geo-drawer-390.png` · `geo-drawer-390-drawer.png` · `geo-drawer-1440-en-drawer.png` · `geo-drawer-768.png` · `geo-drawer-1024.png` · `geo-drawer-1920.png`
+
 ## 2026-12-17 — 🎨 좌측 테마별 사이드메뉴(264px 레일) · 모바일 ☰ 서랍
 
 - **무엇**: `aidodo.kr`·`b2b.aidodo.kr`·`bpo.aidodo.kr`와 같은 **좌측 고정 레일(264px) + 모바일 서랍**을 geo 홈에 넣었다. 상단 메뉴 9개(`#nav`)는 레일로 옮기고 헤더에는 **🌐 KO · 통합 계정 · 무료 진단**만 남겼다(데스크톱에서는 레일 상단 브랜드가 로고를 맡으므로 헤더 로고는 숨김).
