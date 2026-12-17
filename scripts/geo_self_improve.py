@@ -1162,7 +1162,7 @@ def append_log(rep: RunReport, extra: dict | None = None) -> None:
             why = (r.get("reasons") or ["이득 없음"])[0]
             sec.append(f"  - ↩ `{r['id']}` {r['status']} — {why}")
     if rep.proposals:
-        sec.append("- 대표님 확인 후 적용(자동 적용 안 함):")
+        sec.append("- 확인 후 적용(자동 적용 안 함):")
         for p in rep.proposals:
             sec.append(f"  - ⏸ `{p['id']}` {p['title']} — {p['why']}")
     if extra:
