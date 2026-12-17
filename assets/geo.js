@@ -793,10 +793,9 @@
   /* ── 요금 ── */
   var PLANS = [
     { id: "free", price: 0, period: "once", hot: false },
-    { id: "store", price: 29900, period: "month", hot: true },
-    { id: "expert", price: 59000, period: "month", hot: false },
-    { id: "basic", price: 290000, period: "month", hot: false },
-    { id: "enterprise", price: null, period: "consult", hot: false }
+    { id: "store", price: 29900, member: 23900, period: "month", hot: true },
+    { id: "expert", price: 99000, member: 79000, period: "month", hot: false },
+    { id: "basic", price: 290000, member: true, from: true, period: "month", hot: false }
   ];
 
   function won(n) {
@@ -813,12 +812,21 @@
       var features = t("plan." + p.id + ".f") || [];
       if (typeof features === "string") features = [features];
       var periodKey = p.period === "month" ? "plans.month" : p.period === "once" ? "plans.once" : "plans.consult";
-      var priceLine = p.price === null ? t("plans.consult") : won(p.price);
+      var priceLine = p.price === null ? t("plans.consult") : won(p.price) + (p.from ? "~" : "");
       var period = p.period === "once" ? " · " + t("plans.once") : p.price !== null ? " / " + t(periodKey) : "";
+      var member = "";
+      if (p.member) {
+        var memVal = typeof p.member === "number" ? won(p.member) : t("plans.discount");
+        member = '<p class="price-mem"><span class="pm-tag">' + esc(t("plans.memberTag")) + "</span>" +
+          "<b>" + esc(memVal) + "</b>" +
+          (typeof p.member === "number" ? "<small>" + esc(" / " + t(periodKey)) + "</small>" : "") + "</p>";
+      }
+      var quote = p.from ? '<p class="tiny">' + esc(t("plans.quote")) + "</p>" : "";
       return '<article class="plan' + (p.hot ? " hot" : "") + '">' +
-        '<p class="plan-k">' + esc(p.id.toUpperCase()) + "</p>" +
+        '<p class="plan-k">' + esc(t("plan." + p.id + ".k") || p.id.toUpperCase()) + "</p>" +
         "<h3>" + esc(name) + "</h3>" +
         '<p class="price">' + esc(priceLine) + "<small>" + esc(period) + "</small></p>" +
+        member + quote +
         "<ul>" + features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
         '<button class="btn ' + (p.hot ? "btn-primary" : "btn-ghost") + '" type="button" data-apply="' + p.id + '">' + esc(t("plans.apply")) + "</button>" +
         "</article>";
@@ -869,7 +877,12 @@
             name: $("fName").value.trim(),
             email: email,
             phone: $("fPhone").value.trim(),
-            message: $("fMsg").value.trim(),
+            message: (function () {
+              var id = $("fPlan").value;
+              var planName = id ? t("plan." + id + ".name") : "";
+              if (!planName || planName.indexOf("plan.") === 0) planName = "";
+              return [planName, $("fMsg").value.trim()].filter(Boolean).join(" · ");
+            })(),
             lang: state.lang,
             consent: true
           })

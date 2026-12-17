@@ -243,8 +243,8 @@ pre.code{margin:0;background:#0B1220;color:#D6E2F0;border-radius:12px;padding:14
 .gen-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
 
 /* plans */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;}
-@media (max-width:920px){.plans{grid-template-columns:1fr 1fr;}}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;align-items:stretch;}
+@media (max-width:1080px){.plans{grid-template-columns:1fr 1fr;}}
 @media (max-width:620px){.plans{grid-template-columns:1fr;}}
 .plan{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff;display:flex;flex-direction:column;min-width:0;}
 .plan.hot{border-color:#BFE6DC;box-shadow:0 12px 30px -22px rgba(14,124,102,.55);}
@@ -252,7 +252,13 @@ pre.code{margin:0;background:#0B1220;color:#D6E2F0;border-radius:12px;padding:14
 .plan h3{font-size:17px;margin-top:8px;}
 .plan .price{margin-top:10px;font-size:24px;font-weight:850;letter-spacing:-0.03em;}
 .plan .price small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;}
-.plan ul{margin-top:12px;display:grid;gap:6px;font-size:13px;color:var(--slate);}
+.plan .price-mem{margin-top:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-weight:850;color:var(--accent);}
+.plan .price-mem .pm-tag{font-size:10.5px;font-weight:800;letter-spacing:.01em;color:var(--accent);background:var(--accent-soft);border:1px solid #BFE6DC;border-radius:999px;padding:2px 8px;white-space:nowrap;}
+.plan .price-mem b{font-size:18px;font-weight:850;letter-spacing:-0.03em;}
+.plan .price-mem small{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:0;}
+.plan:not(.hot) .price-mem{color:var(--slate);}
+.plan:not(.hot) .price-mem .pm-tag{color:var(--slate);background:var(--soft-2);border-color:var(--line);}
+.plan ul{margin-top:12px;display:grid;gap:6px;font-size:13px;color:var(--slate);flex:1 1 auto;align-content:start;}
 .plan li{position:relative;padding-left:16px;}
 .plan li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent-2);}
 .plan .btn{margin-top:16px;width:100%;}
