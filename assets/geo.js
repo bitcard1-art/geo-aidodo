@@ -465,7 +465,7 @@
     reportBody.style.display = "block";
     var score = data.score || {};
     var value = score.value;
-    var readiness = data.kamf_readiness || null;
+    var readiness = data.kamf_readiness || data.company_ai || null;
     var grade = $("grade");
     var scoreVal = $("scoreVal");
     var ring = $("ring");
@@ -676,13 +676,23 @@
 
   function renderReadiness(data) {
     var panel = $("readinessPanel");
-    var r = data.kamf_readiness;
+    var r = data.kamf_readiness || data.company_ai;
+    var company = Boolean(data.company_ai && !data.kamf_readiness);
     if (!panel) return;
     if (!r || !(r.items || []).length) {
       panel.hidden = true;
       return;
     }
     panel.hidden = false;
+    var title = panel.querySelector("h3 span[data-i18n]");
+    if (title) {
+      var tk = company ? "companyAi.title" : "readiness.title";
+      if (title.getAttribute("data-i18n") !== tk) {
+        var tv = t(tk);
+        title.setAttribute("data-i18n", tk);
+        if (tv && tv !== tk) title.textContent = tv;
+      }
+    }
     var score = $("readinessScore");
     if (score) score.innerHTML = esc(String(r.value)) + "<small>/100 · " + esc(String(r.grade || "")) + "</small>";
     var list = $("readinessList");
@@ -696,7 +706,9 @@
     }
     var note = $("readinessNote");
     if (note) {
-      var nk = r.scenario === "ai_page_open" ? "readiness.noteOpen" : "readiness.note";
+      var nk = company
+        ? (r.scenario === "ai_center_open" ? "companyAi.noteOpen" : "companyAi.note")
+        : (r.scenario === "ai_page_open" ? "readiness.noteOpen" : "readiness.note");
       if (note.getAttribute("data-i18n") !== nk) {
         var nv = t(nk);
         note.setAttribute("data-i18n", nk);

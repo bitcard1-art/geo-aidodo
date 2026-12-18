@@ -758,15 +758,19 @@
   }
 
   /* ── 렌더 ── */
-  function kamfBlockHtml(k) {
+  function kamfBlockHtml(k, isCompany) {
     if (!k) return "";
     var ko = state.lang === "ko";
-    var h = ['<div class="vis-block"><h3><span class="n">K</span>' + esc(t("vis.kamf.title")) + "</h3>"];
+    var titleKey = isCompany ? "vis.company.title" : "vis.kamf.title";
+    var nomatchKey = isCompany ? "vis.company.nomatched" : "vis.kamf.nomatched";
+    var h = ['<div class="vis-block"><h3><span class="n">K</span>' + esc(t(titleKey)) + "</h3>"];
     if (!k.matched) {
-      h.push('<p class="sub">' + esc(t("vis.kamf.nomatched")) + "</p></div>");
+      h.push('<p class="sub">' + esc(t(nomatchKey)) + "</p></div>");
       return h.join("");
     }
-    var stKey = k.consent_state === "active" ? "vis.kamf.active" : k.consent_state === "verified_pending" ? "vis.kamf.pending" : "vis.kamf.none";
+    var stKey = isCompany
+      ? (k.consent_state === "active" ? "vis.company.active" : k.consent_state === "verified_pending" ? "vis.company.pending" : "vis.company.none")
+      : (k.consent_state === "active" ? "vis.kamf.active" : k.consent_state === "verified_pending" ? "vis.kamf.pending" : "vis.kamf.none");
     h.push('<p class="sub"><b>' + esc(t(stKey)) + "</b>" + (k.store && k.store.address ? " · " + esc(k.store.address) : "") + "</p>");
     var r = k.readiness;
     if (r) {
@@ -795,7 +799,8 @@
     /* 성적표 6종 = 검색 AI 4종 + AI 비서 2종. Grok·네이버 AI 는 화면에서 뺀다. */
     var shown = engines.filter(function (e) { return e.engine !== "grok" && e.engine !== "naver"; });
     var html = [];
-    if (data.kamf) html.push(kamfBlockHtml(data.kamf));
+    if (data.kamf) html.push(kamfBlockHtml(data.kamf, false));
+    else if (data.company_ai) html.push(kamfBlockHtml(data.company_ai, true));
     html.push(reportHtml(data, metricsOf(data)));
 
     /* 하단 요약 수치도 보여 주는 엔진 기준으로 다시 센다 — AI 비서(assistant_ready)는 피클·메타 뮤즈 2종으로 센다. */
