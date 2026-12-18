@@ -707,6 +707,7 @@
     if (!data) return;
     state.audit = data;
     state.type = (data.input && data.input.business_type) || state.type;
+    syncTypeChips();
     var url = (data.site && (data.site.final_url || data.site.url)) || (data.input && data.input.url) || "";
     var brand = data.name || (data.input && data.input.url_or_name) || "";
     if (url && $("visUrl") && !$("visUrl").value.trim()) $("visUrl").value = url;
@@ -715,12 +716,26 @@
     fillQueries(false);
   }
 
+  function syncTypeChips() {
+    qsa("[data-vis-type]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-vis-type") === state.type ? "true" : "false");
+    });
+  }
+
   /* ── 시작 ── */
   function init() {
     state.lang = langFromUrl();
     var form = $("visForm");
     if (!form) return;
     form.addEventListener("submit", run);
+    qsa("[data-vis-type]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.type = b.getAttribute("data-vis-type") || "store";
+        syncTypeChips();
+        if (!state.queriesTouched) fillQueries(true);
+      });
+    });
+    syncTypeChips();
     ["visBrand"].forEach(function (id) {
       var el = $(id);
       if (el) el.addEventListener("input", function () { fillQueries(false); });

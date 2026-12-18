@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/geo.css?v=20261218a">
-<link rel="stylesheet" href="assets/visibility.css?v=20261218c">
+<link rel="stylesheet" href="assets/visibility.css?v=20261218d">
 <link rel="stylesheet" href="assets/g2/agents.css?v=20261214d">
 <script type="application/ld+json">
 {
@@ -421,6 +421,12 @@
       <p class="vis-routine" data-i18n="vis.routine">정기 추적: 주 1회 · 20문항 × ChatGPT·Perplexity·Gemini·네이버 — 측정 → 처방 → 판크×피클 → 실행 4단계에 그대로 붙습니다. 인용·노출·매출은 보장하지 않습니다.</p>
 
       <form class="vis-form" id="visForm" novalidate>
+        <div class="vis-type" role="group" aria-label="업종 구분 · Business type">
+          <button type="button" class="vis-type-b" data-vis-type="store" aria-pressed="true" data-i18n="hero.chip.store">매장·소상공인</button>
+          <button type="button" class="vis-type-b" data-vis-type="company" aria-pressed="false" data-i18n="hero.chip.company">기업</button>
+          <button type="button" class="vis-type-b" data-vis-type="expert" aria-pressed="false" data-i18n="hero.chip.expert">전문가</button>
+          <span class="vis-hint" data-i18n="vis.typeHint">업종에 따라 질문 예시와 실행 연결(KAMF·PRO·B2B)이 바뀝니다.</span>
+        </div>
         <div class="vis-row">
           <div class="vis-field">
             <label for="visUrl" data-i18n="vis.url">사이트 주소</label>
@@ -809,14 +815,14 @@
   </form>
 </dialog>
 
-<script src="assets/i18n.js?v=20261218c"></script>
+<script src="assets/i18n.js?v=20261218d"></script>
 <script src="assets/g2/i18n2.js?v=20261217a"></script>
 <script src="assets/g2/core.js?v=20261217a"></script>
 <script src="assets/geo.js?v=20261218a" defer></script>
 <script src="assets/g2/home.js?v=20261214d" defer></script>
 <script src="assets/rail.js?v=20261217c" defer></script>
 <script src="assets/geo-pickle.js?v=20261217a" defer></script>
-<script src="assets/visibility.js?v=20261218c" defer></script>
+<script src="assets/visibility.js?v=20261218d" defer></script>
 <script src="assets/openness.js?v=20261218a" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
 <script>

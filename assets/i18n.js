@@ -1597,7 +1597,8 @@
     "vr.ex.s4.in.company": "B2B·도도 오피스에 견적 접수 폼과 서비스 범위를 열고, 단가·납기·문의 창구를 명시합니다.",
     "vr.ex.s4.ai.company": "AI 비서가 '{brand} 견적' 질문에 서비스 범위·견적 절차·문의 창구를 함께 답합니다.",
     "vr.ex.s4.out.company": "견적 요청이 접수되고, 상담 기록이 다음 성적표로 돌아옵니다.",
-    "vr.ex.note": "예시 문장입니다. 실제 문장·수치는 재측정 때 갱신됩니다."
+    "vr.ex.note": "예시 문장입니다. 실제 문장·수치는 재측정 때 갱신됩니다.",
+    "vis.typeHint": "업종에 따라 질문 예시와 실행 연결(KAMF·PRO·B2B)이 바뀝니다."
   },
   "en": {
     "vr.h": "AI search scorecard & direction report",
@@ -1693,7 +1694,8 @@
     "vr.ex.s4.in.company": "On B2B and DODO Office, open the quote form and service scope, and state prices, lead time and the contact channel.",
     "vr.ex.s4.ai.company": "Asked '{brand} quote', the assistant answers with the service scope, quote steps and contact channel.",
     "vr.ex.s4.out.company": "A quote request is received, and that record returns to the next scorecard.",
-    "vr.ex.note": "Example sentences only. Actual wording and numbers are refreshed on each re-test."
+    "vr.ex.note": "Example sentences only. Actual wording and numbers are refreshed on each re-test.",
+    "vis.typeHint": "The question examples and the execution link (KAMF, PRO, B2B) follow the business type."
   },
   "ja": {
     "vr.h": "AI検索 成績表＆改善方向レポート",
@@ -1789,7 +1791,8 @@
     "vr.ex.s4.in.company": "B2B・DODOオフィスで見積フォームとサービス範囲を開き、単価・納期・問い合わせ窓口を明記します。",
     "vr.ex.s4.ai.company": "「{brand} 見積」と聞かれたAIアシスタントは、サービス範囲・見積手順・窓口を合わせて答えます。",
     "vr.ex.s4.out.company": "見積依頼が届き、相談記録が次の成績表に戻ります。",
-    "vr.ex.note": "例文です。実際の文と数値は再測定のたびに更新されます。"
+    "vr.ex.note": "例文です。実際の文と数値は再測定のたびに更新されます。",
+    "vis.typeHint": "業種に応じて質問例と実行連携（KAMF・PRO・B2B）が変わります。"
   },
   "vi": {
     "vr.h": "Báo cáo điểm thi & định hướng AI tìm kiếm",
@@ -1885,7 +1888,8 @@
     "vr.ex.s4.in.company": "Trên B2B và DODO Office, mở biểu mẫu báo giá và phạm vi dịch vụ, ghi rõ đơn giá, thời gian giao và đầu mối liên hệ.",
     "vr.ex.s4.ai.company": "Khi được hỏi '{brand} báo giá', trợ lý AI trả lời kèm phạm vi dịch vụ, quy trình báo giá và đầu mối liên hệ.",
     "vr.ex.s4.out.company": "Yêu cầu báo giá được tiếp nhận, và bản ghi tư vấn quay lại bảng điểm sau.",
-    "vr.ex.note": "Chỉ là câu ví dụ. Câu chữ và con số thực tế được cập nhật mỗi lần đo lại."
+    "vr.ex.note": "Chỉ là câu ví dụ. Câu chữ và con số thực tế được cập nhật mỗi lần đo lại.",
+    "vis.typeHint": "Ví dụ câu hỏi và liên kết thực thi (KAMF, PRO, B2B) thay đổi theo ngành."
   },
   "zh": {
     "vr.h": "AI 搜索成绩单与改进方向报告",
@@ -1981,7 +1985,8 @@
     "vr.ex.s4.in.company": "在 B2B 与 DODO Office 打开报价表单与服务范围，写明单价、交期与联系窗口。",
     "vr.ex.s4.ai.company": "被问到「{brand} 报价」时，AI 助手一并回答服务范围、报价流程与联系窗口。",
     "vr.ex.s4.out.company": "报价申请被受理，咨询记录再回到下一份成绩单。",
-    "vr.ex.note": "仅为示例语句，实际语句与数字在每次重测时更新。"
+    "vr.ex.note": "仅为示例语句，实际语句与数字在每次重测时更新。",
+    "vis.typeHint": "提问示例与执行衔接（KAMF、PRO、B2B）会随行业变化。"
   }
 };
   Object.keys(AI_SEARCH_DEC18).forEach(function (lang) {
