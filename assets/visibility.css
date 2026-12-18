@@ -215,7 +215,7 @@
 .vr-bar-row .track i.hi{background:#10B981;}
 .vr-bar-row .track i.mid{background:#3B82F6;}
 .vr-bar-row .track i.low{background:#F59E0B;}
-.vr-bar-row .track i.zero{background:#EF4444;}
+.vr-bar-row .track i.zero{background:#EF4444;min-width:4px;}
 .vr-bar-row .track i.wait{background:#CBD5E1;}
 .vr-bar-row .val{font-size:11.5px;font-weight:800;color:#334155;text-align:right;white-space:nowrap;}
 .vr-bar-row .val.dim{color:#94A3B8;}
