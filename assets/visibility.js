@@ -673,7 +673,7 @@
     o.push('</section>');
 
     /* ── 패널 2 · 가로 막대그래프 ── */
-    o.push('<section class="vr-panel p2"><h4>' + esc(t("vr.p2")) + '</h4><p class="vr-note">' + esc(t("vr.p2.note")) + '</p><div class="vr-bars">');
+    o.push('<section class="vr-panel p2"><h4>' + esc(t("vr.p2")) + '</h4><p class="vr-note">' + esc(t("vr.p2.note").replace("{t}", String(m.assistTotal || 6))) + '</p><div class="vr-bars">');
     m.search.forEach(function (e) {
       var v = e.__rate;
       var cls = v === null || v === undefined ? "wait" : v >= 80 ? "hi" : v >= 50 ? "mid" : v > 0 ? "low" : "zero";
