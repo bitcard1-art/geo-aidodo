@@ -1626,7 +1626,7 @@
     "vr.p4": "What to fix and how AIDODO executes it",
     "vr.p4.note": "Priorities derived automatically from the measured values.",
     "vr.legend.rec": "Recommended · #N", "vr.legend.mention": "Mentioned", "vr.legend.amber": "Unconfirmed/negative", "vr.legend.none": "Not cited", "vr.legend.wait": "Key pending / not measured",
-    "vr.cell.rank": "Rec · #{r}", "vr.cell.rec": "Recommended", "vr.cell.mention": "Mention", "vr.cell.amber": "Unconfirmed", "vr.cell.none": "Not cited", "vr.cell.kw": "No key", "vr.cell.um": "Unmeasured", "vr.cell.err": "Error",
+    "vr.cell.rank": "Rec · #{r}", "vr.cell.rec": "Recommended", "vr.cell.mention": "Mention", "vr.cell.amber": "Unclear", "vr.cell.none": "Not cited", "vr.cell.kw": "No key", "vr.cell.um": "No data", "vr.cell.err": "Error",
     "vr.pass": "Passed", "vr.fail": "Needs work",
     "vr.pr1.tag": "Priority 1 · {e}",
     "vr.pr1.body": "{e} — {r} of {m} measured questions recommended ({p}%) · {n} unconfirmed or negative answers",
