@@ -190,7 +190,7 @@
 /* 패널 1 — 히트맵 */
 .vr-heat-wrap{margin-top:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;}
 .vr-heat{display:grid;grid-template-columns:minmax(104px,1.25fr) repeat(var(--cols,6),minmax(64px,1fr));gap:6px;}
-.vr-hc{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:9px;font-size:11.3px;font-weight:800;line-height:1.25;padding:7px 5px;min-height:46px;overflow-wrap:anywhere;word-break:break-word;}
+.vr-hc{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:9px;font-size:11px;hyphens:none;font-weight:800;line-height:1.25;padding:7px 5px;min-height:46px;overflow-wrap:anywhere;word-break:break-word;}
 .vr-hc.head{background:transparent;color:var(--slate);padding:0 2px;min-height:0;align-items:flex-end;}
 .vr-hc.head.corner{background:transparent;}
 .vr-hc.rowlab{flex-direction:column;align-items:flex-start;justify-content:center;background:transparent;color:var(--navy);font-weight:700;font-size:11px;padding:2px 2px;}
