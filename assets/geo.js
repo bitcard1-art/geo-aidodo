@@ -6,7 +6,7 @@
   var LANGS = ["ko", "en", "ja", "vi", "zh"];
   var state = {
     lang: "ko", type: "store", last: null, generated: null, file: "llms_txt", busy: false,
-    candidates: [], candidateQuery: "", picked: null, areas: null
+    candidates: [], candidateQuery: "", picked: null, areas: null, sampleShown: false
   };
 
   function $(id) { return document.getElementById(id); }
@@ -51,7 +51,6 @@
       if (v) el.setAttribute("alt", v);
     });
     if (langSelect) langSelect.value = state.lang;
-    renderPlans();
     if (state.candidates.length >= 2) renderPicker(state.candidates, state.candidateQuery, state.picked);
     renderNextSteps(state.last ? state.last.next_steps : null, state.last ? state.last.input.business_type : state.type);
     if (state.last) renderReport(state.last);
@@ -159,6 +158,7 @@
     var picked = opts.picked || null;
     state.busy = true;
     clearError();
+    setGeoSampleUI(false);
     if (!picked) { hidePicker(); hideAreaBox(); state.candidates = []; state.picked = null; }
     runBtn.disabled = true;
     runBtn.textContent = "…";
@@ -818,124 +818,72 @@
     });
   }
 
-  /* ── 요금 ── */
-  /* 2026-12-18 확정 요금표 — 무료(0원) + AI 인용 추적·자동 처방 구독 (일반 99,000 · AIDODO 회원 상시 79,000 · 첫 달 프로모션 69,000, VAT 별도) */
-  var PLANS = [
-    { id: "free", price: 0, period: "once", hot: false },
-    { id: "expert", price: 99000, member: 79000, promo: 69000, period: "month", hot: true }
-  ];
-
-  function won(n) {
-    if (n === 0) return state.lang === "ko" ? "0원" : "Free";
-    var s = n.toLocaleString("en-US");
-    return state.lang === "ko" ? s + "원" : "KRW " + s;
+  /* ── aidodo.kr GEO 진단 예시 — 정적 JSON(data/sample-geo-audit-aidodo.json)을 API 호출 없이 바로 렌더한다. ── */
+  var GEO_SAMPLE_URL = "data/sample-geo-audit-aidodo.json?v=20261218c";
+  var geoSampleData = null, geoPromise = null;
+  function loadGeoSample() {
+    if (geoSampleData) return Promise.resolve(geoSampleData);
+    if (!geoPromise) {
+      geoPromise = fetch(GEO_SAMPLE_URL, { cache: "force-cache" })
+        .then(function (r) { if (!r.ok) throw new Error("sample " + r.status); return r.json(); })
+        .then(function (d) { geoSampleData = d; return d; })
+        .catch(function (e) { geoPromise = null; throw e; });
+    }
+    return geoPromise;
   }
-
-  function renderPlans() {
-    var grid = $("plansGrid");
-    if (!grid) return;
-    grid.innerHTML = PLANS.map(function (p) {
-      var name = t("plan." + p.id + ".name");
-      var features = t("plan." + p.id + ".f") || [];
-      if (typeof features === "string") features = [features];
-      var periodKey = p.period === "month" ? "plans.month" : p.period === "once" ? "plans.once" : "plans.consult";
-      var priceLine = p.price === null ? t("plans.consult") : won(p.price) + (p.from ? "~" : "");
-      var period = p.period === "once" ? " · " + t("plans.once") : p.price !== null ? " / " + t(periodKey) : "";
-      var member = "";
-      if (p.member) {
-        var isNum = typeof p.member === "number";
-        var memVal = isNum ? won(p.member) : t("plans.discount");
-        var memTag = isNum ? t("plans.memberTag") : t("plans.memberTagShort");
-        member = '<p class="price-mem"><span class="pm-tag">' + esc(memTag) + "</span>" +
-          "<b>" + esc(memVal) + "</b>" +
-          (isNum ? "<small>" + esc(" / " + t(periodKey)) + "</small>" : "") + "</p>";
-      }
-      var promo = "";
-      if (p.promo) {
-        promo = '<p class="price-promo"><span class="pm-tag">' + esc(t("plans.promo")) + "</span>" +
-          "<b>" + esc(won(p.promo)) + "</b>" +
-          "<small>" + esc(" / " + t(periodKey)) + "</small></p>";
-      }
-      var quote = p.from ? '<p class="tiny">' + esc(t("plans.quote")) + "</p>" : "";
-      return '<article class="plan' + (p.hot ? " hot" : "") + '">' +
-        '<p class="plan-k">' + esc(t("plan." + p.id + ".k") || p.id.toUpperCase()) + "</p>" +
-        "<h3>" + esc(name) + "</h3>" +
-        '<p class="price">' + esc(priceLine) + "<small>" + esc(period) + "</small></p>" +
-        member + promo + quote +
-        "<ul>" + features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
-        '<button class="btn ' + (p.hot ? "btn-primary" : "btn-ghost") + '" type="button" data-apply="' + p.id + '">' + esc(t("plans.apply")) + "</button>" +
-        "</article>";
-    }).join("");
-    qsa("[data-apply]", grid).forEach(function (b) {
-      b.addEventListener("click", function () { openApply(b.getAttribute("data-apply")); });
+  function setGeoSampleUI(on) {
+    state.sampleShown = Boolean(on);
+    var note = $("geoSampleNote");
+    if (note) note.hidden = !on;
+    var cmp = $("geoCompare");
+    if (cmp) cmp.hidden = !on;
+  }
+  function syncTypeChip(type) {
+    qsa(".type-chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", String(c.getAttribute("data-type") === type));
     });
   }
-
-  /* ── 신청 ── */
-  var dialog = $("applyDialog");
-  function openApply(planId) {
-    if (!dialog) return;
-    $("fPlan").value = planId;
-    $("applyPlanName").textContent = t("plan." + planId + ".name");
-    var msg = $("applyMsg");
-    msg.className = "apply-msg";
-    msg.textContent = "";
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
+  function scrollToGeoSample() {
+    var target = $("geoSampleNote");
+    if (!target) return;
+    var head = document.querySelector(".site-header") || document.querySelector("header");
+    var off = head ? Math.max(0, head.getBoundingClientRect().height) : 0;
+    var y = target.getBoundingClientRect().top + window.scrollY - off - 12;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
+    catch (e) { if (target.scrollIntoView) target.scrollIntoView({ block: "start" }); }
   }
-  var closeBtn = $("applyClose");
-  if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
-
-  var applyForm = $("applyForm");
-  if (applyForm) {
-    applyForm.addEventListener("submit", async function (ev) {
-      ev.preventDefault();
-      var msg = $("applyMsg");
-      var company = $("fCompany").value.trim();
-      var email = $("fEmail").value.trim();
-      var consent = $("fConsent").checked;
-      if (!company || !email || !consent) {
-        msg.className = "apply-msg bad";
-        msg.textContent = t("apply.required");
-        return;
-      }
-      var btn = $("applySubmit");
-      btn.disabled = true;
-      btn.textContent = t("apply.sending");
-      try {
-        var res = await fetch(API + "/v1/geo/lead", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({
-            plan: $("fPlan").value,
-            company: company,
-            name: $("fName").value.trim(),
-            email: email,
-            phone: $("fPhone").value.trim(),
-            message: (function () {
-              var id = $("fPlan").value;
-              var planName = id ? t("plan." + id + ".name") : "";
-              if (!planName || planName.indexOf("plan.") === 0) planName = "";
-              return [planName, $("fMsg").value.trim()].filter(Boolean).join(" · ");
-            })(),
-            lang: state.lang,
-            consent: true
-          })
-        });
-        if (!res.ok) throw new Error("bad");
-        msg.className = "apply-msg ok";
-        msg.textContent = t("apply.ok");
-        applyForm.reset();
-        $("fPlan").value = "";
-      } catch (e) {
-        msg.className = "apply-msg bad";
-        msg.textContent = t("apply.bad");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = t("apply.submit");
-      }
-    });
+  var geoSampleBtn = $("geoSampleBtn");
+  async function showGeoSample(ev) {
+    if (ev) ev.preventDefault();
+    if (state.busy) return;
+    if (geoSampleBtn) geoSampleBtn.disabled = true;
+    try {
+      var data = await loadGeoSample();
+      var input = data.input || {};
+      state.type = input.business_type || "company";
+      syncTypeChip(state.type);
+      if ($("q")) $("q").value = input.url_or_name || "https://aidodo.kr/";
+      clearError();
+      hidePicker(); hideAreaBox();
+      state.candidates = []; state.picked = null; state.candidateQuery = "";
+      state.last = data;
+      if (waiting) waiting.style.display = "none";
+      clearTimers();
+      applyAgentStates(data.agents);
+      if (runnerStatus) runnerStatus.textContent = t("geo.sampleStatus") + " · " + (data.elapsed_ms || 0) + "ms";
+      renderReport(data);
+      setGeoSampleUI(true);
+      if (reportBody) reportBody.style.display = "block";
+      scrollToGeoSample();
+      try { document.dispatchEvent(new CustomEvent("geoaudit", { detail: data })); } catch (e) {}
+    } catch (e) {
+      showError(t("geo.sampleErr"));
+    } finally {
+      if (geoSampleBtn) geoSampleBtn.disabled = false;
+    }
   }
+  if (geoSampleBtn) geoSampleBtn.addEventListener("click", showGeoSample);
+  loadGeoSample().catch(function () {}); /* 미리 받아 둔 뒤 클릭하면 즉시 렌더 */
 
   /* ── 시작 ── */
   if (form) {
