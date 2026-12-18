@@ -292,16 +292,22 @@
     measured.forEach(function (e) {
       if (!weak || e.__rate < weak.__rate || (e.__rate === weak.__rate && e.__r < weak.__r)) weak = e;
     });
-    /* 강점 엔진 = 추천률 → 1위 횟수 → 최고 순위 순. KPI의 '최고 순위 엔진'과 같은 엔진을 가리킨다. */
+    /* 강점 엔진 = 순위가 있는 엔진 중 최고 순위(동률이면 추천률). 순위가 하나도 없으면 추천률 1위.
+       KPI '최고 순위 엔진'과 패널 4 '강점 유지'는 같은 엔진을 가리킨다. */
     measured.forEach(function (e) {
-      if (!strong) { strong = e; return; }
-      if (e.__rate !== strong.__rate) { if (e.__rate > strong.__rate) strong = e; return; }
-      if ((e.__rank1 || 0) !== (strong.__rank1 || 0)) { if ((e.__rank1 || 0) > (strong.__rank1 || 0)) strong = e; return; }
-      var a = e.__minRank === null ? 999 : e.__minRank, b2 = strong.__minRank === null ? 999 : strong.__minRank;
-      if (a < b2) strong = e;
+      if (e.__minRank === null) return;
+      if (!best || e.__minRank < best.rank || (e.__minRank === best.rank && e.__rate > best.pct)) {
+        best = { eng: e, rank: e.__minRank, pct: e.__rate, rank1: e.__rank1 || 0 };
+      }
     });
-    /* KPI '최고 성과 엔진'과 패널 4 '강점 유지'는 같은 엔진을 가리킨다(추천률 → 1위 횟수 → 최고 순위). */
-    if (strong) best = { eng: strong, rank: strong.__minRank, pct: strong.__rate, rank1: strong.__rank1 || 0 };
+    if (!best) {
+      measured.forEach(function (e) {
+        if (!best || e.__rate > best.pct || (e.__rate === best.pct && (e.__rank1 || 0) > (best.rank1 || 0))) {
+          best = { eng: e, rank: null, pct: e.__rate, rank1: e.__rank1 || 0 };
+        }
+      });
+    }
+    strong = best ? best.eng : null;
 
     var qs = (data.input && data.input.queries) || [];
     if (!qs.length && measured[0]) qs = (measured[0].queries || []).map(function (q) { return q.query; });
