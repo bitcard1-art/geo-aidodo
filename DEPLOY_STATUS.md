@@ -1,5 +1,16 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-18 — 🔧 성적표 패널 2 부제 `{t}` 치환 누락 수정 · AIDODO 실측 샘플 재측정(07:45 UTC) · 5개국어 라이브 검수
+
+- **버그**: `assets/visibility.js` 676행 패널 2(엔진별 긍정·추천 인용률 · AI 비서 준비도) 부제가 `t("vr.p2.note")`만 호출해 `{t}`가 그대로 노출됨 → `t("vr.p2.note").replace("{t}", String(m.assistTotal || 6))` 로 수정. 이제 렌더 결과 "…실행 준비 6항목 중 통과한 비율입니다."(실측 `assistant_ready.score.total`=6, 없으면 6).
+- **전수 점검**: `assets/visibility.js`·`assets/geo.js`·`index.html(data-i18n)`의 `{...}` 플레이스홀더 키 전수 스캔. `t()` 직접 호출에 플레이스홀더가 남은 곳은 `vr.p2.note` 1건(이번 수정)과 `vis.summary`(이미 `.replace` 3종 처리)뿐. 나머지 `vr.ex.*`·`vr.sub`·`vr.target`·`vr.v.*`·`vr.k2.note`·`vr.p3.note`·`vr.pr*`·`vr.cell.rank` 등은 모두 `tf()` 경유(변수 누락 0), `geo.js`의 `pick.*`·`summary.*`·`verify.line`·`found.count` 등은 `.replace` 처리 확인. 5개국어 렌더 결과 `{...}` 잔여 0.
+- **실측 샘플 갱신**: `data/sample-visibility-aidodo.json` ← 2026-12-18T07:45:59Z 라이브 응답(`POST https://api.aidodo.kr/v1/geo/visibility-check`, aidodo.kr·AIDODO·company·질문 3종, `downloads/geo-vis-live-response-20261218-3.json`). 요약: measured 5 · cited 5 · recommended gemini·openai·claude·assistant_ready · needs_patch perplexity · assistant_ready 6/6. (직전 샘플 04:30Z와 머리숫자는 같고 답변 원문·출처·llms 절 수는 갱신.)
+- **라이브 검증(Playwright · https://geo.aidodo.kr/?lang=…#report → 예시 버튼 클릭 · 1440×900 / 390×844 × KO·EN·JA·VI·ZH)**: 패널 2 부제 모두 `6`으로 표시(`{t}` 0건), `{...}` 잔여 0, 가로 넘침 **0px**, 콘솔·페이지 오류 **0건**. 히트맵 6열×3행, KPI `실측 6/6종 · 긍정·추천 50%(6/12) · 최고 Claude 1위 · 준비도 6/6(100%)`, 막대 6줄 `피클 6/6 100%`·`메타 뮤즈 6/6 100%`. #report 섹션(실측 리포트·GEO 자산)도 1440·390 정상·넘침 0.
+- **스크린샷**: `downloads/geo-vis-tfix-live-1440-ko-report.png` · `geo-vis-tfix-live-1440-ko-panel2.png` · `geo-vis-tfix-live-1440-en-report.png` · `geo-vis-tfix-live-1440-en-panel2.png` · `geo-vis-tfix-live-390-ko-report.png` · `geo-vis-tfix-live-390-ko-panel2.png` · `geo-vis-tfix-live-390-en-report.png` · `geo-vis-tfix-live-390-en-panel2.png` · `geo-vis-tfix-1440-ko-report-top.png` · `geo-vis-tfix-1440-ko-panel2.png` · `geo-vis-tfix-1440-en-panel2.png` · `geo-vis-tfix-390-ko-report-top.png` · `geo-vis-tfix-390-ko-panel2.png` · `geo-vis-tfix-390-en-panel2.png` · `geo-vis-tfix-1440-ko-report-anchor.png` · `geo-vis-tfix-390-ko-report-anchor.png`
+- **파일**: `assets/visibility.js`(676행) · `data/sample-visibility-aidodo.json` · `index.html`(`visibility.js?v=20261218n`)
+- **커밋**: `47af730` fix(geo): 패널 2 부제 {t} 치환 누락 수정 · AIDODO 실측 샘플 재측정(07:45 UTC)
+- **남은 일**: AIDODO 2단계 보강이 끝나면 `visibility-check` 재측정으로 샘플을 다시 갱신한다. 측정값은 호출마다 답이 달라질 수 있다.
+
 ## 2026-12-18 — 📊 AIDODO 실측 리포트 예시 원클릭 버튼 (`#visibility`) — 정적 샘플 JSON 즉시 렌더
 
 - **지시**: `#66883` "Aidodo 리포트는 바로 볼 수 있게 AI 인용 시험 자동 처방 밑에든 어디든 배치해서 그냥 클릭하면 한 번에 볼 수 있게끔 예시 형태로 제시를 해 줘. 그리고 나머지는 그 사람들이 실제 눌러 봐 갖고 하든지."
