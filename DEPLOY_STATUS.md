@@ -1,5 +1,16 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-18 — 📊 AIDODO 실측 리포트 예시 원클릭 버튼 (`#visibility`) — 정적 샘플 JSON 즉시 렌더
+
+- **지시**: `#66883` "Aidodo 리포트는 바로 볼 수 있게 AI 인용 시험 자동 처방 밑에든 어디든 배치해서 그냥 클릭하면 한 번에 볼 수 있게끔 예시 형태로 제시를 해 줘. 그리고 나머지는 그 사람들이 실제 눌러 봐 갖고 하든지."
+- **버튼**: `#visForm .vis-actions` 의 `실측하기` 옆에 보조 CTA `📊 AIDODO 실측 리포트 예시 바로 보기`(`#visSampleBtn`, `vis.sampleBtn`, 5개국어) — 연한 강조색 테두리로 눈에 띄게.
+- **정적 샘플**: `data/sample-visibility-aidodo.json` = 2026-12-18 04:30 UTC 라이브 실측 AIDODO 응답(`downloads/geo-vis-live-response-20261218-2.json`, 45.9KB) 그대로 보관. 페이지 로드 때 `loadSample()` 로 미리 받아 두고, 클릭하면 API 호출 없이 바로 렌더한다.
+- **클릭 동작**: 입력칸에 `https://aidodo.kr/` · `AIDODO` · `기업`(`company`) · 질문 3개(`AIDODO 어떤 회사인가요`·`AIDODO 서비스와 견적`·`AIDODO 후기`)를 채우고 → 6종 시험성적표(히트맵 6열×3행) · KPI 4 · 막대 · AI 비서 준비도 · 처방 · 3단계 흐름도 SVG · 4단계 예시 · `📄 리포트 인쇄 / PDF 저장` 전체를 렌더 → sticky 헤더 높이만큼 빼고 `#visSteps` 로 스크롤. 상단 `#visSampleNote` 안내 줄 "예시 리포트(2026-12-18 실측 기준) · 내 사이트는 위 입력란에서 바로 측정하세요"(5개국어)를 표시하고, 실제 재측정을 돌리면 자동으로 숨긴다. 인쇄/PDF에서는 안내 줄을 숨긴다.
+- **라이브 검증(Playwright · https://geo.aidodo.kr/#visibility · 1440×900 / 390×844)**: 버튼 1회 클릭 → 인페이지 렌더 124ms(1440)·169ms(390), `visibility-check` API 호출 **0건** · 클릭 후 샘플 JSON 추가 요청 **0건**(사전 로드). 히트맵 6열(`Gemini·ChatGPT·Perplexity·Claude·피클·메타 뮤즈`·18칸) · SVG 흐름도(440×457 / 276×287·텍스트 11개) · 예시 4단계 · `📄 리포트 인쇄 / PDF 저장` 노출, 입력칸·업종 칩(`company`) 채움 확인, 안내 줄 헤더 아래 노출(1440 top 77 > 헤더 65 · 390 top 71 > 헤더 59). 가로 넘침 **0px**, 콘솔·페이지 오류 **0건**. EN 전환 시 안내 줄·버튼 영문 확인.
+- **파일**: `index.html` · `assets/visibility.js` · `assets/visibility.css` · `assets/i18n.js` · `data/sample-visibility-aidodo.json`. 캐시 버스팅 `visibility.css?v=20261218q` · `visibility.js?v=20261218m` · `i18n.js?v=20261218l`.
+- **스크린샷**: `downloads/geo-sample-btn-1440.png` · `downloads/geo-sample-btn-390.png`(필수) · `geo-sample-btn-before-1440.png` · `geo-sample-btn-before-390.png` · `geo-sample-btn-1440-panels.png` · `geo-sample-btn-1440-en.png` · `geo-sample-btn-1440-example.png` · `geo-sample-btn-390-example.png`
+- **커밋**: `76ed61e` feat(geo): AIDODO 실측 리포트 예시 원클릭 버튼 · `136d120` fix(geo): sticky 헤더 오프셋 보정
+
 ## 2026-12-18 — 📊 시험성적표 엔진 6종 교체(검색 AI 4 + 피클·메타 뮤즈) · 3단계 흐름도 SVG·명분·예시 · 4단계 캄프 무료·기본 CS·역할 구분 · 확정 요금표
 
 - **지시**: `#66595` 시험 성적표에서 그록(Grok)·네이버 AI를 빼고 피클·메타 뮤즈를 넣기 / `#66664`·`#66673`·`#66712`·`#66693` 3단계 명분·예시(그림 포함), 4단계 캄프 무료 등 정확한 정책 / `#66751` GEO 확정 요금표.
