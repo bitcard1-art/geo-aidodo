@@ -226,12 +226,369 @@
     return html.join("");
   }
 
+  /* ══════════════════════════════════════════════════════════════════
+     2026-12-18 — 고객 제공용 「시험성적표 & 방향제시 리포트」 대시보드
+     · 아래 수치는 모두 이 응답(engines[].queries · checks · other_brands)만으로 계산한다.
+       키가 없거나 측정되지 않은 엔진은 회색으로 두고 비율 분모에서 뺀다. 더미 수치 없음.
+     ══════════════════════════════════════════════════════════════════ */
+  var SHORT = { gemini: "Gemini", openai: "ChatGPT", perplexity: "Perplexity", claude: "Claude", grok: "Grok" };
+  var LOCALE = { ko: "ko-KR", en: "en-GB", ja: "ja-JP", vi: "vi-VN", zh: "zh-CN" };
+
+  function tf(key, vars) {
+    var s = t(key);
+    if (!vars) return s;
+    return String(s).replace(/\{\w+\}/g, function (m) {
+      var k = m.slice(1, -1);
+      return vars[k] == null ? m : String(vars[k]);
+    });
+  }
+  function engShort(e) {
+    if (!e) return "";
+    if (e.engine === "naver") return t("vr.eng.naver");
+    return SHORT[e.engine] || e.label_en || e.engine;
+  }
+  function clip(s, n) {
+    s = String(s == null ? "" : s);
+    return s.length > n ? s.slice(0, n - 1) + "…" : s;
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtAt(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    var tz = "";
+    try {
+      tz = new Intl.DateTimeFormat(LOCALE[state.lang] || "ko-KR", { timeZoneName: "short" })
+        .formatToParts(d).filter(function (p) { return p.type === "timeZoneName"; })
+        .map(function (p) { return p.value; })[0] || "";
+    } catch (e) { tz = ""; }
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + (tz ? " " + tz : "");
+  }
+
+  /* 실측값 → KPI·패널 계산 */
+  function metricsOf(data) {
+    var engines = data.engines || [];
+    var search = engines.filter(function (e) { return e.engine !== "assistant_ready"; });
+    var assistant = engines.filter(function (e) { return e.engine === "assistant_ready"; })[0] || null;
+    var measured = search.filter(function (e) { return e.status === "measured"; });
+    var cells = 0, rec = 0, weak = null, strong = null, best = null;
+
+    measured.forEach(function (e) {
+      var m = 0, r = 0, minRank = null, rank1 = 0;
+      (e.queries || []).forEach(function (q) {
+        if (q.status !== "measured") return;
+        m++;
+        if (q.recommended) r++;
+        if (q.rank) {
+          if (minRank === null || q.rank < minRank) minRank = q.rank;
+          if (q.rank === 1) rank1++;
+        }
+      });
+      e.__m = m; e.__r = r; e.__rank1 = rank1; e.__minRank = minRank;
+      e.__rate = m ? Math.round((r / m) * 100) : null;
+      cells += m; rec += r;
+    });
+    /* 최우선 처방 엔진 = 추천률이 가장 낮은 엔진(동률이면 추천 수가 적은 쪽) */
+    measured.forEach(function (e) {
+      if (!weak || e.__rate < weak.__rate || (e.__rate === weak.__rate && e.__r < weak.__r)) weak = e;
+    });
+    /* 강점 엔진 = 추천률 → 1위 횟수 → 최고 순위 순. KPI의 '최고 순위 엔진'과 같은 엔진을 가리킨다. */
+    measured.forEach(function (e) {
+      if (!strong) { strong = e; return; }
+      if (e.__rate !== strong.__rate) { if (e.__rate > strong.__rate) strong = e; return; }
+      if ((e.__rank1 || 0) !== (strong.__rank1 || 0)) { if ((e.__rank1 || 0) > (strong.__rank1 || 0)) strong = e; return; }
+      var a = e.__minRank === null ? 999 : e.__minRank, b2 = strong.__minRank === null ? 999 : strong.__minRank;
+      if (a < b2) strong = e;
+    });
+    measured.forEach(function (e) {
+      if (e.__minRank === null) return;
+      if (!best || e.__minRank < best.rank || (e.__minRank === best.rank && (e.__rank1 || 0) > (best.rank1 || 0))) {
+        best = { eng: e, rank: e.__minRank, pct: e.__rate, rank1: e.__rank1 || 0 };
+      }
+    });
+    if (!best && strong) best = { eng: strong, rank: null, pct: strong.__rate, rank1: strong.__rank1 || 0 };
+
+    var qs = (data.input && data.input.queries) || [];
+    if (!qs.length && measured[0]) qs = (measured[0].queries || []).map(function (q) { return q.query; });
+
+    var score = (assistant && assistant.score) || { passed: 0, total: 0 };
+    var at = score.total || 0, ap = score.passed || 0;
+
+    return {
+      search: search,
+      assistant: assistant,
+      measuredList: measured,
+      total: search.length,
+      measured: measured.length,
+      queries: qs,
+      cells: cells,
+      rec: rec,
+      ratePct: cells ? Math.round((rec / cells) * 100) : 0,
+      weak: weak,
+      strong: strong,
+      best: best,
+      assistPassed: ap,
+      assistTotal: at,
+      assistPct: at ? Math.round((ap / at) * 100) : 0,
+    };
+  }
+
+  /* 한 칸(질문 × 엔진) 상태 */
+  function cellOf(eng, i) {
+    if (!eng || eng.status === "not_configured") return { cls: "wait", label: t("vr.cell.kw") };
+    if (eng.status === "not_measured") return { cls: "wait", label: t("vr.cell.um") };
+    if (eng.status === "error") return { cls: "none", label: t("vr.cell.err") };
+    var q = (eng.queries || [])[i];
+    if (!q || q.status !== "measured") return { cls: "wait", label: t("vr.cell.um") };
+    if (!q.cited) return { cls: "none", label: t("vr.cell.none") };
+    if (q.recommended && q.context === "list") return { cls: "rec", label: q.rank ? tf("vr.cell.rank", { r: q.rank }) : t("vr.cell.rec") };
+    if (q.recommended) return { cls: "mention", label: t("vr.cell.mention") };
+    return { cls: "amber", label: t("vr.cell.amber") };
+  }
+
+  /* 처방 4행 — 실측값에서 자동 도출 */
+  function prescriptions(m, brand) {
+    var rows = [];
+
+    /* ① 미확인·부정·미인용 엔진 최우선 */
+    if (m.weak) {
+      rows.push({
+        cls: "p1",
+        tag: tf("vr.pr1.tag", { e: engShort(m.weak) }),
+        body: tf("vr.pr1.body", { e: engShort(m.weak), m: m.weak.__m, r: m.weak.__r, p: m.weak.__rate, n: m.weak.__m - m.weak.__r }),
+        fix: t("vr.pr1.fix"),
+      });
+    } else {
+      rows.push({ cls: "p1", tag: tf("vr.pr1.tag", { e: t("vr.na") }), body: t("vr.pr1.none"), fix: t("vr.pr1.fix") });
+    }
+
+    /* ② 동명·타사 혼선 — 우리가 추천되지 않은(미확인·부정) 답변에 올라온 타사 이름만 센다 */
+    var seen = {}, pairs = [], brandKey = String(brand || "").toLowerCase().replace(/\s+/g, "");
+    m.measuredList.forEach(function (e) {
+      (e.queries || []).forEach(function (q) {
+        if (q.recommended) return;
+        (q.other_brands || []).forEach(function (name) {
+          var key = String(name || "").toLowerCase().replace(/\s+/g, "");
+          if (!key || key === brandKey || seen[key]) return;
+          seen[key] = 1;
+          pairs.push(engShort(e) + " → " + name);
+        });
+      });
+    });
+    if (pairs.length) {
+      rows.push({
+        cls: "p2",
+        tag: tf("vr.pr2.tag", { k: pairs.length }),
+        body: tf("vr.pr2.body", { list: pairs.slice(0, 3).join(" · ") + (pairs.length > 3 ? " …" : "") }),
+        fix: t("vr.pr2.fix"),
+      });
+    } else {
+      rows.push({ cls: "p2", tag: t("vr.pr2.tag.none"), body: t("vr.pr2.none"), fix: t("vr.pr2.fix") });
+    }
+
+    /* ③ AI 비서 미통과 항목 */
+    var fails = m.assistant && m.assistant.checks ? m.assistant.checks.filter(function (c) { return !c.ok; }) : [];
+    if (fails.length) {
+      var fixes = fails.map(function (c) { var k = "vr.fix." + c.id; var s = t(k); return s && s !== k ? s : t("vr.fix.default"); });
+      rows.push({
+        cls: "p3",
+        tag: tf("vr.pr3.tag", { k: fails.length }),
+        body: tf("vr.pr3.body", { list: fails.map(function (c) { return (state.lang === "ko" ? c.label_ko : c.label_en || c.label_ko) || c.id; }).join(" · ") }),
+        fix: tf("vr.pr3.fix", { fix: fixes.join(" / ") }),
+      });
+    } else {
+      rows.push({ cls: "p3", tag: t("vr.pr3.tag.none"), body: t("vr.pr3.none"), fix: "" });
+    }
+
+    /* ④ 강점 유지 + AIDODO 실행 연결 */
+    if (m.strong) {
+      rows.push({
+        cls: "p4",
+        tag: tf("vr.pr4.tag", { e: engShort(m.strong) }),
+        body: tf("vr.pr4.body", { e: engShort(m.strong), r: m.strong.__r, m: m.strong.__m, p: m.strong.__rate, k: m.strong.__rank1 || 0 }),
+        fix: t("vr.pr4.fix"),
+      });
+    } else {
+      rows.push({ cls: "p4", tag: tf("vr.pr4.tag", { e: t("vr.na") }), body: t("vr.pr4.none"), fix: t("vr.pr4.fix") });
+    }
+    return rows;
+  }
+
+  /* 전체 프로세스 실전 예시 — 이번 진단의 브랜드·업종 기준 */
+  function exampleHtml(data, m) {
+    var input = data.input || {};
+    var brand = input.brand_name || "";
+    var type = input.business_type || state.type || "store";
+    if (["store", "expert", "company"].indexOf(type) < 0) type = "store";
+    var q2 = m.queries[1] || m.queries[0] || brand;
+    var weak = m.weak, strong = m.strong;
+    var negN = weak ? weak.__m - weak.__r : 0;
+    var aiKey = negN > 0 ? (strong && strong.__minRank ? "vr.ex.s1.ai" : "vr.ex.s1.ai.b") : "vr.ex.s1.ai.ok";
+    var vars = {
+      brand: brand, q2: q2, e: m.total, weak: engShort(weak), strong: engShort(strong),
+      n: negN, rank: strong && strong.__minRank ? strong.__minRank : 1,
+    };
+    var steps = [
+      { n: 1, h: t("vr.ex.s1"), sub: t("vr.ex.s1.sub"), row: [
+        tf("vr.ex.s1.in." + type, vars), tf(aiKey, vars), t(negN > 0 ? "vr.ex.s1.out" : "vr.ex.s1.out.ok"),
+      ] },
+      { n: 2, h: t("vr.ex.s2"), sub: t("vr.ex.s2.sub"), row: [t("vr.ex.s2.in"), tf("vr.ex.s2.ai", vars), t("vr.ex.s2.out")] },
+      { n: 3, h: t("vr.ex.s3"), sub: t("vr.ex.s3.sub"), row: [tf("vr.ex.s3.in", vars), t("vr.ex.s3.ai"), t("vr.ex.s3.out")] },
+      { n: 4, h: t("vr.ex.s4"), sub: t("vr.ex.s4.sub." + type), row: [tf("vr.ex.s4.in." + type, vars), tf("vr.ex.s4.ai." + type, vars), tf("vr.ex.s4.out." + type, vars)] },
+    ];
+    var labels = [t("vr.ex.in"), t("vr.ex.ai"), t("vr.ex.out")];
+    var o = [];
+    o.push('<section class="vr-ex" aria-labelledby="vrExTitle">');
+    o.push('<div class="vr-ex-head"><h4 id="vrExTitle">' + esc(t("vr.ex.k")) + '</h4>');
+    o.push('<p class="vr-ex-sub">' + esc(t("vr.ex.h")) + '</p></div>');
+    o.push('<p class="vr-ex-lead">' + esc(tf("vr.ex.lead", { brand: brand })) + '</p>');
+    o.push('<ol class="vr-steps">');
+    steps.forEach(function (s) {
+      o.push('<li><div class="vr-step-h"><span class="n">' + s.n + '</span><div><b>' + esc(s.h) + '</b><small>' + esc(s.sub) + '</small></div></div>');
+      o.push('<div class="vr-step-b">');
+      s.row.forEach(function (txt, i) {
+        o.push('<p><span class="k">' + esc(labels[i]) + '</span>' + esc(txt) + '</p>');
+      });
+      o.push('</div></li>');
+    });
+    o.push('</ol>');
+    o.push('<p class="vr-ex-note">' + esc(t("vr.ex.note")) + '</p>');
+    o.push('</section>');
+    return o.join("");
+  }
+
+  function reportHtml(data, m) {
+    var input = data.input || {};
+    var brand = input.brand_name || "";
+    var url = input.url || (data.site && data.site.url) || "";
+    var at = fmtAt(data.at);
+    var type = input.business_type || state.type || "store";
+    var o = [];
+
+    o.push('<section class="vr" aria-labelledby="vrTitle">');
+
+    /* ── 헤더 ── */
+    o.push('<header class="vr-head"><div class="vr-head-top"><span class="vr-brand"><b>AIDODO GEO</b><i>geo.aidodo.kr</i></span></div>');
+    o.push('<h3 id="vrTitle">' + esc(t("vr.h")) + '</h3>');
+    o.push('<p class="vr-sub">' + esc(tf("vr.sub", { at: at, q: m.queries.length, e: m.total, a: m.assistTotal })) + '</p>');
+    o.push('<p class="vr-target">' + esc(tf("vr.target", { brand: brand, url: url })) + '</p>');
+    o.push('<div class="vr-tools"><button type="button" class="btn btn-primary btn-sm" data-vis-print>' + esc(t("vr.print")) + '</button></div>');
+    o.push('<p class="vr-hint">' + esc(t("vr.printHint")) + '</p></header>');
+
+    /* ── KPI 4카드 ── */
+    var k3 = t("vr.na");
+    if (m.best) {
+      k3 = m.best.rank
+        ? tf("vr.v.rank", { e: engShort(m.best.eng), r: m.best.rank })
+        : tf("vr.v.rate.engine", { e: engShort(m.best.eng), p: m.best.pct });
+    }
+    o.push('<div class="vr-kpis">');
+    o.push('<div class="vr-kpi k1"><span class="k">' + esc(t("vr.k1")) + '</span><b>' + esc(tf("vr.v.engines", { m: m.measured, t: m.total })) + '</b><i>' + esc(t("vr.k1.note")) + '</i></div>');
+    o.push('<div class="vr-kpi k2"><span class="k">' + esc(t("vr.k2")) + '</span><b>' + esc(tf("vr.v.rate", { p: m.ratePct, r: m.rec, m: m.cells })) + '</b><i>' + esc(tf("vr.k2.note", { n: m.cells })) + '</i></div>');
+    o.push('<div class="vr-kpi k3"><span class="k">' + esc(t("vr.k3")) + '</span><b>' + esc(k3) + '</b><i>' + esc(t("vr.k3.note")) + '</i></div>');
+    o.push('<div class="vr-kpi k4"><span class="k">' + esc(t("vr.k4")) + '</span><b>' + esc(m.assistTotal ? tf("vr.v.assist", { p: m.assistPassed, t: m.assistTotal, pct: m.assistPct }) : t("vr.na")) + '</b><i>' + esc(t("vr.k4.note")) + '</i></div>');
+    o.push('</div>');
+
+    o.push('<div class="vr-grid">');
+
+    /* ── 패널 1 · 히트맵 ── */
+    o.push('<section class="vr-panel p1"><h4>' + esc(t("vr.p1")) + '</h4><p class="vr-note">' + esc(t("vr.p1.note")) + '</p>');
+    o.push('<div class="vr-heat-wrap"><div class="vr-heat" style="--cols:' + m.search.length + '">');
+    o.push('<div class="vr-hc head corner" aria-hidden="true"></div>');
+    m.search.forEach(function (e) { o.push('<div class="vr-hc head">' + esc(engShort(e)) + '</div>'); });
+    m.queries.forEach(function (q, i) {
+      o.push('<div class="vr-hc rowlab" title="' + esc(q) + '"><span>Q' + (i + 1) + '</span>' + esc(clip(q, 34)) + '</div>');
+      m.search.forEach(function (e) {
+        var c = cellOf(e, i);
+        o.push('<div class="vr-hc val ' + c.cls + '">' + esc(c.label) + '</div>');
+      });
+    });
+    o.push('</div></div>');
+    o.push('<ul class="vr-legend"><li><i class="rec"></i>' + esc(t("vr.legend.rec")) + '</li><li><i class="mention"></i>' + esc(t("vr.legend.mention")) + '</li><li><i class="amber"></i>' + esc(t("vr.legend.amber")) + '</li><li><i class="none"></i>' + esc(t("vr.legend.none")) + '</li><li><i class="wait"></i>' + esc(t("vr.legend.wait")) + '</li></ul>');
+    o.push('</section>');
+
+    /* ── 패널 2 · 가로 막대그래프 ── */
+    o.push('<section class="vr-panel p2"><h4>' + esc(t("vr.p2")) + '</h4><p class="vr-note">' + esc(t("vr.p2.note")) + '</p><div class="vr-bars">');
+    m.search.forEach(function (e) {
+      var v = e.__rate;
+      var cls = v === null || v === undefined ? "wait" : v >= 80 ? "hi" : v >= 50 ? "mid" : v > 0 ? "low" : "zero";
+      var label = v === null || v === undefined
+        ? (e.status === "not_configured" ? t("vr.cell.kw") : e.status === "error" ? t("vr.cell.err") : t("vr.cell.um"))
+        : v + "%";
+      o.push('<div class="vr-bar-row"><span class="eng">' + esc(engShort(e)) + '</span><span class="track"><i class="' + cls + '" style="width:' + (v || 0) + '%"></i></span><b class="val' + (v === null || v === undefined ? " dim" : "") + '">' + esc(label) + '</b></div>');
+    });
+    o.push('<div class="vr-axis"><span></span><span class="ticks"><i>0%</i><i>25%</i><i>50%</i><i>75%</i><i>100%</i></span><span></span></div>');
+    o.push('</div></section>');
+
+    /* ── 패널 3 · AI 비서 준비도 ── */
+    o.push('<section class="vr-panel p3"><h4>' + esc(t("vr.p3")) + '</h4><p class="vr-note">' + esc(tf("vr.p3.note", { p: m.assistPassed, t: m.assistTotal })) + '</p>');
+    if (m.assistant && m.assistant.checks) {
+      o.push('<ul class="vr-checks2">');
+      m.assistant.checks.forEach(function (c) {
+        var label = (state.lang === "ko" ? c.label_ko : c.label_en || c.label_ko) || c.id;
+        var ev = (state.lang === "ko" ? c.evidence : c.evidence_en || c.evidence) || "";
+        o.push('<li class="' + (c.ok ? "pass" : "fail") + '"><span class="ic" aria-hidden="true">' + (c.ok ? "✓" : "!") + '</span><span class="l">' + esc(label) + (ev ? '<em>' + esc(ev) + '</em>' : '') + '</span><b class="tag">' + esc(c.ok ? t("vr.pass") : t("vr.fail")) + '</b></li>');
+      });
+      o.push('</ul>');
+    } else {
+      o.push('<p class="vr-empty">' + esc(t("vr.na")) + '</p>');
+    }
+    o.push('</section>');
+
+    /* ── 패널 4 · 처방 & 실행 연결 ── */
+    var rows = prescriptions(m, brand);
+    o.push('<section class="vr-panel p4"><h4>' + esc(t("vr.p4")) + '</h4><p class="vr-note">' + esc(t("vr.p4.note")) + '</p><div class="vr-fix-list">');
+    rows.forEach(function (r) {
+      o.push('<div class="vr-fix-row"><span class="pill ' + r.cls + '">' + esc(r.tag) + '</span><div class="body"><p class="t">' + esc(r.body) + '</p>' + (r.fix ? '<p class="f">' + esc(r.fix) + '</p>' : '') + '</div></div>');
+    });
+    o.push('</div>');
+    o.push('<div class="vr-exec"><div class="vr-exec-head"><b>' + esc(t("vr.exec.k")) + '</b><span>' + esc(t("vr.exec.flow")) + '</span></div><ul class="vr-exec-links">');
+    var prim = type === "store" ? "kamf" : type === "expert" ? "pro" : "b2b";
+    [
+      { k: "panc", url: PANC_URL },
+      { k: "kamf", url: "https://kamf.aidodo.kr/" },
+      { k: "pro", url: "https://pro.aidodo.kr/" },
+      { k: "b2b", url: "https://b2b.aidodo.kr/" },
+    ].forEach(function (l) {
+      o.push('<li' + (l.k === prim ? ' class="on"' : '') + '><a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t("vr.exec." + l.k)) + ' ↗</a></li>');
+    });
+    o.push('</ul></div>');
+    o.push('</section>');
+
+    o.push('</div>'); /* /vr-grid */
+
+    /* ── 전체 프로세스 실전 예시 ── */
+    o.push(exampleHtml(data, m));
+
+    /* ── 인쇄 전용 · 주요 처방 요약 ── */
+    o.push('<section class="vr-sum vr-printonly"><h4>' + esc(t("vr.sum.h")) + '</h4><ol>');
+    rows.forEach(function (r) {
+      o.push('<li><b>' + esc(r.tag) + '</b> ' + esc(r.body) + (r.fix ? ' <span class="f">' + esc(r.fix) + '</span>' : '') + '</li>');
+    });
+    o.push('<li><b>' + esc(t("vr.exec.k")) + '</b> ' + esc(t("vr.exec.flow")) + ' · <span class="f">' + esc(t("vr.exec.panc")) + ' · ' + esc(t("vr.exec.kamf")) + ' · ' + esc(t("vr.exec.pro")) + ' · ' + esc(t("vr.exec.b2b")) + '</span></li>');
+    o.push('</ol></section>');
+
+    /* ── 하단 버튼 · 출처 ── */
+    o.push('<div class="vr-foot"><div class="vr-tools bottom"><button type="button" class="btn btn-ghost btn-sm" data-vis-print>' + esc(t("vr.print")) + '</button></div>');
+    o.push('<p class="vr-foot-line">' + esc(t("vr.foot")) + '</p>');
+    o.push('<p class="vr-foot-disc">' + esc(t("vr.disc")) + '</p></div>');
+    o.push('</section>');
+    return o.join("");
+  }
+
+  function bindReport() {
+    qsa("#visResult [data-vis-print]").forEach(function (btn) {
+      btn.addEventListener("click", function () { window.print(); });
+    });
+  }
+
   /* ── 렌더 ── */
   function render(data) {
     state.last = data;
     var engines = data.engines || [];
     var summary = data.summary || {};
     var html = [];
+    html.push(reportHtml(data, metricsOf(data)));
 
     var wait = [];
     if (summary.not_configured && summary.not_configured.length) wait.push(summary.not_configured.join(" · ") + " — " + t("vis.wait.key"));
@@ -264,6 +621,7 @@
     var steps = $("visSteps");
     if (steps) steps.hidden = false;
     bindCopy();
+    bindReport();
   }
 
   function bindCopy() {
