@@ -1,0 +1,163 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "kr.aidodo/aidodo-mcp",
+  "title": "AIDODO GEO — AI 검색 기술 준비도 진단 (공용 서버 도도 · Dodo)",
+  "description": "geo.aidodo.kr is AIDODO's GEO (Generative Engine Optimization) hub — it measures how ChatGPT, Gemini, Perplexity, Claude, Grok, Naver and AI assistants read a site, tests real per-engine AI citations, and drafts llms.txt / JSON-LD / FAQ fixes. It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: geo_audit_site and geo_visibility_check (public), plus aidodo_list_services, aidodo_get_requirements, aidodo_submit_request, aidodo_check_status. 29 tools in total. Not a general-purpose AI chatbot. No guarantee of citation, ranking or revenue.",
+  "description_ko": "geo.aidodo.kr은 AIDODO의 GEO(Generative Engine Optimization) 허브입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 geo_audit_site·geo_visibility_check(공개)와 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status를 제공합니다. 전체 29개 도구. 범용 AI 챗봇이 아닙니다.",
+  "version": "1.7.0",
+  "protocolVersion": "2025-06-18",
+  "supportedProtocolVersions": [
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "endpoint": "https://api.aidodo.kr/mcp",
+  "url": "https://api.aidodo.kr/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://api.aidodo.kr/mcp",
+    "url": "https://api.aidodo.kr/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.aidodo.kr/mcp"
+    }
+  ],
+  "websiteUrl": "https://geo.aidodo.kr/",
+  "documentationUrl": "https://aidodo.kr/mcp/",
+  "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
+  "aiCatalog": "https://geo.aidodo.kr/ai-catalog.json",
+  "hubCatalog": "https://aidodo.kr/ai-catalog.json",
+  "wellKnownAiCatalog": "https://geo.aidodo.kr/.well-known/ai-catalog.json",
+  "ard": "https://geo.aidodo.kr/.well-known/ard.json",
+  "llmsTxt": "https://geo.aidodo.kr/llms.txt",
+  "llmsFullTxt": "https://geo.aidodo.kr/llms-full.txt",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "site": {
+    "host": "geo.aidodo.kr",
+    "url": "https://geo.aidodo.kr/",
+    "role_ko": "AIDODO GEO — AI 검색 기술 준비도 실측 진단 허브. 사이트가 ChatGPT·Gemini·Perplexity 등 AI 검색에 어떻게 읽히는지 실측하고, AI별 실제 인용 시험·처방, llms.txt·JSON-LD 초안 생성을 제공합니다.",
+    "role_en": "AIDODO GEO — hub for measured AI-search readiness (GEO) audits: how ChatGPT, Gemini, Perplexity and other AI search engines read a site, per-engine citation tests, fixes, and llms.txt / JSON-LD drafts."
+  },
+  "tools": {
+    "count": 29,
+    "countVerifiedAt": "2026-12-18",
+    "list": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "geo_audit_site",
+      "geo_visibility_check",
+      "kamf_search_stores",
+      "kamf_book",
+      "b2b_request_quote",
+      "b2b_pre_negotiate",
+      "bpo_submit_task",
+      "showcase_memo_list",
+      "showcase_memo_save",
+      "pro_avatar_list",
+      "pro_sync_from_showcase",
+      "pro_match_experts",
+      "kamf_store_upsert",
+      "sales_pipeline_summary",
+      "sales_draft_opportunity",
+      "admin_overview",
+      "company_cs_inquire",
+      "company_sales_talk",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "trade_verify_entity",
+      "g2b_notices_search",
+      "aidodo_db_overview",
+      "b2b_upload_document",
+      "b2b_list_documents"
+    ],
+    "geo_relevant": [
+      "geo_audit_site",
+      "geo_visibility_check"
+    ],
+    "site_relevant": [
+      "geo_audit_site",
+      "geo_visibility_check",
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "company_cs_inquire"
+    ],
+    "details": "https://geo.aidodo.kr/ai-catalog.json"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": [
+      "none",
+      "bearer"
+    ],
+    "public_tools": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "geo_audit_site",
+      "geo_visibility_check",
+      "kamf_search_stores",
+      "pro_match_experts",
+      "company_cs_inquire",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "trade_verify_entity",
+      "g2b_notices_search",
+      "aidodo_db_overview"
+    ],
+    "guest_tools": [
+      "b2b_request_quote",
+      "b2b_pre_negotiate"
+    ],
+    "case_key_tools": [
+      "b2b_upload_document",
+      "b2b_list_documents"
+    ],
+    "delegation_token_tools": [
+      "kamf_book",
+      "bpo_submit_task",
+      "showcase_memo_list",
+      "showcase_memo_save",
+      "pro_avatar_list",
+      "pro_sync_from_showcase",
+      "kamf_store_upsert",
+      "sales_pipeline_summary",
+      "sales_draft_opportunity",
+      "company_sales_talk"
+    ],
+    "admin_token_tools": [
+      "admin_overview"
+    ],
+    "contact_privacy": "Anonymous responses mask personal email addresses and phone numbers and expose only has_contact / contact_channel (aidodo_cs_or_panc); raw contacts require an authorised delegation-token scope or an admin token.",
+    "forbidden_execution": "Arguments requesting direct payment, approval, signing, sending or publishing are refused with forbidden_action; money, legal and contract matters need human PPR approval.",
+    "abuse_guard": "Per-IP and per-session rate limits plus an abuse guard for unknown-tool probes, oversized batches and malformed payloads; blocks are recorded in TRACE (mcp_tool_calls)."
+  },
+  "policies": {
+    "privacy": "https://aidodo.kr/privacy.html",
+    "terms": "https://aidodo.kr/terms.html",
+    "mainPrivacy": "https://aidodo.kr/privacy.html",
+    "mainTerms": "https://aidodo.kr/terms.html",
+    "note": "geo.aidodo.kr has no separate privacy page; the AIDODO common privacy policy and terms (aidodo.kr, covering geo.aidodo.kr) apply."
+  },
+  "positioning": {
+    "ko": "AIDODO는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 고객의 AI 비서와 매장·기업의 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층이며, 소비자용 범용 AI 어시스턴트가 아닙니다.",
+    "en": "AIDODO is not a general-purpose AI chatbot. It is a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms."
+  },
+  "instructions": "Read-only tools (geo_audit_site, geo_visibility_check, aidodo_list_services, aidodo_get_requirements, aidodo_check_status, kamf_search_stores, pro_match_experts, company_cs_inquire, trade_*, g2b_notices_search, aidodo_db_overview) need no token. Intake tools file an inquiry only: price, lead time, booking confirmation, contract and payment are confirmed by a human reply. Never promise price, lead time, contract, AI citation, ranking or revenue. Money, legal and contract matters need human PPR approval; this server never pays, signs, sends email, deletes or publishes. Individual contacts, inquiry bodies and internal cost are never exposed. company_sales_talk requires a delegation token (sales:draft).",
+  "registry": {
+    "id": "kr.aidodo/aidodo-mcp",
+    "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
+    "latestPublishedVersion": "1.6.0"
+  },
+  "updatedAt": "2026-12-18T00:00:00Z"
+}

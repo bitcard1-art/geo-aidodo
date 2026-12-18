@@ -4,6 +4,7 @@
 > geo.aidodo.kr은 AIDODO(주식회사 케이알시스)의 GEO(Generative Engine Optimization) 허브로, 우리 가게·회사가 ChatGPT·Gemini·Perplexity 같은 AI 검색에 어떻게 읽히는지 **실측**하고, AI가 인용할 수 있는 파일(llms.txt·JSON-LD·AI Q&A)을 자동으로 만들어 주는 무료 진단 입구입니다.
 
 - canonical: https://geo.aidodo.kr/
+- MCP: https://api.aidodo.kr/mcp (aidodo-mcp v1.7.0 · 도구 29개) · 발견 파일: https://geo.aidodo.kr/.well-known/mcp.json · AI 카탈로그: https://geo.aidodo.kr/ai-catalog.json · AIDODO 대표 카탈로그: https://aidodo.kr/ai-catalog.json
 - languages: ko(기본) · en · ja · vi · zh — `?lang=ko|en|ja|vi|zh` 또는 헤더의 언어 버튼. 같은 페이지의 언어 버전입니다.
 - operator: 주식회사 케이알시스 (KRSYS Inc.) · GEO AI검색·플랫폼 기술 본부 (본부장 문서아, 23년 차) · godori@aidodo.kr · 판크 명함 https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp · https://www.krsys.net
 - parent hub: https://aidodo.kr/
@@ -118,13 +119,16 @@
 
 ## 5. MCP 서버 (aidodo-mcp v1.7.0 · 도구 29개)
 
-- endpoint: `https://b2b-aidodo-api.onrender.com/mcp` (Streamable HTTP · JSON-RPC 2.0)
-- tools (6):
+- endpoint: `https://api.aidodo.kr/mcp` (Streamable HTTP · JSON-RPC 2.0)
+- 발견 파일: `https://geo.aidodo.kr/.well-known/mcp.json` · AI 카탈로그: `https://geo.aidodo.kr/ai-catalog.json` · AIDODO 대표 카탈로그: `https://aidodo.kr/ai-catalog.json`
+- tools (29) — 이 사이트 관련 핵심:
+  - `geo_audit_site` — 사이트 GEO 실측 진단(이 사이트와 같은 엔진)
+  - `geo_visibility_check` — Gemini·ChatGPT·Perplexity·Claude·Grok·네이버 실제 AI 인용 시험 + AI 비서 준비도 실측
   - `aidodo_list_services` — 9개 플랫폼 서비스·가격·범위
   - `aidodo_get_requirements` — 접수 항목·서류·체크리스트
   - `aidodo_submit_request` — 문의 접수(사람의 회사·담당자·이메일이 확인된 경우에만)
   - `aidodo_check_status` — 확인 채널 안내
-  - `geo_audit_site` — 사이트 GEO 실측 진단(이 사이트와 같은 엔진)
+  - `company_cs_inquire` — AIDODO·KRSYS AI 고객센터 문의 접수(공개)
   - `kamf_search_stores` — 지역·업종으로 KAMF 매장 검색(국내 256개 시·군·구, 해외 95개 도시, 등록 매장 국내외 3,184,227곳)
 - 원칙: 접수는 계약이 아니며, 가격·납기·계약은 사람의 회신으로만 확정됩니다. GEO 점수는 순위를 보장하지 않습니다. KAMF 매장의 메뉴·영업시간·예약은 사장님 연결 전 '미등록'입니다.
 - **MCP 데이터 통로 초안(2026-12-18)** — 판크 공개 명함·KAMF 매장 데이터를 MCP로 외부 AI에 건네는 통로: 파일럿 월 100건 무료 · 표준 1,000건당 6,900원($4.9) · 볼륨 월 10,000건 이상 1,000건당 4,900원($3.5) · 엔터프라이즈 별도 협의. 참고 사례 Exa 1,000건당 $4~7 · Parallel $1~5. 초안이며 계약 전 확정되지 않고 인용·노출·매출·무제한을 보장하지 않습니다. 데이터 개방 설정을 먼저 따르며 개인 연락처·내부 단가 등 비공개 보호 항목은 고객이 직접 켜지 않는 한 제공하지 않습니다.
@@ -163,6 +167,8 @@
 - PRO(전문가 마켓): https://pro.aidodo.kr/
 - Showcase(경험 기록): https://showcase.aidodo.kr/
 - MCP 서버: https://api.aidodo.kr/mcp
+- MCP 발견 파일: https://geo.aidodo.kr/.well-known/mcp.json
+- AI 카탈로그: https://geo.aidodo.kr/ai-catalog.json
 
 ## 9. GEO 2차 에이전트 (2026-12-14 추가)
 

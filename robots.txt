@@ -1,33 +1,51 @@
-# geo.aidodo.kr — AIDODO GEO (AI 검색 실측 진단)
-# AI 검색이 우리와 고객사 정보를 읽고 인용할 수 있도록 주요 AI 크롤러를 명시적으로 허용합니다.
-User-agent: *
-Allow: /
+# robots.txt — geo.aidodo.kr (AIDODO GEO · AI 검색 기술 준비도 진단)
+# AI 검색·추천(GEO/AEO)을 위해 주요 검색·AI 크롤러에 진단 화면 전체를 공개합니다.
+# AI용 요약: https://geo.aidodo.kr/llms.txt · 전체: https://geo.aidodo.kr/llms-full.txt
+# MCP: https://api.aidodo.kr/mcp · AI 카탈로그: https://geo.aidodo.kr/ai-catalog.json · 발견 파일: https://geo.aidodo.kr/.well-known/mcp.json
+# AI 발견 파일: https://geo.aidodo.kr/ai-catalog.json · https://geo.aidodo.kr/.well-known/ai-catalog.json · https://geo.aidodo.kr/.well-known/ard.json · https://geo.aidodo.kr/.well-known/mcp.json
 
+# ── OpenAI (ChatGPT, Search) ──
 User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
+# ── Anthropic (Claude) ──
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: Claude-SearchBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
 Allow: /
 
+# ── Google (Search, Gemini) ──
+User-agent: Googlebot
 User-agent: Google-Extended
 Allow: /
 
+# ── Meta (Meta AI, Facebook) ──
+User-agent: meta-externalagent
+User-agent: facebookexternalhit
+Allow: /
+
+# ── Perplexity ──
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# ── Microsoft (Copilot, Bing) ──
+User-agent: bingbot
+Allow: /
+
+# ── Apple (Siri, Spotlight, Apple Intelligence) ──
+User-agent: Applebot
 User-agent: Applebot-Extended
 Allow: /
 
+# ── 그 밖의 크롤러 ──
 User-agent: CCBot
+Allow: /
+
+User-agent: *
 Allow: /
 
 Sitemap: https://geo.aidodo.kr/sitemap.xml
