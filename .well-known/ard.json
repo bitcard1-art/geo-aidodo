@@ -67,9 +67,9 @@
       "id": "kr.aidodo/aidodo-mcp",
       "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
       "status": "active",
-      "latestPublishedVersion": "1.6.0",
-      "latestPublishedAt": "2026-12-16",
-      "note": "Official MCP Registry shows 1.0.0 → 1.1.0 → 1.2.0 → 1.6.0 (latest). The live server is 1.7.0 and the 1.7.0 server.json is prepared; 1.7.0 is not yet published to the registry."
+      "latestPublishedVersion": "1.7.0",
+      "latestPublishedAt": "2026-12-18",
+      "note": "Official MCP Registry shows 1.0.0 → 1.1.0 → 1.2.0 → 1.6.0 → 1.7.0 (latest, published 2026-12-18; 29 tools, 18 no-token = 14 public + 2 guest + 2 case-key, 10 delegation-token, 1 admin). The live server is 1.7.0."
     },
     "toolsCount": 29,
     "toolsCountVerifiedFrom": "live tools/list at 2026-12-18 (serverInfo.version 1.7.0)",

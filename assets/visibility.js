@@ -69,7 +69,7 @@
   }
 
   /* ── AIDODO 실측 리포트 예시 — 정적 JSON(data/sample-visibility-aidodo.json)을 API 호출 없이 바로 렌더한다. ── */
-  var SAMPLE_URL = "data/sample-visibility-aidodo.json";
+  var SAMPLE_URL = "data/sample-visibility-aidodo.json?v=20261218b";
   var sampleData = null, samplePromise = null;
   function loadSample() {
     if (sampleData) return Promise.resolve(sampleData);
