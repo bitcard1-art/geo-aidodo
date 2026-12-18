@@ -791,11 +791,10 @@
   }
 
   /* ── 요금 ── */
+  /* 2026-12-18 확정 요금표 — 무료(0원) + AI 인용 추적·자동 처방 구독 (일반 99,000 · AIDODO 회원 상시 79,000 · 첫 달 프로모션 69,000, VAT 별도) */
   var PLANS = [
     { id: "free", price: 0, period: "once", hot: false },
-    { id: "store", price: 29900, member: 23900, period: "month", hot: true },
-    { id: "expert", price: 99000, member: 79000, period: "month", hot: false },
-    { id: "basic", price: 290000, member: true, from: true, period: "month", hot: false }
+    { id: "expert", price: 99000, member: 79000, promo: 69000, period: "month", hot: true }
   ];
 
   function won(n) {
@@ -823,12 +822,18 @@
           "<b>" + esc(memVal) + "</b>" +
           (isNum ? "<small>" + esc(" / " + t(periodKey)) + "</small>" : "") + "</p>";
       }
+      var promo = "";
+      if (p.promo) {
+        promo = '<p class="price-promo"><span class="pm-tag">' + esc(t("plans.promo")) + "</span>" +
+          "<b>" + esc(won(p.promo)) + "</b>" +
+          "<small>" + esc(" / " + t(periodKey)) + "</small></p>";
+      }
       var quote = p.from ? '<p class="tiny">' + esc(t("plans.quote")) + "</p>" : "";
       return '<article class="plan' + (p.hot ? " hot" : "") + '">' +
         '<p class="plan-k">' + esc(t("plan." + p.id + ".k") || p.id.toUpperCase()) + "</p>" +
         "<h3>" + esc(name) + "</h3>" +
         '<p class="price">' + esc(priceLine) + "<small>" + esc(period) + "</small></p>" +
-        member + quote +
+        member + promo + quote +
         "<ul>" + features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
         '<button class="btn ' + (p.hot ? "btn-primary" : "btn-ghost") + '" type="button" data-apply="' + p.id + '">' + esc(t("plans.apply")) + "</button>" +
         "</article>";

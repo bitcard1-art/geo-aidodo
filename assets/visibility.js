@@ -389,7 +389,13 @@
     if (eng.status === "not_measured") return { cls: "wait", label: t("vr.cell.um") };
     if (eng.status === "error") return { cls: "none", label: t("vr.cell.err") };
     var q = (eng.queries || [])[i];
-    if (!q || q.status !== "measured") return { cls: "wait", label: t("vr.cell.um") };
+    if (!q || q.status !== "measured") {
+      /* 질문 단위 호출 실패(시간 초과·예산 초과)는 '미측정'이 아니라 '시간 초과/오류'로 구분해 보여 준다. */
+      if (q && (q.status === "error" || q.status === "skipped")) {
+        return { cls: "err", label: q.status === "skipped" || q.error === "timeout" ? t("vr.cell.timeout") : t("vr.cell.err") };
+      }
+      return { cls: "wait", label: t("vr.cell.um") };
+    }
     if (!q.cited) return { cls: "none", label: t("vr.cell.none") };
     if (q.recommended && q.context === "list") return { cls: "rec", label: q.rank ? tf("vr.cell.rank", { r: q.rank }) : t("vr.cell.rec") };
     if (q.recommended) return { cls: "mention", label: t("vr.cell.mention") };
@@ -683,6 +689,7 @@
 
     /* ── 하단 버튼 · 출처 ── */
     o.push('<div class="vr-foot"><div class="vr-tools bottom"><button type="button" class="btn btn-ghost btn-sm" data-vis-print>' + esc(t("vr.print")) + '</button></div>');
+    o.push('<p class="vr-price">' + esc(t("vr.price")) + '</p>');
     o.push('<p class="vr-foot-line">' + esc(t("vr.foot")) + '</p>');
     o.push('<p class="vr-foot-disc">' + esc(t("vr.disc")) + '</p></div>');
     o.push('</section>');

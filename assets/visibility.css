@@ -201,6 +201,7 @@
 .vr-hc.amber{background:#F59E0B;}
 .vr-hc.none{background:#EF4444;}
 .vr-hc.wait{background:#E2E8F0;color:#64748B;}
+.vr-hc.err{background:#94A3B8;color:#fff;}
 .vr-hc.head.assist{color:#6D28D9;}
 .vr-hc.val.assist.rec{background:#059669;}
 .vr-hc.val.assist.mention{background:#3B82F6;}
@@ -219,6 +220,7 @@
 .vr-hm .c.amber{background:#FEF3E2;color:#B45309;border-color:#F7DFB9;}
 .vr-hm .c.none{background:#FDECEC;color:#B42318;border-color:#F6D2CD;}
 .vr-hm .c.wait{background:#F1F4F8;color:#64748B;border-color:#E2E8F0;}
+.vr-hm .c.err{background:#EEF2F7;color:#334155;border-color:#CBD5E1;}
 @media (max-width:560px){
   .vr-heat-wrap{display:none;}
   .vr-hm{display:grid;}
@@ -317,6 +319,7 @@
 .vr-foot{margin-top:14px;border-top:1px solid var(--line-2);padding-top:10px;}
 .vr-foot .vr-tools{margin-bottom:6px;}
 .vr-foot-line{font-size:11px;color:var(--muted);overflow-wrap:anywhere;}
+.vr-price{margin:0 0 5px;padding:6px 9px;border-radius:8px;background:#F5F3FF;border:1px solid #DDD6FE;font-size:11px;font-weight:700;color:#4C1D95;line-height:1.5;overflow-wrap:anywhere;}
 .vr-foot-disc{margin-top:2px;font-size:10.5px;color:var(--muted-2);overflow-wrap:anywhere;}
 .vr-sum{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#F8FAFC;}
 .vr-sum h4{font-size:12.5px;color:var(--navy);}
