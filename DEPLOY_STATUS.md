@@ -1,5 +1,23 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-18 — 📊 시험성적표 엔진 6종 교체(검색 AI 4 + 피클·메타 뮤즈) · 3단계 흐름도 SVG·명분·예시 · 4단계 캄프 무료·기본 CS·역할 구분 · 확정 요금표
+
+- **지시**: `#66595` 시험 성적표에서 그록(Grok)·네이버 AI를 빼고 피클·메타 뮤즈를 넣기 / `#66664`·`#66673`·`#66712`·`#66693` 3단계 명분·예시(그림 포함), 4단계 캄프 무료 등 정확한 정책 / `#66751` GEO 확정 요금표.
+- **엔진 6종 = 검색 AI 4종(Gemini·ChatGPT·Perplexity·Claude) + AI 비서 2종(피클·메타 뮤즈)**: `assistant_ready` 실측(`score {passed,total}` · `checks` 6항목)을 피클·메타 뮤즈 2열로 계산한다. KPI `실측 완료 엔진`은 **6 / 6종**(검색 AI 4 + AI 비서 2). Grok·네이버 AI 는 히트맵·막대·개별 카드·하단 요약에서 제외(`render()` 필터). 질문 단위 호출 실패(`error`/`skipped`)는 `미측정`이 아니라 **`시간 초과`**(slate)로 구분 표시.
+- **히트맵(패널 1)·막대(패널 2)**: 질문 3행 ↔ `assistant_ready.checks` 매핑 — Q1 ↔ `llms_business`+`llms_full`(통과: `파싱 완료`), Q2 ↔ `llms_price`+`llms_contact`, Q3 ↔ `jsonld_action`+`action_endpoint`(통과: `실행 가능`). 2/2 초록, 핵심 항목만 통과 파랑 `정보 확인`, 핵심 미통과 주황 `보완 필요`(예: `PotentialAction` 없는 사이트 → Q3 `보완 필요`). 막대는 피클·메타 뮤즈 각각 `Math.round(passed/total*100)%`(5/6=83%, 6/6=100%) 보라색 실측 막대 + `5/6` 병기. 범례는 `검색 AI 4종`·`AI 비서 2종` 두 줄.
+- **3단계(판크×피클) — 명분·예시·SVG 흐름도**: 카드에 `왜 필요한가`(추천 1위여도 밤·주말·해외 시차에 응대·견적·일정을 못 잡으면 이탈 → 24시간 즉시 응대→사전 조율→미팅·예약 확정) + **인라인 SVG 흐름도**(viewBox `0 0 360 374` — `밤 11시·고객/바이어 AI → 단가·납기·일정 문의 → 판크(PANC) AI 명함 → 조건·후보 시간 전달 → 피클(Pickle) AI 비서 → 아침 보고 → 대표님/담당자`) + `예시`(밤 11시 MOQ·예상 단가·다음 주 화요일 미팅 문의 → 판크 즉시 답변·사전 질문 → 피클 일정 조율 → 아침 확정 대기). 390px 에서도 SVG 가 276px 폭으로 비례 축소, 인쇄 PDF에서도 선명.
+- **4단계(매출 연결) — 캄프 무료·기본 CS·역할 구분**: `무료·기본 조건` — 캄프(KAMF) 매장·기업 기본 등록·기본 목록(디렉토리) 노출 무료 + GEO 16항목 기본 실측 진단(geo.aidodo.kr) 무료 · 기본 AI 응대(CS)는 첫 3개월 무료(결제·청구 없음) 후 정식 유지 시 월 29,000원부터(VAT 별도). `대상별 연결` — 소상공인 매장 → 캄프(kamf.aidodo.kr) AI 매니저(기본 등록·목록 무료 + 매장 응대·예약 첫 3개월 무료) · 기업(중소기업) → cs.aidodo.kr · 도도/KR-OFFICE(기업 CS·영업·결재, 첫 3개월 무료 시범) · 공공기관 → 퍼블릭.
+- **확정 요금표 반영**: 무료(AI 6종 인용 시험성적표 + 16항목 기본 실측 진단, 0원) / AI 인용 추적·자동 처방 구독(일반 월 99,000원 · AIDODO 회원 상시 월 79,000원 · 첫 달 프로모션 69,000원, VAT 별도) — `#plans` 카드 2장(`geo.js PLANS` + `price-promo` 줄), `plans.h2/lead`, JSON-LD `offers` 2개, `llms.txt`·`llms-full.txt` 요금표, 리포트 하단 `vr.price` 안내. 기존 29,900/290,000 임시 요금 문구 제거.
+- **5개국어**: KO·EN·JA·VI·ZH — 새 라벨(`vr.eng.pickle/muse`·`vr.cell.parsed/ready/info/fix/timeout`·`vr.legend.*`·`vr.compose`·`vr.price`·`vr.ex.why/eg/free/who`·`vr.ex.s3.why/eg`·`vr.ex.s4.free/who`·`vr.flow.*` 12키) + `vis.h2/lead/run/status.running`(데스크톱·모바일) + `plans.*` + `plan.free/expert.f`. 키 누락 0.
+- **파일**: `assets/visibility.js`(REPORT_ENGINES·ASSIST_ROWS·assistCell·reportCols·step3FlowSvg·vr.price·timeout 셀·render 필터) · `assets/visibility.css`(assist 색·범례 2줄·flow SVG·step-why/eg/free·vr-price·인쇄 break-inside) · `assets/i18n.js` · `assets/geo.js`(PLANS 2개·promo) · `assets/geo.css`(.price-promo) · `index.html`(JSON-LD offers 2 · 요금 h2/lead · 캐시 `visibility.css?v=20261218o`·`visibility.js?v=20261218k`·`i18n.js?v=20261218k`·`geo.js?v=20261218b`·`geo.css?v=20261218b`) · `llms.txt` · `llms-full.txt`.
+- **라이브 검증(Playwright · https://geo.aidodo.kr/ · 실제 API 호출, `https://aidodo.kr/` AIDODO · 기업 질문 3종)**:
+  - 1440×900 KO·EN / 390×844 KO: 가로 넘침 **0px**, 콘솔·페이지 오류 **0건**. 히트맵 6열 `Gemini·ChatGPT·Perplexity·Claude·피클·메타 뮤즈` · 18칸, `키 대기`/`미측정` 0(`bad []`), KPI `6 / 6종`, 막대 6줄 `피클 6/6 100%`·`메타 뮤즈 6/6 100%`, 개별 카드 `gemini·openai·perplexity·claude·assistant_ready`(Grok·네이버 없음). 390 은 칩 18개, 예시 SVG 276×287(비례).
+  - 변형 매핑(로컬 fixture): 5/6(`jsonld_action` 미통과) → Q3 `보완 필요` · 부분(3/6) → Q1·Q2·Q3 `정보 확인`.
+  - 인쇄/PDF: `downloads/geo-vis-report-print-v2.pdf` **A4 4쪽** — 3단계 카드 중간 잘림 없음(`.vr-steps li break-inside:avoid`), SVG 흐름도 벡터 선명, 4단계 무료·대상별 연결, 하단 요금 안내 포함.
+  - 스크린샷: `downloads/geo-vis-report-v2-1440.png` · `geo-vis-report-v2-example-1440.png` · `geo-vis-report-v2-1440-top.png` · `geo-vis-report-v2-example-1440-en.png` · `geo-vis-report-v2-390.png` · `geo-vis-report-v2-390-example.png` · `geo-vis-report-v2-390-flow.png` · `geo-vis-report-v2-390-step4.png` · `geo-vis-report-print-v2.png`
+  - 관측: 라이브 실측 중 검색 AI 질문 1건이 타임아웃되면 해당 칸이 `시간 초과`로 표시된다(전 회차 12/12 실측 시 없음). `api.aidodo.kr/v1/account/session?probe=1` 이 한 차례 502(일시적)를 반환해 계정 위젯 콘솔 오류가 1건 찍혔고, 재시도에서는 0건.
+- **커밋**: `3c4ae91` feat(성적표 엔진 6종 교체·3단계 흐름도 SVG·4단계 캄프 정책) · `14f2a6e` feat(3단계 명분·예시, 4단계 역할 구분, 확정 요금표·llms) · `056b197` polish(인쇄 PDF 4쪽 정리)
+
 ## 2026-12-18 — 📊 고객 제공용 「AI 검색 시험성적 & 방향제시 리포트」 — KPI 4카드 · 인용 히트맵 · 엔진별 막대 · AI 비서 준비도 · 우선순위 처방 + 전체 프로세스 실전 예시 + 인쇄/PDF(A4)
 
 - **무엇**: 사용자가 확정한 시안(`downloads/aidodo-geo-vis-dashboard-2026-12-18.png`, `work/_make_geo_chart.py`)대로 `#visibility` 실측 결과 최상단과 인쇄/PDF 리포트에 고객 제공용 대시보드를 붙였다. 백엔드(`work/b2b-aidodo-api`)는 건드리지 않고 `POST /v1/geo/visibility-check` 응답(`engines[].queries`/`checks`/`other_brands`, `input.queries`·`business_type`, `at`)만으로 프론트에서 계산한다.
