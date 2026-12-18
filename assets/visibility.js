@@ -86,6 +86,16 @@
     var note = $("visSampleNote");
     if (note) note.hidden = !on;
   }
+  /* 결과 상단 안내 줄이 sticky 헤더에 가리지 않도록 헤더 높이만큼 빼고 스크롤한다. */
+  function scrollToSteps() {
+    var target = $("visSteps");
+    if (!target) return;
+    var head = document.querySelector(".site-header") || document.querySelector("header");
+    var off = head ? Math.max(0, head.getBoundingClientRect().height) : 0;
+    var y = target.getBoundingClientRect().top + window.scrollY - off - 12;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
+    catch (e) { if (target.scrollIntoView) target.scrollIntoView({ block: "start" }); }
+  }
   async function showSample(ev) {
     if (ev) ev.preventDefault();
     if (state.busy) return;
@@ -105,8 +115,7 @@
       setStatus("", false);
       setSampleNote(true);
       render(data);
-      var target = $("visSteps");
-      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToSteps();
     } catch (e) {
       setStatus("vis.sampleErr", true);
     } finally {
