@@ -376,7 +376,12 @@
   .vr-kpi b{font-size:13pt !important;}
   .vr-head h3{font-size:15pt !important;}
   .vr-ex,.vr-sum{break-inside:avoid;page-break-inside:avoid;}
+  .vr-ex-note{margin-top:4px !important;}
+  .vr-sum{margin-top:8px !important;padding:8px 10px !important;}
+  .vr-foot{margin-top:8px !important;padding-top:6px !important;}
+  .vr-price{margin-bottom:3px !important;padding:4px 8px !important;font-size:8.6pt !important;}
   .vr-steps{grid-template-columns:1fr 1fr !important;}
+  .vr-steps li{break-inside:avoid;page-break-inside:avoid;}
   .vr-step-b p{font-size:8.4pt !important;}
   .vr-fix-row,.vr-checks2 li,.vr-bar-row .eng,.vr-bar-row .val{font-size:8.6pt !important;}
   .vr-fix-list,.vr-checks2{break-inside:avoid;}
