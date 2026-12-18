@@ -201,6 +201,10 @@
 .vr-hc.amber{background:#F59E0B;}
 .vr-hc.none{background:#EF4444;}
 .vr-hc.wait{background:#E2E8F0;color:#64748B;}
+.vr-hc.head.assist{color:#6D28D9;}
+.vr-hc.val.assist.rec{background:#059669;}
+.vr-hc.val.assist.mention{background:#3B82F6;}
+.vr-hc.val.assist.amber{background:#D97706;}
 
 
 /* 질문별 칩 목록 — 560px 이하에서만 히트맵 대신 표시 */
@@ -218,10 +222,12 @@
 @media (max-width:560px){
   .vr-heat-wrap{display:none;}
   .vr-hm{display:grid;}
-  .vr-legend{display:none;}
+  .vr-legends{display:none;}
 }
-.vr-legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;}
+.vr-legends{display:grid;gap:4px;margin-top:10px;}
+.vr-legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:0;}
 .vr-legend li{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--muted);}
+.vr-legend li.lg-t{font-weight:850;color:var(--slate);}
 .vr-legend i{width:10px;height:10px;border-radius:3px;flex:none;}
 .vr-legend i.rec{background:#10B981;}
 .vr-legend i.mention{background:#60A5FA;}
@@ -233,6 +239,8 @@
 .vr-bars{margin-top:12px;display:grid;gap:8px;}
 .vr-bar-row{display:grid;grid-template-columns:78px minmax(0,1fr) 62px;gap:8px;align-items:center;}
 .vr-bar-row .eng{font-size:11.5px;font-weight:800;color:var(--slate);overflow-wrap:anywhere;line-height:1.3;}
+.vr-bar-row .eng em{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:#94A3B8;}
+.vr-bar-row.assist .eng{color:#5B21B6;}
 .vr-bar-row .track{display:block;height:14px;border-radius:999px;background:#EEF2F7;overflow:hidden;}
 .vr-bar-row .track i{display:block;height:100%;border-radius:999px;background:#10B981;}
 .vr-bar-row .track i.hi{background:#10B981;}
@@ -240,6 +248,7 @@
 .vr-bar-row .track i.low{background:#F59E0B;}
 .vr-bar-row .track i.zero{background:#EF4444;min-width:4px;}
 .vr-bar-row .track i.wait{background:#CBD5E1;}
+.vr-bar-row .track i.assist{background:#7C3AED;}
 .vr-bar-row .val{font-size:11.5px;font-weight:800;color:#334155;text-align:right;white-space:nowrap;}
 .vr-bar-row .val.dim{color:#94A3B8;}
 .vr-axis{display:grid;grid-template-columns:78px minmax(0,1fr) 62px;gap:8px;margin-top:1px;}
@@ -293,6 +302,15 @@
 .vr-step-b{display:grid;gap:5px;margin-top:8px;}
 .vr-step-b p{font-size:11.6px;color:var(--slate);line-height:1.55;overflow-wrap:anywhere;}
 .vr-step-b .k{display:inline-block;margin-right:5px;padding:1px 5px;border-radius:5px;background:var(--soft-2);font-size:9.8px;font-weight:850;color:var(--muted);letter-spacing:.02em;}
+/* 3단계 명분·예시 · 4단계 무료 기본 조건 (2026-12-18 추가) */
+.vr-step-why{padding:6px 8px;border-radius:8px;background:#FFF7ED;border:1px solid #FDE3C3;color:#7C2D12 !important;}
+.vr-step-eg{padding:6px 8px;border-radius:8px;background:#F0F9FF;border:1px solid #CDE7FA;color:#0C4A6E !important;}
+.vr-step-free{padding:6px 8px;border-radius:8px;background:#ECFDF5;border:1px solid #BFEBD9;color:#065F46 !important;}
+.vr-step-why .k,.vr-step-eg .k,.vr-step-free .k{background:rgba(15,23,42,.08);color:inherit;}
+/* 3단계 인라인 SVG 흐름도 */
+.vr-flow-fig{margin:6px 0 2px;padding:8px 8px 6px;border:1px solid var(--line-2);border-radius:10px;background:#fff;break-inside:avoid;page-break-inside:avoid;}
+.vr-flow-fig figcaption{font-size:11px;font-weight:850;color:#5B21B6;margin-bottom:2px;line-height:1.4;overflow-wrap:anywhere;}
+.vr-flow{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;}
 .vr-ex-note{margin-top:8px;font-size:10.8px;color:var(--muted-2);}
 
 /* 하단 · 인쇄 전용 요약 */

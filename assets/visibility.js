@@ -1,6 +1,7 @@
 /* geo.aidodo.kr — AI별 실제 인용 시험 · 자동 처방 (#visibility).
-   · 검색 AI 6종(Gemini·ChatGPT·Perplexity·Claude·Grok·네이버) + AI 비서(피클·메타 뮤즈) 준비도를 한 화면에서 비교한다.
-   · 키가 없거나 측정할 수 없는 엔진은 '키 연결 대기'·'미측정'으로 그대로 보여 준다(더미 수치 없음).
+   · 검색 AI 4종(Gemini·ChatGPT·Perplexity·Claude) + AI 비서 2종(피클·메타 뮤즈) = 6종을 한 화면에서 비교한다.
+   · 성적표에서는 Grok·네이버 AI 를 빼고, API 의 assistant_ready 실측(체크 6항목)을 피클·메타 뮤즈 2열로 계산한다.
+   · 측정하지 못한 값은 '미측정'으로 그대로 보여 준다(더미 수치 없음).
    · 미인용 엔진의 llms.txt 절·JSON-LD FAQ·홈페이지 Q&A 패치를 복사할 수 있게 보여 준다. */
 (function () {
   "use strict";
@@ -157,7 +158,7 @@
       var pct = row.measured_count ? Math.round((row.cited_count / row.measured_count) * 100) : 0;
       html.push('<tr class="' + (row.is_brand ? "ours" : "") + '"><td>' + esc(row.name) + (row.is_brand ? " (" + esc(t("vis.comp.ours")) + ")" : "") + "</td>");
       html.push('<td><div class="vis-bar-wrap"><span class="track"><i style="width:' + pct + '%"></i></span><b>' + row.cited_count + "/" + row.measured_count + "</b></div></td>");
-      html.push("<td>" + esc((row.cited_by || []).join(", ") || "—") + "</td></tr>");
+      html.push("<td>" + esc((row.cited_by || []).map(engineTag).join(", ") || "—") + "</td></tr>");
     });
     html.push("</tbody></table>");
     return html.join("");
@@ -232,6 +233,16 @@
        키가 없거나 측정되지 않은 엔진은 회색으로 두고 비율 분모에서 뺀다. 더미 수치 없음.
      ══════════════════════════════════════════════════════════════════ */
   var SHORT = { gemini: "Gemini", openai: "ChatGPT", perplexity: "Perplexity", claude: "Claude", grok: "Grok" };
+  /* 성적표 6종 = 검색 AI 4종 + AI 비서 2종(피클·메타 뮤즈). Grok·네이버 AI 는 성적표에서 뺀다. */
+  var REPORT_ENGINES = ["gemini", "openai", "perplexity", "claude"];
+  var ASSIST_COLS = ["pickle", "muse"];
+  /* 질문 3행 ↔ assistant_ready.checks 매핑 — 첫 항목(핵심)이 통과해야 부분 통과(파랑), 둘 다 통과해야 통과(초록).
+     Q1 회사/소개 ↔ llms.txt + llms-full.txt · Q2 서비스/견적 ↔ 가격·요금 + 연락처 · Q3 후기/예약·연결 ↔ JSON-LD 액션 + 예약·문의 폼/API/MCP */
+  var ASSIST_ROWS = [
+    { a: "llms_business", b: "llms_full", green: "vr.cell.parsed" },
+    { a: "llms_price", b: "llms_contact", green: "vr.cell.ready" },
+    { a: "jsonld_action", b: "action_endpoint", green: "vr.cell.ready" },
+  ];
   var LOCALE = { ko: "ko-KR", en: "en-GB", ja: "ja-JP", vi: "vi-VN", zh: "zh-CN" };
 
   function tf(key, vars) {
@@ -245,7 +256,12 @@
   function engShort(e) {
     if (!e) return "";
     if (e.engine === "naver") return t("vr.eng.naver");
+    if (e.engine === "assistant_ready") return t("vr.eng.pickle") + " · " + t("vr.eng.muse");
     return SHORT[e.engine] || e.label_en || e.engine;
+  }
+  function engineTag(k) {
+    if (k === "assistant_ready") return t("vr.eng.pickle") + " · " + t("vr.eng.muse");
+    return engShort({ engine: k }) || k;
   }
   function clip(s, n) {
     s = String(s == null ? "" : s);
@@ -268,8 +284,10 @@
   /* 실측값 → KPI·패널 계산 */
   function metricsOf(data) {
     var engines = data.engines || [];
-    var search = engines.filter(function (e) { return e.engine !== "assistant_ready"; });
-    var assistant = engines.filter(function (e) { return e.engine === "assistant_ready"; })[0] || null;
+    var byKey = {};
+    engines.forEach(function (e) { byKey[e.engine] = e; });
+    var search = REPORT_ENGINES.map(function (k) { return byKey[k]; }).filter(Boolean);
+    var assistant = byKey.assistant_ready || null;
     var measured = search.filter(function (e) { return e.status === "measured"; });
     var cells = 0, rec = 0, weak = null, strong = null, best = null;
 
@@ -314,13 +332,17 @@
 
     var score = (assistant && assistant.score) || { passed: 0, total: 0 };
     var at = score.total || 0, ap = score.passed || 0;
+    var assistOn = Boolean(assistant && assistant.status === "measured");
 
     return {
       search: search,
       assistant: assistant,
+      assistOn: assistOn,
       measuredList: measured,
       total: search.length,
       measured: measured.length,
+      engTotal: search.length + (assistant ? ASSIST_COLS.length : 0),
+      engMeasured: measured.length + (assistOn ? ASSIST_COLS.length : 0),
       queries: qs,
       cells: cells,
       rec: rec,
@@ -332,6 +354,33 @@
       assistTotal: at,
       assistPct: at ? Math.round((ap / at) * 100) : 0,
     };
+  }
+
+  /* 성적표 열 6개 — 검색 AI 4종 + AI 비서 2종(피클, 메타 뮤즈) */
+  function reportCols(m) {
+    var cols = [];
+    m.search.forEach(function (e) { cols.push({ kind: "search", eng: e, label: engShort(e) }); });
+    ASSIST_COLS.forEach(function (who) {
+      cols.push({ kind: "assistant", who: who, label: t(who === "pickle" ? "vr.eng.pickle" : "vr.eng.muse") });
+    });
+    return cols;
+  }
+
+  /* AI 비서 칸(질문 i) — assistant_ready.checks 실측값에서만 계산한다.
+     2/2 통과 → 초록(파싱 완료 · 실행 가능), 핵심 항목만 통과 → 파랑(정보 확인), 핵심 항목 미통과 → 주황(보완 필요) */
+  function assistCell(assistant, i) {
+    if (!assistant || assistant.status !== "measured") return { cls: "wait", label: t("vr.cell.um") };
+    var grp = ASSIST_ROWS[i];
+    if (!grp) return { cls: "wait", label: t("vr.cell.um") };
+    var map = {};
+    (assistant.checks || []).forEach(function (c) { map[c.id] = Boolean(c.ok); });
+    var a = map[grp.a] === true, b = map[grp.b] === true;
+    if (a && b) return { cls: "rec", label: t(grp.green) };
+    if (a) return { cls: "mention", label: t("vr.cell.info") };
+    return { cls: "amber", label: t("vr.cell.fix") };
+  }
+  function colCell(col, i, m) {
+    return col.kind === "assistant" ? assistCell(m.assistant, i) : cellOf(col.eng, i);
   }
 
   /* 한 칸(질문 × 엔진) 상태 */
@@ -418,6 +467,36 @@
   }
 
   /* 전체 프로세스 실전 예시 — 이번 진단의 브랜드·업종 기준 */
+  /* 3단계 인라인 SVG 흐름도 — 밤 11시 문의 → 판크 → 피클 → 대표님/담당자. viewBox 360 폭이라 390px 에서도 스케일되어 잘리지 않는다. */
+  function step3FlowSvg() {
+    var nodes = [
+      { t: t("vr.flow.n1"), s: t("vr.flow.n1s"), fill: "#EEF2F7", stroke: "#CBD5E1", tc: "#0F172A" },
+      { t: t("vr.flow.n2"), s: t("vr.flow.n2s"), fill: "#FEF3C7", stroke: "#FDE68A", tc: "#78350F" },
+      { t: t("vr.flow.n3"), s: t("vr.flow.n3s"), fill: "#EDE9FE", stroke: "#DDD6FE", tc: "#4C1D95" },
+      { t: t("vr.flow.n4"), s: t("vr.flow.n4s"), fill: "#D1FAE5", stroke: "#A7F3D0", tc: "#065F46" },
+    ];
+    var arrows = [t("vr.flow.a1"), t("vr.flow.a2"), t("vr.flow.a3")];
+    var W = 360, H = 58, G = 44, Y0 = 4;
+    var height = Y0 + nodes.length * H + (nodes.length - 1) * G + 6;
+    var o = [];
+    o.push('<figure class="vr-flow-fig"><figcaption>' + esc(t("vr.flow.cap")) + '</figcaption>');
+    o.push('<svg class="vr-flow" viewBox="0 0 ' + W + ' ' + height + '" role="img" aria-label="' + esc(t("vr.flow.cap")) + '" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">');
+    o.push('<defs><marker id="vrFlowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker></defs>');
+    nodes.forEach(function (n, i) {
+      var y = Y0 + i * (H + G);
+      o.push('<rect x="4" y="' + y + '" width="' + (W - 8) + '" height="' + H + '" rx="10" fill="' + n.fill + '" stroke="' + n.stroke + '" stroke-width="1.5"/>');
+      o.push('<text x="' + (W / 2) + '" y="' + (y + 24) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + n.tc + '">' + esc(n.t) + '</text>');
+      o.push('<text x="' + (W / 2) + '" y="' + (y + 43) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">' + esc(n.s) + '</text>');
+      if (i < nodes.length - 1) {
+        var ly = y + H;
+        o.push('<line x1="' + (W / 2) + '" y1="' + (ly + 3) + '" x2="' + (W / 2) + '" y2="' + (ly + G - 7) + '" stroke="#64748B" stroke-width="2" marker-end="url(#vrFlowArrow)"/>');
+        o.push('<text x="' + (W / 2) + '" y="' + (ly + G / 2 + 1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">' + esc(arrows[i]) + '</text>');
+      }
+    });
+    o.push('</svg></figure>');
+    return o.join("");
+  }
+
   function exampleHtml(data, m) {
     var input = data.input || {};
     var brand = input.brand_name || "";
@@ -436,8 +515,8 @@
         tf("vr.ex.s1.in." + type, vars), tf(aiKey, vars), t(negN > 0 ? "vr.ex.s1.out" : "vr.ex.s1.out.ok"),
       ] },
       { n: 2, h: t("vr.ex.s2"), sub: t("vr.ex.s2.sub"), row: [t("vr.ex.s2.in"), tf("vr.ex.s2.ai", vars), t("vr.ex.s2.out")] },
-      { n: 3, h: t("vr.ex.s3"), sub: t("vr.ex.s3.sub"), row: [tf("vr.ex.s3.in", vars), t("vr.ex.s3.ai"), t("vr.ex.s3.out")] },
-      { n: 4, h: t("vr.ex.s4"), sub: t("vr.ex.s4.sub." + type), row: [tf("vr.ex.s4.in." + type, vars), tf("vr.ex.s4.ai." + type, vars), tf("vr.ex.s4.out." + type, vars)] },
+      { n: 3, h: t("vr.ex.s3"), sub: t("vr.ex.s3.sub"), why: t("vr.ex.s3.why"), svg: step3FlowSvg(), row: [tf("vr.ex.s3.in", vars), t("vr.ex.s3.ai"), t("vr.ex.s3.out")], eg: t("vr.ex.s3.eg") },
+      { n: 4, h: t("vr.ex.s4"), sub: t("vr.ex.s4.sub." + type), row: [tf("vr.ex.s4.in." + type, vars), tf("vr.ex.s4.ai." + type, vars), tf("vr.ex.s4.out." + type, vars)], extras: [ { k: "vr.ex.free", v: t("vr.ex.s4.free") }, { k: "vr.ex.who", v: t("vr.ex.s4.who") } ] },
     ];
     var labels = [t("vr.ex.in"), t("vr.ex.ai"), t("vr.ex.out")];
     var o = [];
@@ -449,8 +528,14 @@
     steps.forEach(function (s) {
       o.push('<li><div class="vr-step-h"><span class="n">' + s.n + '</span><div><b>' + esc(s.h) + '</b><small>' + esc(s.sub) + '</small></div></div>');
       o.push('<div class="vr-step-b">');
+      if (s.why) o.push('<p class="vr-step-why"><span class="k">' + esc(t("vr.ex.why")) + '</span>' + esc(s.why) + '</p>');
+      if (s.svg) o.push(s.svg);
       s.row.forEach(function (txt, i) {
         o.push('<p><span class="k">' + esc(labels[i]) + '</span>' + esc(txt) + '</p>');
+      });
+      if (s.eg) o.push('<p class="vr-step-eg"><span class="k">' + esc(t("vr.ex.eg")) + '</span>' + esc(s.eg) + '</p>');
+      (s.extras || []).forEach(function (x) {
+        o.push('<p class="vr-step-free"><span class="k">' + esc(t(x.k)) + '</span>' + esc(x.v) + '</p>');
       });
       o.push('</div></li>');
     });
@@ -486,7 +571,7 @@
         : tf("vr.v.rate.engine", { e: engShort(m.best.eng), p: m.best.pct });
     }
     o.push('<div class="vr-kpis">');
-    o.push('<div class="vr-kpi k1"><span class="k">' + esc(t("vr.k1")) + '</span><b>' + esc(tf("vr.v.engines", { m: m.measured, t: m.total })) + '</b><i>' + esc(t("vr.k1.note")) + '</i></div>');
+    o.push('<div class="vr-kpi k1"><span class="k">' + esc(t("vr.k1")) + '</span><b>' + esc(tf("vr.v.engines", { m: m.engMeasured, t: m.engTotal })) + '</b><i>' + esc(t("vr.k1.note")) + '</i></div>');
     o.push('<div class="vr-kpi k2"><span class="k">' + esc(t("vr.k2")) + '</span><b>' + esc(tf("vr.v.rate", { p: m.ratePct, r: m.rec, m: m.cells })) + '</b><i>' + esc(tf("vr.k2.note", { n: m.cells })) + '</i></div>');
     o.push('<div class="vr-kpi k3"><span class="k">' + esc(t("vr.k3")) + '</span><b>' + esc(k3) + '</b><i>' + esc(t("vr.k3.note")) + '</i></div>');
     o.push('<div class="vr-kpi k4"><span class="k">' + esc(t("vr.k4")) + '</span><b>' + esc(m.assistTotal ? tf("vr.v.assist", { p: m.assistPassed, t: m.assistTotal, pct: m.assistPct }) : t("vr.na")) + '</b><i>' + esc(t("vr.k4.note")) + '</i></div>');
@@ -495,15 +580,17 @@
     o.push('<div class="vr-grid">');
 
     /* ── 패널 1 · 히트맵 ── */
+    /* ── 패널 1 · 히트맵 — 열 6개: 검색 AI 4종 + AI 비서 2종(피클·메타 뮤즈) ── */
+    var cols = reportCols(m);
     o.push('<section class="vr-panel p1"><h4>' + esc(t("vr.p1")) + '</h4><p class="vr-note">' + esc(t("vr.p1.note")) + '</p>');
-    o.push('<div class="vr-heat-wrap"><div class="vr-heat" style="--cols:' + m.search.length + '">');
+    o.push('<div class="vr-heat-wrap"><div class="vr-heat" style="--cols:' + cols.length + '">');
     o.push('<div class="vr-hc head corner" aria-hidden="true"></div>');
-    m.search.forEach(function (e) { o.push('<div class="vr-hc head">' + esc(engShort(e)) + '</div>'); });
+    cols.forEach(function (c) { o.push('<div class="vr-hc head' + (c.kind === "assistant" ? " assist" : "") + '" data-col="' + esc(c.kind === "assistant" ? c.who : c.eng.engine) + '">' + esc(c.label) + '</div>'); });
     m.queries.forEach(function (q, i) {
       o.push('<div class="vr-hc rowlab" title="' + esc(q) + '"><span>Q' + (i + 1) + '</span>' + esc(clip(q, 34)) + '</div>');
-      m.search.forEach(function (e) {
-        var c = cellOf(e, i);
-        o.push('<div class="vr-hc val ' + c.cls + '">' + esc(c.label) + '</div>');
+      cols.forEach(function (c) {
+        var cell = colCell(c, i, m);
+        o.push('<div class="vr-hc val ' + cell.cls + (c.kind === "assistant" ? " assist" : "") + '" data-col="' + esc(c.kind === "assistant" ? c.who : c.eng.engine) + '">' + esc(cell.label) + '</div>');
       });
     });
     o.push('</div></div>');
@@ -511,14 +598,17 @@
     o.push('<ul class="vr-hm">');
     m.queries.forEach(function (q, i) {
       o.push('<li><b>Q' + (i + 1) + ' · ' + esc(clip(q, 40)) + '</b><span class="chips">');
-      m.search.forEach(function (e) {
-        var c = cellOf(e, i);
-        o.push('<span class="c ' + c.cls + '">' + esc(engShort(e)) + ' <i>' + esc(c.label) + '</i></span>');
+      cols.forEach(function (c) {
+        var cell = colCell(c, i, m);
+        o.push('<span class="c ' + cell.cls + '">' + esc(c.label) + ' <i>' + esc(cell.label) + '</i></span>');
       });
       o.push('</span></li>');
     });
     o.push('</ul>');
-    o.push('<ul class="vr-legend"><li><i class="rec"></i>' + esc(t("vr.legend.rec")) + '</li><li><i class="mention"></i>' + esc(t("vr.legend.mention")) + '</li><li><i class="amber"></i>' + esc(t("vr.legend.amber")) + '</li><li><i class="none"></i>' + esc(t("vr.legend.none")) + '</li><li><i class="wait"></i>' + esc(t("vr.legend.wait")) + '</li></ul>');
+    o.push('<div class="vr-legends">');
+    o.push('<ul class="vr-legend"><li class="lg-t">' + esc(t("vr.legend.search")) + '</li><li><i class="rec"></i>' + esc(t("vr.legend.rec")) + '</li><li><i class="mention"></i>' + esc(t("vr.legend.mention")) + '</li><li><i class="amber"></i>' + esc(t("vr.legend.amber")) + '</li><li><i class="none"></i>' + esc(t("vr.legend.none")) + '</li></ul>');
+    o.push('<ul class="vr-legend"><li class="lg-t">' + esc(t("vr.legend.assist")) + '</li><li><i class="rec"></i>' + esc(t("vr.legend.ready")) + '</li><li><i class="mention"></i>' + esc(t("vr.legend.info")) + '</li><li><i class="amber"></i>' + esc(t("vr.legend.fix")) + '</li></ul>');
+    o.push('</div>');
     o.push('</section>');
 
     /* ── 패널 2 · 가로 막대그래프 ── */
@@ -530,6 +620,15 @@
         ? (e.status === "not_configured" ? t("vr.cell.kw") : e.status === "error" ? t("vr.cell.err") : t("vr.cell.um"))
         : v + "%";
       o.push('<div class="vr-bar-row"><span class="eng">' + esc(engShort(e)) + '</span><span class="track"><i class="' + cls + '" style="width:' + (v || 0) + '%"></i></span><b class="val' + (v === null || v === undefined ? " dim" : "") + '">' + esc(label) + '</b></div>');
+    });
+    /* AI 비서 2종(피클·메타 뮤즈) — assistant_ready.score 통과/전체 비율을 같은 실측 막대로 표시 */
+    var aOk = m.assistOn && m.assistTotal > 0;
+    var aPct = aOk ? m.assistPct : 0;
+    ASSIST_COLS.forEach(function (who) {
+      var label = t(who === "pickle" ? "vr.eng.pickle" : "vr.eng.muse");
+      var ratio = aOk ? m.assistPassed + "/" + m.assistTotal : "";
+      var valTxt = aOk ? aPct + "%" : "—";
+      o.push('<div class="vr-bar-row assist" data-assist="' + who + '"><span class="eng">' + esc(label) + (ratio ? '<em>' + esc(ratio) + '</em>' : '') + '</span><span class="track"><i class="' + (aOk ? "assist" : "wait") + '" style="width:' + aPct + '%"></i></span><b class="val' + (aOk ? "" : " dim") + '"' + (ratio ? ' title="' + esc(label + " " + ratio + " = " + aPct + "%") + '"' : '') + '>' + esc(valTxt) + '</b></div>');
     });
     o.push('<div class="vr-axis"><span></span><span class="ticks"><i>0%</i><i>25%</i><i>50%</i><i>75%</i><i>100%</i></span><span></span></div>');
     o.push('</div></section>');
@@ -600,22 +699,35 @@
   function render(data) {
     state.last = data;
     var engines = data.engines || [];
-    var summary = data.summary || {};
+    /* 성적표 6종 = 검색 AI 4종 + AI 비서 2종. Grok·네이버 AI 는 화면에서 뺀다. */
+    var shown = engines.filter(function (e) { return e.engine !== "grok" && e.engine !== "naver"; });
     var html = [];
     html.push(reportHtml(data, metricsOf(data)));
 
-    var wait = [];
-    if (summary.not_configured && summary.not_configured.length) wait.push(summary.not_configured.join(" · ") + " — " + t("vis.wait.key"));
-    if (summary.not_measured && summary.not_measured.length) wait.push(summary.not_measured.join(" · ") + " — " + t("vis.wait.measure"));
-    if (summary.errors && summary.errors.length) wait.push(summary.errors.map(function (e) { return e.engine + " (" + e.error + ")"; }).join(" · ") + " — " + t("vis.wait.error"));
+    /* 하단 요약 수치도 보여 주는 엔진 기준으로 다시 센다 — AI 비서(assistant_ready)는 피클·메타 뮤즈 2종으로 센다. */
+    var sm = 0, sc = 0, su = 0, wait = [];
+    shown.forEach(function (e) {
+      var n = e.engine === "assistant_ready" ? 2 : 1;
+      if (e.status === "measured") {
+        sm += n;
+        if (e.cited) sc += n; else su += n;
+      } else if (e.status === "not_measured") {
+        wait.push(engShort(e) + " — " + t("vis.wait.measure"));
+      } else if (e.status === "error") {
+        wait.push(engShort(e) + " (" + (e.error || "") + ") — " + t("vis.wait.error"));
+      } else {
+        wait.push(engShort(e) + " — " + t("vis.wait.key"));
+      }
+    });
 
-    html.push('<p class="sub">' + esc(t("vis.summary").replace("{m}", String(summary.measured || 0)).replace("{c}", String((summary.cited || []).length)).replace("{u}", String((summary.uncited || []).length))) + "</p>");
+    html.push('<p class="sub">' + esc(t("vis.summary").replace("{m}", String(sm)).replace("{c}", String(sc)).replace("{u}", String(su))) + "</p>");
+    html.push('<p class="sub">' + esc(t("vr.compose")) + "</p>");
     if (wait.length) html.push('<p class="sub">' + esc(wait.join(" · ")) + "</p>");
 
     html.push('<div class="vis-block"><h3><span class="n">1</span>' + esc(t("vis.step1")) + "</h3>");
     html.push('<p class="sub">' + esc(t("vis.step1.sub")) + "</p>");
     html.push('<div class="vis-cards">');
-    engines.forEach(function (e) { html.push(engineCard(e)); });
+    shown.forEach(function (e) { html.push(engineCard(e)); });
     html.push("</div>");
     html.push(competitionTable(data.competition));
     html.push("</div>");
