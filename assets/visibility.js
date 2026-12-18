@@ -501,6 +501,17 @@
       });
     });
     o.push('</div></div>');
+    /* 좁은 화면(≤560px)에서는 가로 스크롤 대신 질문별 칩 목록으로 같은 내용을 보여 준다 */
+    o.push('<ul class="vr-hm">');
+    m.queries.forEach(function (q, i) {
+      o.push('<li><b>Q' + (i + 1) + ' · ' + esc(clip(q, 40)) + '</b><span class="chips">');
+      m.search.forEach(function (e) {
+        var c = cellOf(e, i);
+        o.push('<span class="c ' + c.cls + '">' + esc(engShort(e)) + ' <i>' + esc(c.label) + '</i></span>');
+      });
+      o.push('</span></li>');
+    });
+    o.push('</ul>');
     o.push('<ul class="vr-legend"><li><i class="rec"></i>' + esc(t("vr.legend.rec")) + '</li><li><i class="mention"></i>' + esc(t("vr.legend.mention")) + '</li><li><i class="amber"></i>' + esc(t("vr.legend.amber")) + '</li><li><i class="none"></i>' + esc(t("vr.legend.none")) + '</li><li><i class="wait"></i>' + esc(t("vr.legend.wait")) + '</li></ul>');
     o.push('</section>');
 
