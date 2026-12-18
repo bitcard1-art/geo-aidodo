@@ -758,12 +758,44 @@
   }
 
   /* ── 렌더 ── */
+  function kamfBlockHtml(k) {
+    if (!k) return "";
+    var ko = state.lang === "ko";
+    var h = ['<div class="vis-block"><h3><span class="n">K</span>' + esc(t("vis.kamf.title")) + "</h3>"];
+    if (!k.matched) {
+      h.push('<p class="sub">' + esc(t("vis.kamf.nomatched")) + "</p></div>");
+      return h.join("");
+    }
+    var stKey = k.consent_state === "active" ? "vis.kamf.active" : k.consent_state === "verified_pending" ? "vis.kamf.pending" : "vis.kamf.none";
+    h.push('<p class="sub"><b>' + esc(t(stKey)) + "</b>" + (k.store && k.store.address ? " · " + esc(k.store.address) : "") + "</p>");
+    var r = k.readiness;
+    if (r) {
+      h.push('<p class="sub"><b>' + esc(tf("vis.kamf.readiness", { v: String(r.value), g: String(r.grade || "") })) + "</b></p>");
+      h.push('<ul class="tick">' + (r.items || []).map(function (it) {
+        var pass = it.status === "pass";
+        var lk = "readiness.item." + it.key;
+        var label = t(lk);
+        var detail = ko ? it.detail_ko : it.detail_en;
+        return '<li class="' + (pass ? "pass" : "fail") + '"><span class="ic">' + (pass ? "✓" : "×") + "</span><span><b>" + esc(label !== lk ? label : it.key) + "</b><small>" + esc(detail || "") + "</small></span></li>";
+      }).join("") + "</ul>");
+      if (k.upgrade && k.upgrade.available && k.upgrade.message) {
+        var msg = k.upgrade.message[state.lang] || k.upgrade.message.en || k.upgrade.message.ko || "";
+        if (msg) h.push('<p class="sub" style="font-weight:700">⬆ ' + esc(msg) + "</p>");
+      }
+    } else {
+      h.push('<p class="sub">' + esc(ko ? k.note_ko : k.note_en) + "</p>");
+    }
+    h.push("</div>");
+    return h.join("");
+  }
+
   function render(data) {
     state.last = data;
     var engines = data.engines || [];
     /* 성적표 6종 = 검색 AI 4종 + AI 비서 2종. Grok·네이버 AI 는 화면에서 뺀다. */
     var shown = engines.filter(function (e) { return e.engine !== "grok" && e.engine !== "naver"; });
     var html = [];
+    if (data.kamf) html.push(kamfBlockHtml(data.kamf));
     html.push(reportHtml(data, metricsOf(data)));
 
     /* 하단 요약 수치도 보여 주는 엔진 기준으로 다시 센다 — AI 비서(assistant_ready)는 피클·메타 뮤즈 2종으로 센다. */
@@ -859,7 +891,8 @@
     if (state.busy) return;
     var url = ($("visUrl") || {}).value ? $("visUrl").value.trim() : "";
     var brand = ($("visBrand") || {}).value ? $("visBrand").value.trim() : "";
-    if (url.length < 3 || brand.length < 2) {
+    /* 매장(store)은 홈페이지 없이 상호만으로도 KAMF 매장(동의·개통)을 실측한다. */
+    if ((state.type !== "store" && url.length < 3) || brand.length < 2) {
       setStatus("vis.status.input", true);
       return;
     }
@@ -872,10 +905,12 @@
     setStatus("vis.status.running", false);
 
     try {
+      var payload = { brandName: brand, queries: queries, competitors: competitors, business_type: state.type, lang: state.lang };
+      if (url) payload.url = url;
       var res = await fetch(API + "/v1/geo/visibility-check", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ url: url, brandName: brand, queries: queries, competitors: competitors, business_type: state.type, lang: state.lang }),
+        body: JSON.stringify(payload),
       });
       var data = await res.json().catch(function () { return null; });
       if (!res.ok) {

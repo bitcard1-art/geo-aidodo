@@ -694,6 +694,22 @@
           esc(t("readiness.item." + item.key)) + "</b><small>" + esc(detail || "") + "</small></span></li>";
       }).join("");
     }
+    var note = $("readinessNote");
+    if (note) {
+      var nk = r.scenario === "ai_page_open" ? "readiness.noteOpen" : "readiness.note";
+      if (note.getAttribute("data-i18n") !== nk) {
+        var nv = t(nk);
+        note.setAttribute("data-i18n", nk);
+        if (nv && nv !== nk) note.textContent = nv;
+      }
+    }
+    var up = $("readinessUpgrade");
+    if (up) {
+      var u = r.upgrade;
+      var msg = u && u.available && u.message ? (u.message[state.lang] || u.message.en || u.message.ko || "") : "";
+      up.hidden = !msg;
+      up.textContent = msg ? "⬆ " + msg : "";
+    }
   }
 
   /* ── 다음 단계 ── */
