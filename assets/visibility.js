@@ -7,7 +7,7 @@
   "use strict";
 
   var API = String(window.AIDODO_GEO_API || window.AIDODO_API_BASE || "https://api.aidodo.kr").replace(/\/+$/, "");
-  var state = { lang: "ko", type: "store", busy: false, last: null, queriesTouched: false, audit: null, statusKey: null, statusBad: false };
+  var state = { lang: "ko", type: "store", busy: false, last: null, queriesTouched: false, audit: null, statusKey: null, statusBad: false, sampleShown: false };
   var PANC_URL = "https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp";
   var ENGINE_NAME = {
     gemini: "Gemini",
@@ -66,6 +66,52 @@
     if (!box) return;
     box.className = "vis-status" + (bad ? " bad" : "");
     box.textContent = key ? t(key) : "";
+  }
+
+  /* ── AIDODO 실측 리포트 예시 — 정적 JSON(data/sample-visibility-aidodo.json)을 API 호출 없이 바로 렌더한다. ── */
+  var SAMPLE_URL = "data/sample-visibility-aidodo.json";
+  var sampleData = null, samplePromise = null;
+  function loadSample() {
+    if (sampleData) return Promise.resolve(sampleData);
+    if (!samplePromise) {
+      samplePromise = fetch(SAMPLE_URL, { cache: "force-cache" })
+        .then(function (r) { if (!r.ok) throw new Error("sample " + r.status); return r.json(); })
+        .then(function (d) { sampleData = d; return d; })
+        .catch(function (e) { samplePromise = null; throw e; });
+    }
+    return samplePromise;
+  }
+  function setSampleNote(on) {
+    state.sampleShown = Boolean(on);
+    var note = $("visSampleNote");
+    if (note) note.hidden = !on;
+  }
+  async function showSample(ev) {
+    if (ev) ev.preventDefault();
+    if (state.busy) return;
+    var btn = $("visSampleBtn");
+    if (btn) btn.disabled = true;
+    try {
+      var data = await loadSample();
+      var input = data.input || {};
+      if ($("visUrl")) $("visUrl").value = input.url || "https://aidodo.kr/";
+      if ($("visBrand")) $("visBrand").value = input.brand_name || "AIDODO";
+      state.type = input.business_type || "company";
+      syncTypeChips();
+      var qs = input.queries || [];
+      ["visQ1", "visQ2", "visQ3"].forEach(function (id, i) { if ($(id)) $(id).value = qs[i] || ""; });
+      ["visC1", "visC2", "visC3"].forEach(function (id) { if ($(id)) $(id).value = ""; });
+      state.queriesTouched = false;
+      setStatus("", false);
+      setSampleNote(true);
+      render(data);
+      var target = $("visSteps");
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      setStatus("vis.sampleErr", true);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }
 
   /* ── 상태 배지 ── */
@@ -828,6 +874,7 @@
         return;
       }
       setStatus("vis.status.done", false);
+      setSampleNote(false);
       render(data);
       var target = $("visSteps");
       if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -889,6 +936,9 @@
         else if ($("visBrand") && $("visBrand").value.trim() && !state.queriesTouched) fillQueries(true);
       });
     }
+    var sampleBtn = $("visSampleBtn");
+    if (sampleBtn) sampleBtn.addEventListener("click", showSample);
+    loadSample().catch(function () {}); /* 미리 받아 둔 뒤 클릭하면 즉시 렌더 */
     document.addEventListener("geoaudit", function (ev) { prefillFromAudit(ev.detail); });
     if (window.geoLastAudit) prefillFromAudit(window.geoLastAudit);
   }

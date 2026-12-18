@@ -1614,7 +1614,10 @@
     "vr.ex.s4.free": "캄프(KAMF) 매장·기업 기본 등록과 기본 목록(디렉토리) 노출은 무료이며, GEO 16항목 기본 실측 진단(geo.aidodo.kr)도 무료입니다. 기본 AI 응대(CS)는 첫 3개월 무료(결제·청구 없음) 후 정식 유지 시 월 29,000원부터(VAT 별도)입니다.",
     "vr.ex.s4.who": "소상공인 매장은 캄프(kamf.aidodo.kr) AI 매니저 — 기본 등록·목록 무료 + 매장 응대·예약 첫 3개월 무료 · 기업(중소기업)은 cs.aidodo.kr · 도도/KR-OFFICE — 기업 CS 및 영업·결재 담당(첫 3개월 무료 시범) · 공공기관은 퍼블릭으로 연결합니다.",
     "vr.ex.note": "예시 문장입니다. 실제 문장·수치는 재측정 때 갱신됩니다.",
-    "vis.typeHint": "업종에 따라 질문 예시와 실행 연결(KAMF·PRO·B2B)이 바뀝니다."
+    "vis.typeHint": "업종에 따라 질문 예시와 실행 연결(KAMF·PRO·B2B)이 바뀝니다.",
+    "vis.sampleBtn": "📊 AIDODO 실측 리포트 예시 바로 보기",
+    "vis.sampleNote": "예시 리포트(2026-12-18 실측 기준) · 내 사이트는 위 입력란에서 바로 측정하세요",
+    "vis.sampleErr": "예시 리포트를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."
   },
   "en": {
     "vr.h": "AI search scorecard & direction report",
@@ -1727,7 +1730,10 @@
     "vr.ex.s4.free": "Basic registration of a store or company on KAMF and exposure in the basic directory are free, and the 16-item basic GEO measurement audit (geo.aidodo.kr) is free as well. Basic AI customer response (CS) is free for the first 3 months (no payment, no billing), then from ₩29,000/month (VAT excluded) when kept on.",
     "vr.ex.s4.who": "Small-business stores go to the KAMF (kamf.aidodo.kr) AI manager — free basic registration and listing + store response and booking free for the first 3 months · companies (SMEs) go to cs.aidodo.kr · DODO/KR-OFFICE — company CS, sales and approvals (first 3 months free trial) · public institutions connect through Public.",
     "vr.ex.note": "Example sentences only. Actual wording and numbers are refreshed on each re-test.",
-    "vis.typeHint": "The question examples and the execution link (KAMF, PRO, B2B) follow the business type."
+    "vis.typeHint": "The question examples and the execution link (KAMF, PRO, B2B) follow the business type.",
+    "vis.sampleBtn": "📊 See the AIDODO measured report sample",
+    "vis.sampleNote": "Sample report (measured 2026-12-18) · Measure your own site right away in the form above",
+    "vis.sampleErr": "Could not load the sample report. Please try again shortly."
   },
   "ja": {
     "vr.h": "AI検索 成績表＆改善方向レポート",
@@ -1840,7 +1846,10 @@
     "vr.ex.s4.free": "KAMFへの店舗・企業の基本登録と基本ディレクトリ（目録）掲載は無料で、GEO 16項目の基本実測診断（geo.aidodo.kr）も無料です。基本のAI応答（CS）は最初の3か月無料（決済・請求なし）、正式に維持する場合は月29,000ウォンから（VAT別）です。",
     "vr.ex.s4.who": "小規模事業者の店舗はKAMF（kamf.aidodo.kr）AIマネージャー — 基本登録・掲載無料＋店舗応答・予約は最初の3か月無料 · 企業（中小企業）は cs.aidodo.kr · DODO/KR-OFFICE — 企業CSおよび営業・決裁を担当（最初の3か月無料トライアル） · 公共機関はパブリックへ接続します。",
     "vr.ex.note": "例文です。実際の文と数値は再測定のたびに更新されます。",
-    "vis.typeHint": "業種に応じて質問例と実行連携（KAMF・PRO・B2B）が変わります。"
+    "vis.typeHint": "業種に応じて質問例と実行連携（KAMF・PRO・B2B）が変わります。",
+    "vis.sampleBtn": "📊 AIDODO 実測レポートのサンプルをすぐ見る",
+    "vis.sampleNote": "サンプルレポート（2026-12-18 実測基準） · 自社サイトは上の入力欄からすぐに実測できます",
+    "vis.sampleErr": "サンプルレポートを読み込めませんでした。しばらくしてからもう一度お試しください。"
   },
   "vi": {
     "vr.h": "Báo cáo điểm thi & định hướng AI tìm kiếm",
@@ -1953,7 +1962,10 @@
     "vr.ex.s4.free": "Đăng ký cơ bản cửa hàng·doanh nghiệp trên KAMF và hiển thị trong danh mục cơ bản đều miễn phí; chẩn đoán đo thực tế 16 mục GEO cơ bản (geo.aidodo.kr) cũng miễn phí. Phản hồi AI cơ bản (CS) miễn phí 3 tháng đầu (không thanh toán, không lập hóa đơn), duy trì chính thức từ 29.000 KRW/tháng (chưa VAT).",
     "vr.ex.s4.who": "Cửa hàng hộ kinh doanh nhỏ → AI quản lý KAMF (kamf.aidodo.kr) — đăng ký·danh mục miễn phí + phản hồi·đặt chỗ tại cửa hàng miễn phí 3 tháng đầu · Doanh nghiệp (SME) → cs.aidodo.kr · DODO/KR-OFFICE — phụ trách CS doanh nghiệp, bán hàng và phê duyệt (dùng thử miễn phí 3 tháng đầu) · Cơ quan công → kết nối Public.",
     "vr.ex.note": "Chỉ là câu ví dụ. Câu chữ và con số thực tế được cập nhật mỗi lần đo lại.",
-    "vis.typeHint": "Ví dụ câu hỏi và liên kết thực thi (KAMF, PRO, B2B) thay đổi theo ngành."
+    "vis.typeHint": "Ví dụ câu hỏi và liên kết thực thi (KAMF, PRO, B2B) thay đổi theo ngành.",
+    "vis.sampleBtn": "📊 Xem ngay mẫu báo cáo đo thực tế AIDODO",
+    "vis.sampleNote": "Báo cáo mẫu (đo ngày 2026-12-18) · Hãy đo site của bạn ngay tại biểu mẫu phía trên",
+    "vis.sampleErr": "Không thể tải báo cáo mẫu. Vui lòng thử lại sau giây lát."
   },
   "zh": {
     "vr.h": "AI 搜索成绩单与改进方向报告",
@@ -2066,7 +2078,10 @@
     "vr.ex.s4.free": "KAMF 门店·企业基本注册及基本目录展示免费，GEO 16 项基本实测诊断（geo.aidodo.kr）也免费。基本 AI 接待（CS）前 3 个月免费（不付款、不出账），正式维护时自每月 29,000 韩元起（VAT 另计）。",
     "vr.ex.s4.who": "个体工商户门店 → KAMF（kamf.aidodo.kr）AI 管家 — 基本注册·目录免费 + 门店接待·预约前 3 个月免费 · 企业（中小企业）→ cs.aidodo.kr · DODO/KR-OFFICE — 负责企业 CS 及销售·审批（前 3 个月免费试用） · 公共机构 → 对接 Public。",
     "vr.ex.note": "仅为示例语句，实际语句与数字在每次重测时更新。",
-    "vis.typeHint": "提问示例与执行衔接（KAMF、PRO、B2B）会随行业变化。"
+    "vis.typeHint": "提问示例与执行衔接（KAMF、PRO、B2B）会随行业变化。",
+    "vis.sampleBtn": "📊 立即查看 AIDODO 实测报告示例",
+    "vis.sampleNote": "示例报告（2026-12-18 实测基准） · 请在上方输入栏直接实测您的网站",
+    "vis.sampleErr": "无法加载示例报告。请稍后再试。"
   }
 };
   Object.keys(AI_SEARCH_DEC18).forEach(function (lang) {
