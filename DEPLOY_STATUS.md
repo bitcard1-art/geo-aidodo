@@ -1,5 +1,24 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-18 — 📊 고객 제공용 「AI 검색 시험성적 & 방향제시 리포트」 — KPI 4카드 · 인용 히트맵 · 엔진별 막대 · AI 비서 준비도 · 우선순위 처방 + 전체 프로세스 실전 예시 + 인쇄/PDF(A4)
+
+- **무엇**: 사용자가 확정한 시안(`downloads/aidodo-geo-vis-dashboard-2026-12-18.png`, `work/_make_geo_chart.py`)대로 `#visibility` 실측 결과 최상단과 인쇄/PDF 리포트에 고객 제공용 대시보드를 붙였다. 백엔드(`work/b2b-aidodo-api`)는 건드리지 않고 `POST /v1/geo/visibility-check` 응답(`engines[].queries`/`checks`/`other_brands`, `input.queries`·`business_type`, `at`)만으로 프론트에서 계산한다.
+- **① KPI 4카드**: 실측 완료 엔진(`measured`/검색 6종, 키 미연결·미측정 제외) · 긍정·추천 답변율(`recommended`/측정된 문항 수) · 최고 성과 엔진(추천률 → 1위 횟수 → 최고 순위, 순위가 있으면 `Claude 1위`처럼 표기) · AI 비서 실행 준비도(`checks` 통과/6).
+- **② 패널 1 히트맵**: 행=입력 질문 1~3, 열=응답 순서의 검색 AI 6종. 셀 상태는 `추천 · N위`(에메랄드) · `언급`(블루) · `미확인/부정`(앰버) · `미인용`(레드) · `키 대기 / 미측정`(그레이). ≤560px에서는 가로 스크롤 대신 **질문별 칩 목록**으로 같은 상태를 모두 보여 준다.
+- **③ 패널 2 막대**: 엔진별 추천률(측정 문항 기준) — 순수 HTML/CSS(외부 차트 CDN 없음), 0/25/50/75/100% 축, `키 대기`·`미측정`은 회색 라벨.
+- **④ 패널 3 준비도**: `assistant_ready.checks` 6항목 통과(초록)/보완 필요(빨강) + 근거 문구.
+- **⑤ 패널 4 처방(우선순위 1~4, 실측에서 자동 도출)**: ① 추천률 최저 엔진(예: Perplexity 0%) → llms.txt 정의문·FAQPage ② **우리가 추천되지 않은 답변**에 올라온 타사 이름(`other_brands`, 예: Gemini → 아정당 인테리어·정부 아이돌봄서비스·아키스케치) → 공식 법인·도메인·상표 명시 ③ 미통과 항목(예: `JSON-LD 액션`) → SearchAction·ReserveAction·ContactAction ④ 강점 유지 엔진 + AIDODO 실행 연결(판크 명함 · KAMF · PRO · B2B, 업종에 맞는 곳 강조). 값이 없으면 `혼선 없음`·`전항목 통과`로 표시하고 수치를 지어내지 않는다.
+- **⑥ 전체 프로세스 실전 예시(사용자 추가 지시 반영)**: 성적표 → 처방 → 판크×피클 조율 → 매출 연결 4단계를 **이번 진단의 브랜드·업종 기준 문장**으로. 1단계는 실제 질문·가장 약한 엔진·미확인 건수를, 2단계는 llms.txt/FAQPage/PotentialAction 패치, 3단계는 판크 24시간 1차 응대 + 피클 재측정·일정 조율(결제·계약 승인은 사람), 4단계는 업종별 실행(`store`→KAMF 매장 예약 / `expert`→PRO 전문가 매칭 / `company`→B2B·도도 오피스 견적)로 이어진다. 단계마다 `입력 → AI 응답 → 접수 결과` 세 줄.
+- **⑦ 인쇄/PDF**: 결과 상단·하단 `[📄 리포트 인쇄 / PDF 저장]`(두 곳) → `window.print()`. `@media print`에서 내비게이션·레일·드로어·입력 폼·버튼·푸터·AI 상담 위젯(`body > div`/`iframe`/`dialog` 전부)을 숨기고 본문 `MAIN`만 남겨, A4 세로 3쪽(1쪽 헤더+KPI+히트맵+막대, 2쪽 준비도+처방, 3쪽 실전 예시+주요 처방·실행 연결 요약+출처)으로 끊긴다. 카드가 페이지 중간에서 잘리지 않도록 `break-inside:avoid`.
+- **⑧ 업종 칩**: `#visibility` 폼에 `매장·소상공인 / 기업 / 전문가` 칩 추가 — `business_type`과 질문 기본값·실전 예시·강조 실행 채널이 함께 바뀐다(진단에서 넘어오면 자동 동기화).
+- **⑨ 5개국어**: KO·EN·JA·VI·ZH — 리포트·KPI·패널·범례·처방·예시 문장·인쇄 안내 전부(문구는 `assets/i18n.js` 의 `VIS_REPORT_DEC18` 블록).
+- **파일**: `assets/visibility.js`(metricsOf·cellOf·prescriptions·exampleHtml·reportHtml·bindReport·업종 칩) · `assets/visibility.css`(.vr-* 리포트 322줄 · 인쇄 규칙 · 모바일 칩) · `assets/i18n.js`(VIS_REPORT_DEC18 — 5개 언어 약 100키) · `index.html`(업종 칩 · 버전 `?v=20261218f`).
+- **라이브 검증(Playwright 1440×900 KO·EN, 390×844 KO, `https://aidodo.kr/` + AIDODO + 기업 질문 3종, 실제 API 호출)**: 실측 4/6종(키 대기 Grok · 미측정 네이버 제외) · 긍정·추천 67%(8/12) · 최고 성과 Claude 1위 · 준비도 6/6 — 히트맵 18칸 · 막대 6줄 · 준비도 6항목 · 처방 4행 · 예시 4단계 · 인쇄 버튼 2개 렌더 확인. 가로 넘침 **0px**(1440·390), 콘솔·페이지 오류 **0건**(KO·EN·390 모두). 인쇄 모드에서 보이는 `body` 자식은 `MAIN`만, `position:fixed` 노출 요소 0(상담 위젯 숨김), 리포트 블록 7개(헤더·KPI·4패널·예시·요약).
+- **무손상**: 같은 주소 1차 진단 **100/100 A · 19항목 전부 통과**(배포 전후 동일) · 콘솔 오류 0. `scripts/geo-audit.mjs`는 이 환경에 node가 없어 실행하지 못했고, 대신 사이트의 실제 진단(같은 규칙)을 배포 전/후로 두 번 재서 점수·항목이 같은 것을 확인했다. 4단계 카드·자산 생성·판크×피클·요금·신청 동선은 변경 없음.
+- 스크린샷: `downloads/geo-vis-report-live-1440.png` · `geo-vis-report-live-1440-top.png` · `geo-vis-report-live-1440-panels.png` · `geo-vis-report-live-1440-ex.png` · `geo-vis-report-live-1440-en.png` · `geo-vis-report-live-390.png` · `geo-vis-report-live-390-top.png` · `geo-vis-report-live-390-panels.png` · `geo-vis-report-print.png` · `geo-vis-report-print.pdf`(3쪽) · `geo-vis-report-390-print.png` · `geo-vis-report-390-print.pdf`
+- **커밋**: `e131e1b` feat(geo): 고객 제공용 시험성적표·방향제시 리포트 · `8b9517d` polish(지표 일치·0% 막대) · `2b56c3c` feat(업종 칩) · `ddfa28b` polish(모바일 칩 목록)
+- **남은 일/한계**: ① 측정은 호출마다 답이 달라 같은 브랜드도 회차별 수치가 바뀐다(예: 준비도 5/6 ↔ 6/6 — aidodo.kr JSON-LD 액션이 잡힐 때와 아닐 때). ② Grok 키·네이버 측정 경로가 없어 6종 중 2종은 회색으로 남는다. ③ 인쇄는 A4 3쪽 고정 레이아웃이며 브라우저의 머리글/바닥글 옵션은 사용자가 끄는 것이 좋다. ④ 처방 2순위의 `other_brands`는 엔진이 답변에 올린 이름 그대로라 업종 용어(예: '일반 언어 모델 API')가 섞일 수 있다 — 부정·미확인 답변만 세도록 걸러 두었다.
+
 ## 2026-12-18 — 🤖 AI 검색 대응 보강: 19항목 진단 · 데이터 개방 설정 · MCP 데이터 통로 초안 · 주 1회 20문항 루틴
 
 - **무엇**: 사용자가 전달·승인한 「AI 검색 대응 (2026-12-18)」을 `b2b-aidodo-api`(API v1.3.0 · geo-audit 1.2.0 · geo-visibility 1.1.0 · geo-data-openness 1.0.0 · geo-mcp-pricing 1.0.0)와 geo.aidodo.kr에 반영했다.
