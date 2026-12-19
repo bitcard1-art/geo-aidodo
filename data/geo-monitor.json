@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-18T21:02:46.646Z",
+ "generated_at": "2026-12-19T21:02:44.686Z",
  "generated_by": "geo-agent/2.0",
  "source": "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
  "model": "12항목 100점 · AI 인용 기술 준비도 6항목",
- "elapsed_ms": 1533,
+ "elapsed_ms": 5106,
  "summary": {
   "sites": 10,
   "avg_score": 100,
@@ -99,10 +99,10 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 47737바이트 · 절 16개",
-     "detail_en": "llms.txt 47737 bytes · 16 sections",
+     "detail_ko": "llms.txt 49906바이트 · 절 16개",
+     "detail_en": "llms.txt 49906 bytes · 16 sections",
      "evidence": {
-      "bytes": 47737,
+      "bytes": 49906,
       "sections": 16,
       "summary": true,
       "contact": true,
@@ -116,10 +116,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 56074바이트",
-     "detail_en": "llms-full.txt 56074 bytes",
+     "detail_ko": "llms-full.txt 58243바이트",
+     "detail_en": "llms-full.txt 58243 bytes",
      "evidence": {
-      "bytes": 56074
+      "bytes": 58243
      }
     },
     {
@@ -169,11 +169,11 @@
      "weight": 10,
      "got": 10,
      "status": "pass",
-     "detail_ko": "제목 55자 · 설명 540자 · OG 2/2",
-     "detail_en": "title 55 chars · description 540 chars · OG 2/2",
+     "detail_ko": "제목 55자 · 설명 596자 · OG 2/2",
+     "detail_en": "title 55 chars · description 596 chars · OG 2/2",
      "evidence": {
       "title": "aidodo.kr · AIDODO 글로벌 AI 비즈니스 플랫폼 — AI가 일하고, 사람이 결정합니다",
-      "descLen": 540,
+      "descLen": 596,
       "og": 2
      }
     },
@@ -224,11 +224,11 @@
     "reachable": true,
     "http": 200,
     "title": "aidodo.kr · AIDODO 글로벌 AI 비즈니스 플랫폼 — AI가 일하고, 사람이 결정합니다",
-    "description": "AIDODO(aidodo.kr)는 대한민국 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립, 대표이사·의장 이영도)가 운영하는 글로벌 AI 비즈니스 플랫폼입니다. 9대 핵심 플랫폼(AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 통합 허브 — AI 모델 중개 API 사이트 aidodo.org, 구버전 기업카드 영수증 매칭 앱 설명이 남은 inite.ai, 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관합니다. 사업자등록번호 214-87-82859 · 본사 경기도 광명시 하안로 60(소하동, 광명SK테크노파크 B동 1008호) · 대표전화 1544-7668 · 문의 cs@krsys.net. 공개 데이터·자체 구축 풀 기준 매장 3,184,227곳(기초 풀), 바이어 32,379개사(190개국), 국내 기업 108,358개사 — 유료 계약·도입 실적이 아닙니다. AI가 일하고, 사람이 결정합니다.",
+    "description": "AIDODO(aidodo.kr)는 대한민국 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립, 대표이사·의장 이영도)가 운영하는 글로벌 AI 비즈니스 플랫폼입니다. 10대 핵심 플랫폼(AXC·Cloud·BPO·B2B·Trade·PRO·Showcase·KAMF·Pay·GEO)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 통합 허브 — AI 모델 중개 API 사이트 aidodo.org, 구버전 기업카드 영수증 매칭 앱 설명이 남은 inite.ai, 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관합니다. 사업자등록번호 214-87-82859 · 본사 경기도 광명시 하안로 60(소하동, 광명SK테크노파크 B동 1008호) · 대표전화 1544-7668 · 문의 cs@krsys.net. AIDODO 글로벌 통합 DB 1억+(자체 구축 매장 792만·글로벌 기업 527만·국내 중소기업 125만 + 공개 원천 9,902만 실시간 연결), 바이어 32,379개사(190+개국) — 공개 데이터·자체 구축 풀 기준이며 유료 계약·도입 실적이 아닙니다. AI가 일하고, 사람이 결정합니다.",
     "canonical": "https://aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 238547,
+    "htmlBytes": 253726,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -271,21 +271,21 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 47737,
+     "bytes": 49906,
      "sections": 16
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 56074
+     "bytes": 58243
     },
     "page": {
      "status": 200,
-     "bytes": 238547,
+     "bytes": 253726,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-18T21:02:45.418Z",
+   "monitored_at": "2026-12-19T21:02:40.469Z",
    "error": null
   },
   {
@@ -356,10 +356,10 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 25031바이트 · 절 7개",
-     "detail_en": "llms.txt 25031 bytes · 7 sections",
+     "detail_ko": "llms.txt 27006바이트 · 절 7개",
+     "detail_en": "llms.txt 27006 bytes · 7 sections",
      "evidence": {
-      "bytes": 25031,
+      "bytes": 27006,
       "sections": 7,
       "summary": true,
       "contact": true,
@@ -373,10 +373,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 34781바이트",
-     "detail_en": "llms-full.txt 34781 bytes",
+     "detail_ko": "llms-full.txt 36756바이트",
+     "detail_en": "llms-full.txt 36756 bytes",
      "evidence": {
-      "bytes": 34781
+      "bytes": 36756
      }
     },
     {
@@ -420,11 +420,11 @@
      "weight": 10,
      "got": 10,
      "status": "pass",
-     "detail_ko": "제목 41자 · 설명 209자 · OG 2/2",
-     "detail_en": "title 41 chars · description 209 chars · OG 2/2",
+     "detail_ko": "제목 55자 · 설명 261자 · OG 2/2",
+     "detail_en": "title 55 chars · description 261 chars · OG 2/2",
      "evidence": {
-      "title": "AI 전문가 바로 연결 · PANC AI 분신 마켓 | AIDODO PRO",
-      "descLen": 209,
+      "title": "오픈테스트 기간 무료 · AI 전문가 바로 연결 · PANC AI 분신 마켓 | AIDODO PRO",
+      "descLen": 261,
       "og": 2
      }
     },
@@ -474,12 +474,12 @@
    "facts": {
     "reachable": true,
     "http": 200,
-    "title": "AI 전문가 바로 연결 · PANC AI 분신 마켓 | AIDODO PRO",
-    "description": "지금 실제 상담할 수 있는 전문가는 작가 리노(Lino) 1명입니다. 상담 상품은 「리노 AX 진단 상담 30분 정액」 49,000원(VAT 포함) 하나이며, 나머지 9개 프로필은 마켓 형태를 보여 주는 예시입니다. 현재는 무료 검증 파일럿 기간으로 정산이 없고, 정식 오픈 시 전문가 60% · AIDODO 40%로 배분합니다. 전문가·기업 신청은 1영업일 내 회신합니다.",
+    "title": "오픈테스트 기간 무료 · AI 전문가 바로 연결 · PANC AI 분신 마켓 | AIDODO PRO",
+    "description": "지금 실제 상담할 수 있는 전문가는 작가 리노(Lino) 1명입니다. 상담 상품은 「리노 AX 진단 상담 30분 정액」 49,000원(VAT 포함) 하나이며, 나머지 9개 프로필은 마켓 형태를 보여 주는 예시입니다. 오픈테스트 기간에는 이용료·수수료·결제가 모두 무료(0원 · 결제 없음)입니다. 정식 요금(49,000원, VAT 포함)과 전문가 60% · AIDODO 40% 배분은 정식 오픈 시 적용 예정(참고)입니다. 전문가·기업 신청은 1영업일 내 회신합니다.",
     "canonical": "https://pro.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 543183,
+    "htmlBytes": 572755,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -516,21 +516,21 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 25031,
+     "bytes": 27006,
      "sections": 7
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 34781
+     "bytes": 36756
     },
     "page": {
      "status": 200,
-     "bytes": 543183,
+     "bytes": 572755,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-18T21:02:45.641Z",
+   "monitored_at": "2026-12-19T21:02:41.004Z",
    "error": null
   },
   {
@@ -720,7 +720,7 @@
     "canonical": "https://b2b.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 5,
-    "htmlBytes": 200316,
+    "htmlBytes": 199620,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -762,12 +762,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 200316,
+     "bytes": 199620,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-18T21:02:45.953Z",
+   "monitored_at": "2026-12-19T21:02:41.022Z",
    "error": null
   },
   {
@@ -964,7 +964,7 @@
     "canonical": "https://bpo.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 5,
-    "htmlBytes": 183373,
+    "htmlBytes": 179932,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1013,12 +1013,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 183373,
+     "bytes": 179932,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-18T21:02:46.109Z",
+   "monitored_at": "2026-12-19T21:02:41.310Z",
    "error": null
   },
   {
@@ -1089,10 +1089,10 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 56739바이트 · 절 14개",
-     "detail_en": "llms.txt 56739 bytes · 14 sections",
+     "detail_ko": "llms.txt 58299바이트 · 절 14개",
+     "detail_en": "llms.txt 58299 bytes · 14 sections",
      "evidence": {
-      "bytes": 56739,
+      "bytes": 58299,
       "sections": 14,
       "summary": true,
       "contact": true,
@@ -1106,10 +1106,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 62341바이트",
-     "detail_en": "llms-full.txt 62341 bytes",
+     "detail_ko": "llms-full.txt 64073바이트",
+     "detail_en": "llms-full.txt 64073 bytes",
      "evidence": {
-      "bytes": 62341
+      "bytes": 64073
      }
     },
     {
@@ -1153,11 +1153,11 @@
      "weight": 10,
      "got": 10,
      "status": "pass",
-     "detail_ko": "제목 69자 · 설명 315자 · OG 2/2",
-     "detail_en": "title 69 chars · description 315 chars · OG 2/2",
+     "detail_ko": "제목 53자 · 설명 70자 · OG 2/2",
+     "detail_en": "title 53 chars · description 70 chars · OG 2/2",
      "evidence": {
-      "title": "KAMF · 매장 AI 매니저 — AIDODO 통합 DB 기초 풀 · 사장님 동의 매장 파일럿 | kamf.aidodo.kr",
-      "descLen": 315,
+      "title": "AIDODO 통합 DB · AI가 찾는 매장, 사장님이 여는 기능 | kamf.aidodo.kr",
+      "descLen": 70,
       "og": 2
      }
     },
@@ -1207,12 +1207,12 @@
    "facts": {
     "reachable": true,
     "http": 200,
-    "title": "KAMF · 매장 AI 매니저 — AIDODO 통합 DB 기초 풀 · 사장님 동의 매장 파일럿 | kamf.aidodo.kr",
-    "description": "KAMF는 AIDODO 통합 DB(소상공인 7,225,500곳+ · 기업 리드 5,275,152건+ · 국내 중소기업 1,258,672곳 · 공공기관 180곳, Overture 전 세계 원천 99,022,406행 실시간 직결)를 기초 풀로 깔고, 지금은 사장님 동의 매장 파일럿을 모집합니다(한 동네·한 업종 100곳 목표). 동의한 매장만 AI가 메뉴·영업시간·예약을 읽고 답합니다. 입점·기본 AI 응대 월 29,000원부터(VAT 별도), 첫 3개월 무료 파일럿. AI 검색 기술 측정·개선은 geo.aidodo.kr에서 합니다. 운영: 주식회사 케이알시스.",
+    "title": "AIDODO 통합 DB · AI가 찾는 매장, 사장님이 여는 기능 | kamf.aidodo.kr",
+    "description": "공개된 매장 기본 정보를 외부 AI가 찾기 쉽게 정리하고, 사장님이 등록·동의한 매장은 메뉴·예약·상담까지 AI가 응대합니다.",
     "canonical": "https://kamf.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 123024,
+    "htmlBytes": 128889,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1249,21 +1249,21 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 56739,
+     "bytes": 58299,
      "sections": 14
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 62341
+     "bytes": 64073
     },
     "page": {
      "status": 200,
-     "bytes": 123024,
+     "bytes": 128889,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-18T21:02:46.136Z",
+   "monitored_at": "2026-12-19T21:02:41.621Z",
    "error": null
   },
   {
@@ -1453,7 +1453,7 @@
     "canonical": "https://cs.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 262470,
+    "htmlBytes": 262854,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1496,7 +1496,7 @@
     },
     "page": {
      "status": 200,
-     "bytes": 262470,
+     "bytes": 262854,
      "error": null
     }
    },
@@ -1512,11 +1512,11 @@
      "patch": {
       "file": "cs.aidodo.kr/sitemap.xml",
       "lang": "xml",
-      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"\n        xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n  <url>\n    <loc>https://cs.aidodo.kr/</loc>\n    <lastmod>2026-12-18</lastmod>\n    <xhtml:link rel=\"alternate\" hreflang=\"ko\" href=\"https://cs.aidodo.kr/\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://cs.aidodo.kr/?lang=en\"/>\n  </url>\n  <!-- 실제 페이지 주소를 모두 넣으세요. 5만 개를 넘으면 sitemap-index.xml로 나뉘니다. -->\n</urlset>"
+      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"\n        xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n  <url>\n    <loc>https://cs.aidodo.kr/</loc>\n    <lastmod>2026-12-19</lastmod>\n    <xhtml:link rel=\"alternate\" hreflang=\"ko\" href=\"https://cs.aidodo.kr/\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://cs.aidodo.kr/?lang=en\"/>\n  </url>\n  <!-- 실제 페이지 주소를 모두 넣으세요. 5만 개를 넘으면 sitemap-index.xml로 나뉘니다. -->\n</urlset>"
      }
     }
    ],
-   "monitored_at": "2026-12-18T21:02:46.210Z",
+   "monitored_at": "2026-12-19T21:02:41.814Z",
    "error": null
   },
   {
@@ -1711,7 +1711,7 @@
     "canonical": "https://cloud.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 5,
-    "htmlBytes": 122040,
+    "htmlBytes": 118859,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1758,12 +1758,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 122040,
+     "bytes": 118859,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-18T21:02:46.429Z",
+   "monitored_at": "2026-12-19T21:02:42.086Z",
    "error": null
   },
   {
@@ -1955,7 +1955,7 @@
     "canonical": "https://pay.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 5,
-    "htmlBytes": 141965,
+    "htmlBytes": 138604,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -1999,12 +1999,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 141965,
+     "bytes": 138604,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-18T21:02:46.567Z",
+   "monitored_at": "2026-12-19T21:02:42.777Z",
    "error": null
   },
   {
@@ -2075,10 +2075,10 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 39693바이트 · 절 13개",
-     "detail_en": "llms.txt 39693 bytes · 13 sections",
+     "detail_ko": "llms.txt 39903바이트 · 절 13개",
+     "detail_en": "llms.txt 39903 bytes · 13 sections",
      "evidence": {
-      "bytes": 39693,
+      "bytes": 39903,
       "sections": 13,
       "summary": true,
       "contact": true,
@@ -2092,10 +2092,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 41079바이트",
-     "detail_en": "llms-full.txt 41079 bytes",
+     "detail_ko": "llms-full.txt 41289바이트",
+     "detail_en": "llms-full.txt 41289 bytes",
      "evidence": {
-      "bytes": 41079
+      "bytes": 41289
      }
     },
     {
@@ -2200,7 +2200,7 @@
     "canonical": "https://showcase.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 111645,
+    "htmlBytes": 117026,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -2239,21 +2239,21 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 39693,
+     "bytes": 39903,
      "sections": 13
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 41079
+     "bytes": 41289
     },
     "page": {
      "status": 200,
-     "bytes": 111645,
+     "bytes": 117026,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-18T21:02:46.610Z",
+   "monitored_at": "2026-12-19T21:02:44.416Z",
    "error": null
   },
   {
@@ -2447,7 +2447,7 @@
     "canonical": "https://geo.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 93210,
+    "htmlBytes": 92883,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -2492,12 +2492,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 93210,
+     "bytes": 92883,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-18T21:02:46.646Z",
+   "monitored_at": "2026-12-19T21:02:44.685Z",
    "error": null
   }
  ]
