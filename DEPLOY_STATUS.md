@@ -1,5 +1,9 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-19 (foot1) — 🦶 공용 푸터 정리(운영 법인 + GEO 한 줄 · 5개국어)
+
+- 공용 푸터(aidodo-official)의 전 플랫폼 요금표 벽·실증·브랜드 구분 문단 제거 → 운영 법인 + GEO 한 줄 안내(ko/en/ja/vi/zh), 모바일 잘림 방지 스타일.
+
 ## 2026-12-18 — 🔧 성적표 패널 2 부제 `{t}` 치환 누락 수정 · AIDODO 실측 샘플 재측정(07:45 UTC) · 5개국어 라이브 검수
 
 - **버그**: `assets/visibility.js` 676행 패널 2(엔진별 긍정·추천 인용률 · AI 비서 준비도) 부제가 `t("vr.p2.note")`만 호출해 `{t}`가 그대로 노출됨 → `t("vr.p2.note").replace("{t}", String(m.assistTotal || 6))` 로 수정. 이제 렌더 결과 "…실행 준비 6항목 중 통과한 비율입니다."(실측 `assistant_ready.score.total`=6, 없으면 6).
