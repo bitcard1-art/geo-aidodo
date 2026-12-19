@@ -51,6 +51,9 @@
       if (v) el.setAttribute("alt", v);
     });
     if (langSelect) langSelect.value = state.lang;
+    /* 하단 공식 정보 — 영문 화면에서는 한국어 조각을 숨기고 이미 있는 English 조각만 보여 준다(2026-12-19) */
+    qsa(".aidodo-official [data-ko-part]").forEach(function (el) { el.hidden = state.lang === "en"; });
+    syncAccountLinks();
     if (state.candidates.length >= 2) renderPicker(state.candidates, state.candidateQuery, state.picked);
     renderNextSteps(state.last ? state.last.next_steps : null, state.last ? state.last.input.business_type : state.type);
     if (state.last) renderReport(state.last);
@@ -884,6 +887,44 @@
   }
   if (geoSampleBtn) geoSampleBtn.addEventListener("click", showGeoSample);
   loadGeoSample().catch(function () {}); /* 미리 받아 둔 뒤 클릭하면 즉시 렌더 */
+
+  /* ── 통합 계정 링크 — account/?site=geo&next=<복귀주소>&lang=<현재언어> (2026-12-19) ──
+     정적 링크·위젯 섀도 DOM 의 「로그인」 링크를 모두 같은 패턴으로 맞춘다. */
+  function accountUrl() {
+    var here = location.origin + location.pathname;
+    return "https://cloud.aidodo.kr/account/?site=geo&next=" + encodeURIComponent(here) +
+      "&lang=" + encodeURIComponent(state.lang || "ko");
+  }
+  function syncAccountLinks() {
+    var url = accountUrl();
+    qsa('a[href*="cloud.aidodo.kr/account/"]').forEach(function (a) {
+      if (a.getAttribute("href") !== url) a.setAttribute("href", url);
+    });
+    var host = document.getElementById("aidodoAccount");
+    if (host && host.shadowRoot) {
+      var wa = host.shadowRoot.querySelector("a.aw-btn");
+      if (wa && wa.getAttribute("href") !== url) wa.setAttribute("href", url);
+    }
+  }
+  (function watchAccountWidget() {
+    function hook(host) {
+      if (!host || !host.shadowRoot || host.shadowRoot.__geoAcctWatch) return;
+      try {
+        host.shadowRoot.__geoAcctWatch = new MutationObserver(function () { syncAccountLinks(); });
+        host.shadowRoot.__geoAcctWatch.observe(host.shadowRoot, { childList: true, subtree: true });
+      } catch (e) {}
+      syncAccountLinks();
+    }
+    document.addEventListener("aidodo:account", function () { setTimeout(syncAccountLinks, 0); });
+    hook(document.getElementById("aidodoAccount"));
+    if (!document.getElementById("aidodoAccount") || !document.getElementById("aidodoAccount").shadowRoot) {
+      var n = 0, t = setInterval(function () {
+        var h = document.getElementById("aidodoAccount");
+        if (h && h.shadowRoot) { hook(h); clearInterval(t); }
+        else if (++n > 100) clearInterval(t);
+      }, 100);
+    }
+  })();
 
   /* ── 시작 ── */
   if (form) {

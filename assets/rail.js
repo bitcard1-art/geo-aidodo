@@ -12,9 +12,16 @@
   var veil = document.getElementById("geoRailVeil");
 
   function isOpen() { return body.classList.contains("rail-open"); }
+  /* 서랍이 열린 동안에는 오른쪽 아래 「AI 상담」 플로팅 버튼이 레일 메뉴를 가리지 않게 잠시 숨긴다(2026-12-19) */
+  function csHost() { return document.querySelector("[data-aidodo-cs]"); }
+  function syncCs() {
+    var h = csHost();
+    if (h) h.style.visibility = isOpen() ? "hidden" : "";
+  }
   function sync() {
     toggles.forEach(function (b) { b.setAttribute("aria-expanded", isOpen() ? "true" : "false"); });
     if (veil) veil.hidden = !isOpen();
+    syncCs();
   }
   function openRail() {
     body.classList.add("rail-open");
@@ -33,6 +40,28 @@
     if (a) closeRail();
   });
   sync();
+
+  /* 모바일에서 AI 상담 버튼을 동그랗게 줄여(라벨 숨김) 본문·CTA 가림을 줄인다 — cs 위젯 섀도 DOM 에 스타일만 주입 */
+  function compactCsFab() {
+    var h = csHost();
+    if (!h || !h.shadowRoot) return false;
+    if (!h.shadowRoot.querySelector("style[data-geo-cs-compact]")) {
+      var st = document.createElement("style");
+      st.setAttribute("data-geo-cs-compact", "");
+      st.textContent = "@media (max-width:560px){" +
+        ".wrap{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}" +
+        ".fab{padding:0;width:46px;height:46px;min-height:46px;justify-content:center;gap:0;border-radius:50%;}" +
+        ".fab .fab-txt{display:none;}" +
+        "}";
+      h.shadowRoot.appendChild(st);
+    }
+    return true;
+  }
+  if (!compactCsFab()) {
+    var csN = 0, csT = setInterval(function () {
+      if (compactCsFab() || ++csN > 100) clearInterval(csT);
+    }, 100);
+  }
 
   /* ---------- 스크롤 활성 메뉴 ---------- */
   var items = [].slice.call(rail.querySelectorAll("a[data-rail-spy]")).map(function (a) {

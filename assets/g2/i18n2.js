@@ -189,7 +189,11 @@
       "g2.foot.panc": "PANC card — head Moon Seo-a ↗",
       "g2.foot.h2": "Docs and data", "g2.foot.h3": "Automatic scan",
       "g2.foot.auto": "GitHub Actions runs scripts/geo-monitor.mjs at 06:00 KST daily, re-reads the 10 sites and commits data/geo-monitor.json. Any change to the repository redeploys GitHub Pages immediately.",
-      "g2.foot.disclaimer": "Scores use measured values only; AI visibility rank is not guaranteed."
+      "g2.foot.disclaimer": "Scores use measured values only; AI visibility rank is not guaranteed.",
+      "g2.foot.brand": "AIDODO GEO · stage 2 agents",
+      "g2.foot.diag": "geo.aidodo.kr · stage 1 audit",
+      "g2.foot.repo": "GitHub repository",
+      "g2.foot.copy": "© 2026 KRSYS Inc. · AIDODO GEO stage 2 agents"
     },
     ja: {
       "nav.account": "マイアカウント", "nav.menu": "メニュー",

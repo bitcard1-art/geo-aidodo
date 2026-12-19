@@ -19,8 +19,10 @@
   var KEY = "geo.pickle.grant.v1";
   var SCOPE = "b2b:rfq"; /* 도입 문의 접수 — 통합 위임이 이 범위를 포함한다 */
   var AGENT = { id: "pickle", name: "피클", vendor: "AIDODO" };
-  var LOGIN_URL = "https://cloud.aidodo.kr/account/?next=" +
-    encodeURIComponent(location.origin + location.pathname + location.search);
+  function loginUrl() {
+    return "https://cloud.aidodo.kr/account/?site=geo&next=" +
+      encodeURIComponent(location.origin + location.pathname) + "&lang=" + encodeURIComponent(lang());
+  }
 
   var modal = document.getElementById("pickleModal");
   var bodyEl = document.getElementById("pickleBody");
@@ -314,7 +316,7 @@
   }
 
   function oneClick() {
-    if (state.sessState !== "member") { location.href = LOGIN_URL; return; }
+    if (state.sessState !== "member") { location.href = loginUrl(); return; }
     var btn = document.getElementById("pkOneClick");
     if (state.grant && state.grant.token) { ccCopy(connectLine(state.grant.token), btn); return; }
     if (state.busy) return;

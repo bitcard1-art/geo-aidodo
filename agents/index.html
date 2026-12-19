@@ -27,7 +27,7 @@
 <link rel="icon" href="../assets/geo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/geo.css?v=20261214d">
+<link rel="stylesheet" href="../assets/geo.css?v=20261219a">
 <link rel="stylesheet" href="../assets/g2/agents.css?v=20261214d">
 <script type="application/ld+json">
 {
@@ -87,7 +87,7 @@
       <a href="#fix" data-i18n="g2.nav.fix">개선 제안</a>
       <a href="../#diagnose" data-i18n="g2.nav.diag">1차 진단</a>
       <a href="https://aidodo.kr/" data-i18n="g2.nav.hub">대표 허브</a>
-      <a href="https://cloud.aidodo.kr/account/?next=https%3A%2F%2Fgeo.aidodo.kr%2Fagents%2F" class="nav-account" data-i18n="nav.account">내 계정</a>
+      <a href="https://cloud.aidodo.kr/account/?site=geo&next=https%3A%2F%2Fgeo.aidodo.kr%2Fagents%2F&lang=ko" class="nav-account" data-i18n="nav.account">내 계정</a>
     </nav>
     <label class="lang-pick" aria-label="Language">
       <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
@@ -101,7 +101,7 @@
     </label>
     <div class="hdr-actions">
       <div id="aidodoAccount" data-aidodo-account data-site="geo" data-theme="light"></div>
-      <a class="acct-fallback" href="https://cloud.aidodo.kr/account/?next=https%3A%2F%2Fgeo.aidodo.kr%2Fagents%2F" data-i18n="nav.account">내 계정</a>
+      <a class="acct-fallback" href="https://cloud.aidodo.kr/account/?site=geo&next=https%3A%2F%2Fgeo.aidodo.kr%2Fagents%2F&lang=ko" data-aidodo-fallback data-i18n="nav.account">내 계정</a>
       <a class="btn btn-primary btn-sm nav-cta" href="#monitor" data-i18n="g2.cta">라이브 실측</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-i18n="nav.menu">메뉴</button>
     </div>
@@ -342,19 +342,19 @@
   <div class="container">
     <div class="f-grid">
       <div>
-        <h4>AIDODO GEO · 2차 에이전트</h4>
+        <h4 data-i18n="g2.foot.brand">AIDODO GEO · 2차 에이전트</h4>
         <p data-i18n="g2.foot.desc">인용 모니터링 · 구조화 데이터 생성 · llms.txt 생성 · 개선 제안. 운영: 주식회사 케이알시스 · GEO AI검색·플랫폼 기술 본부 (본부장 문서아 · 23년 차).</p>
         <p class="mt-8"><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:+82215447668">02-1544-7668</a> · <a href="https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp" target="_blank" rel="noopener" data-i18n="g2.foot.panc">판크 명함 — 문서아 본부장 ↗</a> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
       </div>
       <div>
         <h4 data-i18n="g2.foot.h2">문서·데이터</h4>
         <ul>
-          <li><a href="../">geo.aidodo.kr · 1차 진단</a></li>
+          <li><a href="../" data-i18n="g2.foot.diag">geo.aidodo.kr · 1차 진단</a></li>
           <li><a href="../llms.txt">llms.txt</a></li>
           <li><a href="../llms-full.txt">llms-full.txt</a></li>
           <li><a href="../data/geo-monitor.json">data/geo-monitor.json</a></li>
           <li><a href="../reports/geo-monitor-latest.md">reports/geo-monitor-latest.md</a></li>
-          <li><a href="https://github.com/bitcard1-art/geo-aidodo" target="_blank" rel="noopener">GitHub 저장소</a></li>
+          <li><a href="https://github.com/bitcard1-art/geo-aidodo" target="_blank" rel="noopener" data-i18n="g2.foot.repo">GitHub 저장소</a></li>
         </ul>
       </div>
       <div>
@@ -363,14 +363,14 @@
       </div>
     </div>
     <div class="f-bottom">
-      <span>© 2026 KRSYS Inc. · AIDODO GEO 2차 에이전트</span>
+      <span data-i18n="g2.foot.copy">© 2026 KRSYS Inc. · AIDODO GEO 2차 에이전트</span>
       <span data-i18n="g2.foot.disclaimer">점수는 실측값으로만 계산하며, AI 노출 순위를 보장하지 않습니다.</span>
     </div>
   </div>
 </footer>
 
 <script src="../assets/g2/core.js?v=20261217a"></script>
-<script src="../assets/g2/i18n2.js?v=20261217a"></script>
+<script src="../assets/g2/i18n2.js?v=20261219a"></script>
 <script src="../assets/g2/agents.js?v=20261214d" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
 <script>
@@ -388,6 +388,36 @@
     return true;
   }
   if (!fix()) { var n = 0, t = setInterval(function () { n++; if (fix() || n > 60) clearInterval(t); }, 100); }
+})();
+</script>
+<script>
+/* 통합 계정 링크 통일 — account/?site=geo&next=<복귀주소>&lang=<현재언어> (2026-12-19) */
+(function () {
+  function lang() {
+    var l = (document.documentElement.getAttribute("lang") || "ko").slice(0, 2).toLowerCase();
+    if (!/^(ko|en|ja|vi|zh)$/.test(l)) { try { var s = localStorage.getItem("geo_lang"); if (s && /^(ko|en|ja|vi|zh)$/.test(s)) l = s; } catch (e) {} }
+    return /^(ko|en|ja|vi|zh)$/.test(l) ? l : "ko";
+  }
+  function url() {
+    return "https://cloud.aidodo.kr/account/?site=geo&next=" + encodeURIComponent(location.origin + location.pathname) + "&lang=" + lang();
+  }
+  function sync() {
+    var u = url();
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="cloud.aidodo.kr/account/"]'), function (a) { if (a.getAttribute("href") !== u) a.setAttribute("href", u); });
+    var host = document.querySelector("[data-aidodo-account]");
+    if (host && host.shadowRoot) { var wa = host.shadowRoot.querySelector("a.aw-btn"); if (wa && wa.getAttribute("href") !== u) wa.setAttribute("href", u); }
+  }
+  document.addEventListener("aidodo:account", function () { setTimeout(sync, 0); });
+  try { new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
+  var n = 0, t = setInterval(function () {
+    var host = document.querySelector("[data-aidodo-account]");
+    if (host && host.shadowRoot) {
+      if (!host.shadowRoot.__geoAcctWatch) { host.shadowRoot.__geoAcctWatch = new MutationObserver(sync); host.shadowRoot.__geoAcctWatch.observe(host.shadowRoot, { childList: true, subtree: true }); }
+      clearInterval(t);
+    } else if (++n > 100) clearInterval(t);
+    sync();
+  }, 100);
+  sync();
 })();
 </script>
 <script src="https://cs.aidodo.kr/widget.js" data-site="geo" defer></script>
