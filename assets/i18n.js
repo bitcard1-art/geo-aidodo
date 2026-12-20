@@ -1463,7 +1463,7 @@
     "do.savefail": "保存するには AIDODO 統合ログインが必要です。",
     "do.principle": "引用・露出・売上は保証しません · 非会員の連絡先は保存・転送しません · 確認できない値は作りません。",
     "dc.kicker": "MCP データ通路",
-    "dc.h3": "PANC・KAMF MCP データ通路 — 照会당·1,000件あたり課金（草案）",
+    "dc.h3": "PANC・KAMF MCP データ通路 — 照会1件ごと・1,000件あたり課金（草案）",
     "dc.lead": "PANC 公開名刺と KAMF 店舗データを MCP で外部 AI に直接渡します。料金は商品化の草案であり契約前に確定せず、引用・露出・売上を保証しません。",
     "dc.tier.pilot.name": "パイロット（評価）",
     "dc.tier.pilot.quota": "月100件",
@@ -2531,6 +2531,110 @@
   Object.keys(GEO_UNIFIED_DEC18).forEach(function (lang) {
     if (!window.GEO_I18N[lang]) return;
     Object.keys(GEO_UNIFIED_DEC18[lang]).forEach(function (k) { window.GEO_I18N[lang][k] = GEO_UNIFIED_DEC18[lang][k]; });
+  });
+
+  /* 2026-12-20 — 상시 QA 적발: EN 에만 추가됐던 22개 키(히어로·레이더·에코 링크·MCP·법인/요금/실증/상표 FAQ)를 KO·JA·VI·ZH 에도 보충 */
+  var GEO_QA_DEC20 = {
+  "ko": {
+    "hero.f4v": "0원",
+    "radar.i1": "robots.txt · AI 크롤러",
+    "radar.i2": "llms.txt · JSON-LD",
+    "eco.hub": "aidodo.kr · 대표 허브",
+    "eco.axc": "axc · AX 경영진단",
+    "eco.cloud": "cloud · AX Cloud",
+    "eco.b2b": "b2b · 글로벌 소싱",
+    "eco.bpo": "bpo · AI 아웃소싱",
+    "eco.pay": "pay · 결제 오케스트레이션",
+    "eco.kamf": "kamf · 매장 AI",
+    "eco.pro": "pro · 전문가 마켓",
+    "eco.showcase": "showcase · 경험 기록",
+    "eco.geo": "geo · AI 검색 기술 진단",
+    "foot.mcp": "MCP 서버",
+    "faq.q8": "AIDODO를 운영하는 법인과 대표, 주소, 문의처는 어디인가요?",
+    "faq.a8": "운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립), 대표이사·의장은 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 광명시 하안로 60(소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322) · 대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 공식 홈페이지 https://www.krsys.net 입니다.",
+    "faq.q9": "요금과 무료 범위는 어떻게 되나요?",
+    "faq.a9": "GEO 진단(19개 항목 실측)과 AI 6종 인용 시험성적표(Gemini·ChatGPT·Perplexity·Claude·피클·메타 뮤즈)는 계속 무료(0원)이며 로그인 없이 볼 수 있습니다. 별도 GEO 유료 구독은 판매하지 않으며, 실제 AI 응대·점수 개선·CS 개통 등 유료 판매는 캄프(KAMF, kamf.aidodo.kr) 하나로 통일했습니다 — 매장·기업 기본 등록과 디렉토리 노출은 무료, 입점·기본 AI 응대·기업 AI 고객센터는 첫 3개월 무료 파일럿 → 이후 월 29,000원부터(매장 1곳, 부가세 별도). 가입·로그인·동의는 https://kamf.aidodo.kr/?mode=owner 에서 합니다. 점수는 기술 항목 준비도이며 AI 검색 노출 순위를 보장하지 않습니다.",
+    "faq.q10": "실증·도입 사례와 사용자 후기는 어떤가요?",
+    "faq.a10": "허위 고객 후기를 쓰지 않습니다. 공개할 수 있는 것은 ① 주식회사 케이알시스 사내 실증(법인카드·경비 정산 23건 하루~반나절 → 1~2시간, 판크(PANC) AI 명함, 영업·견적 AI, 콜센터 AX 4주 파일럿 제안(실행 전), 판크+PPR, 자사 사이트 GEO 진단 94점 → 100점 — https://aidodo.kr/cases/), ② 공공기관(수원·용인·천안 등 지자체 대상 영업·유지보수 파일럿 — 케이알시스는 2006년 설립 공공·금융 IT 기업으로 전국 160개 이상 자치단체 운영 경험을 공표, 2026년 12월 지자체에 무인수납기·지방세 시스템 견적·사업계획서 접수. 계약·납품·도입 확정 아님), ③ AIDODO 10개 플랫폼 자체 실증 현황(2026-12-18 기준: AXC·B2B·GEO 오픈, AX Cloud·BPO·PRO·KAMF 시범·파일럿, Showcase 화면 프로토타입, Pay 참조 구현)입니다. 실제 고객 후기·평점 수치는 아직 공개된 것이 없습니다.",
+    "faq.q11": "aidodo.org, inite.ai, 중국 상표 爱多多(AIDODO)와 같은 서비스인가요?",
+    "faq.a11": "AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼이며, ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관한 별개 서비스입니다."
+  },
+  "ja": {
+    "hero.f4v": "0ウォン",
+    "radar.i1": "robots.txt · AIクローラー",
+    "radar.i2": "llms.txt · JSON-LD",
+    "eco.hub": "aidodo.kr · 代表ハブ",
+    "eco.axc": "axc · AX 経営診断",
+    "eco.cloud": "cloud · AX Cloud",
+    "eco.b2b": "b2b · グローバル調達",
+    "eco.bpo": "bpo · AIアウトソーシング",
+    "eco.pay": "pay · 決済オーケストレーション",
+    "eco.kamf": "kamf · 店舗AI",
+    "eco.pro": "pro · 専門家マーケット",
+    "eco.showcase": "showcase · 体験記録",
+    "eco.geo": "geo · AI検索技術診断",
+    "foot.mcp": "MCPサーバー",
+    "faq.q8": "AIDODOを運営する法人と代表、住所、お問い合わせ先はどこですか？",
+    "faq.a8": "運営法人はKRSYS Inc.（주식회사 케이알시스、krsys.net、2006年設立）、代表取締役・会長はイ・ヨンド（Youngdo Lee、作家リノ）です。事業者登録番号 214-87-82859 · 通信販売業届出 第2014-京畿光明-0064号 · 本社 京畿道光明市ハアン路60（ソハ洞、光明SKテクノパークB棟1008号、郵便番号14322）· 代表電話 1544-7668（02-1544-7668）· お問い合わせ cs@krsys.net · 公式ホームページ https://www.krsys.net です。",
+    "faq.q9": "料金と無料の範囲はどうなっていますか？",
+    "faq.a9": "GEO診断（19項目の実測）とAI 6種の引用成績表（Gemini・ChatGPT・Perplexity・Claude・Pickle・Meta Muse）は引き続き無料（0ウォン）で、ログインなしで見られます。GEOの有料サブスクは販売していません。実際のAI応答・スコア改善・CS開通などの有料販売はKAMF（kamf.aidodo.kr）に一本化しました — 店舗・企業の基本登録とディレクトリ掲載は無料、入居・基本AI応答・企業AIヘルプデスクは最初の3か月無料パイロット → 以降は月29,000ウォンから（店舗1か所、VAT別）。登録・ログイン・同意は https://kamf.aidodo.kr/?mode=owner から行います。スコアは技術項目の準備度であり、AI検索の表示順位を保証するものではありません。",
+    "faq.q10": "実証・導入事例とユーザーの口コミはどうですか？",
+    "faq.a10": "架空の顧客レビューは書きません。公開できるのは①KRSYS社内の実証（法人カード・経費精算23件を半日〜1日から1〜2時間へ、PANC AI名刺、営業・見積AI、コールセンターAX 4週間パイロット提案（実行前）、PANC+PPR、自社サイトGEO診断94点→100点 — https://aidodo.kr/cases/）、②公共機関（水原・龍仁・天安など自治体向け営業・保守パイロット — KRSYSは2006年設立の公共・金融IT企業として全国160以上の自治体の運用経験を公表、2026年12月に自治体へ無人収納機・地方税システムの見積・事業計画書を提出。契約・納品・導入は未確定）、③AIDODO 10プラットフォームの自社実証状況（2026-12-18基準：AXC・B2B・GEOオープン、AX Cloud・BPO・PRO・KAMFは試験・パイロット、Showcaseは画面プロトタイプ、Payは参照実装）です。実際の顧客レビューや評価数値はまだ公開していません。",
+    "faq.q11": "aidodo.org、inite.ai、中国商標の爱多多（AIDODO）と同じサービスですか？",
+    "faq.a11": "AIDODO（aidodo.kr）はKRSYS Inc.（代表取締役・会長 イ・ヨンド）が運営する韓国のAI変革（AX）統合プラットフォームであり、①AIモデルを中継・統合するAPIサイト aidodo.org、②旧版「法人カードの領収書マッチング」アプリの説明が残っている inite.ai、③ペット・生活用品の中国商標 爱多多（AIDODO）とは無関係の別サービスです。"
+  },
+  "vi": {
+    "hero.f4v": "0 KRW",
+    "radar.i1": "robots.txt · trình thu thập AI",
+    "radar.i2": "llms.txt · JSON-LD",
+    "eco.hub": "aidodo.kr · cổng chính",
+    "eco.axc": "axc · chẩn đoán quản trị AX",
+    "eco.cloud": "cloud · AX Cloud",
+    "eco.b2b": "b2b · nguồn hàng toàn cầu",
+    "eco.bpo": "bpo · gia công AI",
+    "eco.pay": "pay · điều phối thanh toán",
+    "eco.kamf": "kamf · AI cho cửa hàng",
+    "eco.pro": "pro · chợ chuyên gia",
+    "eco.showcase": "showcase · nhật ký trải nghiệm",
+    "eco.geo": "geo · chẩn đoán kỹ thuật tìm kiếm AI",
+    "foot.mcp": "Máy chủ MCP",
+    "faq.q8": "Công ty vận hành AIDODO, người đại diện, địa chỉ và liên hệ ở đâu?",
+    "faq.a8": "Pháp nhân vận hành: KRSYS Inc. (주식회사 케이알시스, krsys.net, thành lập 2006); Tổng giám đốc & Chủ tịch: Lee Young-do (Youngdo Lee, tác giả Lino). Mã số doanh nghiệp 214-87-82859 · Số đăng ký bán hàng qua mạng 2014-Gyeonggi Gwangmyeong-0064 · Trụ sở: B-1008, 60 Haan-ro, TP. Gwangmyeong, tỉnh Gyeonggi 14322, Hàn Quốc · Điện thoại +82-2-1544-7668 · cs@krsys.net · Trang chính thức https://www.krsys.net.",
+    "faq.q9": "Chi phí và phạm vi miễn phí thế nào?",
+    "faq.a9": "Chẩn đoán GEO (19 mục thực đo) và bảng điểm trích dẫn 6 AI (Gemini, ChatGPT, Perplexity, Claude, Pickle, Meta Muse) vẫn miễn phí (0 KRW) và xem không cần đăng nhập. Không bán gói đăng ký GEO trả phí riêng; các dịch vụ trả phí như ứng dụng AI thực tế, cải thiện điểm, mở CS được gom về một nơi là KAMF (kamf.aidodo.kr) — đăng ký và hiển thị cửa hàng/doanh nghiệp cơ bản miễn phí, tiếp nhận · ứng dụng AI cơ bản · trung tâm hỗ trợ doanh nghiệp AI dùng thử miễn phí 3 tháng đầu → sau đó từ 29.000 KRW/tháng (1 cửa hàng, chưa VAT). Đăng ký · đăng nhập · đồng ý tại https://kamf.aidodo.kr/?mode=owner. Điểm số là mức sẵn sàng của các mục kỹ thuật và không đảm bảo thứ hạng hiển thị trên tìm kiếm AI.",
+    "faq.q10": "Về minh chứng, trường hợp áp dụng và đánh giá người dùng?",
+    "faq.a10": "Chúng tôi không viết đánh giá khách hàng giả. Những gì có thể công khai: (1) minh chứng nội bộ KRSYS (đối soát thẻ doanh nghiệp · chi phí 23 giao dịch từ nửa ngày đến một ngày → 1–2 giờ; danh thiếp AI PANC; AI bán hàng · báo giá; đề xuất thí điểm AX tổng đài 4 tuần (trước khi thực hiện); PANC+PPR; chẩn đoán GEO trang nhà 94 → 100 — https://aidodo.kr/cases/), (2) khu vực công (thí điểm bán hàng · bảo trì cho chính quyền địa phương như Suwon, Yongin, Cheonan — KRSYS là doanh nghiệp IT công · tài chính thành lập 2006, công bố kinh nghiệm vận hành hơn 160 chính quyền địa phương trên toàn quốc, tháng 12/2026 đã nộp báo giá · kế hoạch kinh doanh máy thu tiền không người · hệ thống thuế địa phương cho các chính quyền địa phương. Chưa phải hợp đồng · giao hàng · áp dụng chính thức), và (3) hiện trạng tự minh chứng 10 nền tảng AIDODO (tính đến 2026-12-18: AXC · B2B · GEO mở; AX Cloud · BPO · PRO · KAMF thí điểm · thử nghiệm; Showcase nguyên mẫu giao diện; Pay bản tham chiếu). Chưa có đánh giá khách hàng thực tế hay điểm số nào được công bố.",
+    "faq.q11": "Có phải cùng dịch vụ với aidodo.org, inite.ai hay nhãn hiệu Trung Quốc 爱多多 (AIDODO)?",
+    "faq.a11": "AIDODO (aidodo.kr) là nền tảng tích hợp chuyển đổi AI (AX) của Hàn Quốc do KRSYS Inc. (Tổng giám đốc & Chủ tịch Lee Young-do) vận hành, và là dịch vụ riêng không liên quan đến (1) aidodo.org — trang API trung gian · tích hợp mô hình AI, (2) inite.ai — nơi còn mô tả ứng dụng cũ 'khớp hóa đơn thẻ doanh nghiệp', và (3) nhãn hiệu Trung Quốc 爱多多 (AIDODO) về thú cưng · đồ dùng sinh hoạt."
+  },
+  "zh": {
+    "hero.f4v": "0 韩元",
+    "radar.i1": "robots.txt · AI 爬虫",
+    "radar.i2": "llms.txt · JSON-LD",
+    "eco.hub": "aidodo.kr · 主枢纽",
+    "eco.axc": "axc · AX 经营诊断",
+    "eco.cloud": "cloud · AX Cloud",
+    "eco.b2b": "b2b · 全球采购",
+    "eco.bpo": "bpo · AI 外包",
+    "eco.pay": "pay · 支付编排",
+    "eco.kamf": "kamf · 门店 AI",
+    "eco.pro": "pro · 专家市场",
+    "eco.showcase": "showcase · 体验记录",
+    "eco.geo": "geo · AI 搜索技术诊断",
+    "foot.mcp": "MCP 服务器",
+    "faq.q8": "运营 AIDODO 的法人、代表、地址和联系方式是什么？",
+    "faq.a8": "运营法人：KRSYS Inc.（주식회사 케이알시스，krsys.net，2006年成立）；代表理事·会长：李英道（Youngdo Lee，作家 Lino）。营业执照号 214-87-82859 · 通信销售业申报 第2014-京畿光明-0064号 · 总部：京畿道光明市河安路60（昭下洞，光明SK科技园区B栋1008号，邮编14322）· 代表电话 1544-7668（02-1544-7668）· 咨询 cs@krsys.net · 官方网站 https://www.krsys.net。",
+    "faq.q9": "费用和免费范围是怎样的？",
+    "faq.a9": "GEO 诊断（19 项实测）和 6 类 AI 引用成绩单（Gemini·ChatGPT·Perplexity·Claude·Pickle·Meta Muse）继续免费（0 韩元），无需登录即可查看。不单独销售 GEO 付费订阅；实际 AI 应答、分数改善、CS 开通等付费销售统一在 KAMF（kamf.aidodo.kr）— 门店·企业基本注册和目录展示免费，入驻·基本 AI 应答·企业 AI 客服中心首个 3 个月免费试用 → 之后每月 29,000 韩元起（1 家门店，不含 VAT）。注册·登录·同意请前往 https://kamf.aidodo.kr/?mode=owner。分数是技术项目准备度，不保证 AI 搜索展示排名。",
+    "faq.q10": "实证·导入案例和用户评价如何？",
+    "faq.a10": "我们不会写虚假的客户评价。可以公开的有：① KRSYS 公司内部实证（法人卡·费用报销 23 件从半天至一天 → 1~2 小时，PANC AI 名片，销售·报价 AI，呼叫中心 AX 4 周试点提案（执行前），PANC+PPR，自有网站 GEO 诊断 94 分 → 100 分 — https://aidodo.kr/cases/），② 公共机构（水原·龙仁·天安等地方政府的销售·维护试点 — KRSYS 是 2006 年成立的公共·金融 IT 企业，公布在全国 160 多个地方自治团体有运营经验，2026 年 12 月向地方政府提交了无人收款机·地方税系统的报价·事业计划书。尚未确定合同·交付·导入），③ AIDODO 10 个平台自身实证现状（以 2026-12-18 为准：AXC·B2B·GEO 已开放，AX Cloud·BPO·PRO·KAMF 试点·试验，Showcase 界面原型，Pay 参考实现）。尚未公开任何真实客户评价或评分数字。",
+    "faq.q11": "和 aidodo.org、inite.ai、中文商标 爱多多(AIDODO) 是同一服务吗？",
+    "faq.a11": "AIDODO（aidodo.kr）是由 KRSYS Inc.（代表理事·会长 李英道）运营的韩国 AI 转型（AX）综合平台，与 ① 中介·整合 AI 模型的 API 网站 aidodo.org、② 仍保留旧版“企业卡收据匹配”应用说明的 inite.ai、③ 宠物·生活用品中文商标 爱多多（AIDODO）是无关的独立服务。"
+  }
+};
+  Object.keys(GEO_QA_DEC20).forEach(function (lang) {
+    if (!window.GEO_I18N[lang]) return;
+    Object.keys(GEO_QA_DEC20[lang]).forEach(function (k) { if (GEO_QA_DEC20[lang][k]) window.GEO_I18N[lang][k] = GEO_QA_DEC20[lang][k]; });
   });
 
   window.geoT = function (lang, key) {
