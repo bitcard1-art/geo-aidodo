@@ -625,6 +625,12 @@ body.rail-open #aidodoAccount{display:none;}
 @media (max-width:400px){
   .pickle-btn .pickle-e{font-size:14px;}
 }
+@media (max-width:430px){
+  /* 390px 에서 로그인 위젯(손님/사장님)이 헤더에 들어와도 ☰ rail-toggle 이 왼쪽으로 잘리지 않게
+     헤더 피클 버튼을 숨긴다 — 피클 연동은 레일의 '판크·피클 3줄 가이드'(#panc-pickle)에서 그대로 연다. */
+  body.has-rail .site-header .pickle-btn{display:none;}
+  body.has-rail .header-inner{gap:5px;}
+}
 
 /* ============================================================
    판크 × 피클 — GEO 3줄 이용 가이드 + 진입점 (geo.aidodo.kr, 2026-12-17)
