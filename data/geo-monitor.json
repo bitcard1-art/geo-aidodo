@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-20T21:06:26.979Z",
+ "generated_at": "2026-12-20T21:10:31.116Z",
  "generated_by": "geo-agent/2.0",
  "source": "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
  "model": "12항목 100점 · AI 인용 기술 준비도 6항목",
- "elapsed_ms": 1236,
+ "elapsed_ms": 787,
  "summary": {
   "sites": 10,
   "avg_score": 100,
@@ -14,20 +14,15 @@
    "score": 100
   },
   "worst": {
-   "key": "cs",
-   "host": "cs.aidodo.kr",
-   "score": 97
+   "key": "geo",
+   "host": "geo.aidodo.kr",
+   "score": 100
   },
   "checks": 120,
-  "passed": 119,
-  "pass_rate": 99,
-  "common_fails": [
-   {
-    "key": "sitemap",
-    "count": 1
-   }
-  ],
-  "findings": 1,
+  "passed": 120,
+  "pass_rate": 100,
+  "common_fails": [],
+  "findings": 0,
   "citation_avg": 100
  },
  "sites": [
@@ -285,7 +280,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-20T21:06:26.347Z",
+   "monitored_at": "2026-12-20T21:10:30.614Z",
    "error": null
   },
   {
@@ -530,7 +525,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-20T21:06:26.030Z",
+   "monitored_at": "2026-12-20T21:10:30.707Z",
    "error": null
   },
   {
@@ -767,7 +762,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-20T21:06:26.502Z",
+   "monitored_at": "2026-12-20T21:10:30.657Z",
    "error": null
   },
   {
@@ -1018,7 +1013,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-20T21:06:26.493Z",
+   "monitored_at": "2026-12-20T21:10:30.787Z",
    "error": null
   },
   {
@@ -1263,7 +1258,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-20T21:06:26.607Z",
+   "monitored_at": "2026-12-20T21:10:30.802Z",
    "error": null
   },
   {
@@ -1278,7 +1273,7 @@
     "vi": "CS · Trung tâm hỗ trợ AI",
     "zh": "CS · AI 客服中心"
    },
-   "score": 97,
+   "score": 100,
    "grade": "A",
    "citation": 100,
    "items": [
@@ -1320,12 +1315,13 @@
     {
      "key": "sitemap",
      "weight": 8,
-     "got": 5,
-     "status": "partial",
-     "detail_ko": "sitemap.xml URL 1개 — 색인이 얇습니다",
-     "detail_en": "sitemap.xml with 1 URLs — thin index",
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 18개 URL",
+     "detail_en": "sitemap.xml with 18 URLs",
      "evidence": {
-      "urls": 1
+      "urls": 18,
+      "bytes": 6362
      }
     },
     {
@@ -1483,7 +1479,7 @@
     },
     "sitemap": {
      "status": 200,
-     "urls": 1
+     "urls": 18
     },
     "llms": {
      "status": 200,
@@ -1500,23 +1496,8 @@
      "error": null
     }
    },
-   "findings": [
-    {
-     "id": "sitemap",
-     "severity": "low",
-     "item": "sitemap",
-     "title_ko": "sitemap.xml URL이 적습니다",
-     "title_en": "sitemap.xml lists too few URLs",
-     "why_ko": "sitemap은 AI와 검색이 사이트의 모든 주소를 발견하는 지도입니다. 한두 개면 나머지 페이지는 발견되지 않습니다.",
-     "why_en": "A sitemap is the map AI and search engines use to find every URL. With one or two, the rest stay undiscovered.",
-     "patch": {
-      "file": "cs.aidodo.kr/sitemap.xml",
-      "lang": "xml",
-      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"\n        xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n  <url>\n    <loc>https://cs.aidodo.kr/</loc>\n    <lastmod>2026-12-20</lastmod>\n    <xhtml:link rel=\"alternate\" hreflang=\"ko\" href=\"https://cs.aidodo.kr/\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://cs.aidodo.kr/?lang=en\"/>\n  </url>\n  <!-- 실제 페이지 주소를 모두 넣으세요. 5만 개를 넘으면 sitemap-index.xml로 나뉘니다. -->\n</urlset>"
-     }
-    }
-   ],
-   "monitored_at": "2026-12-20T21:06:26.719Z",
+   "findings": [],
+   "monitored_at": "2026-12-20T21:10:30.863Z",
    "error": null
   },
   {
@@ -1763,7 +1744,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-20T21:06:26.713Z",
+   "monitored_at": "2026-12-20T21:10:31.003Z",
    "error": null
   },
   {
@@ -2004,7 +1985,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-20T21:06:26.769Z",
+   "monitored_at": "2026-12-20T21:10:30.955Z",
    "error": null
   },
   {
@@ -2253,7 +2234,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-20T21:06:26.979Z",
+   "monitored_at": "2026-12-20T21:10:31.093Z",
    "error": null
   },
   {
@@ -2497,7 +2478,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-20T21:06:26.894Z",
+   "monitored_at": "2026-12-20T21:10:31.115Z",
    "error": null
   }
  ]
