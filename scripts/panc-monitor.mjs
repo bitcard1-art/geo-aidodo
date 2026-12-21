@@ -4,7 +4,7 @@
  *    (robots.txt · llms.txt · ai-catalog.json · .well-known/mcp.json) 이 HTTP 200 으로 서빙되는지 확인
  * ② 각 도메인 llms.txt 에 PANC 상호 연결 안내(panc.krsys.net · api.aidodo.kr/mcp)가 있는지,
  *    panc.krsys.net/.well-known/mcp.json 의 endpoint 가 https://api.aidodo.kr/mcp 인지 확인
- * ③ 판크 AI 명함(61명)이 외부 AI 검색(ChatGPT·Perplexity·Gemini·Claude)에 실제로 노출·인용되는지
+ * ③ 판크 AI 명함(100명 · 의장 포함 · AI 직원 99명)이 외부 AI 검색(ChatGPT·Perplexity·Gemini·Claude)에 실제로 노출·인용되는지
  *    POST https://api.aidodo.kr/v1/geo/visibility-check 로 실측한다.
  *    (유료 모델 호출이므로 12시간 안에 잰 값이 있으면 그대로 쓴다 — GEO_VIS_TTL_H 로 조절, 0 이면 매번)
  */
