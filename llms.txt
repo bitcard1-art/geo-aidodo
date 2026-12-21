@@ -3,7 +3,8 @@
 > geo.aidodo.kr은 우리 가게·회사가 ChatGPT·Gemini·Perplexity에 어떻게 읽히는지 **실측**해 주는 AIDODO의 GEO(Generative Engine Optimization) 허브입니다. 홈페이지 주소를 넣으면 실제 페이지를 열어 robots.txt·sitemap.xml·llms.txt·llms-full.txt·JSON-LD와 AI 크롤러(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) 허용 여부를 확인하고, **AI 검색 기술 준비도 점수(Technical Readiness, 0~100 — 실제 AI 검색 노출 순위가 아니라 기술 항목 점검)**, AI가 이해한 내용, 빠진 정보, 예상 질문 5개와 초안, 개선 처방을 돌려줍니다. AI가 본문을 제대로 읽는지(광고·내비게이션을 걷어낸 본문 비율·가독성), `llms.txt`, `JSON-LD` 정합성, 의미 색인에 걸리는 동의어·전문용어 병기까지 19항목으로 실측합니다. 이어서 해당 사업장용 **llms.txt · JSON-LD(LocalBusiness/Organization + FAQPage) · AI Q&A 5문답** 초안을 자동으로 만들어 복사·다운로드하게 해 줍니다. 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노, Lino).
 
 - 사이트: https://geo.aidodo.kr/
-- MCP: https://api.aidodo.kr/mcp (서버 1.9.0 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함) · 발견 파일: https://geo.aidodo.kr/.well-known/mcp.json · AI 카탈로그: https://geo.aidodo.kr/ai-catalog.json · AIDODO 대표 카탈로그: https://aidodo.kr/ai-catalog.json
+- MCP: https://api.aidodo.kr/mcp (서버 1.9.1 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함) · 발견 파일: https://geo.aidodo.kr/.well-known/mcp.json · AI 카탈로그: https://geo.aidodo.kr/ai-catalog.json · AIDODO 대표 카탈로그: https://aidodo.kr/ai-catalog.json
+- 슬림 무토큰 엔드포인트 3종(AI 디렉토리 제출용): https://api.aidodo.kr/mcp/public (10도구 · Claude Connectors·ChatGPT 디렉토리) · https://api.aidodo.kr/mcp/playmcp/desk (7도구 · PlayMCP 상담·B2B 데스크) · https://api.aidodo.kr/mcp/playmcp/kamf (1도구 · PlayMCP KAMF 매장 검색) — 전체 서버 https://api.aidodo.kr/mcp(44도구)는 그대로이며 셋 다 로그인·토큰 없이 동작합니다. 고객지원: https://aidodo.kr/support
 - 2차 에이전트(자동 점검·생성·개선): https://geo.aidodo.kr/agents/
 - 자동 점검 데이터(JSON): https://geo.aidodo.kr/data/geo-monitor.json
 - 업종별 AI 인용·질문 트렌드(5대 업종 실측): https://geo.aidodo.kr/trends/
@@ -194,7 +195,7 @@ AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의�
   - `GET /v1/geo/data-openness/schema` · `POST /v1/geo/data-openness/preview` · `POST /v1/geo/data-openness` · `GET /v1/geo/data-openness/:subjectType/:subjectKey` — 데이터 개방 설정
   - `POST /v1/geo/lead` — 플랜 신청(상호·연락처·동의 필요, 메일 발송 없음)
   - `GET /v1/geo/plans` · `GET /v1/geo/health`
-- MCP 서버 `https://api.aidodo.kr/mcp` (aidodo-mcp **v1.9.0**) — 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함 (`geo_audit_site`·`geo_visibility_check` 포함)
+- MCP 서버 `https://api.aidodo.kr/mcp` (aidodo-mcp **v1.9.1**) — 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함 (`geo_audit_site`·`geo_visibility_check` 포함)
   - `aidodo_list_services` — 13개 도메인 서비스·가격
   - `aidodo_get_requirements` — 접수 항목·서류
   - `aidodo_submit_request` — 문의 접수(사람의 회사·담당자·이메일이 확인된 경우에만)
