@@ -744,7 +744,7 @@
     o.push('<li><b>' + esc(t("vr.exec.k")) + '</b> ' + esc(t("vr.exec.flow")) + ' · <span class="f">' + esc(t("vr.exec.panc")) + ' · ' + esc(t("vr.exec.kamf")) + ' · ' + esc(t("vr.exec.pro")) + ' · ' + esc(t("vr.exec.b2b")) + '</span></li>');
     o.push('</ol></section>');
 
-    /* ── 하단 버튼 · 캄프 가입·로그인·동의 CTA · 출처 ── */
+    /* ── 하단 버튼 · 캄프 무료 시작 CTA · 출처 ── */
     o.push('<div class="vr-foot"><div class="vr-tools bottom"><button type="button" class="btn btn-ghost btn-sm" data-vis-print>' + esc(t("vr.print")) + '</button></div>');
     o.push('<div class="vr-foot-cta"><p class="vr-cta-h">' + esc(t("cta.vis.h")) + '</p><p class="vr-cta-p">' + esc(t("cta.vis.p")) + '</p>');
     o.push('<a class="btn btn-primary btn-sm" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener noreferrer">' + esc(t("cta.btn")) + ' ↗</a></div>');
@@ -900,7 +900,7 @@
     if (state.busy) return;
     var url = ($("visUrl") || {}).value ? $("visUrl").value.trim() : "";
     var brand = ($("visBrand") || {}).value ? $("visBrand").value.trim() : "";
-    /* 매장(store)은 홈페이지 없이 상호만으로도 KAMF 매장(동의·개통)을 실측한다. */
+    /* 매장(store)은 홈페이지 없이 상호만으로도 KAMF 매장(무료 시작·개통)을 실측한다. */
     if ((state.type !== "store" && url.length < 3) || brand.length < 2) {
       setStatus("vis.status.input", true);
       return;
