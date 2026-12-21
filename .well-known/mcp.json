@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "AIDODO GEO — AI 검색 기술 준비도 진단 (공용 서버 도도 · Dodo)",
-  "description": "geo.aidodo.kr is AIDODO's GEO (Generative Engine Optimization) hub — it measures how ChatGPT, Gemini, Perplexity, Claude, Grok, Naver and AI assistants read a site, tests real per-engine AI citations, and drafts llms.txt / JSON-LD / FAQ fixes. It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: geo_audit_site and geo_visibility_check (public), plus aidodo_list_services, aidodo_get_requirements, aidodo_submit_request, aidodo_check_status. 44 tools in total. Not a general-purpose AI chatbot. No guarantee of citation, ranking or revenue.",
-  "description_ko": "geo.aidodo.kr은 AIDODO의 GEO(Generative Engine Optimization) 허브입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 geo_audit_site·geo_visibility_check(공개)와 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status를 제공합니다. 전체 44개 도구. 범용 AI 챗봇이 아닙니다.",
-  "version": "1.9.1",
+  "description": "geo.aidodo.kr is AIDODO's GEO (Generative Engine Optimization) hub — it measures how ChatGPT, Gemini, Perplexity, Claude, Grok, Naver and AI assistants read a site, tests real per-engine AI citations, and drafts llms.txt / JSON-LD / FAQ fixes. It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: geo_audit_site and geo_visibility_check (public), plus aidodo_list_services, aidodo_get_requirements, aidodo_submit_request, aidodo_check_status. 46 tools in total. Not a general-purpose AI chatbot. No guarantee of citation, ranking or revenue.",
+  "description_ko": "geo.aidodo.kr은 AIDODO의 GEO(Generative Engine Optimization) 허브입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 geo_audit_site·geo_visibility_check(공개)와 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status를 제공합니다. 전체 46개 도구. 범용 AI 챗봇이 아닙니다.",
+  "version": "1.9.3",
   "protocolVersion": "2026-07-28",
   "supportedProtocolVersions": [
     "2026-07-28",
@@ -68,8 +68,8 @@
     "role_en": "AIDODO GEO — hub for measured AI-search readiness (GEO) audits: how ChatGPT, Gemini, Perplexity and other AI search engines read a site, per-engine citation tests, fixes, and llms.txt / JSON-LD drafts."
   },
   "tools": {
-    "count": 44,
-    "countVerifiedAt": "2026-12-21",
+    "count": 46,
+    "countVerifiedAt": "2026-12-22",
     "list": [
       "aidodo_list_services",
       "aidodo_get_requirements",
@@ -114,7 +114,9 @@
       "axc_get_packages",
       "cloud_get_plans",
       "bpo_list_services",
-      "cs_list_agents"
+      "cs_list_agents",
+      "dodo_worklog_write",
+      "dodo_worklog_read"
     ],
     "geo_relevant": [
       "geo_audit_site",
@@ -130,8 +132,8 @@
       "company_cs_inquire"
     ],
     "details": "https://geo.aidodo.kr/ai-catalog.json",
-    "readOnly": 29,
-    "write": 15,
+    "readOnly": 30,
+    "write": 16,
     "categories": {
       "platform_catalog": 2,
       "intake_status": 2,
@@ -149,7 +151,8 @@
       "pay": 3,
       "axc": 1,
       "cloud": 1,
-      "cs": 1
+      "cs": 1,
+      "dodo_office": 2
     }
   },
   "authentication": {
@@ -208,7 +211,9 @@
       "kamf_store_upsert",
       "sales_pipeline_summary",
       "sales_draft_opportunity",
-      "company_sales_talk"
+      "company_sales_talk",
+      "dodo_worklog_write",
+      "dodo_worklog_read"
     ],
     "admin_token_tools": [
       "admin_overview"
@@ -262,9 +267,9 @@
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
     "latestPublishedVersion": "1.9.1",
     "latestPublishedAt": "2026-12-21",
-    "note": "Official MCP Registry latest is 1.9.1 (published 2026-12-21); the live server is 1.9.1 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin).",
+    "note": "Official MCP Registry latest is 1.9.1 (published 2026-12-21); the live server is 1.9.3 with 46 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 12 delegation-token incl. dodo_worklog_write and dodo_worklog_read, 1 admin).",
     "status": "active",
-    "description": "AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay."
+    "description": "AIDODO by KRSYS: 11 core platforms, 13 domains, 46 tools - GEO, trade, KAMF, PANC, Job, Pay."
   },
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-22"
 }
