@@ -1,12 +1,14 @@
 #!/usr bin/env node
-/* GEO 2차 인용 모니터링 — 10개 AIDODO 패밀리 사이트를 실측해 data/geo-monitor.json 을 다시 씁니다.
+/* GEO 2차 인용 모니터링 — AIDODO 13개 도메인 + 판크(panc.krsys.net)를 실측해 data/geo-monitor.json 을 다시 씁니다.
  * GitHub Actions(.github/workflows/geo-monitor.yml)가 매일 이 스크립트를 돌리고 결과를 커밋합니다.
  * 사용: node scripts/geo-monitor.mjs [--out data/geo-monitor.json] [--only aidodo,pro] [--quiet]
+ * PANC 연계 점검(발견 파일 4종·상호 연결·외부 AI 실제 인용)은 scripts/panc-monitor.mjs 가 맡습니다.
  */
 import { createRequire } from "node:module";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { monitorPanc } from "./panc-monitor.mjs";
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -57,6 +59,14 @@ const trimmed = results.map((r) => ({
 }));
 
 const summary = core.summarize(trimmed);
+
+/* PANC 연계(발견 파일 4종·상호 연결·외부 AI 실제 인용) — 실패해도 본 스냅샷은 막지 않습니다. */
+let pancMonitor = null;
+try {
+  pancMonitor = await monitorPanc({ snapshotPath: outPath, skipVisibility: argv.includes("--no-visibility") });
+} catch (e) {
+  pancMonitor = { generated_at: new Date().toISOString(), ok: false, error: String((e && e.message) || e), checks: [{ key: "panc_monitor", status: "warn", detail_ko: "PANC 연계 점검 실행 오류: " + String((e && e.message) || e) }] };
+}
 const snapshot = {
   generated_at: new Date().toISOString(),
   generated_by: core.VERSION,
@@ -64,7 +74,8 @@ const snapshot = {
   model: "12항목 100점 · AI 인용 기술 준비도 6항목",
   elapsed_ms: Date.now() - started,
   summary,
-  sites: trimmed
+  sites: trimmed,
+  panc_monitor: pancMonitor
 };
 
 mkdirSync(dirname(outPath), { recursive: true });
@@ -73,7 +84,7 @@ writeFileSync(outPath, JSON.stringify(snapshot, null, 1) + "\n", "utf8");
 /* 같은 내용을 사람이 읽는 리포트로도 남깁니다(reports/geo-monitor-latest.md). */
 const mdPath = resolve(here, "..", arg("--md", "reports/geo-monitor-latest.md"));
 const md = [];
-md.push("# AIDODO 패밀리 10곳 GEO 정합성 리포트 (2차 인용 모니터링)");
+md.push("# AIDODO 패밀리 13개 도메인 + 판크(panc.krsys.net) GEO 정합성 리포트 (2차 인용 모니터링)");
 md.push("");
 md.push(`- 점검 시각: **${snapshot.generated_at.replace("T", " ").slice(0, 16)} UTC** · 생성: \`${core.VERSION}\` · ${trimmed.length}곳 × 12항목`);
 md.push(`- 평균 **${summary.avg_score}/100 ${summary.avg_grade}** · 항목 통과 **${summary.passed}/${summary.checks} (${summary.pass_rate}%)** · AI 인용 기술 준비도 평균 **${summary.citation_avg}%** · 개선 제안 **${summary.findings}건**`);
@@ -101,6 +112,19 @@ for (const s of trimmed) {
   }
   md.push("");
 }
+md.push("## PANC(판크) × AIDODO MCP 연계 점검");
+md.push("");
+if (pancMonitor) {
+  for (const c of pancMonitor.checks || []) md.push(`- **${String(c.status).toUpperCase()}** ${c.key} — ${c.detail_ko}`);
+  const v = pancMonitor.visibility;
+  if (v && v.ok && v.engines) {
+    md.push("");
+    md.push("| 엔진 | 상태 | 인용 | 추천 | 발췌 |");
+    md.push("|---|---|---|---|---|");
+    for (const e of v.engines) md.push(`| ${e.engine} | ${e.status} | ${e.cited ? "○" : "—"} | ${e.recommended ? "○" : "—"} | ${String(e.excerpt || "").replace(/\|/g, " ").slice(0, 120)} |`);
+  }
+}
+md.push("");
 md.push("## 점수 규칙 (12항목 100점)");
 md.push("");
 md.push("| 항목 | 배점 | AI 인용 기술 준비도 반영 |");
@@ -118,4 +142,7 @@ if (!quiet) {
   }
   console.log(`→ ${outPath}`);
   console.log(`→ ${mdPath}`);
+  if (pancMonitor) {
+    for (const c of pancMonitor.checks || []) console.log(`  [PANC ${String(c.status).toUpperCase()}] ${c.key} — ${c.detail_ko}`);
+  }
 }

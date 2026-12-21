@@ -4,7 +4,7 @@
 
 name: geo-monitor (GEO 2차 인용 모니터링)
 
-# AIDODO 패밀리 10개 사이트의 GEO 정합성(12항목)을 매일 실측해 data/geo-monitor.json 을 갱신합니다.
+# AIDODO 패밀리 13개 도메인 + 판크(panc.krsys.net)의 GEO 정합성(12항목)을 매일 실측해 data/geo-monitor.json 을 갱신합니다.
 # 갱신 커밋이 생기면 GitHub Pages 가 같은 저장소에서 다시 배포합니다.
 on:
   schedule:
@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: 10곳 실측 (scripts/geo-monitor.mjs)
+      - name: 14곳 실측 (scripts/geo-monitor.mjs)
         run: node scripts/geo-monitor.mjs
 
       - name: 결과 요약

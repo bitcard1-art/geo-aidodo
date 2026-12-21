@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GEO 2차 에이전트 — 인용 모니터링 · JSON-LD · llms.txt · 개선 제안 | AIDODO</title>
-<meta name="description" content="geo.aidodo.kr GEO 2차 에이전트 — AIDODO 패밀리 10개 사이트의 robots.txt·sitemap.xml·llms.txt·JSON-LD·hreflang 정합성을 12항목으로 실측하고, Schema.org JSON-LD와 llms.txt를 자동 생성하며, 바로 복사해 적용할 수 있는 개선 패치를 내놓습니다. 점검은 GitHub Actions가 매일 자동으로 돌립니다.">
+<meta name="description" content="geo.aidodo.kr GEO 2차 에이전트 — AIDODO 패밀리 13개 도메인 + 판크(panc.krsys.net)의 robots.txt·sitemap.xml·llms.txt·JSON-LD·hreflang 정합성을 12항목으로 실측하고, Schema.org JSON-LD와 llms.txt를 자동 생성하며, 바로 복사해 적용할 수 있는 개선 패치를 내놓습니다. 점검은 GitHub Actions가 매일 자동으로 돌립니다.">
 <meta name="author" content="이영도(Lino) · KRSYS Inc.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://geo.aidodo.kr/agents/">
@@ -17,12 +17,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AIDODO GEO">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="GEO 2차 에이전트 — 10곳을 매일 점검하고 고칠 코드를 내놓습니다">
+<meta property="og:title" content="GEO 2차 에이전트 — 14곳(13개 도메인 + 판크)을 매일 점검하고 고칠 코드를 내놓습니다">
 <meta property="og:description" content="인용 모니터링 · JSON-LD 생성 · llms.txt 생성 · 개선 제안 4종. 12항목 실측 점수와 복사 가능한 패치, GitHub Actions 자동 점검.">
 <meta property="og:url" content="https://geo.aidodo.kr/agents/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GEO 2차 에이전트 · AIDODO">
-<meta name="twitter:description" content="10개 사이트 AI 검색 기술 정합성 스코어보드 · JSON-LD · llms.txt · 개선 패치 자동 생성.">
+<meta name="twitter:description" content="14곳(13개 도메인 + 판크) AI 검색 기술 정합성 스코어보드 · JSON-LD · llms.txt · 개선 패치 자동 생성.">
 <meta name="theme-color" content="#0F172A">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -48,12 +48,12 @@
         {
           "@type": "Question",
           "name": "2차 에이전트는 무엇을 자동으로 하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "AIDODO 패밀리 10개 사이트의 robots.txt·sitemap.xml·llms.txt·llms-full.txt·JSON-LD·FAQ 구조화·제목/설명/OG·canonical·hreflang·연락처·html lang 을 같은 12항목 기준으로 실측해 100점으로 채점하고, Schema.org JSON-LD와 llms.txt를 생성하며, 누락된 FAQ·요금·위임 안내·다국어 태그를 찾아 복사 가능한 패치로 내놓습니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "AIDODO 패밀리 13개 도메인 + 판크(panc.krsys.net)의 robots.txt·sitemap.xml·llms.txt·llms-full.txt·JSON-LD·FAQ 구조화·제목/설명/OG·canonical·hreflang·연락처·html lang 을 같은 12항목 기준으로 실측해 100점으로 채점하고, Schema.org JSON-LD와 llms.txt를 생성하며, 누락된 FAQ·요금·위임 안내·다국어 태그를 찾아 복사 가능한 패치로 내놓습니다." }
         },
         {
           "@type": "Question",
           "name": "점검은 언제 돌아가나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "GitHub Actions가 매일 06:00(KST)에 scripts/geo-monitor.mjs 를 실행해 data/geo-monitor.json 을 갱신합니다. 화면의 ‘지금 라이브 재실측’은 방문자 브라우저에서 곧바로 10곳을 다시 읽습니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "GitHub Actions가 매일 06:00(KST)에 scripts/geo-monitor.mjs 를 실행해 data/geo-monitor.json 을 갱신합니다. 화면의 ‘지금 라이브 재실측’은 방문자 브라우저에서 곧바로 14곳을 다시 읽습니다." }
         },
         {
           "@type": "Question",
@@ -116,7 +116,7 @@
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="g2.hero.eyebrow">GEO 2차 · 자동화 4종</p>
         <h1 data-i18n-html="g2.hero.h1">진단을 넘어,<br><span class="hl">매일</span> 스스로 점검하고 고칩니다</h1>
-        <p class="hero-lead" data-i18n-html="g2.hero.lead">1차 진단이 <strong>한 번의 측정</strong>이었다면, 2차는 AIDODO 패밀리 <strong>10개 사이트</strong>를 같은 12항목으로 계속 감시하고 <strong>llms.txt·JSON-LD·개선 패치</strong>를 그 자리에서 만들어 냅니다. 점검은 GitHub Actions가 <strong>매일 06:00(KST)</strong>에 돌리고, 결과는 이 화면과 <code>data/geo-monitor.json</code>에 쌓입니다.</p>
+        <p class="hero-lead" data-i18n-html="g2.hero.lead">1차 진단이 <strong>한 번의 측정</strong>이었다면, 2차는 AIDODO 패밀리 <strong>13개 도메인 + 판크(panc.krsys.net)</strong>를 같은 12항목으로 계속 감시하고 <strong>llms.txt·JSON-LD·개선 패치</strong>를 그 자리에서 만들어 냅니다. 점검은 GitHub Actions가 <strong>매일 06:00(KST)</strong>에 돌리고, 결과는 이 화면과 <code>data/geo-monitor.json</code>에 쌓입니다.</p>
         <div class="hero-facts">
           <div><b id="statSites">10</b><span data-i18n="g2.stat.sites">패밀리 사이트</span></div>
           <div><b id="statAvg">—</b><span data-i18n="g2.stat.avg">평균 정합성</span></div>
@@ -128,7 +128,7 @@
       <aside class="g2-hero-card" aria-label="2차 에이전트 요약">
         <p class="g2-hero-k">AGENTS · 4</p>
         <ul class="g2-hero-list">
-          <li><span>01</span><b data-i18n="g2.tab.mon">인용 모니터링</b><em data-i18n="g2.tab.mon.sub">10곳 × 12항목</em></li>
+          <li><span>01</span><b data-i18n="g2.tab.mon">인용 모니터링</b><em data-i18n="g2.tab.mon.sub">14곳 × 12항목</em></li>
           <li><span>02</span><b data-i18n="g2.tab.jsonld">JSON-LD 생성기</b><em data-i18n="g2.tab.jsonld.sub">schema.org 검증</em></li>
           <li><span>03</span><b data-i18n="g2.tab.llms">llms.txt 생성기</b><em data-i18n="g2.tab.llms.sub">7절 자동 작성</em></li>
           <li><span>04</span><b data-i18n="g2.tab.fix">개선 제안</b><em data-i18n="g2.tab.fix.sub">복사해 바로 적용</em></li>
@@ -152,7 +152,7 @@
     <div class="container">
       <div class="sec-head">
         <p class="sec-kicker" data-i18n="g2.mon.kicker">AGENT 01 · 인용 모니터링</p>
-        <h2 data-i18n="g2.mon.h">AIDODO 패밀리 10곳 AI 검색 기술 정합성 스코어보드</h2>
+        <h2 data-i18n="g2.mon.h">AIDODO 패밀리 14곳(13개 도메인 + 판크) AI 검색 기술 정합성 스코어보드</h2>
         <p data-i18n="g2.mon.lead">robots.txt·AI 크롤러·sitemap.xml·llms.txt·llms-full.txt·JSON-LD·FAQPage·제목/설명/OG·canonical·hreflang·연락처·html lang — 12항목 100점. 카드를 누르면 항목별 근거가 열립니다.</p>
       </div>
       <div class="g2-bar">
@@ -162,7 +162,7 @@
         <span class="g2-src" id="monSrc">—</span>
       </div>
       <div class="g2-sum" id="monSum"></div>
-      <div class="g2-table" id="monTable" role="table" aria-label="10개 사이트 점수"></div>
+      <div class="g2-table" id="monTable" role="table" aria-label="14곳(13개 도메인 + 판크) 점수"></div>
       <p class="note" data-i18n="g2.mon.hint">점수는 실측값만으로 계산합니다. 읽지 못한 값은 0이고, 확인되지 않은 항목은 [확인 필요]로 둡니다. 이 점수는 AI 노출 순위가 아닙니다.</p>
     </div>
   </section>
@@ -361,7 +361,7 @@
       </div>
       <div>
         <h4 data-i18n="g2.foot.h3">자동 점검</h4>
-        <p data-i18n="g2.foot.auto">GitHub Actions가 매일 06:00(KST)에 scripts/geo-monitor.mjs 를 실행해 10곳을 다시 읽고 data/geo-monitor.json 을 커밋합니다. 저장소가 바뀌면 GitHub Pages가 곧바로 다시 배포합니다.</p>
+        <p data-i18n="g2.foot.auto">GitHub Actions가 매일 06:00(KST)에 scripts/geo-monitor.mjs 를 실행해 14곳을 다시 읽고 data/geo-monitor.json 을 커밋합니다. 저장소가 바뀌면 GitHub Pages가 곧바로 다시 배포합니다.</p>
       </div>
     </div>
     <div class="f-bottom">

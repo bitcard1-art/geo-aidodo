@@ -10,7 +10,7 @@
   var VERSION = "geo-agent/2.0";
   var LANGS = ["ko", "en", "ja", "vi", "zh"];
 
-  /* ── AIDODO 패밀리 10개 사이트 ───────────────────────────────── */
+  /* ── AIDODO 패밀리 13개 도메인 + 판크(panc.krsys.net) AI 명함 ──── */
   var SITES = [
     { key: "aidodo", host: "aidodo.kr", url: "https://aidodo.kr/", type: "hub",
       name: { ko: "AIDODO 대표 허브", en: "AIDODO Hub", ja: "AIDODO ハブ", vi: "AIDODO Hub", zh: "AIDODO 门户" },
@@ -40,8 +40,20 @@
       name: { ko: "Showcase · 경험 기록", en: "Showcase · Experience Records", ja: "Showcase · 経験の記録", vi: "Showcase · Ghi chép trải nghiệm", zh: "Showcase · 经验记录" },
       category: "Organization", expectLangs: 5 },
     { key: "geo", host: "geo.aidodo.kr", url: "https://geo.aidodo.kr/", type: "geo",
-      name: { ko: "GEO · AI 검색 기술 준비도 진단", en: "GEO · AI Search Technical Readiness", ja: "GEO · AI検索技術準備度診断", vi: "GEO · Chẩn đoán kỹ thuật tìm kiếm AI", zh: "GEO · AI 搜索技术就绪度诊断" },
-      category: "Service", expectLangs: 5 }
+      name: { ko: "GEO · AI 검색 기술 준비도 진단", en: "GEO · AI Search Readiness", ja: "GEO · AI検索技術準備度診断", vi: "GEO · Chẩn đoán kỹ thuật tìm kiếm AI", zh: "GEO · AI 搜索技术就绪度诊断" },
+      category: "Service", expectLangs: 5 },
+    { key: "axc", host: "axc.aidodo.kr", url: "https://axc.aidodo.kr/", type: "consulting",
+      name: { ko: "AXC · 리노 AX 경영진단", en: "AXC · Lino AX Consulting", ja: "AXC · リノAX経営診断", vi: "AXC · Chẩn đoán AX của Lino", zh: "AXC · 利诺 AX 经营诊断" },
+      category: "ProfessionalService", expectLangs: 5 },
+    { key: "trade", host: "trade.aidodo.kr", url: "https://trade.aidodo.kr/", type: "market",
+      name: { ko: "Trade · 글로벌 AI 무역장터", en: "Trade · Global AI Trade Market", ja: "Trade · グローバルAI貿易市場", vi: "Trade · Chợ thương mại AI toàn cầu", zh: "Trade · 全球 AI 贸易市场" },
+      category: "Organization", expectLangs: 5 },
+    { key: "job", host: "job.aidodo.kr", url: "https://job.aidodo.kr/", type: "job",
+      name: { ko: "Job · 글로벌 고용·체류", en: "Job · Global Job & Stay Hub", ja: "Job · グローバル就労・滞在", vi: "Job · Việc làm & Cư trú toàn cầu", zh: "Job · 全球就业与居留" },
+      category: "Organization", expectLangs: 5 },
+    { key: "panc", host: "panc.krsys.net", url: "https://panc.krsys.net/", type: "card",
+      name: { ko: "PANC · 판크 AI 명함 (panc.krsys.net)", en: "PANC · AI Persona Name Card", ja: "PANC · AI名刺", vi: "PANC · Danh thiếp AI", zh: "PANC · AI 名片" },
+      category: "Organization", expectLangs: 1 }
   ];
 
   var AI_BOTS = ["GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended", "OAI-SearchBot", "CCBot"];
