@@ -4,7 +4,7 @@
 > geo.aidodo.kr은 AIDODO(주식회사 케이알시스)의 GEO(Generative Engine Optimization) 허브로, 우리 가게·회사가 ChatGPT·Gemini·Perplexity 같은 AI 검색에 어떻게 읽히는지 **실측**하고, AI가 인용할 수 있는 파일(llms.txt·JSON-LD·AI Q&A)을 자동으로 만들어 주는 무료 진단 입구입니다.
 
 - canonical: https://geo.aidodo.kr/
-- MCP: https://api.aidodo.kr/mcp (aidodo-mcp v1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함) · 발견 파일: https://geo.aidodo.kr/.well-known/mcp.json · AI 카탈로그: https://geo.aidodo.kr/ai-catalog.json · AIDODO 대표 카탈로그: https://aidodo.kr/ai-catalog.json
+- MCP: https://api.aidodo.kr/mcp (aidodo-mcp v1.9.0 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함) · 발견 파일: https://geo.aidodo.kr/.well-known/mcp.json · AI 카탈로그: https://geo.aidodo.kr/ai-catalog.json · AIDODO 대표 카탈로그: https://aidodo.kr/ai-catalog.json
 - languages: ko(기본) · en · ja · vi · zh — `?lang=ko|en|ja|vi|zh` 또는 헤더의 언어 버튼. 같은 페이지의 언어 버전입니다.
 - operator: 주식회사 케이알시스 (KRSYS Inc.) · GEO AI검색·플랫폼 기술 본부 (본부장 문서아, 23년 차) · godori@aidodo.kr · 판크 명함 https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp · https://www.krsys.net
 - parent hub: https://aidodo.kr/
@@ -116,14 +116,14 @@
   → 키가 없는 AI는 `not_configured`, 네이버는 `not_measured`로 남고 인용률 분모에서 제외합니다(더미 수치 없음). 어떤 답이 나올지는 각 AI가 정합니다.
 - CORS: `https://geo.aidodo.kr` 포함 AIDODO 9개 도메인 허용.
 
-## 5. MCP 서버 (aidodo-mcp v1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
+## 5. MCP 서버 (aidodo-mcp v1.9.0 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
 
 - endpoint: `https://api.aidodo.kr/mcp` (Streamable HTTP · JSON-RPC 2.0)
 - 발견 파일: `https://geo.aidodo.kr/.well-known/mcp.json` · AI 카탈로그: `https://geo.aidodo.kr/ai-catalog.json` · AIDODO 대표 카탈로그: `https://aidodo.kr/ai-catalog.json`
 - tools (29) — 이 사이트 관련 핵심:
   - `geo_audit_site` — 사이트 GEO 실측 진단(이 사이트와 같은 엔진)
   - `geo_visibility_check` — Gemini·ChatGPT·Perplexity·Claude·Grok·네이버 실제 AI 인용 시험 + AI 비서 준비도 실측
-  - `aidodo_list_services` — 9개 플랫폼 서비스·가격·범위
+  - `aidodo_list_services` — 13개 도메인 서비스·가격·범위
   - `aidodo_get_requirements` — 접수 항목·서류·체크리스트
   - `aidodo_submit_request` — 문의 접수(사람의 회사·담당자·이메일이 확인된 경우에만)
   - `aidodo_check_status` — 확인 채널 안내
