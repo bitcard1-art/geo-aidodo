@@ -162,9 +162,21 @@ AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의�
 - **브랜드 구분 (오인 방지)**: AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼이며, ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관한 별개 서비스입니다.
 - **English**: Operator KRSYS Inc. (주식회사 케이알시스, krsys.net, founded 2006), CEO & Chairman Youngdo Lee (Lino) · Business registration no. 214-87-82859 · HQ: 47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea · Tel +82-2-1544-7668 · cs@krsys.net · This site: GEO: free 19-item technical readiness audit and AI 6-engine citation scorecard (0 KRW, no login); no separate paid GEO subscription — actual AI response, score improvement and CS opening are unified on KAMF (kamf.aidodo.kr): free basic registration and map listing + first 3 months free pilot for onboarding, basic AI response and corporate AI help desk, then from KRW 29,000/month (one store, VAT excluded); free start at https://kamf.aidodo.kr/?mode=owner. · Official pricing: KAMF free basic registration and map listing + first 3 months free pilot, then from KRW 29,000/month (one store, VAT excluded); GEO free 19-item audit and AI citation scorecard, no separate GEO subscription (actual AI response, score improvement and CS opening via KAMF); Lino AX diagnosis (AXC) free self-check then US$149 report (deep report KRW 400k, launch package KRW 800k, 60-min executive lecture KRW 1.5M, list KRW 2M); B2B sourcing desk non-custodial — buyer free, supplier-borne success fee on the FOB value of a closed deal, settled when the trade closes, rate agreed in writing per deal (no rate number published); BPO 2-week paid pilot KRW 990k–1.5M, CS KRW 990k–1.5M/month, trade KRW 990k–1.59M/month, outbound call centre KRW 900–1,300 per call; Pay 0.5% AIDODO orchestration fee on settled volume plus partner cost (reference implementation); Cloud Starter setup KRW 3M + KRW 1.5M/month, Pro setup KRW 5M + KRW 3M/month, 4-week pilot KRW 5M, Enterprise from KRW 15M + KRW 3M per module; PRO free validation pilot now, 30-min AX consultation KRW 49,000 incl. VAT, formal split 60:40; Showcase free to use (prototype). KRW amounts exclude VAT; final price, schedule and contract are confirmed by a human reply. · No fabricated customer reviews. Published facts: (1) KRSYS internal validation (corporate card & expense reconciliation, PANC AI card, sales/quoting AI, call-centre AX pilot proposal, PANC+PPR, own-site GEO audit 94→100 — https://aidodo.kr/cases/), (2) public-sector sales/maintenance pilot activity with local governments (Suwon, Yongin, Cheonan; not a signed delivery), (3) AIDODO 10-platform self-validation status (2026-12-18). No real customer reviews or ratings have been published yet. · AIDODO (aidodo.kr) is operated by KRSYS Inc. (CEO &amp; Chairman Youngdo Lee) and is unrelated to (1) aidodo.org (AI-model API aggregator), (2) inite.ai (legacy corporate card receipt matching app), and (3) the Chinese trademark 爱多多 (pet and household goods).
 
+## 무료 GEO 진단 가이드 (/free-audit-guide/, 2026-12-22 추가)
+
+- 한국어 정적 안내 페이지(JS 0) — 로그인 없이 0원으로 19개 항목 기술 진단과 AI 6종 인용 시험성적표를 보는 방법, 「쉬운 말 1장 리포트」 예시, 블라인드 인용 테스트, 병원·식당·제조사 체크리스트, llms.txt 한계 고지를 담았습니다.
+- **실측 범위(정확히)**: 로그인 없이 0원 · 19개 항목 기술 진단(robots.txt·sitemap.xml·llms.txt·llms-full.txt·AI 크롤러 허용·JSON-LD(조직·업체/FAQ/정합성)·OG·제목·메타 설명·H1·canonical·본문 정보량·AI 본문 추출 품질(JS 없이 읽히는 실제 HTML·SPA 여부)·의미 색인 표현·연락처·언어 선언·hreflang) + AI 6종 인용 시험성적표(검색 AI 4종 Gemini·ChatGPT·Perplexity·Claude + AI 비서 2종 피클·메타 뮤즈). 주 1회 20문항 정기 추적은 ChatGPT·Perplexity·Gemini·네이버 — **네이버 항목은 AI 브리핑 답변 대신 검색 API 상위 결과를 기준으로 측정**합니다. 경쟁사 최대 3곳 비교.
+- **「쉬운 말 1장 리포트」**: 화면에서 1장 요약표(① 지금 AI가 읽는가? ② 어디서 막혔는가? ③ 이번 주 고칠 3가지! + AI가 읽은 내용·실제 추천·인용 횟수·경쟁사와의 차이)로 제공합니다. **PDF 자동 출력은 미제공**입니다.
+- **블라인드 인용 테스트**: 회사명 빼고 지역+업종+상황 질문 10~20개 → ChatGPT·Claude·Perplexity·Gemini 새 대화에서 메모리 OFF → 같은 질문 3~5회 반복 → 등장 횟수·경쟁사 비교 기록. 언급률(예: 10회 중 4회 = 40%)과 공식 URL 인용률(예: 10회 중 2회 = 20%)을 따로 셉니다.
+- **AI 크롤러 구분**: OAI-SearchBot(ChatGPT 검색 노출) · GPTBot(OpenAI 모델 학습용 수집) · ChatGPT-User · PerplexityBot · ClaudeBot · Google-Extended. robots.txt에서 봇 이름을 나눠 제어하며, 규칙상 허용인데 403이면 CDN·방화벽(WAF) 로그에서 봇 이름과 403을 확인합니다.
+- **업종별 체크리스트(병원·식당·제조사) 8가지**: ① AI 크롤러 허용(robots.txt·방화벽) ② JS 없는 정적 HTML 본문 ③ Organization/LocalBusiness·FAQ 스키마 ④ 상호·주소·전화·영업시간 일치 ⑤ 질문형 소제목+짧은 답 ⑥ 검증 가능한 수치(가격·인증·납기·진료 과목) ⑦ 외부 기사·리뷰·디렉터리 언급 ⑧ 수정일 표기. 상호 없는 시험 질문 예시 3개 포함(병원: "수원 영통에서 토요일 오전에 정형외과 진료를 받을 수 있는 곳은?" · 식당: "나트랑 하바나 호텔에서 걸어갈 수 있고 저녁에 여는 해산물 식당은?" · 제조사: "베트남 수출용 수분 세럼을 1,000개부터 OEM 생산할 수 있는 한국 제조사는?").
+- **정직한 기술 고지**: "llms.txt 하나만 올린다고 AI에 인용되지 않습니다." Ahrefs 137K(13만 7천) 사이트 분석 기준 97% 미열람(https://ahrefs.com/blog/llmstxt-study/) — 정적 HTML 본문 + JSON-LD 스키마 + AI 크롤러 허용 + 외부 언급을 함께 챙겨야 합니다.
+- **요금**: 무료 진단 0원·로그인 없이(계속) · 런칭 3개월 무료 2027-01-01~03-31(이용료 0원·자동 결제 없음) · 캄프(KAMF) AI 응대·CS 개통 첫 3개월 무료 파일럿 → 이후 월 29,000원부터(매장 1곳, 부가세 별도). 운영: 주식회사 케이알시스(KRSYS Inc.).
+
 ## 주요 링크
 
 - 홈(1차 진단): https://geo.aidodo.kr/
+- 무료 GEO 진단 가이드(쉬운 말 1장 리포트·블라인드 인용 테스트·병원·식당·제조사 체크리스트): https://geo.aidodo.kr/free-audit-guide/
 - 2차 에이전트: https://geo.aidodo.kr/agents/
 - 자동 점검 데이터: https://geo.aidodo.kr/data/geo-monitor.json
 - 업종 트렌드: https://geo.aidodo.kr/trends/
@@ -215,7 +227,7 @@ AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의�
 ## 생성 고지
 
 - 이 파일은 geo.aidodo.kr의 GEO 파일이며, 값은 사이트 실측과 운영 기록에서만 가져왔습니다. `[확인 필요]`는 아직 확인되지 않은 값입니다.
-- 생성: geo-agent/2.1 · 갱신 2026-12-18
+- 생성: geo-agent/2.1 · 갱신 2026-12-22
 EOF
 
 ## PANC(판크) × AIDODO MCP 상호 연결 — 100명 AI 명함 (2026-12-21)

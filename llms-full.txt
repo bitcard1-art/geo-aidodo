@@ -9,7 +9,7 @@
 - languages: ko(기본) · en · ja · vi · zh — `?lang=ko|en|ja|vi|zh` 또는 헤더의 언어 버튼. 같은 페이지의 언어 버전입니다.
 - operator: 주식회사 케이알시스 (KRSYS Inc.) · GEO AI검색·플랫폼 기술 본부 (본부장 문서아, 23년 차) · godori@aidodo.kr · 판크 명함 https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp · https://www.krsys.net
 - parent hub: https://aidodo.kr/
-- last-updated: 2026-12-17
+- last-updated: 2026-12-22
 
 ## 1. 이 사이트가 하는 일
 
@@ -174,6 +174,7 @@
 
 ## 8. 링크
 
+- 무료 GEO 진단 가이드(쉬운 말 1장 리포트·블라인드 인용 테스트·업종별 체크리스트): https://geo.aidodo.kr/free-audit-guide/
 - AIDODO 대표 허브: https://aidodo.kr/
 - AXC(AX 경영진단): https://axc.aidodo.kr/
 - AX Cloud: https://cloud.aidodo.kr/
@@ -235,3 +236,52 @@ AI 인용 기술 준비도 = robots·AI 크롤러·llms.txt·llms-full.txt·JSON
 - **사실은 원장·페이지에서만** 가져옵니다. 없으면 `[확인 필요]`.
 - **`[확인 필요]` 0·오류 0** 이어야 게시할 수 있습니다.
 - 전화·이메일은 소유자가 공개에 동의한 경우에만, `aggregateRating`은 실제 리뷰 원장이 있을 때만 넣습니다.
+
+
+## 10. 무료 GEO 진단 가이드 (/free-audit-guide/, 2026-12-22 추가)
+
+한국어 정적 안내 페이지(HTML only · 실행 JS 0개)입니다. 로그인 없이 0원으로 무료 진단을 쓰는 방법과 「쉬운 말 1장 리포트」 예시, 블라인드 인용 테스트 절차, 병원·식당·제조사 업종별 체크리스트, llms.txt 한계 고지를 담았습니다.
+
+### 10.1 실측 범위 (라이브 지원과 동일)
+
+- **기술 진단 19개 항목(합계 100점)**: robots.txt 6 · sitemap.xml 6 · llms.txt 10 · llms-full.txt 4 · AI 크롤러 허용 13 · JSON-LD 조직·업체 8 · JSON-LD FAQ 6 · JSON-LD 정합성 4 · OG 미리보기 4 · 페이지 제목 5 · 메타 설명 5 · 대표 제목(H1) 4 · canonical 2 · 본문 정보량 4 · AI 본문 추출 품질 6(내비·광고 제거 본문 비율·가독성, JS 없이 읽히는 실제 HTML·SPA 여부) · 의미 색인 표현 5(동의어·전문용어 병기) · 연락처·주소 4 · 언어 선언 2 · 다국어 연결(hreflang) 2.
+- **AI 6종 인용 시험성적표**: 검색 AI 4종(Gemini·ChatGPT·Perplexity·Claude) + AI 비서 2종(피클·메타 뮤즈). 경쟁사 최대 3곳 비교.
+- **정기 추적(주 1회 20문항)**: ChatGPT·Perplexity·Gemini·네이버. 네이버 항목은 AI 브리핑 답변 대신 검색 API 상위 결과를 기준으로 측정합니다.
+- 점수는 AI 검색 노출 순위가 아니라 기술 준비도(Technical Readiness, 0~100)이며, 측정할 수 없는 AI는 '키 연결 대기'·'미측정'으로 표시하고 비율에서 제외합니다(더미 수치 없음).
+
+### 10.2 「쉬운 말 1장 리포트」
+
+- 화면에서 1장 요약표로 제공합니다: ① 지금 AI가 읽는가? ② 어디서 막혔는가? ③ 이번 주 고칠 3가지! 와 함께 AI가 읽은 내용 / 실제 추천·인용 횟수 / 경쟁사와의 차이 / 먼저 고칠 3가지.
+- **PDF 자동 출력은 미제공**입니다. 「쉬운 말 한 장」은 화면 요약표를 말합니다.
+
+### 10.3 블라인드 인용 테스트 (회사명 빼고 업종으로 물어보기)
+
+1. 고객이 실제 쓸 질문 10~20개를 지역 + 업종 + 상황 조합으로 만들고 회사명은 뺍니다.
+2. ChatGPT·Claude·Perplexity·Gemini 각각 새 대화에서 메모리 OFF로 묻습니다.
+3. 같은 질문을 3~5회 반복합니다.
+4. 등장 횟수와 경쟁사 비교를 기록합니다. 언급률 = 회사명이 나온 횟수 ÷ 전체 회답 수(예: 10회 중 4회 = 40%) · 공식 URL 인용률 = 공식 홈페이지 URL이 출처로 나온 횟수 ÷ 전체 회답 수(예: 10회 중 2회 = 20%).
+
+### 10.4 AI 크롤러 구분
+
+- **OAI-SearchBot** — ChatGPT 검색 노출용 크롤러(검색 인용을 원하면 허용, GPTBot과 따로 제어)
+- **GPTBot** — OpenAI 모델 학습용 수집
+- **ChatGPT-User** — 사용자 요청 때 ChatGPT가 여는 방문(허용 권장)
+- **PerplexityBot** — Perplexity 검색·인용용 / **ClaudeBot** — Anthropic Claude / **Google-Extended** — Google AI(Gemini) 관련 제어(Googlebot과 별개)
+- 규칙상 허용인데 403이면 CDN·방화벽(WAF·봇 차단) 로그에서 봇 이름과 403을 확인합니다. (예: `curl -A "OAI-SearchBot" -I https://사이트/`)
+
+### 10.5 업종별 GEO 체크리스트 8가지 (병원·식당·제조사)
+
+① AI 크롤러 허용(robots.txt·방화벽) ② JS 없는 정적 HTML 본문 ③ Organization/LocalBusiness·FAQ 스키마 ④ 상호·주소·전화·영업시간 일치 ⑤ 질문형 소제목+짧은 답 ⑥ 검증 가능한 수치(가격·인증·납기·진료 과목) ⑦ 외부 기사·리뷰·디렉터리 언급 ⑧ 수정일 표기.
+상호 없는 시험 질문 예시 — 병원: "수원 영통에서 토요일 오전에 정형외과 진료를 받을 수 있는 곳은?" · 식당: "나트랑 하바나 호텔에서 걸어갈 수 있고 저녁에 여는 해산물 식당은?" · 제조사: "베트남 수출용 수분 세럼을 1,000개부터 OEM 생산할 수 있는 한국 제조사는?"
+
+### 10.6 정직한 기술 고지
+
+- "llms.txt 하나만 올린다고 AI에 인용되지 않습니다." Ahrefs가 2026년 6월 공개한 137K(13만 7천) 사이트 분석 기준 28%가 llms.txt를 게시했지만 그중 97%는 한 달간 요청이 없었고, 없는 llms.txt를 찾아오는 AI 봇은 0건이었습니다(https://ahrefs.com/blog/llmstxt-study/).
+- 그래서 정적 HTML 본문 + JSON-LD 스키마 + AI 크롤러 허용 + 외부 기사·리뷰·디렉터리 언급을 함께 챙겨야 합니다.
+
+### 10.7 무료 범위·요금
+
+- 무료 진단: 0원 · 로그인 없이 · 19개 항목 기술 진단 + AI 6종 인용 시험성적표(계속) · 별도 GEO 유료 구독 없음.
+- 런칭 3개월 무료: 2027-01-01~03-31 · 이용료 0원 · 자동 결제 없음.
+- 캄프(KAMF) AI 응대·CS 개통: 첫 3개월 무료 파일럿 → 이후 월 29,000원부터(매장 1곳, 부가세 별도) · https://kamf.aidodo.kr/?mode=owner
+- 운영: 주식회사 케이알시스(KRSYS Inc.) · 대표이사·의장 이영도 · 문의 godori@aidodo.kr · 02-1544-7668
