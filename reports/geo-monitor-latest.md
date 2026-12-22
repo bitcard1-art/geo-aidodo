@@ -1,7 +1,7 @@
 # AIDODO 패밀리 13개 도메인 + 판크(panc.krsys.net) GEO 정합성 리포트 (2차 인용 모니터링)
 
-- 점검 시각: **2026-12-21 08:22 UTC** · 생성: `geo-agent/2.0` · 14곳 × 12항목
-- 평균 **95/100 A** · 항목 통과 **158/168 (94%)** · AI 인용 기술 준비도 평균 **94%** · 개선 제안 **14건**
+- 점검 시각: **2026-12-22 21:03 UTC** · 생성: `geo-agent/2.0` · 14곳 × 12항목
+- 평균 **96/100 A** · 항목 통과 **159/168 (95%)** · AI 인용 기술 준비도 평균 **95%** · 개선 제안 **13건**
 
 | 사이트 | 기술 정합성 | 등급 | AI 인용 기술 준비도 | 미통과 항목 | 제안 |
 |---|---|---|---|---|---|
@@ -12,18 +12,17 @@
 | `kamf.aidodo.kr` | 100 | A | 100% | — | 0 |
 | `cs.aidodo.kr` | 100 | A | 100% | — | 0 |
 | `cloud.aidodo.kr` | 100 | A | 100% | — | 0 |
-| `pay.aidodo.kr` | 100 | A | 100% | — | 0 |
-| `showcase.aidodo.kr` | 100 | A | 100% | — | 0 |
+| `pay.aidodo.kr` | 99 | A | 100% | — | 0 |
+| `showcase.aidodo.kr` | 99 | A | 100% | — | 0 |
 | `geo.aidodo.kr` | 100 | A | 100% | — | 0 |
 | `axc.aidodo.kr` | 96 | A | 100% | 다국어 hreflang(4/8) | 2 |
 | `trade.aidodo.kr` | 100 | A | 100% | — | 1 |
-| `job.aidodo.kr` | 94 | A | 88% | llms-full.txt(0/6) | 3 |
+| `job.aidodo.kr` | 100 | A | 100% | — | 2 |
 | `panc.krsys.net` | 44 | E | 34% | AI 크롤러 허용(3/12), sitemap.xml(5/8), llms.txt(8/14), JSON-LD 구조화 데이터(0/10), FAQ 구조화(FAQPage)(0/8), canonical(0/6), 다국어 hreflang(0/8), 연락처(0/6) | 8 |
 
 ## 공통 미통과
 
 - 다국어 hreflang — 2곳
-- llms-full.txt — 1곳
 - AI 크롤러 허용 — 1곳
 - sitemap.xml — 1곳
 - llms.txt — 1곳
@@ -47,16 +46,13 @@
   - 소개·서비스·위치·FAQ·링크·생성 고지가 모두 있어야 AI가 한 번에 사실을 가져갑니다. 빠진 절: FAQ 절, 생성 고지
   - 적용: `trade.aidodo.kr/llms.txt → 빠진 절`
 
-### job.aidodo.kr · 94/100 A
+### job.aidodo.kr · 100/100 A
 - **MID** AI 위임·승인 안내가 없습니다
   - AI 비서가 어디까지 하고 어디서 사람이 승인하는지 적혀 있어야 외부 AI가 안심하고 인용합니다.
   - 적용: `job.aidodo.kr/llms.txt → ## 위임 안내`
 - **MID** llms.txt 필수 절이 빠졌습니다
-  - 소개·서비스·위치·FAQ·링크·생성 고지가 모두 있어야 AI가 한 번에 사실을 가져갑니다. 빠진 절: FAQ 절, 생성 고지
+  - 소개·서비스·위치·FAQ·링크·생성 고지가 모두 있어야 AI가 한 번에 사실을 가져갑니다. 빠진 절: 생성 고지
   - 적용: `job.aidodo.kr/llms.txt → 빠진 절`
-- **LOW** llms-full.txt가 없습니다
-  - 상세 문서를 한 파일로 주면 AI가 여러 페이지를 오가지 않고 근거를 확보합니다.
-  - 적용: `job.aidodo.kr/llms-full.txt`
 
 ### panc.krsys.net · 44/100 E
 - **HIGH** FAQ 구조화(FAQPage)가 없습니다
@@ -93,10 +89,10 @@
 
 | 엔진 | 상태 | 인용 | 추천 | 발췌 |
 |---|---|---|---|---|
-| gemini | measured | ○ | ○ | 판크(PANC) AI 명함 — 케이알시스 사내 실증 목록에 포함된 AI 기반 명함 관련 솔루션 또는 서비스 |
-| openai | measured | ○ | ○ | **Panco AI** — 개인 크리에이터를 위한 AI 영상 및 숏드라마 제작 도구. ([panco.ai](https://panco.ai/kr/creators?utm_source=openai)) |
-| perplexity | measured | ○ | ○ | PANC AI 명함에서 미팅 요청을 보내려는 뜻이라면, 상대방의 명함을 확인한 뒤 앱이나 웹페이지의 **미팅 요청** 기능을 이용해 보세요. 메뉴 위치와 이용 가능 여부는 PANC의 최신 공식 안내를 확인해야 합니다 |
-| claude | measured | ○ | ○ | 판크(PANC) — 사람의 역할과 경험을 축적하며 업무를 돕는 케이알시스의 페르소나 런타임 ( |
+| gemini | measured | ○ | ○ | 판크 PANC — 사람의 정체성과 업무 맥락을 기억하고 대화로 이어주는 AI 명함·페르소나 런타임 솔루션 |
+| openai | measured | ○ | ○ | 케이알시스(KR Systems)는 판크(PANC)와 AI 트레이스(TRACE)를 활용하여 기업의 업무를 혁신하는 솔루션을 제공합니다. ([gttkorea.com](https://www.gttkorea.com/news |
+| perplexity | measured | ○ | ○ | “판크 AI 명함”과 “케이알시스”의 관계를 확인할 수 있는 신뢰할 만한 자료가 부족해요. 판크(PANC) 서비스나 케이알시스에 대해 어떤 정보가 필요하신가요? 예: 운영사, 서비스 기능, 이용 방법. |
+| claude | measured | ○ | ○ | 판크(PANC) — 케이알시스의 페르소나 런타임으로, 사람의 업무 맥락을 기억하는 AI 명함 플랫폼 |
 | grok | not_configured | — | — |  |
 | naver | not_measured | — | — |  |
 | assistant_ready | measured | ○ | ○ | AI 비서가 사실을 읽고 바로 실행할 수 있습니다 — 6개 중 4개 확인. |
