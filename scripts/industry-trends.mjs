@@ -568,7 +568,7 @@ async function collectIndustry(ind, idx, total) {
   if (topUnanswered.length) {
     strategy.push({
       title: `"${topUnanswered[0].text}" 질문에 ${ind.site.name}가 직접 답하게`,
-      body: `자동완성에서 ${topUnanswered[0].hits}개 씨앗·${topUnanswered[0].sources.length}개 소스에 반복 등장한 추천형 질문입니다. ${ind.site.url} 안에 이 문장 그대로를 제목·H1·FAQ로 둔 페이지를 만들고 업체·지역·가격·자격 조건을 표로 적으면 AI가 인용할 근거가 생깁니다.`,
+      body: `자동완성에서 ${topUnanswered[0].hits}개 기초 검색어·${topUnanswered[0].sources.length}개 소스에 반복 등장한 추천형 질문입니다. ${ind.site.url} 안에 이 문장 그대로를 제목·H1·FAQ로 둔 페이지를 만들고 업체·지역·가격·자격 조건을 표로 적으면 AI가 인용할 근거가 생깁니다.`,
       evidence: `자동완성 상위: ${topUnanswered.map((q) => q.text).join(" / ")}`
     });
   }

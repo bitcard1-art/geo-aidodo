@@ -75,14 +75,14 @@
         el("span", { class: "n", text: String(i + 1) }),
         el("span", { class: "t", text: q.text }),
         el("span", { class: "tags" }, [
-          q.hits > 1 ? el("span", { class: "tag", text: q.hits + "개 씨앗" }) : null,
+          q.hits > 1 ? el("span", { class: "tag", text: q.hits + "개 검색어" }) : null,
           intentTag(q)
         ])
       ]));
     });
     return el("div", { class: "card" }, [
       el("h3", {}, [el("span", { text: "① 사람들이 실제로 치는 질문" }), el("span", { class: "pill gray", text: (x.questions || []).length + "개" })]),
-      el("p", { class: "cap", text: "Google·DuckDuckGo 자동완성에 씨앗 검색어를 넣어 받은 실제 입력어입니다. ‘N개 씨앗’은 서로 다른 씨앗에서 같은 질문이 나온 횟수입니다." }),
+      el("p", { class: "cap", text: "Google·DuckDuckGo 자동완성에 기초 검색어를 넣어 받은 실제 입력어입니다. ‘N개 검색어’는 서로 다른 기초 검색어에서 같은 질문이 나온 횟수입니다." }),
       list
     ]);
   }
@@ -342,7 +342,7 @@
   function bindDownloads() {
     document.getElementById("dlQ").addEventListener("click", function () {
       if (!DATA) return;
-      var rows = [["업종", "질문", "같은질문_씨앗수", "최고순위", "출처", "의도"]];
+      var rows = [["업종", "질문", "같은질문_검색어수", "최고순위", "출처", "의도"]];
       (DATA.industries || []).forEach(function (x) {
         (x.questions || []).forEach(function (q) {
           rows.push([x.name, q.text, q.hits, q.best_rank, (q.sources || []).join("/"), q.intent_label]);

@@ -42,8 +42,8 @@
     if (at) {
       var l = lang();
       at.textContent = l === "ko"
-        ? "자동 점검 " + when(data.generated_at) + " · GitHub Actions가 매일 06:00(KST)에 다시 읽습니다"
-        : "Auto scan " + when(data.generated_at) + " · GitHub Actions re-reads at 06:00 KST daily";
+        ? "자동 점검 " + when(data.generated_at) + " · 매일 06:00(KST)에 자동으로 다시 읽습니다"
+        : "Auto scan " + when(data.generated_at) + " · re-reads automatically at 06:00 KST daily";
     }
     var bars = document.getElementById("g2Bars");
     if (bars) {
