@@ -1,5 +1,19 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-23 — ✨ UI 단순화 + 하단 캄프식 정리 (GEO·MCP 무손상)
+
+- **지시**: 의장 "Geo도 정리해줘" — kamf `1382232`·pro `f4d5d7b`·showcase `d1165c1`·trade `a720202`·b2b `bf959fa` 동일 기준.
+- **첫 화면 흐름(사람 눈엔 핵심만)**: 히어로 무료 AI 진단 → 실측 리포트 → `#visibility`(4 AI · 2 비서) → `#plans` 요금 카드 → `#connect` → `#faq`(11문항 전부 기본 접힘).
+- **하단 기본 접힘 `#aiDevInfo`(AI·개발자용 안내 보기)** 로 이동(문구·데이터 삭제 0): 장문 히어로/가시성/요금 리드, vis 루틴·면책, agents 안내, 담당 찾기(agent-finder), `#data-openness`, `#g2`, `#why`, `#panc-pickle`(3줄 가이드·판크 카드·전문 영업 7명), 요금 안내·MCP 데이터 통로, 이전 푸터(f-grid·f-bottom)·`aidodo-official`. 접힘 안 해시 링크는 해당 details 를 먼저 여는 스크립트 추가.
+- **하단 푸터(캄프 스타일)**: 링크 행 `AIDODO GEO` + 무료 가이드·cs 창구·이용약관(aidodo.kr/terms.html)·개인정보처리방침(aidodo.kr/privacy.html) → 접힘 1 `AI·개발자용 안내 보기`(llms.txt·llms-full·robots·sitemap·ai-catalog·MCP·2차 에이전트·276명 조직도) → 접힘 2 `AIDODO 패밀리 사이트 보기`(13카드) → 법정 사업자 고지 2줄 + `© 2026 주식회사 케이알시스 · KRSYS Inc.`. `<main>` 이 `<footer>` 를 감싸도록 변경. 새 푸터 CSS 는 홈(`footer.site.site-slim`)에만 적용(하위 페이지 영향 0).
+- **5개국어**: 새 키 29개(짧은 리드 3 · 푸터/법인/패밀리 26) ko/en/ja/vi/zh + `data-i18n-aria` 처리(geo.js).
+- **캐시**: geo.css?v=20261223clean1 · i18n.js?v=20261223clean1 · geo.js?v=20261223clean1 (sw.js 없음).
+- **실측 Before → After**: 페이지 높이 390 **16,799→6,572px** · 1440 **9,855→4,471px** · 푸터 390 1,111→426px · 1440 581→319px. 가로 넘침 0 · 콘솔 오류 0 · 실패 요청 0(라이브 390·360·1440). 라이브 QA 103/103. GEO 공식 API `geo_audit_site` **100 A → 100 A**, `scripts/geo-audit.mjs` monitor/audit **100/100 → 100/100**, 19항목 엔진 본문 추출 89.4%→95.1%. MCP `/mcp/public` 9도구·`/mcp` 46도구 스키마 해시 동일.
+- **파일**: `index.html` · `assets/geo.css` · `assets/geo.js` · `assets/i18n.js`
+- **스크린샷**: `downloads/geo-clean-390-top.png` · `geo-clean-390-bottom.png` · `geo-clean-1440-top.png` · `geo-clean-1440-bottom.png`
+- **증빙**: `downloads/geo-geo-before.json` · `geo-geo-after.json` · `geo-geo-script-before.json` · `geo-geo-script-after.json` · `geo-geo-engine-before.json` · `geo-geo-engine-after.json` · `geo-mcp-hash-before.txt` · `geo-mcp-hash-after.txt`
+- **커밋**: `a802220`
+
 ## 2026-12-19 (foot1) — 🦶 공용 푸터 정리(운영 법인 + GEO 한 줄 · 5개국어)
 
 - 공용 푸터(aidodo-official)의 전 플랫폼 요금표 벽·실증·브랜드 구분 문단 제거 → 운영 법인 + GEO 한 줄 안내(ko/en/ja/vi/zh), 모바일 잘림 방지 스타일.
