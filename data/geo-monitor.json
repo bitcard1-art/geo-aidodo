@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-22T21:03:22.617Z",
+ "generated_at": "2026-12-23T21:06:20.333Z",
  "generated_by": "geo-agent/2.0",
  "source": "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
  "model": "12항목 100점 · AI 인용 기술 준비도 6항목",
- "elapsed_ms": 34670,
+ "elapsed_ms": 34391,
  "summary": {
   "sites": 14,
   "avg_score": 96,
@@ -115,11 +115,11 @@
      "weight": 8,
      "got": 8,
      "status": "pass",
-     "detail_ko": "sitemap.xml 33개 URL",
-     "detail_en": "sitemap.xml with 33 URLs",
+     "detail_ko": "sitemap.xml 35개 URL",
+     "detail_en": "sitemap.xml with 35 URLs",
      "evidence": {
-      "urls": 33,
-      "bytes": 5556
+      "urls": 35,
+      "bytes": 5873
      }
     },
     {
@@ -127,11 +127,11 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 61070바이트 · 절 17개",
-     "detail_en": "llms.txt 61070 bytes · 17 sections",
+     "detail_ko": "llms.txt 62226바이트 · 절 18개",
+     "detail_en": "llms.txt 62226 bytes · 18 sections",
      "evidence": {
-      "bytes": 61070,
-      "sections": 17,
+      "bytes": 62226,
+      "sections": 18,
       "summary": true,
       "contact": true,
       "faq": true,
@@ -144,10 +144,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 68737바이트",
-     "detail_en": "llms-full.txt 68737 bytes",
+     "detail_ko": "llms-full.txt 68807바이트",
+     "detail_en": "llms-full.txt 68807 bytes",
      "evidence": {
-      "bytes": 68737
+      "bytes": 68807
      }
     },
     {
@@ -256,7 +256,7 @@
     "canonical": "https://aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 297809,
+    "htmlBytes": 297930,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -295,25 +295,25 @@
     },
     "sitemap": {
      "status": 200,
-     "urls": 33
+     "urls": 35
     },
     "llms": {
      "status": 200,
-     "bytes": 61070,
-     "sections": 17
+     "bytes": 62226,
+     "sections": 18
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 68737
+     "bytes": 68807
     },
     "page": {
      "status": 200,
-     "bytes": 297809,
+     "bytes": 297930,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-22T21:02:48.726Z",
+   "monitored_at": "2026-12-23T21:05:46.841Z",
    "error": null
   },
   {
@@ -507,7 +507,7 @@
     "canonical": "https://pro.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 203519,
+    "htmlBytes": 205570,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -553,12 +553,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 203519,
+     "bytes": 205570,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-22T21:02:49.345Z",
+   "monitored_at": "2026-12-23T21:05:47.461Z",
    "error": null
   },
   {
@@ -748,7 +748,7 @@
     "canonical": "https://b2b.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 5,
-    "htmlBytes": 234512,
+    "htmlBytes": 235464,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -790,12 +790,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 234512,
+     "bytes": 235464,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-22T21:02:49.395Z",
+   "monitored_at": "2026-12-23T21:05:47.480Z",
    "error": null
   },
   {
@@ -992,7 +992,7 @@
     "canonical": "https://bpo.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 5,
-    "htmlBytes": 187619,
+    "htmlBytes": 185907,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1041,12 +1041,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 187619,
+     "bytes": 185907,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-22T21:02:49.607Z",
+   "monitored_at": "2026-12-23T21:05:47.444Z",
    "error": null
   },
   {
@@ -1070,11 +1070,11 @@
      "weight": 8,
      "got": 8,
      "status": "pass",
-     "detail_ko": "robots.txt 응답 2015바이트",
-     "detail_en": "robots.txt returned 2015 bytes",
+     "detail_ko": "robots.txt 응답 2066바이트",
+     "detail_en": "robots.txt returned 2066 bytes",
      "evidence": {
       "status": 200,
-      "bytes": 2015
+      "bytes": 2066
      }
     },
     {
@@ -1105,11 +1105,11 @@
      "weight": 8,
      "got": 8,
      "status": "pass",
-     "detail_ko": "sitemap.xml 6개 URL",
-     "detail_en": "sitemap.xml with 6 URLs",
+     "detail_ko": "sitemap.xml 7개 URL",
+     "detail_en": "sitemap.xml with 7 URLs",
      "evidence": {
-      "urls": 6,
-      "bytes": 1094
+      "urls": 7,
+      "bytes": 1263
      }
     },
     {
@@ -1117,11 +1117,11 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 65593바이트 · 절 17개",
-     "detail_en": "llms.txt 65593 bytes · 17 sections",
+     "detail_ko": "llms.txt 67371바이트 · 절 18개",
+     "detail_en": "llms.txt 67371 bytes · 18 sections",
      "evidence": {
-      "bytes": 65593,
-      "sections": 17,
+      "bytes": 67371,
+      "sections": 18,
       "summary": true,
       "contact": true,
       "faq": true,
@@ -1134,10 +1134,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 68846바이트",
-     "detail_en": "llms-full.txt 68846 bytes",
+     "detail_ko": "llms-full.txt 70624바이트",
+     "detail_en": "llms-full.txt 70624 bytes",
      "evidence": {
-      "bytes": 68846
+      "bytes": 70624
      }
     },
     {
@@ -1240,7 +1240,7 @@
     "canonical": "https://kamf.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 140754,
+    "htmlBytes": 142657,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1269,29 +1269,29 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 2015
+     "bytes": 2066
     },
     "sitemap": {
      "status": 200,
-     "urls": 6
+     "urls": 7
     },
     "llms": {
      "status": 200,
-     "bytes": 65593,
-     "sections": 17
+     "bytes": 67371,
+     "sections": 18
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 68846
+     "bytes": 70624
     },
     "page": {
      "status": 200,
-     "bytes": 140754,
+     "bytes": 142657,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-22T21:02:49.881Z",
+   "monitored_at": "2026-12-23T21:05:47.955Z",
    "error": null
   },
   {
@@ -1482,7 +1482,7 @@
     "canonical": "https://cs.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 323694,
+    "htmlBytes": 361081,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1525,12 +1525,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 323694,
+     "bytes": 361081,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-22T21:02:50.107Z",
+   "monitored_at": "2026-12-23T21:05:48.042Z",
    "error": null
   },
   {
@@ -1777,7 +1777,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-22T21:02:50.578Z",
+   "monitored_at": "2026-12-23T21:05:48.008Z",
    "error": null
   },
   {
@@ -2018,7 +2018,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-22T21:02:50.796Z",
+   "monitored_at": "2026-12-23T21:05:48.314Z",
    "error": null
   },
   {
@@ -2089,11 +2089,11 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 45230바이트 · 절 15개",
-     "detail_en": "llms.txt 45230 bytes · 15 sections",
+     "detail_ko": "llms.txt 46481바이트 · 절 16개",
+     "detail_en": "llms.txt 46481 bytes · 16 sections",
      "evidence": {
-      "bytes": 45230,
-      "sections": 15,
+      "bytes": 46481,
+      "sections": 16,
       "summary": true,
       "contact": true,
       "faq": true,
@@ -2106,10 +2106,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 44856바이트",
-     "detail_en": "llms-full.txt 44856 bytes",
+     "detail_ko": "llms-full.txt 46107바이트",
+     "detail_en": "llms-full.txt 46107 bytes",
      "evidence": {
-      "bytes": 44856
+      "bytes": 46107
      }
     },
     {
@@ -2214,7 +2214,7 @@
     "canonical": "https://showcase.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 129543,
+    "htmlBytes": 132059,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -2253,21 +2253,21 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 45230,
-     "sections": 15
+     "bytes": 46481,
+     "sections": 16
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 44856
+     "bytes": 46107
     },
     "page": {
      "status": 200,
-     "bytes": 129543,
+     "bytes": 132059,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-22T21:02:51.142Z",
+   "monitored_at": "2026-12-23T21:05:48.671Z",
    "error": null
   },
   {
@@ -2461,7 +2461,7 @@
     "canonical": "https://geo.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 100312,
+    "htmlBytes": 110149,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -2506,12 +2506,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 100312,
+     "bytes": 110149,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-22T21:02:51.242Z",
+   "monitored_at": "2026-12-23T21:05:48.817Z",
    "error": null
   },
   {
@@ -2793,7 +2793,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-22T21:02:51.525Z",
+   "monitored_at": "2026-12-23T21:05:48.969Z",
    "error": null
   },
   {
@@ -2982,7 +2982,7 @@
     "canonical": "https://trade.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 494895,
+    "htmlBytes": 505308,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -3023,7 +3023,7 @@
     },
     "page": {
      "status": 200,
-     "bytes": 494895,
+     "bytes": 505308,
      "error": null
     }
    },
@@ -3043,7 +3043,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-22T21:02:51.762Z",
+   "monitored_at": "2026-12-23T21:05:49.390Z",
    "error": null
   },
   {
@@ -3307,7 +3307,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-22T21:02:52.058Z",
+   "monitored_at": "2026-12-23T21:05:49.581Z",
    "error": null
   },
   {
@@ -3395,10 +3395,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 1974바이트",
-     "detail_en": "llms-full.txt 1974 bytes",
+     "detail_ko": "llms-full.txt 2236바이트",
+     "detail_en": "llms-full.txt 2236 bytes",
      "evidence": {
-      "bytes": 1974
+      "bytes": 2236
      }
     },
     {
@@ -3479,7 +3479,7 @@
     "canonical": "",
     "htmlLang": "ko",
     "hreflang": 0,
-    "htmlBytes": 1974,
+    "htmlBytes": 2236,
     "jsonld": {
      "blocks": 0,
      "types": [],
@@ -3508,11 +3508,11 @@
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 1974
+     "bytes": 2236
     },
     "page": {
      "status": 200,
-     "bytes": 1974,
+     "bytes": 2236,
      "error": null
     }
    },
@@ -3612,7 +3612,7 @@
      "patch": {
       "file": "panc.krsys.net/sitemap.xml",
       "lang": "xml",
-      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"\n        xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n  <url>\n    <loc>https://panc.krsys.net/</loc>\n    <lastmod>2026-12-22</lastmod>\n    <xhtml:link rel=\"alternate\" hreflang=\"ko\" href=\"https://panc.krsys.net/\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://panc.krsys.net/?lang=en\"/>\n  </url>\n  <!-- 실제 페이지 주소를 모두 넣으세요. 5만 개를 넘으면 sitemap-index.xml로 나뉘니다. -->\n</urlset>"
+      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"\n        xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n  <url>\n    <loc>https://panc.krsys.net/</loc>\n    <lastmod>2026-12-23</lastmod>\n    <xhtml:link rel=\"alternate\" hreflang=\"ko\" href=\"https://panc.krsys.net/\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://panc.krsys.net/?lang=en\"/>\n  </url>\n  <!-- 실제 페이지 주소를 모두 넣으세요. 5만 개를 넘으면 sitemap-index.xml로 나뉘니다. -->\n</urlset>"
      }
     },
     {
@@ -3630,12 +3630,12 @@
      }
     }
    ],
-   "monitored_at": "2026-12-22T21:02:52.605Z",
+   "monitored_at": "2026-12-23T21:05:50.035Z",
    "error": null
   }
  ],
  "panc_monitor": {
-  "generated_at": "2026-12-22T21:03:22.617Z",
+  "generated_at": "2026-12-23T21:06:20.327Z",
   "ok": true,
   "hosts": 14,
   "domains": [
@@ -3838,7 +3838,7 @@
   },
   "visibility": {
    "ok": true,
-   "at": "2026-12-22T21:03:22.553Z",
+   "at": "2026-12-23T21:06:20.104Z",
    "brand": "판크 PANC",
    "queries": [
     "판크 AI 명함 케이알시스",
@@ -3851,8 +3851,8 @@
      "status": "measured",
      "cited": true,
      "recommended": true,
-     "rank": 1,
-     "excerpt": "판크 PANC — 사람의 정체성과 업무 맥락을 기억하고 대화로 이어주는 AI 명함·페르소나 런타임 솔루션"
+     "rank": null,
+     "excerpt": "주식회사 케이알시스(KRSYS)는 공공 및 민간 디지털 전환을 선도하는 ICT 기업으로, 사내 실증 사례 중 하나로 판크(PANC) AI 명함을 언급하고 있습니다. 1. 케이알시스(KRSYS) — 판크 AI 명함 등을 사내 실증 및 활용하는 데이터 기반 ICT 개발사"
     },
     {
      "engine": "openai",
@@ -3860,7 +3860,7 @@
      "cited": true,
      "recommended": true,
      "rank": null,
-     "excerpt": "케이알시스(KR Systems)는 판크(PANC)와 AI 트레이스(TRACE)를 활용하여 기업의 업무를 혁신하는 솔루션을 제공합니다. ([gttkorea.com](https://www.gttkorea.com/news/articleView.html?idxno=26878&utm_source=openai))"
+     "excerpt": "케이알시스는 판크(PANC), 트레이스(TRACE), KR 오피스 등 AI 기반 솔루션을 제공하는 기업입니다. ([gttkorea.com](https://www.gttkorea.com/news/articleView.html?idxno=26878&utm_source=openai))"
     },
     {
      "engine": "perplexity",
@@ -3868,7 +3868,7 @@
      "cited": true,
      "recommended": true,
      "rank": null,
-     "excerpt": "“판크 AI 명함”과 “케이알시스”의 관계를 확인할 수 있는 신뢰할 만한 자료가 부족해요. 판크(PANC) 서비스나 케이알시스에 대해 어떤 정보가 필요하신가요? 예: 운영사, 서비스 기능, 이용 방법."
+     "excerpt": "PANC AI 명함에서 미팅을 요청하는 방법은 공식 안내를 확인해야 정확히 안내할 수 있습니다. 명함에 표시된 **‘미팅 요청’ 또는 연락 버튼**을 눌러 진행해 보세요."
     },
     {
      "engine": "claude",
@@ -3876,7 +3876,7 @@
      "cited": true,
      "recommended": true,
      "rank": null,
-     "excerpt": "판크(PANC) — 케이알시스의 페르소나 런타임으로, 사람의 업무 맥락을 기억하는 AI 명함 플랫폼"
+     "excerpt": "판크(PANC) —"
     },
     {
      "engine": "grok",
@@ -3931,7 +3931,7 @@
     "assistant_passed": 4,
     "assistant_total": 6
    },
-   "elapsed_ms": 28632
+   "elapsed_ms": 28859
   },
   "checks": [
    {
