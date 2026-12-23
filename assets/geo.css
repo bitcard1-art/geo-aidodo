@@ -751,3 +751,80 @@ body.rail-open #aidodoAccount{display:none;}
 .sales-dir{margin:14px 0 0;font-size:11.6px;line-height:1.6;color:#64748B;}
 .sales-dir a{color:#B08344;text-decoration:underline;}
 @media (max-width:620px){.sales-block{padding:16px 14px 14px;}.sales-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}.sales-card{padding:9px 10px;}.sales-card b{font-size:12.6px;}.sales-card small{font-size:10.8px;}}
+
+/* ---------- footer · simple bottom (2026-12-23 · kamf style) ---------- */
+footer.site.site-slim{padding:34px 0 28px;}
+footer.site .foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.1);}
+.foot-brand{font-weight:800;font-size:13.5px;letter-spacing:.12em;color:#fff;}
+.foot-brand span{color:#8FA0BA;font-weight:700;letter-spacing:.06em;margin-left:4px;}
+.foot-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-width:0;}
+.foot-links .foot-link{font-size:12.5px;font-weight:600;color:#C3CEDF;text-decoration:none;min-width:0;}
+.foot-links .foot-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+.foot-fold{border-top:1px solid rgba(255,255,255,.1);}
+.foot-top + .foot-fold{border-top:0;}
+.foot-fold + .foot-fold{border-top:1px solid rgba(255,255,255,.1);}
+.foot-fold > summary{display:flex;align-items:center;gap:8px;padding:13px 0;list-style:none;cursor:pointer;font-size:12.8px;font-weight:700;letter-spacing:.01em;color:#C3CEDF;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;user-select:none;}
+.foot-fold > summary::-webkit-details-marker{display:none;}
+.foot-fold > summary::before{content:"▸";display:inline-block;font-size:11px;line-height:1;color:#8FA0BA;transition:transform .16s ease;}
+.foot-fold[open] > summary::before{transform:rotate(90deg);}
+.foot-fold > summary:hover{color:#fff;}
+.foot-fold > summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:5px;}
+.foot-fold-body{padding:2px 0 16px;min-width:0;}
+.foot-dev{margin:4px 0 10px;font-size:11.5px;line-height:1.7;color:#8C9AAE;word-break:keep-all;overflow-wrap:anywhere;}
+.foot-dev a{color:#A9B6C9;text-decoration:none;border-bottom:1px solid rgba(169,182,201,.4);}
+.foot-dev a:hover{color:#fff;}
+/* 접힘 안 이동 컨텐츠 — 흰 종이 위에 원래 모양대로 렌더 (텍스트 삭제 0) */
+.dev-paper{background:#fff;color:var(--ink);border-radius:14px;padding:2px 18px 10px;margin:8px 0 10px;overflow:hidden;}
+.dev-paper .container{padding:0;max-width:none;}
+.dev-paper .section{padding:26px 0;border-top:1px solid var(--line-2);border-bottom:0;background:transparent;}
+.dev-paper .agent-finder + .section{border-top:0;}
+.dev-paper .section h2{font-size:clamp(20px,2.6vw,27px);}
+.dev-paper .agent-finder{margin:8px 0 0;}
+.dev-lead{padding-top:12px;}
+.dev-paper .dev-lead p{margin:0 0 12px;font-size:13.5px;line-height:1.72;color:var(--slate);overflow-wrap:anywhere;}
+.dev-paper .dev-lead .hero-lead{color:var(--slate);font-size:13.8px;max-width:none;margin:0 0 12px;}
+.dev-paper .dev-lead .hero-lead strong{color:var(--ink);}
+.dev-paper .dev-lead .vis-routine{margin:0 0 12px;font-size:12.5px;}
+.dev-paper .dev-lead .vis-disclaimer{margin:0 0 12px;font-size:12px;}
+.dev-paper .dev-lead .agents-note{border:1px solid var(--line-2);border-radius:10px;margin:0 0 12px;padding:10px 14px;}
+.dev-paper .legacy-foot{border-top:1px solid var(--line-2);margin-top:6px;padding-top:16px;}
+.dev-paper .legacy-foot .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;}
+.dev-paper .legacy-foot h4{color:var(--navy-2);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;}
+.dev-paper .legacy-foot a{color:var(--slate);font-size:13px;}
+.dev-paper .legacy-foot a:hover{color:var(--accent);}
+.dev-paper .legacy-foot li{margin:6px 0;}
+.dev-paper .legacy-foot p{font-size:12.5px;line-height:1.7;color:var(--muted);}
+.dev-paper .legacy-foot .f-bottom{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);}
+.dev-paper .legacy-foot .aidodo-official{max-width:none !important;margin:14px 0 0 !important;padding:12px 0 0 !important;border-top:1px solid var(--line) !important;color:var(--muted) !important;}
+.dev-paper .legacy-foot .aidodo-official a{color:var(--slate);}
+/* 패밀리 사이트 카드 (기본 접힘 안) */
+.fam-sites .eco-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:4px 0 10px;}
+.fam-sites .eco-kicker{font-size:12px;font-weight:800;letter-spacing:.06em;color:#C3CEDF;}
+.fam-sites .eco-lead{font-size:11.5px;color:#8C9AAE;}
+.fam-sites .eco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:0;}
+.fam-sites .eco-card{display:flex;flex-direction:column;gap:2px;min-width:0;padding:11px 13px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:rgba(255,255,255,.04);text-decoration:none;color:inherit;}
+.fam-sites .eco-card:hover,.fam-sites .eco-card:focus-visible{border-color:#8FE3CF;background:rgba(255,255,255,.07);outline:none;}
+.fam-sites .eco-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.8px;font-weight:800;color:#fff;line-height:1.35;}
+.fam-sites .eco-role{font-size:11.2px;line-height:1.5;color:#A9B6C9;overflow-wrap:anywhere;}
+.fam-sites .eco-dom{font-size:10.6px;color:#7F92AB;letter-spacing:.01em;}
+.fam-sites .eco-tag{font-size:9.5px;font-weight:800;color:#0F172A;background:#8FE3CF;border-radius:999px;padding:1px 6px;}
+.fam-sites .eco-card.is-current{border-color:#8FE3CF;}
+/* 법정 사업자 고지 — 작은 글씨 2줄 + © */
+footer.site .foot-legal{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:flex-start;margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;line-height:1.65;color:#8A99B0;}
+footer.site .foot-legal .biz{flex:1 1 560px;min-width:0;}
+footer.site .foot-legal .biz p{margin:0 0 2px;font-size:11px;line-height:1.65;color:#8A99B0;}
+footer.site .foot-legal .biz .sep{opacity:.5;}
+footer.site .foot-legal .biz a{color:inherit;text-decoration:none;font-size:inherit;}
+footer.site .foot-legal .biz a:hover{color:#fff;text-decoration:underline;}
+footer.site .foot-legal .foot-copy{margin:0;font-size:11px;color:#8A99B0;white-space:nowrap;}
+@media(max-width:760px){
+  .foot-links{gap:4px 10px;}
+  .foot-fold > summary{padding:12px 0;}
+  .dev-paper{padding:2px 12px 8px;}
+  .dev-paper .section{padding:22px 0;}
+  .dev-paper .legacy-foot .f-grid{grid-template-columns:1fr;gap:18px;}
+  footer.site .foot-legal .biz{flex-basis:100%;font-size:10.5px;}
+  footer.site .foot-legal .biz p{font-size:10.5px;}
+  footer.site .foot-legal .foot-copy{white-space:normal;font-size:10.5px;}
+  .fam-sites .eco-grid{grid-template-columns:1fr 1fr;}
+}

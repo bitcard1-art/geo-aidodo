@@ -50,6 +50,10 @@
       var v = t(el.getAttribute("data-i18n-alt"));
       if (v) el.setAttribute("alt", v);
     });
+    qsa("[data-i18n-aria]").forEach(function (el) {
+      var v = t(el.getAttribute("data-i18n-aria"));
+      if (v) el.setAttribute("aria-label", v);
+    });
     if (langSelect) langSelect.value = state.lang;
     /* 하단 공식 정보 — 영문 화면에서는 한국어 조각을 숨기고 이미 있는 English 조각만 보여 준다(2026-12-19) */
     qsa(".aidodo-official [data-ko-part]").forEach(function (el) { el.hidden = state.lang === "en"; });
