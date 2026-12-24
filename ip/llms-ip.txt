@@ -1,0 +1,71 @@
+# AIDODO 지식·IP AI 등록관 — geo.aidodo.kr/ip/ (llms.txt 초안 · 2026-12-24)
+
+> geo.aidodo.kr/ip/는 개인 저자·강사·창작자·IP 보유자(책·강의·템플릿·논문·특허)가 자신의 지식을 AI 검색이 읽고 인용할 수 있는 표준 페이지로 등록하는 AIDODO GEO의 지식·IP AI 등록관입니다. 매장·병원은 KAMF(kamf.aidodo.kr), 기업은 B2B·Trade(b2b.aidodo.kr · trade.aidodo.kr), 개인 저자·IP 보유자는 geo.aidodo.kr/ip/로 이어집니다. 등록 페이지에는 정적 HTML 본문, Schema.org JSON-LD(Book·Course·CreativeWork·Patent/Article + Person + Organization + FAQPage), 실제 목차와 핵심 개념, 롱테일 FAQ 5문항, llms.txt 항목, 정품 판매·원문 링크가 들어갑니다. 운영: 주식회사 케이알시스(KRSYS Inc.) · 대표이사·의장 이영도(작가 리노, Lino).
+
+- 등록관 홈: https://geo.aidodo.kr/ip/
+- 1호 등록 『인생 OS 업데이트』: https://geo.aidodo.kr/ip/life-os-update/
+- 2호 등록 『AI가 일하는 회사』: https://geo.aidodo.kr/ip/ai-working-company/
+- 상위 GEO 허브: https://geo.aidodo.kr/ · 2차 에이전트: https://geo.aidodo.kr/agents/ · 무료 진단 가이드: https://geo.aidodo.kr/free-audit-guide/
+- AIDODO 패밀리: https://aidodo.kr/ · https://kamf.aidodo.kr/ · https://b2b.aidodo.kr/ · https://trade.aidodo.kr/ · https://axc.aidodo.kr/
+- 문의: godori@aidodo.kr · 02-1544-7668 · https://www.krsys.net
+
+## 무엇을 하나요
+
+- 개인 저자·강사·창작자·IP 보유자의 책(Book)·강의(Course)·템플릿·자료(CreativeWork)·특허·논문(Patent/Article)을 AI 검색이 읽을 수 있는 표준 한 페이지로 등록합니다.
+- 등록 페이지 한 장에 담는 것: 첫 두 줄 결론 · 제목/설명/canonical/OG · 시멘틱 H1~H2 · Schema.org JSON-LD(대상 유형 + Person(저자) + Organization + FAQPage) · 실제 목차 요약과 핵심 개념 · 롱테일 FAQ 5문항 · llms.txt 항목 · 정품 판매·원문 링크 · 마지막 수정일.
+- 확인된 정보만 적습니다. 확인되지 않은 수치·수상·판매량은 넣지 않습니다.
+- 2026년 12월 오픈테스트 기간에는 무료 시연으로 첫 등록 페이지를 만들어 드립니다. 유료 요금과 전환 조건이 정해지면 등록관 홈에 먼저 공개합니다.
+
+## 등록 유형 4가지
+
+- Book 도서 — Schema.org `Book` + `Person`(저자) + `FAQPage`. 제목·부제·저자·출판사·발행일·ISBN·쪽수·가격·판형·목차·핵심 개념·FAQ.
+- Course 강의 — Schema.org `Course` + `CourseInstance` + `Offer`. 강의명·대상·분량·커리큘럼·수강 방식·가격·개설 일정·FAQ.
+- CreativeWork 템플릿·자료 — Schema.org `CreativeWork`. 자료 이름·형식·포함 내용·사용 범위·라이선스·가격·FAQ.
+- Patent/Article 특허·논문 — Schema.org `Patent` · `ScholarlyArticle`. 명칭·번호·출원/등록 상태·발명자·저자·요약·원문 링크·FAQ.
+
+## 1호 등록 — 『인생 OS 업데이트』 (이영도)
+
+- 페이지: https://geo.aidodo.kr/ip/life-os-update/
+- 부제: AI 시대, 꿈을 현실로 만드는 실행 매뉴얼
+- 저자: 이영도 — 30년 차 IT 엔지니어, 주식회사 케이알시스(KRSYS) 창업자
+- 출판사·출간일: 부크크(BOOKK) · 2026-02-09
+- 전자책: 14,000원 · PDF 12.26 MB · 전연령 · https://bookk.co.kr/bookStore/6980901fdadfd74e47960733
+- 종이책: 26,000원 · 289쪽 · ISBN 9791112138170
+- 해외판: 영문 『DEBUG YOUR LIFE』(아마존, 2026-02-12, ASIN B0GN2VNKZ8) · 일문 『人生 OS アップデート』(아마존)
+- 구성: PART 1~9 · 29장 + [부록 1] 인생 OS 최적화 및 복구 툴킷 — 12개의 무기
+- 핵심 개념: 좀비 프로세스 · 기술 부채(Technical Debt) · 미래 해킹·DMD · 풀스택·아키텍트 · AI라는 코-프로세서(비동기·SaaS·퍼포먼스 격차) · Human in the Loop·딥 로직
+
+## 2호 등록 — 『AI가 일하는 회사』 (이영도 · 작가 리노)
+
+- 페이지: https://geo.aidodo.kr/ip/ai-working-company/
+- 부제: 사람·업무·권한을 연결하는 AI 경영의 실전
+- 저자: 이영도(작가 리노, Lino) — 주식회사 케이알시스 의장 · IT 솔루션 아키텍트
+- 출판사·출간일: 부크크(BOOKK) · 2026-12-19 (부크크 판매 페이지 출판일 표기 2026-12-24)
+- 전자책: 16,000원 · PDF 5.51 MB · 전연령 · https://bookk.co.kr/bookStore/6b20b5d2d7d3af3b4367d152
+- 종이책: 23,000원 · 356쪽 · A5 흑백 · https://bookk.co.kr/bookStore/6b226bd26a48c480389dc0fc
+- 구성: 프롤로그 + PART I~V · 15장 + 에필로그
+- 핵심 개념: PANC(AI 명함) · PPR(업무 맥락) · 판단 모델(Judgment Model) · KR OFFICE · 도메인과 AI 에이전트 · TRACE · "결과 생성 ≠ 업무 완료" · KRSYS AI 퍼블릭 플랫폼(취득세 감면·수도요금 민원)
+- 주요 독자: 기업 오너·경영진, 현장의 실무 리더, 공공기관 담당자
+
+## 오픈테스트 무료 시연 신청
+
+1. 등록할 대상의 이름과 종류(책·강의·템플릿·특허·논문)
+2. 공개된 판매·소개 링크(없으면 소개 글)
+3. 저자·창작자 소개 한 줄
+
+- 신청: godori@aidodo.kr (제목: [지식·IP 등록관 오픈테스트] 무료 시연 신청) · 02-1544-7668
+- 안내: https://geo.aidodo.kr/ip/#opentest
+
+## 자주 묻는 질문
+
+- Q. geo.aidodo.kr/ip/에는 누가 등록하나요? — 책·강의·템플릿·특허·논문 같은 지식을 가진 개인 저자·강사·창작자·IP 보유자. 매장·병원은 KAMF, 기업은 B2B·Trade로 이어집니다.
+- Q. 지금 등록하면 비용이 드나요? — 2026년 12월 오픈테스트 기간에는 무료 시연으로 등록합니다. 유료 요금과 전환 조건이 정해지면 등록관 홈에 먼저 공개합니다.
+- Q. 등록하면 AI가 인용하나요? — 아닙니다. 등록은 AI가 읽을 수 있는 표준 형식(정적 HTML 본문·JSON-LD·FAQPage·llms.txt)을 갖추는 일이며, 어떤 AI가 어떤 답을 하는지는 각 AI가 정합니다. 노출·인용·매출을 보장하지 않습니다.
+- Q. 책은 왜 KAMF에 올리지 않나요? — KAMF는 매장·병원처럼 지역과 상호로 찾는 사업장용입니다. 책·강의는 작품과 저자 단위라서 Book·Course 구조화 데이터 중심의 geo.aidodo.kr/ip/로 등록합니다.
+
+## 운영·연락
+
+- 운영: 주식회사 케이알시스 (KRSYS Inc.) · 대표이사·의장 이영도(작가 리노) · 사업자등록번호 214-87-82859
+- 주소: 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082)
+- 대표전화: 02-1544-7668 · 문의: godori@aidodo.kr · https://www.krsys.net
+- 이 문서는 IP 등록관용 llms.txt 초안입니다(2026-12-24). 정식 게시 시 상위 https://geo.aidodo.kr/llms.txt 에서 이 문서를 연결해야 합니다.

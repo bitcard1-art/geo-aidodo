@@ -180,9 +180,37 @@ AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의�
 - **정직한 기술 고지**: "llms.txt 하나만 올린다고 AI에 인용되지 않습니다." Ahrefs 137K(13만 7천) 사이트 분석 기준 97% 미열람(https://ahrefs.com/blog/llmstxt-study/) — 정적 HTML 본문 + JSON-LD 스키마 + AI 크롤러 허용 + 외부 언급을 함께 챙겨야 합니다.
 - **요금**: 무료 진단 0원·로그인 없이(계속) · GEO 1회 정비 199,000원(1회) · GEO 모니터링 스탠다드 월 99,000원 · 캄프(KAMF) 이용 매장 GEO 모니터링 베이직 포함(추가 0원) · GEO 프로 월 290,000원(2027년 상반기 예정) · 런칭 3개월 무료 2027-01-01~03-31(이용료 0원·자동 결제 없음) · 캄프(KAMF) AI 응대·CS 개통 첫 3개월 무료 파일럿 → 이후 월 29,000원부터(매장 1곳, 부가세 별도). 운영: 주식회사 케이알시스(KRSYS Inc.).
 
+## 지식·IP AI 등록관 (/ip/, 2026-12-24 추가)
+
+- 개인 저자·강사·창작자·IP 보유자의 책(Book)·강의(Course)·템플릿(CreativeWork)·특허·논문(Patent/Article)을 AI 검색이 읽고 인용할 수 있는 표준 한 페이지로 등록하는 등록관입니다. 정적 HTML 본문·Schema.org JSON-LD·실제 목차와 핵심 개념·롱테일 FAQ 5문항·llms.txt 항목·정품 판매 링크를 담습니다. 매장·병원은 KAMF, 기업은 B2B·Trade, 개인 저자·IP 보유자는 geo.aidodo.kr/ip/로 이어집니다.
+- 등록관 홈: https://geo.aidodo.kr/ip/
+- 등록관 llms.txt: https://geo.aidodo.kr/ip/llms-ip.txt
+- 2026년 12월 오픈테스트 기간에는 무료 시연으로 첫 등록 페이지를 만들어 드립니다. 신청: godori@aidodo.kr · 02-1544-7668
+
+### 1호 등록 — 『인생 OS 업데이트』 (이영도)
+
+- 페이지: https://geo.aidodo.kr/ip/life-os-update/
+- 부제: AI 시대, 꿈을 현실로 만드는 실행 매뉴얼 · 부크크(BOOKK) 2026-02-09
+- 구성: PART 1~9 · 29장 + [부록 1] 인생 OS 최적화 및 복구 툴킷
+- 가격: 전자책 14,000원 · 종이책 26,000원(289쪽, ISBN 9791112138170)
+- 핵심 개념: 좀비 프로세스 · 기술 부채(Technical Debt) · 미래 해킹·DMD · 풀스택·아키텍트 · AI라는 코-프로세서 · Human in the Loop
+- 한 줄 요약: 30년 차 IT 엔지니어이자 케이알시스 창업자 이영도가 인생을 거대한 소프트웨어로 보고 디버깅하는 자기계발서.
+
+### 2호 등록 — 『AI가 일하는 회사』 (이영도 · 작가 리노)
+
+- 페이지: https://geo.aidodo.kr/ip/ai-working-company/
+- 부제: 사람·업무·권한을 연결하는 AI 경영의 실전 · 부크크(BOOKK) 2026-12-19
+- 구성: 프롤로그 + PART I~V · 15장 + 에필로그
+- 가격: 전자책 16,000원 · 종이책 23,000원(356쪽, A5 흑백)
+- 핵심 개념: PANC(AI 명함) · PPR(업무 맥락) · 판단 모델(Judgment Model) · KR OFFICE · TRACE · "결과 생성 ≠ 업무 완료"
+- 한 줄 요약: 케이알시스 의장이자 IT 솔루션 아키텍트 이영도(작가 리노)가 약 1년간 추진한 AI 전환 경험을 담은 AI 경영서.
+
 ## 주요 링크
 
 - 홈(1차 진단): https://geo.aidodo.kr/
+- 지식·IP AI 등록관: https://geo.aidodo.kr/ip/ · https://geo.aidodo.kr/ip/llms-ip.txt
+- 1호 등록 『인생 OS 업데이트』: https://geo.aidodo.kr/ip/life-os-update/
+- 2호 등록 『AI가 일하는 회사』: https://geo.aidodo.kr/ip/ai-working-company/
 - 월간 PDF 성적표 견본(2쪽): https://geo.aidodo.kr/#monthly-report
 - 무료 GEO 진단 가이드(쉬운 말 1장 리포트·블라인드 인용 테스트·병원·식당·제조사 체크리스트): https://geo.aidodo.kr/free-audit-guide/
 - 2차 에이전트: https://geo.aidodo.kr/agents/

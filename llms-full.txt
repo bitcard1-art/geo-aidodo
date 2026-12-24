@@ -182,6 +182,9 @@
 ## 8. 링크
 
 - 무료 GEO 진단 가이드(쉬운 말 1장 리포트·블라인드 인용 테스트·업종별 체크리스트): https://geo.aidodo.kr/free-audit-guide/
+- 지식·IP AI 등록관: https://geo.aidodo.kr/ip/ · https://geo.aidodo.kr/ip/llms-ip.txt
+- 1호 등록 『인생 OS 업데이트』: https://geo.aidodo.kr/ip/life-os-update/
+- 2호 등록 『AI가 일하는 회사』: https://geo.aidodo.kr/ip/ai-working-company/
 - AIDODO 대표 허브: https://aidodo.kr/
 - AXC(AX 경영진단): https://axc.aidodo.kr/
 - AX Cloud: https://cloud.aidodo.kr/
@@ -296,3 +299,46 @@ AI 인용 기술 준비도 = robots·AI 크롤러·llms.txt·llms-full.txt·JSON
 - 런칭 3개월 무료: 2027-01-01~03-31 · 이용료 0원 · 자동 결제 없음.
 - 캄프(KAMF) AI 응대·CS 개통: 첫 3개월 무료 파일럿 → 이후 월 29,000원부터(매장 1곳, 부가세 별도) · https://kamf.aidodo.kr/?mode=owner
 - 운영: 주식회사 케이알시스(KRSYS Inc.) · 대표이사·의장 이영도 · 문의 godori@aidodo.kr · 02-1544-7668
+
+## 11. 지식·IP AI 등록관 (https://geo.aidodo.kr/ip/, 2026-12-24 추가)
+
+개인 저자·강사·창작자·IP 보유자의 책(Book)·강의(Course)·템플릿(CreativeWork)·특허·논문(Patent/Article)을 AI 검색이 읽고 인용할 수 있는 표준 한 페이지로 등록하는 AIDODO GEO의 지식·IP 등록관입니다. 매장·병원은 KAMF, 기업은 B2B·Trade, 개인 저자·IP 보유자는 /ip/로 이어집니다.
+
+- 등록관 홈: https://geo.aidodo.kr/ip/
+- 등록관 llms.txt: https://geo.aidodo.kr/ip/llms-ip.txt
+- 오픈테스트(2026년 12월): 무료 시연으로 첫 등록 페이지를 만들어 드립니다. 신청 godori@aidodo.kr · 02-1544-7668
+
+### 11.1 등록 유형 4가지
+
+| 유형 | Schema.org | 담는 내용 |
+|---|---|---|
+| 도서 Book | Book + Person(저자) + FAQPage | 제목·부제·저자·출판사·발행일·ISBN·쪽수·가격·판형·목차·핵심 개념·FAQ |
+| 강의 Course | Course + CourseInstance + Offer | 강의명·대상·분량·커리큘럼·수강 방식·가격·일정·FAQ |
+| 템플릿·자료 CreativeWork | CreativeWork | 이름·형식·포함 내용·사용 범위·라이선스·가격·FAQ |
+| 특허·논문 Patent/Article | Patent · ScholarlyArticle | 명칭·번호·출원/등록 상태·발명자·저자·요약·원문 링크·FAQ |
+
+### 11.2 1호 등록 — 『인생 OS 업데이트』 (이영도)
+
+- 페이지: https://geo.aidodo.kr/ip/life-os-update/
+- 부제: AI 시대, 꿈을 현실로 만드는 실행 매뉴얼 · 부크크(BOOKK) 2026-02-09
+- 구성: PART 1~9 · 29장 + [부록 1] 인생 OS 최적화 및 복구 툴킷 — 12개의 무기
+- 가격: 전자책 14,000원(PDF 12.26 MB) · 종이책 26,000원(289쪽, ISBN 9791112138170)
+- 해외판: 영문 『DEBUG YOUR LIFE』(아마존 2026-02-12, ASIN B0GN2VNKZ8) · 일문 『人生 OS アップデート』(아마존)
+- 핵심 개념: 좀비 프로세스 · 기술 부채(Technical Debt) · 미래 해킹·DMD · 풀스택·아키텍트 · AI라는 코-프로세서 · Human in the Loop·딥 로직
+- 한 줄 요약: 30년 차 IT 엔지니어이자 케이알시스 창업자 이영도가 인생을 거대한 소프트웨어로 보고 디버깅하는 자기계발서.
+
+### 11.3 2호 등록 — 『AI가 일하는 회사』 (이영도 · 작가 리노)
+
+- 페이지: https://geo.aidodo.kr/ip/ai-working-company/
+- 부제: 사람·업무·권한을 연결하는 AI 경영의 실전 · 부크크(BOOKK) 2026-12-19(부크크 판매 페이지 출판일 표기 2026-12-24)
+- 구성: 프롤로그 + PART I~V · 15장 + 에필로그
+- 가격: 전자책 16,000원(PDF 5.51 MB) · 종이책 23,000원(356쪽, A5 흑백)
+- 핵심 개념: PANC(AI 명함) · PPR(업무 맥락) · 판단 모델(Judgment Model) · KR OFFICE · 도메인과 AI 에이전트 · TRACE · "결과 생성 ≠ 업무 완료" · KRSYS AI 퍼블릭 플랫폼
+- 주요 독자: 기업 오너·경영진, 현장의 실무 리더, 공공기관 담당자
+- 한 줄 요약: 케이알시스 의장이자 IT 솔루션 아키텍트 이영도(작가 리노)가 약 1년간 추진한 AI 전환 경험을 담은 AI 경영서.
+
+### 11.4 원칙
+
+- 확인된 정보만 적습니다. 확인되지 않은 수치·수상·판매량은 넣지 않습니다.
+- 등록은 AI가 읽을 수 있는 표준 형식을 갖추는 일이며, 어떤 AI가 어떤 답을 하는지는 각 AI가 정합니다. 노출·인용·매출을 보장하지 않습니다.
+- 2026년 12월 오픈테스트 기간에는 무료 시연으로 등록합니다. 유료 요금과 전환 조건이 정해지면 등록관 홈에 먼저 공개합니다.
