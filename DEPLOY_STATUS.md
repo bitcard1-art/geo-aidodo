@@ -1,5 +1,11 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-24 — 🧹 판크 AI 명함 옛 인원 표기 정리 (`100명 체제` → `276명 체제`, 커밋 `107e512`)
+
+- **지시**: 의장 "geo.aidodo.kr의 100명 체제 문구 … 바로 정리해 주세요."
+- **변경(전→후)**: `index.html` `.sales-dir` `AIDODO 판크 AI 명함 100명 체제(의장 포함 · AI 직원 99명 · 전문 영업 39명)` → `AIDODO 판크 AI 명함 276명 체제(의장 포함 · AI 직원 275명 · 50개국)` · `assets/i18n.js` `psales.dir` 5개국어(ko·en·ja·vi·zh) 동일 교체(`i18n.js?v=20261224org`) · `llms.txt` PANC 절 제목·본문·English `100명 / 99 AI staff` → `276명(의장 1+AI 직원 275명·50개국)` · `scripts/panc-monitor.mjs` 주석.
+- **검증(라이브)**: `https://geo.aidodo.kr/` HTTP 200 · `100명 체제`/`AI 직원 99명` **0건** · 5개국어 `?lang=en/ja/vi/zh` 렌더 276 반영·구표기 0 · `llms.txt` `100명` 0건. 1440·390 콘솔 오류 0 · 가로 넘침 0px.
+
 ## 2026-12-23 — ✨ UI 단순화 + 하단 캄프식 정리 (GEO·MCP 무손상)
 
 - **지시**: 의장 "Geo도 정리해줘" — kamf `1382232`·pro `f4d5d7b`·showcase `d1165c1`·trade `a720202`·b2b `bf959fa` 동일 기준.
