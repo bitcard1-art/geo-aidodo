@@ -582,6 +582,211 @@
     list.innerHTML = out.join("");
   }
 
+  /* ── 값어치 리포트 (2026-12-25) — 500점 성적표·한 줄 판정 · 경쟁사 대비 빠진 것 · 10분 실행 처방 Top 3 · MCP 실행 체크 ── */
+  var vrSnippets = [];
+  function vrAxisRows(data) {
+    var ax = (data && data.axes) || null;
+    if (!ax) return null;
+    return [
+      { key: "a", cls: "ax-a", letter: "A", ax: ax.axis_a_technical || {} },
+      { key: "b", cls: "ax-b", letter: "B", ax: ax.axis_b_observed || {} },
+      { key: "c", cls: "ax-c", letter: "C", ax: ax.axis_c_visibility || {} },
+      { key: "d", cls: "ax-d", letter: "D", ax: ax.axis_d_trust || ax.axis_d_trust_action || {} },
+      { key: "e", cls: "ax-e", letter: "E", ax: ax.axis_e_execution || {} }
+    ];
+  }
+  function vrCleanPhone(list) {
+    var arr = list || [];
+    for (var i = 0; i < arr.length; i++) {
+      var s = String(arr[i] || "").trim();
+      if (/^0\d{1,2}-\d{3,4}-\d{4}$/.test(s)) return s;
+    }
+    return arr.length ? String(arr[0] || "").trim() : "";
+  }
+  function vrKindFor(p) {
+    var s = String((p && p.issue) || "") + " " + String((p && p.action) || "");
+    if (/kamf|캄프|동의|로그인|등록|디렉토리|디렉터리|consent|sign.?up|register|directory/i.test(s)) return "canon";
+    if (/연락처|전화|번호|주소|이메일|표기|통일|contact|phone|address|email/i.test(s)) return "contact";
+    if (/가격|요금|구독|범위|상품|메뉴|가격표|price|pricing|plan|scope|menu/i.test(s)) return "price";
+    if (/faq|질문|답변|question|answer/i.test(s)) return "faq";
+    return "faq";
+  }
+  function vrSnippet(kind, data, name, issueText) {
+    var facts = data.facts || {};
+    var contacts = facts.contacts || {};
+    var na = t("vr.act.na");
+    var phone = vrCleanPhone(contacts.phones) || na;
+    var email = (contacts.emails || [])[0] || na;
+    var addr = contacts.address_hint || na;
+    var url = (data.site && (data.site.final_url || data.site.url)) || (data.input && data.input.url_or_name) || na;
+    var contact = vrCleanPhone(contacts.phones) || (contacts.emails || [])[0] || na;
+    if (kind === "canon") return t("vr.act.canon").replace(/\{name\}/g, name).replace(/\{contact\}/g, contact).replace(/\{url\}/g, url);
+    if (kind === "contact") return t("vr.act.contact").replace(/\{phone\}/g, phone).replace(/\{email\}/g, email).replace(/\{addr\}/g, addr);
+    if (kind === "price") return t("vr.act.price");
+    var qs = (data.ai && data.ai.questions) || [];
+    var q = qs[0] || {};
+    if (qs.length > 1) {
+      var words = String(issueText || "").split(/[^0-9A-Za-z가-힣]+/).filter(function (w) { return w.length >= 2; });
+      var best = null, bestSc = 0;
+      qs.forEach(function (item) {
+        var sc = 0;
+        words.forEach(function (w) { if (String(item.question || "").indexOf(w) >= 0) sc++; });
+        if (sc > bestSc) { bestSc = sc; best = item; }
+      });
+      if (best) q = best;
+    }
+    if (q.question) return t("vr.act.faq").replace(/\{q\}/g, q.question).replace(/\{a\}/g, q.draft || na);
+    return t("vr.act.faq").replace(/\{q\}/g, "[" + na + "]").replace(/\{a\}/g, "[" + na + "]");
+  }
+  function renderValueReport(data) {
+    var host = $("valueReport");
+    if (!host) return;
+    var rows = vrAxisRows(data);
+    if (!rows) { host.hidden = true; return; }
+    host.hidden = false;
+    var measured = rows.filter(function (r) { return r.ax.measured && typeof r.ax.value === "number"; });
+    var unmeasured = rows.length - measured.length;
+    var total = measured.reduce(function (s, r) { return s + r.ax.value; }, 0);
+
+    var elTotal = $("vrTotal");
+    if (elTotal) elTotal.textContent = measured.length ? String(total) : "—";
+    var elMeas = $("vrMeasured");
+    if (elMeas) elMeas.textContent = t("vr.meas").replace("{n}", String(measured.length)).replace("{m}", String(unmeasured));
+
+    var bars = $("vrBars");
+    if (bars) {
+      bars.innerHTML = rows.map(function (r) {
+        var ok = r.ax.measured && typeof r.ax.value === "number";
+        var v = ok ? Math.max(0, Math.min(100, Math.round(r.ax.value))) : null;
+        return '<li class="vr-bar">' +
+          '<span class="k ' + r.cls + '">' + r.letter + '</span>' +
+          '<span class="t"><b>' + esc(t("axes." + r.key + ".name")) + '</b>' +
+          '<span class="track"><span class="fill" style="width:' + (v === null ? 0 : v) + '%"></span></span></span>' +
+          '<span class="v">' + (v === null ? esc(t("axes.pending")) : esc(String(v)) + '<small>/100</small>') + '</span>' +
+          '</li>';
+      }).join("");
+    }
+
+    /* 한 줄 판정 — 실제 5축 값에서만 계산한다(지어내지 않음) */
+    var vEl = $("vrVerdict");
+    if (vEl) {
+      var strong = null, weaks = [];
+      measured.forEach(function (r) {
+        if (r.ax.value >= 70 && (!strong || r.ax.value > strong.ax.value)) strong = r;
+        if (r.ax.value < 70) weaks.push(r);
+      });
+      weaks.sort(function (a, b) { return a.ax.value - b.ax.value; });
+      function lbl(r) { return t("vr.v." + r.key).replace("{v}", String(Math.round(r.ax.value))); }
+      var txt;
+      if (!measured.length) txt = t("vr.v.none");
+      else if (!weaks.length) txt = t("vr.v.good");
+      else if (strong) txt = t("vr.v.strongWeak").replace("{strong}", lbl(strong)).replace("{weak}", weaks.slice(0, 2).map(lbl).join(" · "));
+      else txt = t("vr.v.low").replace("{weak}", weaks.slice(0, 2).map(lbl).join(" · "));
+      vEl.textContent = txt;
+    }
+
+    /* 경쟁사 대비 빠진 것 — 자동 점검된 사실만 표시, 나머지는 '직접 확인' */
+    var gapList = $("vrGapList");
+    if (gapList) {
+      var tech = data.tech || {};
+      var facts = data.facts || {};
+      var jl = tech.jsonld || {};
+      var types = facts.jsonld_types || jl.types || [];
+      var hasOffer = types.indexOf("Offer") >= 0;
+      var hasFaq = Boolean(jl.has_faq);
+      var sameAs = (facts.semantic && facts.semantic.same_as_count) || 0;
+      var Dg = ((data.axes || {}).axis_d_trust || (data.axes || {}).axis_d_trust_action) || {};
+      var cg = Dg.competitor_gap || null;
+      var compK = (cg && typeof cg.competitor_only_answers === "number") ? cg.competitor_only_answers : null;
+      var compS = (cg && cg.competitor_only_sources) ? cg.competitor_only_sources.length : null;
+      var Eg = (data.axes || {}).axis_e_execution || {};
+      var dag = (data.execution && data.execution.delegation_actions) || {};
+      var realC = (typeof Eg.real_count === "number") ? Eg.real_count : (dag.real_count || 0);
+      var testC = (typeof Eg.test_count === "number") ? Eg.test_count : (dag.test_count || 0);
+      var yes = t("vr.gap.yes"), no = t("vr.gap.no");
+      function gi(cls, label, detail) {
+        var stTxt = cls === "ok" ? t("vr.gap.st.ok") : cls === "miss" ? t("vr.gap.st.miss") : t("vr.gap.st.check");
+        return '<li class="vr-gap-item ' + cls + '"><span class="st">' + esc(stTxt) + '</span><div><b>' + esc(label) + '</b><p>' + esc(detail) + '</p></div></li>';
+      }
+      var gh = [];
+      gh.push(gi("check", t("vr.gap.i1"), t("vr.gap.d1")));
+      gh.push(gi(hasOffer ? "ok" : "miss", t("vr.gap.i2"), t("vr.gap.d2").replace("{s}", hasOffer ? yes : no)));
+      gh.push(gi(hasFaq ? "ok" : "miss", t("vr.gap.i3"), t("vr.gap.d3").replace("{s}", hasFaq ? yes : no)));
+      var d4 = (compK === null)
+        ? t("vr.gap.d4no")
+        : t("vr.gap.d4").replace("{n}", String(sameAs)).replace("{k}", String(compK)).replace("{s}", String(compS === null ? 0 : compS));
+      var c4 = (sameAs > 0 && (compK === null || compK === 0)) ? "ok" : (sameAs === 0 ? "miss" : "check");
+      gh.push(gi(c4, t("vr.gap.i4"), d4));
+      var d5 = realC > 0
+        ? t("vr.gap.d5ok").replace("{r}", String(realC)).replace("{t}", String(testC))
+        : t("vr.gap.d5no").replace("{t}", String(testC));
+      gh.push(gi(realC > 0 ? "ok" : "miss", t("vr.gap.i5"), d5));
+      gapList.innerHTML = gh.join("");
+    }
+
+    /* 10분 실행 처방 카드 Top 3 — ai.prescription 에서 3개 + 복붙 예시 템플릿 */
+    var actBox = $("vrActions");
+    if (actBox) {
+      vrSnippets = [];
+      var nm = data.name || (data.input && data.input.url_or_name) || "";
+      var list = ((data.ai && data.ai.prescription) || []).slice(0, 3);
+      if (!list.length) {
+        actBox.innerHTML = '<p class="vr-sub">' + esc(t("vr.act.empty")) + '</p>';
+      } else {
+        actBox.innerHTML = list.map(function (p, i) {
+          var kind = vrKindFor(p);
+          var mins = (kind === "canon" || kind === "contact") ? 5 : 10;
+          var sn = vrSnippet(kind, data, nm, (p.issue || "") + " " + (p.action || ""));
+          vrSnippets.push(sn);
+          return '<article class="vr-act">' +
+            '<div class="top"><span class="pri">' + (i + 1) + '</span>' +
+            '<span class="eta">' + esc(t("vr.act.eta").replace("{m}", String(mins))) + '</span></div>' +
+            '<h4>' + esc(p.issue || "") + '</h4>' +
+            '<p><b>' + esc(t("vr.act.todo")) + '</b> ' + esc(p.action || "") + '</p>' +
+            (p.expected ? '<p class="exp">' + esc(p.expected) + '</p>' : '') +
+            '<div class="vr-snip-h"><span>' + esc(t("vr.act.snip")) + ' · ' + esc(t("vr.act.sn." + kind)) + '</span>' +
+            '<button type="button" class="vr-copy" data-vr-copy="' + i + '">' + esc(t("vr.act.copy")) + '</button></div>' +
+            '<pre class="vr-snip">' + esc(sn) + '</pre>' +
+            '</article>';
+        }).join("");
+      }
+    }
+
+    /* E축 실행 체크 — 실 DB 실고객 수 + 지금 켜져 있는 MCP 연결 */
+    var mcpList = $("vrMcpList");
+    if (mcpList) {
+      var Em = (data.axes || {}).axis_e_execution || {};
+      var dam = (data.execution && data.execution.delegation_actions) || {};
+      var rc = (typeof Em.real_count === "number") ? Em.real_count : (dam.real_count || 0);
+      var tc = (typeof Em.test_count === "number") ? Em.test_count : (dam.test_count || 0);
+      var it = [];
+      it.push('<li class="' + (rc > 0 ? "ok" : "no") + '">' + esc((rc > 0 ? t("vr.mcp.e1") : t("vr.mcp.e1none")).replace("{r}", String(rc)).replace("{t}", String(tc))) + '</li>');
+      it.push('<li class="ok">' + esc(t("vr.mcp.c1")) + '</li>');
+      it.push('<li class="ok">' + esc(t("vr.mcp.c2")) + '</li>');
+      it.push('<li class="ok">' + esc(t("vr.mcp.c3")) + '</li>');
+      it.push('<li class="wait">' + esc(t("vr.mcp.c4")) + '</li>');
+      it.push('<li class="wait">' + esc(t("vr.mcp.c5")) + '</li>');
+      mcpList.innerHTML = it.join("");
+    }
+  }
+  document.addEventListener("click", function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest(".vr-copy") : null;
+    if (!el) return;
+    var idx = Number(el.getAttribute("data-vr-copy"));
+    var text = vrSnippets[idx] || "";
+    if (!text) return;
+    function done() { el.textContent = t("vr.act.copied"); setTimeout(function () { el.textContent = t("vr.act.copy"); }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { alert(t("vr.act.copyfail")); });
+    } else {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove(); done();
+      } catch (e) { alert(t("vr.act.copyfail")); }
+    }
+  });
+
   function renderReport(data) {
     reportBody.style.display = "block";
     var score = data.score || {};
@@ -679,6 +884,8 @@
 
     // 5축 패널 — A 기술 · B 관측 · C 실제 AI 노출·인용·SoV · D 신뢰·정확도·경쟁사 갭 · E 실행·전환
     renderAxes(data);
+    // 값어치 리포트 — 500점 성적표 · 한 줄 판정 · 경쟁사 대비 빠진 것 · 10분 실행 처방 Top 3 · MCP 실행 체크 (2026-12-25)
+    renderValueReport(data);
 
     // 후보 목록을 보여 주는 중에는 같은 내용을 두 번 그리지 않는다(목록이 곧 후보 카드).
     if ((state.candidates || []).length >= 2) {
@@ -982,6 +1189,30 @@
     try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
     catch (e) { if (target.scrollIntoView) target.scrollIntoView({ block: "start" }); }
   }
+  /* 예시 JSON(2026-12-18)에는 axes 가 없어, 클릭 시 /v1/geo/axes 실측(B~E)과 audit score(A)를 합쳐 5축 성적표를 보여 준다. */
+  var sampleAxesPromise = null;
+  function attachSampleAxes(data) {
+    if (!sampleAxesPromise) {
+      var su = (data.input && data.input.url_or_name) || "https://geo.aidodo.kr/";
+      sampleAxesPromise = fetch(API + "/v1/geo/axes?url=" + encodeURIComponent(su))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return (j && j.axes) || null; })
+        .catch(function () { sampleAxesPromise = null; return null; });
+    }
+    return sampleAxesPromise.then(function (ax) {
+      if (!ax) return data;
+      var out = {};
+      Object.keys(ax).forEach(function (k) { out[k] = ax[k]; });
+      out.axis_a_technical = {
+        key: "axis_a_technical", measured: Boolean(data.score && typeof data.score.value === "number"),
+        value: data.score ? data.score.value : null, max: 100, grade: data.score ? data.score.grade : "",
+        note_ko: "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+        note_en: "Measured from on-page technical items only — not actual AI search exposure, ranking or citation."
+      };
+      data.axes = out;
+      return data;
+    });
+  }
   var geoSampleBtn = $("geoSampleBtn");
   async function showGeoSample(ev) {
     if (ev) ev.preventDefault();
@@ -989,6 +1220,7 @@
     if (geoSampleBtn) geoSampleBtn.disabled = true;
     try {
       var data = await loadGeoSample();
+      if (!data.axes) { try { await attachSampleAxes(data); } catch (e) {} }
       var input = data.input || {};
       state.type = input.business_type || "company";
       syncTypeChip(state.type);
