@@ -1,8 +1,8 @@
 # AIDODO 패밀리 13개 도메인 + 판크(panc.krsys.net) GEO 정합성 리포트 (2차 인용 모니터링)
 
-- 점검 시각: **2026-12-25 03:44 UTC** · 생성: `geo-agent/2.2` · 14곳 × 12항목
+- 점검 시각: **2026-12-25 21:04 UTC** · 생성: `geo-agent/2.2` · 14곳 × 12항목
 - 평균 **96/100 A** · 항목 통과 **160/168 (95%)** · 기술 항목 득점률(노출 아님) 평균 **96%** · 개선 제안 **12건**
-- 3축: **A 기술 항목 득점률(노출 아님)** = 위 점수 · **B 크롤링·색인·유입 관측** = pending · **C 실제 AI 노출·인용** = pending (미측정은 0점이 아니라 null)
+- 5축: **A 기술 항목 득점률(노출 아님)** = 위 점수 · **B 크롤링·색인·유입 관측** · **C 실제 AI 노출·인용·SoV** · **D 신뢰·정확도·경쟁사 갭** · **E 실행·전환** (B·C·D·E 실측은 API /v1/geo/audit · 미측정은 0점이 아니라 null)
 
 | 사이트 | 기술 정합성(A) | 등급 | 기술 항목 득점률(노출 아님) | 미통과 항목 | 제안 | 색인 차단 |
 |---|---|---|---|---|---|---|
@@ -82,7 +82,17 @@
 - **PASS** domain_discovery_4 — 13개 도메인 × 4종 모두 HTTP 200·JSON 정상
 - **PASS** panc_discovery_4 — panc.krsys.net 4종: robots 200·llms 200·ai-catalog 200·mcp 200 · mcp endpoint https://api.aidodo.kr/mcp
 - **PASS** panc_link_in_llms — 13개 도메인 llms.txt 모두 PANC·api.aidodo.kr/mcp 안내 포함
-- **WARN** panc_ai_citation — 외부 AI 인용 실측 실패: skipped
+- **PASS** panc_ai_citation — 외부 AI 인용 실측 5/5 — gemini, openai, perplexity, claude, assistant_ready
+
+| 엔진 | 상태 | 인용 | 추천 | 발췌 |
+|---|---|---|---|---|
+| gemini | measured | ○ | ○ | 판크(PANC) — 사람의 경험과 업무 맥락을 연결하는 AI 명함 기능 |
+| openai | measured | ○ | ○ | 케이알시스(KR Systems)는 판크(PANC) AI와 협력하여 기업 업무에 AI를 통합하는 솔루션을 개발하고 있습니다. ([gttkorea.com](https://www.gttkorea.com/news/artic |
+| perplexity | measured | ○ | ○ | PANC AI 명함으로 미팅을 요청하려면, 명함에 표시된 연락처나 공식 웹사이트의 문의 채널을 이용하세요. 회사나 담당자 정보가 없어 미팅 요청처를 확인할 수 없습니다. |
+| claude | measured | ○ | ○ | 케이알시스(KRSYS Inc.)의 AI 명함 서비스는 판크(PANC)로 확인됩니다. 다만 출처는 주로 회사 자체 GitHub 페이지라 독립 검증은 되지 않았습니다. |
+| grok | not_configured | — | — |  |
+| naver | not_measured | — | — |  |
+| assistant_ready | measured | ○ | ○ | AI 비서가 사실을 읽고 바로 실행할 수 있습니다 — 6개 중 4개 확인. |
 
 ## 점수 규칙 (12항목 100점)
 

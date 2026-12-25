@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-25T03:44:40.799Z",
+ "generated_at": "2026-12-25T21:04:00.974Z",
  "generated_by": "geo-agent/2.2",
  "source": "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
  "model": "12항목 100점 · 기술 항목 득점률 6항목(노출 아님)",
- "elapsed_ms": 3411,
+ "elapsed_ms": 36416,
  "summary": {
   "sites": 14,
   "avg_score": 96,
@@ -135,22 +135,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -218,10 +240,10 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 64938바이트 · 절 18개",
-     "detail_en": "llms.txt 64938 bytes · 18 sections",
+     "detail_ko": "llms.txt 67250바이트 · 절 18개",
+     "detail_en": "llms.txt 67250 bytes · 18 sections",
      "evidence": {
-      "bytes": 64938,
+      "bytes": 67250,
       "sections": 18,
       "summary": true,
       "contact": true,
@@ -237,10 +259,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 71055바이트",
-     "detail_en": "llms-full.txt 71055 bytes",
+     "detail_ko": "llms-full.txt 72614바이트",
+     "detail_en": "llms-full.txt 72614 bytes",
      "evidence": {
-      "bytes": 71055
+      "bytes": 72614
      }
     },
     {
@@ -349,7 +371,7 @@
     "canonical": "https://aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 351824,
+    "htmlBytes": 352369,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -395,23 +417,23 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 64938,
+     "bytes": 67250,
      "sections": 18,
      "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 71055,
+     "bytes": 72614,
      "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 351824,
+     "bytes": 352369,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:44:37.625Z",
+   "monitored_at": "2026-12-25T21:03:24.983Z",
    "error": null
   },
   {
@@ -494,22 +516,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -758,7 +802,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:44:37.643Z",
+   "monitored_at": "2026-12-25T21:03:25.230Z",
    "error": null
   },
   {
@@ -841,22 +885,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -1046,7 +1112,7 @@
     "canonical": "https://b2b.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 5,
-    "htmlBytes": 235464,
+    "htmlBytes": 235475,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1093,12 +1159,12 @@
     },
     "page": {
      "status": 200,
-     "bytes": 235464,
+     "bytes": 235475,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:44:37.687Z",
+   "monitored_at": "2026-12-25T21:03:25.685Z",
    "error": null
   },
   {
@@ -1181,22 +1247,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -1451,7 +1539,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:44:37.837Z",
+   "monitored_at": "2026-12-25T21:03:25.990Z",
    "error": null
   },
   {
@@ -1534,22 +1622,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -1604,11 +1714,11 @@
      "weight": 8,
      "got": 8,
      "status": "pass",
-     "detail_ko": "sitemap.xml 16개 URL",
-     "detail_en": "sitemap.xml with 16 URLs",
+     "detail_ko": "sitemap.xml 17개 URL",
+     "detail_en": "sitemap.xml with 17 URLs",
      "evidence": {
-      "urls": 16,
-      "bytes": 2782,
+      "urls": 17,
+      "bytes": 2951,
       "declared": "https://kamf.aidodo.kr/sitemap.xml"
      }
     },
@@ -1617,11 +1727,11 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 76876바이트 · 절 22개",
-     "detail_en": "llms.txt 76876 bytes · 22 sections",
+     "detail_ko": "llms.txt 80349바이트 · 절 23개",
+     "detail_en": "llms.txt 80349 bytes · 23 sections",
      "evidence": {
-      "bytes": 76876,
-      "sections": 22,
+      "bytes": 80349,
+      "sections": 23,
       "summary": true,
       "contact": true,
       "faq": true,
@@ -1636,10 +1746,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 80129바이트",
-     "detail_en": "llms-full.txt 80129 bytes",
+     "detail_ko": "llms-full.txt 83602바이트",
+     "detail_en": "llms-full.txt 83602 bytes",
      "evidence": {
-      "bytes": 80129
+      "bytes": 83602
      }
     },
     {
@@ -1776,19 +1886,19 @@
     },
     "sitemap": {
      "status": 200,
-     "urls": 16,
+     "urls": 17,
      "soft404": false,
      "declared": "https://kamf.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
-     "bytes": 76876,
-     "sections": 22,
+     "bytes": 80349,
+     "sections": 23,
      "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 80129,
+     "bytes": 83602,
      "soft404": false
     },
     "page": {
@@ -1798,7 +1908,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:44:38.437Z",
+   "monitored_at": "2026-12-25T21:03:26.152Z",
    "error": null
   },
   {
@@ -1881,22 +1991,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -2139,7 +2271,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:44:38.472Z",
+   "monitored_at": "2026-12-25T21:03:26.012Z",
    "error": null
   },
   {
@@ -2222,22 +2354,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -2488,7 +2642,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:44:38.822Z",
+   "monitored_at": "2026-12-25T21:03:26.256Z",
    "error": null
   },
   {
@@ -2571,22 +2725,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -2831,7 +3007,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:44:38.948Z",
+   "monitored_at": "2026-12-25T21:03:26.562Z",
    "error": null
   },
   {
@@ -2914,22 +3090,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -2997,11 +3195,11 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 47647바이트 · 절 17개",
-     "detail_en": "llms.txt 47647 bytes · 17 sections",
+     "detail_ko": "llms.txt 49186바이트 · 절 18개",
+     "detail_en": "llms.txt 49186 bytes · 18 sections",
      "evidence": {
-      "bytes": 47647,
-      "sections": 17,
+      "bytes": 49186,
+      "sections": 18,
       "summary": true,
       "contact": true,
       "faq": true,
@@ -3016,10 +3214,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 47273바이트",
-     "detail_en": "llms-full.txt 47273 bytes",
+     "detail_ko": "llms-full.txt 48812바이트",
+     "detail_en": "llms-full.txt 48812 bytes",
      "evidence": {
-      "bytes": 47273
+      "bytes": 48812
      }
     },
     {
@@ -3124,7 +3322,7 @@
     "canonical": "https://showcase.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 135880,
+    "htmlBytes": 139158,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -3166,23 +3364,23 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 47647,
-     "sections": 17,
+     "bytes": 49186,
+     "sections": 18,
      "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 47273,
+     "bytes": 48812,
      "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 135880,
+     "bytes": 139158,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:44:39.064Z",
+   "monitored_at": "2026-12-25T21:03:26.719Z",
    "error": null
   },
   {
@@ -3265,22 +3463,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -3349,10 +3569,10 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 47321바이트 · 절 16개",
-     "detail_en": "llms.txt 47321 bytes · 16 sections",
+     "detail_ko": "llms.txt 48810바이트 · 절 16개",
+     "detail_en": "llms.txt 48810 bytes · 16 sections",
      "evidence": {
-      "bytes": 47321,
+      "bytes": 48810,
       "sections": 16,
       "summary": true,
       "contact": true,
@@ -3368,10 +3588,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 50885바이트",
-     "detail_en": "llms-full.txt 50885 bytes",
+     "detail_ko": "llms-full.txt 52237바이트",
+     "detail_en": "llms-full.txt 52237 bytes",
      "evidence": {
-      "bytes": 50885
+      "bytes": 52237
      }
     },
     {
@@ -3403,10 +3623,10 @@
      "weight": 8,
      "got": 8,
      "status": "pass",
-     "detail_ko": "FAQPage 16문항",
-     "detail_en": "FAQPage with 16 questions",
+     "detail_ko": "FAQPage 17문항",
+     "detail_en": "FAQPage with 17 questions",
      "evidence": {
-      "questions": 16
+      "questions": 17
      }
     },
     {
@@ -3473,7 +3693,7 @@
     "canonical": "https://geo.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 133833,
+    "htmlBytes": 146228,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -3489,7 +3709,7 @@
       "Question",
       "Answer"
      ],
-     "faqQuestions": 16
+     "faqQuestions": 17
     },
     "textHas": {
      "price": true,
@@ -3512,23 +3732,23 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 47321,
+     "bytes": 48810,
      "sections": 16,
      "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 50885,
+     "bytes": 52237,
      "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 133833,
+     "bytes": 146228,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:44:39.149Z",
+   "monitored_at": "2026-12-25T21:03:27.033Z",
    "error": null
   },
   {
@@ -3611,22 +3831,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -3912,7 +4154,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-25T03:44:39.305Z",
+   "monitored_at": "2026-12-25T21:03:27.241Z",
    "error": null
   },
   {
@@ -3995,22 +4237,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -4264,7 +4528,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-25T03:44:39.350Z",
+   "monitored_at": "2026-12-25T21:03:27.437Z",
    "error": null
   },
   {
@@ -4347,22 +4611,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -4630,7 +4916,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-25T03:44:39.392Z",
+   "monitored_at": "2026-12-25T21:03:27.784Z",
    "error": null
   },
   {
@@ -4713,22 +4999,44 @@
      "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
      "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
     },
-    "axis_d_trust_action": {
-     "key": "axis_d_trust_action",
-     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
-     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+    "axis_d_trust": {
+     "key": "axis_d_trust",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭",
+     "label_en": "D · Trust, accuracy and competitor gaps",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "note_ko": "감성(추천/중립/부정)·오정보(환각) 탐지·경쟁사 갭(경쟁사만 인용된 출처)을 실측합니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Sentiment · misinformation (hallucination) detection · competitor gaps — measured by /v1/geo/audit. Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·경쟁사 갭 (하위호환 키)",
+     "label_en": "D · Trust, accuracy and competitor gaps (legacy key)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭을 측정합니다. 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation detection and competitor gaps. Unmeasured is not zero.",
      "planned": [
       "sentiment",
       "misinformation",
       "competitor_gap",
       "booking_quote_conversion"
      ]
+    },
+    "axis_e_execution": {
+     "key": "axis_e_execution",
+     "label_ko": "E · 실행·전환 — 예약·견적 접수 & 오정보 자동 정정",
+     "label_en": "E · Execution and conversion — bookings, quotes and misinformation auto-correction",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "delegation_actions 실 DB의 예약·견적 접수(테스트/시연 분리)와 오정보 정정 큐를 셉니다(API /v1/geo/audit). 미측정은 0점이 아닙니다.",
+     "note_en": "Counts bookings/quotes from the real delegation_actions DB (test/demo split) and the correction queue (/v1/geo/audit). Unmeasured is not zero."
     }
    },
    "items": [
@@ -5044,12 +5352,12 @@
      }
     }
    ],
-   "monitored_at": "2026-12-25T03:44:40.043Z",
+   "monitored_at": "2026-12-25T21:03:28.674Z",
    "error": null
   }
  ],
  "panc_monitor": {
-  "generated_at": "2026-12-25T03:44:40.799Z",
+  "generated_at": "2026-12-25T21:04:00.870Z",
   "ok": true,
   "hosts": 14,
   "domains": [
@@ -5251,8 +5559,101 @@
    "four_ok": true
   },
   "visibility": {
-   "ok": false,
-   "error": "skipped"
+   "ok": true,
+   "at": "2026-12-25T21:03:59.397Z",
+   "brand": "판크 PANC",
+   "queries": [
+    "판크 AI 명함 케이알시스",
+    "PANC AI 명함으로 미팅 요청",
+    "panc.krsys.net 판크 명함"
+   ],
+   "engines": [
+    {
+     "engine": "gemini",
+     "status": "measured",
+     "cited": true,
+     "recommended": true,
+     "rank": null,
+     "excerpt": "판크(PANC) — 사람의 경험과 업무 맥락을 연결하는 AI 명함 기능"
+    },
+    {
+     "engine": "openai",
+     "status": "measured",
+     "cited": true,
+     "recommended": true,
+     "rank": null,
+     "excerpt": "케이알시스(KR Systems)는 판크(PANC) AI와 협력하여 기업 업무에 AI를 통합하는 솔루션을 개발하고 있습니다. ([gttkorea.com](https://www.gttkorea.com/news/articleView.html?idxno=26878&utm_source=openai))"
+    },
+    {
+     "engine": "perplexity",
+     "status": "measured",
+     "cited": true,
+     "recommended": true,
+     "rank": null,
+     "excerpt": "PANC AI 명함으로 미팅을 요청하려면, 명함에 표시된 연락처나 공식 웹사이트의 문의 채널을 이용하세요. 회사나 담당자 정보가 없어 미팅 요청처를 확인할 수 없습니다."
+    },
+    {
+     "engine": "claude",
+     "status": "measured",
+     "cited": true,
+     "recommended": true,
+     "rank": null,
+     "excerpt": "케이알시스(KRSYS Inc.)의 AI 명함 서비스는 판크(PANC)로 확인됩니다. 다만 출처는 주로 회사 자체 GitHub 페이지라 독립 검증은 되지 않았습니다."
+    },
+    {
+     "engine": "grok",
+     "status": "not_configured",
+     "cited": false,
+     "recommended": false,
+     "rank": null,
+     "excerpt": ""
+    },
+    {
+     "engine": "naver",
+     "status": "not_measured",
+     "cited": false,
+     "recommended": false,
+     "rank": null,
+     "excerpt": ""
+    },
+    {
+     "engine": "assistant_ready",
+     "status": "measured",
+     "cited": true,
+     "recommended": true,
+     "rank": null,
+     "excerpt": "AI 비서가 사실을 읽고 바로 실행할 수 있습니다 — 6개 중 4개 확인."
+    }
+   ],
+   "summary": {
+    "measured": 5,
+    "cited": [
+     "gemini",
+     "openai",
+     "perplexity",
+     "claude",
+     "assistant_ready"
+    ],
+    "recommended": [
+     "gemini",
+     "openai",
+     "perplexity",
+     "claude",
+     "assistant_ready"
+    ],
+    "uncited": [],
+    "needs_patch": [],
+    "not_configured": [
+     "grok"
+    ],
+    "not_measured": [
+     "naver"
+    ],
+    "assistant_ready": true,
+    "assistant_passed": 4,
+    "assistant_total": 6
+   },
+   "elapsed_ms": 29393
   },
   "checks": [
    {
@@ -5275,9 +5676,9 @@
    },
    {
     "key": "panc_ai_citation",
-    "status": "warn",
-    "detail_ko": "외부 AI 인용 실측 실패: skipped",
-    "detail_en": "AI citation check failed: skipped"
+    "status": "pass",
+    "detail_ko": "외부 AI 인용 실측 5/5 — gemini, openai, perplexity, claude, assistant_ready",
+    "detail_en": "AI citation measured 5/5 — gemini, openai, perplexity, claude, assistant_ready"
    }
   ]
  }
