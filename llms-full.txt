@@ -307,6 +307,8 @@ robots.txt 8 · AI 크롤러 허용 12(OAI-SearchBot·Claude-SearchBot·Perplexi
 
 - 등록관 홈: https://geo.aidodo.kr/ip/
 - 등록관 llms.txt: https://geo.aidodo.kr/ip/llms-ip.txt
+- 저자 공식 네이버 블로그(네이버 검색·네이버 AI 브리핑 채널): https://blog.naver.com/ydlee69 — "인생 OS 업데이트, 인공지능 주도 기업 | 이영도"
+- 외부 출처(인터뷰·서지): 지티티코리아 인터뷰 2026-09-02 https://www.gttkorea.com/news/articleView.html?idxno=26878 · 시민일보 2013-05-27 https://siminilbo.co.kr/news/newsview.php?ncode=179533042341020 · 북프라이스 『인공지능 주도 기업』(ISBN 9791112177148) https://www.bookprice.co.kr/compare.jsp?isbn=9791112177148
 - 오픈테스트(2026년 12월): 무료 시연으로 첫 등록 페이지를 만들어 드립니다. 신청 godori@aidodo.kr · 02-1544-7668
 
 ### 11.1 등록 유형 4가지
@@ -321,6 +323,7 @@ robots.txt 8 · AI 크롤러 허용 12(OAI-SearchBot·Claude-SearchBot·Perplexi
 ### 11.2 1호 등록 — 『인생 OS 업데이트』 (이영도)
 
 - 페이지: https://geo.aidodo.kr/ip/life-os-update/
+- 저자 공식 채널: 네이버 블로그 https://blog.naver.com/ydlee69 — "인생 OS 업데이트, 인공지능 주도 기업 | 이영도"
 - 부제: AI 시대, 꿈을 현실로 만드는 실행 매뉴얼 · 부크크(BOOKK) 2026-02-09
 - 구성: PART 1~9 · 29장 + [부록 1] 인생 OS 최적화 및 복구 툴킷 — 12개의 무기
 - 가격: 전자책 14,000원(PDF 12.26 MB) · 종이책 26,000원(289쪽, ISBN 9791112138170 · 알라딘 https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=388520957)
@@ -333,6 +336,7 @@ robots.txt 8 · AI 크롤러 허용 12(OAI-SearchBot·Claude-SearchBot·Perplexi
 ### 11.3 2호 등록 — 『AI가 일하는 회사』 (이영도 · 작가 리노)
 
 - 페이지: https://geo.aidodo.kr/ip/ai-working-company/
+- 저자 공식 채널: 네이버 블로그 https://blog.naver.com/ydlee69 — "인생 OS 업데이트, 인공지능 주도 기업 | 이영도"
 - 부제: 사람·업무·권한을 연결하는 AI 경영의 실전 · 부크크(BOOKK) 2026-12-24(부크크 판매 페이지 출판일 표기 · 확인일 2026-12-24)
 - 구성: 프롤로그 + PART I~V · 15장 + 에필로그
 - 가격: 전자책 16,000원(PDF 5.51 MB · 전연령) · 종이책 23,000원(356쪽, A5 흑백 — 2026-12-24 기준 부크크 19세 이상 성인인증 계정만 열람·구매 가능, 전자책은 즉시 구매 가능)
