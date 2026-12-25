@@ -532,8 +532,13 @@
         if (tech.llms_full) chip("llms-full", tech.llms_full.status === "ok");
         if (tech.ai_crawlers) {
           var c = tech.ai_crawlers;
-          var allowed = ["GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended"].filter(function (b) { return c[b] && c[b].allowed; }).length;
-          chip("AI crawler", allowed === 4, allowed + "/4");
+          var sb = tech.search_bots || c;
+          var names = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Googlebot"];
+          var allowed = names.filter(function (b) { return sb[b] && sb[b].allowed; }).length;
+          chip(state.lang === "ko" ? "검색·인용 봇" : "Search bots", allowed === 4, allowed + "/4");
+        }
+        if (data.index_gate && data.index_gate.blocked) {
+          out.push('<span class="chip bad">' + (state.lang === "ko" ? "색인 차단 " : "Index block ") + esc((data.index_gate.directives || []).join("·")) + " (-" + esc(String(data.index_gate.penalty || 0)) + ")</span>");
         }
         if (tech.jsonld) chip("JSON-LD", Boolean(tech.jsonld.has_organization), (tech.jsonld.types || []).slice(0, 2).join("·"));
       }
@@ -553,6 +558,7 @@
       var msg = "";
       if (data.mode === "name" && !(data.directory_matches || []).length) msg = t("warn.name");
       else if (data.site && data.site.checked && !data.site.reachable) msg = t("warn.unreachable");
+      else if (data.index_gate && data.index_gate.blocked) msg = (state.lang === "ko" ? data.index_gate.detail_ko : data.index_gate.detail_en) || "";
       warn.textContent = msg;
       warn.style.display = msg ? "block" : "none";
     }
