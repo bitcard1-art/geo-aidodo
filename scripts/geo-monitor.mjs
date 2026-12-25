@@ -39,6 +39,7 @@ const results = await core.monitorAll(sites, {
 const trimmed = results.map((r) => ({
   key: r.key, host: r.host, url: r.url, type: r.type, name: r.name,
   score: r.score, grade: r.grade, citation: r.citation,
+  raw_score: r.raw_score, eligible: r.eligible, index_gate: r.index_gate || null, axes: r.axes || null,
   items: (r.items || []).map((i) => ({
     key: i.key, weight: i.weight, got: i.got, status: i.status,
     detail_ko: i.detail_ko, detail_en: i.detail_en, evidence: i.evidence
@@ -71,7 +72,7 @@ const snapshot = {
   generated_at: new Date().toISOString(),
   generated_by: core.VERSION,
   source: "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
-  model: "12항목 100점 · AI 인용 기술 준비도 6항목",
+  model: "12항목 100점 · 기술 항목 득점률 6항목(노출 아님)",
   elapsed_ms: Date.now() - started,
   summary,
   sites: trimmed,
@@ -87,13 +88,14 @@ const md = [];
 md.push("# AIDODO 패밀리 13개 도메인 + 판크(panc.krsys.net) GEO 정합성 리포트 (2차 인용 모니터링)");
 md.push("");
 md.push(`- 점검 시각: **${snapshot.generated_at.replace("T", " ").slice(0, 16)} UTC** · 생성: \`${core.VERSION}\` · ${trimmed.length}곳 × 12항목`);
-md.push(`- 평균 **${summary.avg_score}/100 ${summary.avg_grade}** · 항목 통과 **${summary.passed}/${summary.checks} (${summary.pass_rate}%)** · AI 인용 기술 준비도 평균 **${summary.citation_avg}%** · 개선 제안 **${summary.findings}건**`);
+md.push(`- 평균 **${summary.avg_score}/100 ${summary.avg_grade}** · 항목 통과 **${summary.passed}/${summary.checks} (${summary.pass_rate}%)** · 기술 항목 득점률(노출 아님) 평균 **${summary.citation_avg}%** · 개선 제안 **${summary.findings}건**`);
+md.push(`- 3축: **A 기술 항목 득점률(노출 아님)** = 위 점수 · **B 크롤링·색인·유입 관측** = pending · **C 실제 AI 노출·인용** = pending (미측정은 0점이 아니라 null)`);
 md.push("");
-md.push("| 사이트 | 기술 정합성 | 등급 | AI 인용 기술 준비도 | 미통과 항목 | 제안 |");
-md.push("|---|---|---|---|---|---|");
+md.push("| 사이트 | 기술 정합성(A) | 등급 | 기술 항목 득점률(노출 아님) | 미통과 항목 | 제안 | 색인 차단 |");
+md.push("|---|---|---|---|---|---|---|");
 for (const s of trimmed) {
   const fails = s.items.filter((i) => i.status !== "pass").map((i) => `${core.tx("ko", "item." + i.key)}(${i.got}/${i.weight})`);
-  md.push(`| \`${s.host}\` | ${s.score} | ${s.grade} | ${s.citation}% | ${fails.join(", ") || "—"} | ${s.findings.length} |`);
+  md.push(`| \`${s.host}\` | ${s.score} | ${s.grade} | ${s.citation}% | ${fails.join(", ") || "—"} | ${s.findings.length} | ${s.index_gate && s.index_gate.blocked ? s.index_gate.directives.join(", ") : "—"} |`);
 }
 md.push("");
 md.push("## 공통 미통과");
@@ -127,7 +129,7 @@ if (pancMonitor) {
 md.push("");
 md.push("## 점수 규칙 (12항목 100점)");
 md.push("");
-md.push("| 항목 | 배점 | AI 인용 기술 준비도 반영 |");
+md.push("| 항목 | 배점 | 기술 항목 득점률 반영 |");
 md.push("|---|---|---|");
 for (const i of core.ITEMS) md.push(`| ${core.tx("ko", "item." + i.key)} | ${i.w} | ${i.citation ? "○" : "—"} |`);
 md.push("");
@@ -135,8 +137,8 @@ mkdirSync(dirname(mdPath), { recursive: true });
 writeFileSync(mdPath, md.join("\n") + "\n", "utf8");
 
 if (!quiet) {
-  console.log(`✅ ${trimmed.length}곳 · 평균 ${summary.avg_score}/100 ${summary.avg_grade} · 통과 ${summary.passed}/${summary.checks} (${summary.pass_rate}%) · AI 인용 기술 준비도 ${summary.citation_avg}%`);
-  trimmed.forEach((s) => console.log(`  ${s.host.padEnd(20)} ${String(s.score).padStart(3)} ${s.grade}  인용 ${String(s.citation).padStart(3)}%  제안 ${s.findings.length}건`));
+  console.log(`✅ ${trimmed.length}곳 · 평균 ${summary.avg_score}/100 ${summary.avg_grade} · 통과 ${summary.passed}/${summary.checks} (${summary.pass_rate}%) · 기술 항목 득점률(노출 아님) ${summary.citation_avg}%`);
+  trimmed.forEach((s) => console.log(`  ${s.host.padEnd(20)} ${String(s.score).padStart(3)} ${s.grade}  득점률 ${String(s.citation).padStart(3)}%  제안 ${s.findings.length}건${s.index_gate && s.index_gate.blocked ? "  [색인 차단: " + s.index_gate.directives.join(",") + "]" : ""}`));
   if (summary.common_fails.length) {
     console.log("  공통 미통과: " + summary.common_fails.slice(0, 5).map((c) => `${c.key}(${c.count})`).join(", "));
   }

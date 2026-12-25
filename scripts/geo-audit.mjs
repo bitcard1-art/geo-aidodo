@@ -48,6 +48,7 @@ async function runMonitor() {
   const r = await core.monitorSite(site, { fetch: globalThis.fetch, timeout });
   return {
     model: "monitor", version: core.VERSION, score: r.score, max: 100, grade: r.grade, citation: r.citation,
+    raw_score: r.raw_score, eligible: r.eligible, index_gate: r.index_gate || null, axes: r.axes || null,
     items: (r.items || []).map((i) => ({
       key: i.key, label: core.tx("ko", "item." + i.key), got: i.got, max: i.weight, status: i.status, detail: i.detail_ko
     })),
@@ -57,7 +58,44 @@ async function runMonitor() {
 }
 
 /* ── ② 16항목 기술 진단 모델 (홈 진단과 같은 규칙) ───────────────── */
-const AI_CRAWLERS = ["GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended"];
+// 2026-12-25 P0 — 검색·인용 봇 중심 채점 · soft-404 거부 · 색인 차단 게이트 · 등급 A≥90 · 3축 골격
+const SEARCH_BOTS = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Googlebot"];
+const TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "CCBot"];
+const AI_CRAWLERS = SEARCH_BOTS;
+const INDEX_GATE_PENALTY = 25;
+function looksLikeHtml(body, contentType) {
+  const ct = String(contentType || "").toLowerCase();
+  if (ct.includes("text/html") || ct.includes("application/xhtml")) return true;
+  const head = String(body ?? "").replace(/^\uFEFF/, "").trimStart().slice(0, 512).toLowerCase();
+  if (!head) return false;
+  return head.startsWith("<!doctype html") || head.startsWith("<html") || /^<(head|body|meta|title)\b/.test(head);
+}
+function parseIndexDirectives(value) {
+  const text = String(value ?? "").toLowerCase().replace(/\s+/g, " ");
+  const has = (word) => new RegExp(`(?:^|[\\s,;])(?:[a-z-]+:\\s*)?${word}(?=$|[\\s,;])`).test(text);
+  const maxSnippetZero = /(?:^|[\s,;])(?:[a-z-]+:\s*)?max-snippet\s*:\s*0(?=$|[\s,;])/.test(text);
+  return { noindex: has("noindex") || has("none"), nosnippet: has("nosnippet"), max_snippet_zero: maxSnippetZero };
+}
+function detectIndexGate({ meta_robots = "", googlebot = "", x_robots_tag = "" } = {}) {
+  const directives = [], sources = [];
+  const consider = (label, value) => {
+    if (!value) return;
+    const d = parseIndexDirectives(value);
+    if (d.noindex) { directives.push("noindex"); sources.push(label); }
+    if (d.nosnippet) { directives.push("nosnippet"); sources.push(label); }
+    if (d.max_snippet_zero) { directives.push("max-snippet:0"); sources.push(label); }
+  };
+  consider("meta_robots", meta_robots); consider("meta_googlebot", googlebot); consider("X-Robots-Tag", x_robots_tag);
+  const uniq = [...new Set(directives)]; const src = [...new Set(sources)];
+  return { blocked: uniq.length > 0, directives: uniq, sources: src, noindex: uniq.includes("noindex"), nosnippet: uniq.includes("nosnippet") || uniq.includes("max-snippet:0"), max_snippet_zero: uniq.includes("max-snippet:0") };
+}
+function buildAxes(score, grade, gate) {
+  return {
+    axis_a_technical: { key: "axis_a_technical", label_ko: "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)", value: score, max: 100, grade, measured: true, is_exposure: false, index_gate: gate || null },
+    axis_b_observed: { key: "axis_b_observed", label_ko: "B · 크롤링·색인·유입 관측", status: "pending", value: null, max: 100, measured: false },
+    axis_c_visibility: { key: "axis_c_visibility", label_ko: "C · 실제 AI 노출·인용", status: "pending", value: null, max: 100, measured: false }
+  };
+}
 const AUDIT_ITEMS = [
   { key: "robots", max: 8 }, { key: "sitemap", max: 8 }, { key: "llms", max: 12 }, { key: "llms_full", max: 4 },
   { key: "ai_crawlers", max: 16 }, { key: "jsonld_entity", max: 10 }, { key: "jsonld_faq", max: 6 },
@@ -67,7 +105,7 @@ const AUDIT_ITEMS = [
 ];
 const AUDIT_LABELS = {
   robots: "robots.txt", sitemap: "sitemap.xml", llms: "llms.txt", llms_full: "llms-full.txt",
-  ai_crawlers: "AI 크롤러 허용", jsonld_entity: "구조화 데이터(조직·업체)", jsonld_faq: "구조화 데이터(FAQ)",
+  ai_crawlers: "검색·인용 봇 허용", jsonld_entity: "구조화 데이터(조직·업체)", jsonld_faq: "구조화 데이터(FAQ)",
   og: "공유 미리보기(OG)", title: "페이지 제목", description: "메타 설명", h1: "대표 제목(H1)",
   canonical: "대표 URL(canonical)", body: "본문 정보량", contact: "연락처·주소", lang: "언어 선언", hreflang: "다국어 연결(hreflang)"
 };
@@ -158,9 +196,9 @@ async function get(path, base) {
   try {
     const res = await fetch(base + path, { redirect: "follow", cache: "no-store", signal: ctrl.signal, headers: { accept: "*/*" } });
     const body = await res.text();
-    return { status: res.status, ok: res.ok, body };
+    return { status: res.status, ok: res.ok, body, contentType: res.headers?.get?.("content-type") || "", xRobotsTag: res.headers?.get?.("x-robots-tag") || "" };
   } catch (e) {
-    return { status: 0, ok: false, body: "", error: String(e?.message || e) };
+    return { status: 0, ok: false, body: "", contentType: "", xRobotsTag: "", error: String(e?.message || e) };
   } finally { clearTimeout(t); }
 }
 
@@ -196,17 +234,48 @@ async function runAudit() {
   const phones = [...new Set((text.match(/(?:\+?\d{1,3}[\s-]?)?0\d{1,2}[\s-]?\d{3,4}[\s-]?\d{4}|tel:[+\d\s-]{6,}/g) || []).map((s) => s.trim()))];
 
   const groups = parseRobotsGroups(robots.body);
-  const allowedCount = robots.ok ? AI_CRAWLERS.filter((b) => crawlerAllowed(groups, b).allowed).length : 0;
-  const urlCount = (sitemap.body.match(/<loc>\s*[^<]+\s*<\/loc>/gi) || []).length;
-  const llmsOk = llms.ok && llms.body.trim().length > 0;
-  const llmsFullOk = llmsFull.ok && llmsFull.body.trim().length > 0;
+  const robotsHtml = robots.ok && looksLikeHtml(robots.body, robots.contentType);
+  const robotsValid = robots.ok && !robotsHtml && /^[a-z-]+\s*:/im.test(robots.body || "");
+  const useGroups = robotsValid ? groups : [];
+  const allowedCount = robots.ok ? SEARCH_BOTS.filter((b) => crawlerAllowed(useGroups, b).allowed).length : 0;
+  const trainingAllowed = TRAINING_BOTS.filter((b) => crawlerAllowed(useGroups, b).allowed).length;
+
+  /* sitemap — robots.txt Sitemap: 선언 우선 · HTML·<loc> 0개는 0점 */
+  let smBody = sitemap.body, smCt = sitemap.contentType, smOk = sitemap.ok, smStatus = sitemap.status;
+  const decl = robotsValid
+    ? (robots.body.match(/^\s*Sitemap\s*:\s*(\S+)/gim) || []).map((s) => s.replace(/^\s*Sitemap\s*:\s*/i, "").trim()).find((u) => {
+        try { return new URL(u).hostname === new URL(url).hostname; } catch { return false; }
+      })
+    : null;
+  if (decl) {
+    const d = await get(decl, "");
+    if (d.ok && !looksLikeHtml(d.body, d.contentType) && /<loc>/i.test(d.body || "")) { smBody = d.body; smCt = d.contentType; smOk = true; smStatus = d.status; }
+  }
+  const smHtml = smOk && looksLikeHtml(smBody, smCt);
+  const urlCount = smHtml ? 0 : (String(smBody).match(/<loc>\s*[^<]+\s*<\/loc>/gi) || []).length;
+  const smValid = smOk && !smHtml && /<(urlset|sitemapindex)\b/i.test(smBody) && urlCount >= 1;
+
+  /* llms.txt · llms-full.txt — HTML 404 셸 0점 · 마크다운 구조/크기 검증 · UTF-8 바이트 */
+  const llmsHtml = llms.ok && looksLikeHtml(llms.body, llms.contentType);
+  const llmsBytes = Buffer.byteLength(llms.body || "", "utf8");
+  const llmsSections = (llms.body.match(/^##\s+/gm) || []).length;
+  const llmsLinks = (llms.body.match(/\]\((https?:\/\/[^)\s]+)\)/g) || []).length;
+  const llmsSummary = /(^|\n)\s*>\s+\S/.test(llms.body);
+  const llmsValid = llms.ok && !llmsHtml && llmsBytes >= 50 && /^#\s+\S/m.test(llms.body) && (llmsSummary || llmsSections >= 1 || llmsLinks >= 1);
+  const llmsFullHtml = llmsFull.ok && looksLikeHtml(llmsFull.body, llmsFull.contentType);
+  const llmsFullBytes = Buffer.byteLength(llmsFull.body || "", "utf8");
+  const llmsFullValid = llmsFull.ok && !llmsFullHtml && llmsFullBytes >= 500;
+
+  /* 색인 차단 게이트 — meta robots · googlebot meta · X-Robots-Tag */
+  const gate = detectIndexGate({ meta_robots: metaOf("robots"), googlebot: metaOf("googlebot"), x_robots_tag: page.xRobotsTag });
+  const gatePenalty = gate.blocked ? INDEX_GATE_PENALTY : 0;
 
   const rows = [
-    ["robots", robots.ok ? "pass" : "fail", robots.ok ? 8 : 0, robots.ok ? "robots.txt 있음" : "robots.txt 없음(HTTP " + (robots.status || "-") + ")"],
-    ["sitemap", sitemap.ok && urlCount > 0 ? "pass" : "fail", sitemap.ok && urlCount > 0 ? 8 : 0, sitemap.ok ? `sitemap ${urlCount}개 URL` : "sitemap.xml 없음"],
-    ["llms", llmsOk ? "pass" : "fail", llmsOk ? 12 : 0, llmsOk ? `llms.txt 있음 (${llms.body.length}바이트)` : "llms.txt 없음"],
-    ["llms_full", llmsFullOk ? "pass" : "fail", llmsFullOk ? 4 : 0, llmsFullOk ? `llms-full.txt 있음 (${llmsFull.body.length}바이트)` : "llms-full.txt 없음"],
-    ["ai_crawlers", allowedCount === 4 ? "pass" : allowedCount === 0 ? "fail" : "partial", Math.round((allowedCount / 4) * 16), `${allowedCount}/4 허용`],
+    ["robots", robotsValid ? "pass" : "fail", robotsValid ? 8 : 0, robotsValid ? "robots.txt 있음" : robotsHtml ? "robots.txt 가 HTML 404 셸(soft-404) — 파일 없음으로 처리" : "robots.txt 없음(HTTP " + (robots.status || "-") + ")"],
+    ["sitemap", smValid ? "pass" : "fail", smValid ? 8 : 0, smValid ? `sitemap ${urlCount}개 URL` : smHtml ? "sitemap.xml 이 HTML 404 셸(soft-404) — 0점" : smOk ? "sitemap.xml 에 <loc> 없음 또는 XML 아님 — 0점" : "sitemap.xml 없음"],
+    ["llms", llmsValid ? "pass" : "fail", llmsValid ? 12 : 0, llmsValid ? `llms.txt 있음 (${llmsBytes}바이트)` : llmsHtml ? "llms.txt 가 HTML 404 셸(soft-404) — 0점" : "llms.txt 없음"],
+    ["llms_full", llmsFullValid ? "pass" : "fail", llmsFullValid ? 4 : 0, llmsFullValid ? `llms-full.txt 있음 (${llmsFullBytes}바이트)` : llmsFullHtml ? "llms-full.txt 가 HTML 404 셸(soft-404) — 0점" : "llms-full.txt 없음"],
+    ["ai_crawlers", allowedCount === 4 ? "pass" : allowedCount === 0 ? "fail" : "partial", robots.ok ? Math.round((allowedCount / 4) * 16) : 0, `검색·인용 봇 ${allowedCount}/4 허용 (${SEARCH_BOTS.map((b) => `${b}${crawlerAllowed(useGroups, b).allowed ? "✓" : "✗"}`).join(" ")}) · 학습 봇 참고(감점 없음) ${trainingAllowed}/4`],
     ["jsonld_entity", hasOrg ? "pass" : "fail", hasOrg ? 10 : jl.blocks > 0 ? 4 : 0, hasOrg ? "조직·업체 구조화 있음" : jl.blocks > 0 ? "JSON-LD는 있으나 조직·업체 없음" : "JSON-LD 없음"],
     ["jsonld_faq", hasFaq ? "pass" : "fail", hasFaq ? 6 : 0, hasFaq ? "FAQPage 있음" : "FAQ 구조화 없음"],
     ["og", ogTitle && ogDesc ? "pass" : "fail", ogTitle && ogDesc ? 4 : 0, `og:title ${ogTitle ? "○" : "✗"} · og:description ${ogDesc ? "○" : "✗"}`],
@@ -220,15 +289,21 @@ async function runAudit() {
     ["hreflang", hreflangs.length ? "pass" : "fail", hreflangs.length ? 2 : 0, hreflangs.length ? `hreflang ${hreflangs.length}개` : "hreflang 없음"]
   ];
   const items = rows.map(([key, status, got, detail]) => ({ key, label: AUDIT_LABELS[key], got, max: AUDIT_ITEMS.find((i) => i.key === key).max, status, detail }));
-  const value = items.reduce((a, b) => a + b.got, 0);
-  const grade = value >= 85 ? "A" : value >= 70 ? "B" : value >= 50 ? "C" : value >= 30 ? "D" : "E";
+  const rawValue = items.reduce((a, b) => a + b.got, 0);
+  const value = Math.max(0, rawValue - gatePenalty);
+  const grade = value >= 90 ? "A" : value >= 80 ? "B" : value >= 65 ? "C" : value >= 45 ? "D" : "E";
+  const indexGate = { ...gate, penalty: gatePenalty, status: gate.blocked ? "blocked" : "pass", values: { meta_robots: metaOf("robots") || null, googlebot: metaOf("googlebot") || null, x_robots_tag: page.xRobotsTag || null } };
   return {
-    model: "audit", version: "geo-audit/1.0", score: value, max: 100, grade, items,
+    model: "audit", version: "geo-audit/2.0", score: value, max: 100, grade,
+    raw_score: rawValue, eligible: !gate.blocked, index_gate: indexGate,
+    axes: buildAxes(value, grade, indexGate),
+    items,
     facts: {
       title, description_len: description.length, og: [ogTitle ? 1 : 0, ogDesc ? 1 : 0], canonical: canonicalHref,
       lang, hreflang: hreflangs, h1: h1Count, char_count: text.length, emails, phones,
       jsonld: { blocks: jl.blocks, types: [...new Set(jl.types)], has_organization: hasOrg, has_faq: hasFaq },
-      files: { page: page.status, robots: robots.status, sitemap: sitemap.status, llms: llms.status, llms_full: llmsFull.status, sitemap_urls: urlCount }
+      files: { page: page.status, robots: robots.status, sitemap: smStatus, llms: llms.status, llms_full: llmsFull.status, sitemap_urls: urlCount, robots_soft404: robotsHtml, sitemap_soft404: smHtml, llms_soft404: llmsHtml, llms_full_soft404: llmsFullHtml, declared_sitemap: decl || null },
+      indexing: { meta_robots: metaOf("robots") || null, googlebot: metaOf("googlebot") || null, x_robots_tag: page.xRobotsTag || null, blocked: gate.blocked, directives: gate.directives, sources: gate.sources }
     },
     error: page.ok ? null : `page HTTP ${page.status || "-"}`
   };

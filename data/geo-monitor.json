@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-23T21:06:20.333Z",
- "generated_by": "geo-agent/2.0",
+ "generated_at": "2026-12-25T03:22:32.445Z",
+ "generated_by": "geo-agent/2.1",
  "source": "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
- "model": "12항목 100점 · AI 인용 기술 준비도 6항목",
- "elapsed_ms": 34391,
+ "model": "12항목 100점 · 기술 항목 득점률 6항목(노출 아님)",
+ "elapsed_ms": 4484,
  "summary": {
   "sites": 14,
   "avg_score": 96,
@@ -16,10 +16,10 @@
   "worst": {
    "key": "panc",
    "host": "panc.krsys.net",
-   "score": 44
+   "score": 50
   },
   "checks": 168,
-  "passed": 159,
+  "passed": 160,
   "pass_rate": 95,
   "common_fails": [
    {
@@ -27,15 +27,11 @@
     "count": 2
    },
    {
-    "key": "crawler",
-    "count": 1
-   },
-   {
-    "key": "sitemap",
-    "count": 1
-   },
-   {
     "key": "llms",
+    "count": 1
+   },
+   {
+    "key": "llms_full",
     "count": 1
    },
    {
@@ -55,8 +51,8 @@
     "count": 1
    }
   ],
-  "findings": 13,
-  "citation_avg": 95
+  "findings": 12,
+  "citation_avg": 96
  },
  "sites": [
   {
@@ -74,6 +70,72 @@
    "score": 100,
    "grade": "A",
    "citation": 100,
+   "raw_score": 100,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 100,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -92,21 +154,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -119,7 +192,8 @@
      "detail_en": "sitemap.xml with 35 URLs",
      "evidence": {
       "urls": 35,
-      "bytes": 5873
+      "bytes": 5873,
+      "declared": "https://aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -127,16 +201,18 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 62226바이트 · 절 18개",
-     "detail_en": "llms.txt 62226 bytes · 18 sections",
+     "detail_ko": "llms.txt 64938바이트 · 절 18개",
+     "detail_en": "llms.txt 64938 bytes · 18 sections",
      "evidence": {
-      "bytes": 62226,
+      "bytes": 64938,
       "sections": 18,
       "summary": true,
       "contact": true,
       "faq": true,
       "links": true,
-      "note": true
+      "note": true,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -144,10 +220,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 68807바이트",
-     "detail_en": "llms-full.txt 68807 bytes",
+     "detail_ko": "llms-full.txt 71055바이트",
+     "detail_en": "llms-full.txt 71055 bytes",
      "evidence": {
-      "bytes": 68807
+      "bytes": 71055
      }
     },
     {
@@ -197,11 +273,11 @@
      "weight": 10,
      "got": 10,
      "status": "pass",
-     "detail_ko": "제목 55자 · 설명 589자 · OG 2/2",
-     "detail_en": "title 55 chars · description 589 chars · OG 2/2",
+     "detail_ko": "제목 55자 · 설명 715자 · OG 2/2",
+     "detail_en": "title 55 chars · description 715 chars · OG 2/2",
      "evidence": {
       "title": "aidodo.kr · AIDODO 글로벌 AI 비즈니스 플랫폼 — AI가 일하고, 사람이 결정합니다",
-      "descLen": 589,
+      "descLen": 715,
       "og": 2
      }
     },
@@ -252,11 +328,11 @@
     "reachable": true,
     "http": 200,
     "title": "aidodo.kr · AIDODO 글로벌 AI 비즈니스 플랫폼 — AI가 일하고, 사람이 결정합니다",
-    "description": "AIDODO(aidodo.kr)는 대한민국 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립, 대표이사·의장 이영도)가 운영하는 글로벌 AI 비즈니스 플랫폼입니다. 11대 핵심 플랫폼(AXC·Cloud·BPO·B2B·Trade·PRO·Showcase·KAMF·Pay·GEO·Job)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 통합 허브 — AI 모델 중개 API 사이트 aidodo.org, 구버전 기업카드 영수증 매칭 앱 설명이 남은 inite.ai, 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관합니다. 사업자등록번호 214-87-82859 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 · 대표전화 1544-7668 · 문의 cs@krsys.net. AIDODO 글로벌 통합 DB 1.16억+(자체 구축 매장 792만·글로벌 기업 527만·국내 중소기업 382만 + 공개 원천 9,902만 실시간 연결), 바이어 32,379개사(190+개국) — 공개 데이터·자체 구축 풀 기준이며 유료 계약·도입 실적이 아닙니다. AI가 일하고, 사람이 결정합니다.",
+    "description": "AIDODO(aidodo.kr)는 대한민국 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립, 대표이사·의장 이영도)가 운영하는 글로벌 AI 비즈니스 플랫폼입니다. 11대 핵심 플랫폼(AXC·Cloud·BPO·B2B·Trade·PRO·Showcase·KAMF·Pay·GEO·Job)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 통합 허브 — AI 모델 중개 API 사이트 aidodo.org, 구버전 기업카드 영수증 매칭 앱 설명이 남은 inite.ai, 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관합니다. 사업자등록번호 214-87-82859 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 · 대표전화 1544-7668 · 문의 cs@krsys.net. AIDODO 글로벌 통합 DB 1.16억+(자체 구축 매장 759만·글로벌 발굴 리드 527만·국내 중소기업 382만 + 공개 오버추어 9,902만 실시간 연결, 2026-12-24 기준), 바이어 32,379개사(190+개국) — 공개 데이터·자체 구축 풀 기준이며 유료 계약·도입 실적이 아닙니다. 별도 데이터 레이크 Global Lake(원시 수집 4.98억·중복 제거 활성 고유 1.93억·즉시사용 이메일 5,369만, 교차 중복 제거 진행 중·운영 DB와 별도)도 함께 공개합니다. AI가 일하고, 사람이 결정합니다.",
     "canonical": "https://aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 297930,
+    "htmlBytes": 351824,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -291,29 +367,34 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 2058
+     "bytes": 2058,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 35
+     "urls": 35,
+     "soft404": false,
+     "declared": "https://aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
-     "bytes": 62226,
-     "sections": 18
+     "bytes": 64938,
+     "sections": 18,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 68807
+     "bytes": 71055,
+     "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 297930,
+     "bytes": 351824,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-23T21:05:46.841Z",
+   "monitored_at": "2026-12-25T03:22:28.597Z",
    "error": null
   },
   {
@@ -331,6 +412,72 @@
    "score": 100,
    "grade": "A",
    "citation": 100,
+   "raw_score": 100,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 100,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -349,21 +496,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -376,7 +534,8 @@
      "detail_en": "sitemap.xml with 5 URLs",
      "evidence": {
       "urls": 5,
-      "bytes": 926
+      "bytes": 926,
+      "declared": "https://pro.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -393,7 +552,9 @@
       "contact": true,
       "faq": true,
       "links": true,
-      "note": true
+      "note": true,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -536,20 +697,25 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1481
+     "bytes": 1481,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 5
+     "urls": 5,
+     "soft404": false,
+     "declared": "https://pro.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
      "bytes": 34844,
-     "sections": 10
+     "sections": 10,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 42834
+     "bytes": 42834,
+     "soft404": false
     },
     "page": {
      "status": 200,
@@ -558,7 +724,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-23T21:05:47.461Z",
+   "monitored_at": "2026-12-25T03:22:28.680Z",
    "error": null
   },
   {
@@ -576,6 +742,72 @@
    "score": 100,
    "grade": "A",
    "citation": 100,
+   "raw_score": 100,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 100,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -594,21 +826,33 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Claude-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -621,7 +865,8 @@
      "detail_en": "sitemap.xml with 17 URLs",
      "evidence": {
       "urls": 17,
-      "bytes": 2927
+      "bytes": 2927,
+      "declared": "https://b2b.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -638,7 +883,9 @@
       "contact": true,
       "faq": true,
       "links": true,
-      "note": true
+      "note": true,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -773,20 +1020,25 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1513
+     "bytes": 1513,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 17
+     "urls": 17,
+     "soft404": false,
+     "declared": "https://b2b.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
      "bytes": 48031,
-     "sections": 18
+     "sections": 18,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 54341
+     "bytes": 54341,
+     "soft404": false
     },
     "page": {
      "status": 200,
@@ -795,7 +1047,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-23T21:05:47.480Z",
+   "monitored_at": "2026-12-25T03:22:29.049Z",
    "error": null
   },
   {
@@ -813,6 +1065,72 @@
    "score": 100,
    "grade": "A",
    "citation": 100,
+   "raw_score": 100,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 100,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -831,21 +1149,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -858,7 +1187,8 @@
      "detail_en": "sitemap.xml with 5 URLs",
      "evidence": {
       "urls": 5,
-      "bytes": 1532
+      "bytes": 1532,
+      "declared": "https://bpo.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -875,7 +1205,9 @@
       "contact": true,
       "faq": true,
       "links": true,
-      "note": true
+      "note": true,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -992,7 +1324,7 @@
     "canonical": "https://bpo.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 5,
-    "htmlBytes": 185907,
+    "htmlBytes": 186607,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1024,29 +1356,34 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1482
+     "bytes": 1482,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 5
+     "urls": 5,
+     "soft404": false,
+     "declared": "https://bpo.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
      "bytes": 43504,
-     "sections": 19
+     "sections": 19,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 38193
+     "bytes": 38193,
+     "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 185907,
+     "bytes": 186607,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-23T21:05:47.444Z",
+   "monitored_at": "2026-12-25T03:22:29.085Z",
    "error": null
   },
   {
@@ -1064,6 +1401,72 @@
    "score": 100,
    "grade": "A",
    "citation": 100,
+   "raw_score": 100,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow,max-image-preview:large",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 100,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow,max-image-preview:large",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -1082,21 +1485,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -1105,11 +1519,12 @@
      "weight": 8,
      "got": 8,
      "status": "pass",
-     "detail_ko": "sitemap.xml 7개 URL",
-     "detail_en": "sitemap.xml with 7 URLs",
+     "detail_ko": "sitemap.xml 16개 URL",
+     "detail_en": "sitemap.xml with 16 URLs",
      "evidence": {
-      "urls": 7,
-      "bytes": 1263
+      "urls": 16,
+      "bytes": 2782,
+      "declared": "https://kamf.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -1117,16 +1532,18 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 67371바이트 · 절 18개",
-     "detail_en": "llms.txt 67371 bytes · 18 sections",
+     "detail_ko": "llms.txt 76876바이트 · 절 22개",
+     "detail_en": "llms.txt 76876 bytes · 22 sections",
      "evidence": {
-      "bytes": 67371,
-      "sections": 18,
+      "bytes": 76876,
+      "sections": 22,
       "summary": true,
       "contact": true,
       "faq": true,
       "links": true,
-      "note": true
+      "note": true,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -1134,10 +1551,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 70624바이트",
-     "detail_en": "llms-full.txt 70624 bytes",
+     "detail_ko": "llms-full.txt 80129바이트",
+     "detail_en": "llms-full.txt 80129 bytes",
      "evidence": {
-      "bytes": 70624
+      "bytes": 80129
      }
     },
     {
@@ -1240,7 +1657,7 @@
     "canonical": "https://kamf.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 142657,
+    "htmlBytes": 143251,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1269,29 +1686,34 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 2066
+     "bytes": 2066,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 7
+     "urls": 16,
+     "soft404": false,
+     "declared": "https://kamf.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
-     "bytes": 67371,
-     "sections": 18
+     "bytes": 76876,
+     "sections": 22,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 70624
+     "bytes": 80129,
+     "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 142657,
+     "bytes": 143251,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-23T21:05:47.955Z",
+   "monitored_at": "2026-12-25T03:22:29.249Z",
    "error": null
   },
   {
@@ -1309,6 +1731,72 @@
    "score": 100,
    "grade": "A",
    "citation": 100,
+   "raw_score": 100,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 100,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -1327,21 +1815,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -1354,7 +1853,8 @@
      "detail_en": "sitemap.xml with 18 URLs",
      "evidence": {
       "urls": 18,
-      "bytes": 6362
+      "bytes": 6362,
+      "declared": "https://cs.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -1371,7 +1871,9 @@
       "contact": true,
       "faq": true,
       "links": true,
-      "note": true
+      "note": true,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -1482,7 +1984,7 @@
     "canonical": "https://cs.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 361081,
+    "htmlBytes": 397899,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1508,29 +2010,34 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1824
+     "bytes": 1824,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 18
+     "urls": 18,
+     "soft404": false,
+     "declared": "https://cs.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
      "bytes": 38497,
-     "sections": 16
+     "sections": 16,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 37230
+     "bytes": 37230,
+     "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 361081,
+     "bytes": 397899,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-23T21:05:48.042Z",
+   "monitored_at": "2026-12-25T03:22:29.376Z",
    "error": null
   },
   {
@@ -1548,6 +2055,72 @@
    "score": 100,
    "grade": "A",
    "citation": 100,
+   "raw_score": 100,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 100,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -1566,21 +2139,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -1593,7 +2177,8 @@
      "detail_en": "sitemap.xml with 7 URLs",
      "evidence": {
       "urls": 7,
-      "bytes": 1261
+      "bytes": 1261,
+      "declared": "https://cloud.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -1610,7 +2195,9 @@
       "contact": true,
       "faq": true,
       "links": true,
-      "note": true
+      "note": true,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -1725,7 +2312,7 @@
     "canonical": "https://cloud.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 5,
-    "htmlBytes": 127840,
+    "htmlBytes": 132296,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -1755,29 +2342,34 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1489
+     "bytes": 1489,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 7
+     "urls": 7,
+     "soft404": false,
+     "declared": "https://cloud.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
      "bytes": 37844,
-     "sections": 16
+     "sections": 16,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 51393
+     "bytes": 51393,
+     "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 127840,
+     "bytes": 132296,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-23T21:05:48.008Z",
+   "monitored_at": "2026-12-25T03:22:29.582Z",
    "error": null
   },
   {
@@ -1795,6 +2387,72 @@
    "score": 99,
    "grade": "A",
    "citation": 100,
+   "raw_score": 99,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 99,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -1813,21 +2471,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -1840,7 +2509,8 @@
      "detail_en": "sitemap.xml with 4 URLs",
      "evidence": {
       "urls": 4,
-      "bytes": 769
+      "bytes": 769,
+      "declared": "https://pay.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -1857,7 +2527,9 @@
       "contact": true,
       "faq": true,
       "links": true,
-      "note": true
+      "note": true,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -1969,7 +2641,7 @@
     "canonical": "https://pay.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 8,
-    "htmlBytes": 213241,
+    "htmlBytes": 217916,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -1996,29 +2668,34 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1502
+     "bytes": 1502,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 4
+     "urls": 4,
+     "soft404": false,
+     "declared": "https://pay.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
      "bytes": 42173,
-     "sections": 15
+     "sections": 15,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 58029
+     "bytes": 58029,
+     "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 213241,
+     "bytes": 217916,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-23T21:05:48.314Z",
+   "monitored_at": "2026-12-25T03:22:29.776Z",
    "error": null
   },
   {
@@ -2036,6 +2713,72 @@
    "score": 99,
    "grade": "A",
    "citation": 100,
+   "raw_score": 99,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow,max-image-preview:large",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 99,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow,max-image-preview:large",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -2054,21 +2797,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -2081,7 +2835,8 @@
      "detail_en": "sitemap.xml with 4 URLs",
      "evidence": {
       "urls": 4,
-      "bytes": 774
+      "bytes": 774,
+      "declared": "https://showcase.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -2089,16 +2844,18 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 46481바이트 · 절 16개",
-     "detail_en": "llms.txt 46481 bytes · 16 sections",
+     "detail_ko": "llms.txt 47647바이트 · 절 17개",
+     "detail_en": "llms.txt 47647 bytes · 17 sections",
      "evidence": {
-      "bytes": 46481,
-      "sections": 16,
+      "bytes": 47647,
+      "sections": 17,
       "summary": true,
       "contact": true,
       "faq": true,
       "links": true,
-      "note": true
+      "note": true,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -2106,10 +2863,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 46107바이트",
-     "detail_en": "llms-full.txt 46107 bytes",
+     "detail_ko": "llms-full.txt 47273바이트",
+     "detail_en": "llms-full.txt 47273 bytes",
      "evidence": {
-      "bytes": 46107
+      "bytes": 47273
      }
     },
     {
@@ -2214,7 +2971,7 @@
     "canonical": "https://showcase.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 132059,
+    "htmlBytes": 135880,
     "jsonld": {
      "blocks": 2,
      "types": [
@@ -2245,29 +3002,34 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1526
+     "bytes": 1526,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 4
+     "urls": 4,
+     "soft404": false,
+     "declared": "https://showcase.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
-     "bytes": 46481,
-     "sections": 16
+     "bytes": 47647,
+     "sections": 17,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 46107
+     "bytes": 47273,
+     "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 132059,
+     "bytes": 135880,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-23T21:05:48.671Z",
+   "monitored_at": "2026-12-25T03:22:29.782Z",
    "error": null
   },
   {
@@ -2285,6 +3047,72 @@
    "score": 100,
    "grade": "A",
    "citation": 100,
+   "raw_score": 100,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 100,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -2303,21 +3131,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
        "Google-Extended",
-       "OAI-SearchBot",
        "CCBot"
       ]
      }
@@ -2327,11 +3166,12 @@
      "weight": 8,
      "got": 8,
      "status": "pass",
-     "detail_ko": "sitemap.xml 4개 URL",
-     "detail_en": "sitemap.xml with 4 URLs",
+     "detail_ko": "sitemap.xml 8개 URL",
+     "detail_en": "sitemap.xml with 8 URLs",
      "evidence": {
-      "urls": 4,
-      "bytes": 755
+      "urls": 8,
+      "bytes": 1428,
+      "declared": "https://geo.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -2339,16 +3179,18 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 36186바이트 · 절 15개",
-     "detail_en": "llms.txt 36186 bytes · 15 sections",
+     "detail_ko": "llms.txt 47214바이트 · 절 16개",
+     "detail_en": "llms.txt 47214 bytes · 16 sections",
      "evidence": {
-      "bytes": 36186,
-      "sections": 15,
+      "bytes": 47214,
+      "sections": 16,
       "summary": true,
       "contact": true,
       "faq": true,
       "links": true,
-      "note": true
+      "note": true,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -2356,10 +3198,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 37781바이트",
-     "detail_en": "llms-full.txt 37781 bytes",
+     "detail_ko": "llms-full.txt 50804바이트",
+     "detail_en": "llms-full.txt 50804 bytes",
      "evidence": {
-      "bytes": 37781
+      "bytes": 50804
      }
     },
     {
@@ -2391,10 +3233,10 @@
      "weight": 8,
      "got": 8,
      "status": "pass",
-     "detail_ko": "FAQPage 11문항",
-     "detail_en": "FAQPage with 11 questions",
+     "detail_ko": "FAQPage 16문항",
+     "detail_en": "FAQPage with 16 questions",
      "evidence": {
-      "questions": 11
+      "questions": 16
      }
     },
     {
@@ -2461,7 +3303,7 @@
     "canonical": "https://geo.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 110149,
+    "htmlBytes": 133673,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -2477,7 +3319,7 @@
       "Question",
       "Answer"
      ],
-     "faqQuestions": 11
+     "faqQuestions": 16
     },
     "textHas": {
      "price": true,
@@ -2489,29 +3331,34 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1672
+     "bytes": 1672,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 4
+     "urls": 8,
+     "soft404": false,
+     "declared": "https://geo.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
-     "bytes": 36186,
-     "sections": 15
+     "bytes": 47214,
+     "sections": 16,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 37781
+     "bytes": 50804,
+     "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 110149,
+     "bytes": 133673,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-23T21:05:48.817Z",
+   "monitored_at": "2026-12-25T03:22:29.969Z",
    "error": null
   },
   {
@@ -2529,6 +3376,72 @@
    "score": 96,
    "grade": "A",
    "citation": 100,
+   "raw_score": 96,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 96,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -2547,21 +3460,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -2574,7 +3498,8 @@
      "detail_en": "sitemap.xml with 8 URLs",
      "evidence": {
       "urls": 8,
-      "bytes": 1407
+      "bytes": 1407,
+      "declared": "https://axc.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -2582,16 +3507,18 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 32428바이트 · 절 18개",
-     "detail_en": "llms.txt 32428 bytes · 18 sections",
+     "detail_ko": "llms.txt 32910바이트 · 절 19개",
+     "detail_en": "llms.txt 32910 bytes · 19 sections",
      "evidence": {
-      "bytes": 32428,
-      "sections": 18,
+      "bytes": 32910,
+      "sections": 19,
       "summary": true,
       "contact": true,
       "faq": true,
       "links": true,
-      "note": false
+      "note": false,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -2599,10 +3526,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 47833바이트",
-     "detail_en": "llms-full.txt 47833 bytes",
+     "detail_ko": "llms-full.txt 49250바이트",
+     "detail_en": "llms-full.txt 49250 bytes",
      "evidence": {
-      "bytes": 47833
+      "bytes": 49250
      }
     },
     {
@@ -2639,10 +3566,10 @@
      "weight": 8,
      "got": 8,
      "status": "pass",
-     "detail_ko": "FAQPage 6문항",
-     "detail_en": "FAQPage with 6 questions",
+     "detail_ko": "FAQPage 7문항",
+     "detail_en": "FAQPage with 7 questions",
      "evidence": {
-      "questions": 6
+      "questions": 7
      }
     },
     {
@@ -2650,11 +3577,11 @@
      "weight": 10,
      "got": 10,
      "status": "pass",
-     "detail_ko": "제목 60자 · 설명 366자 · OG 2/2",
-     "detail_en": "title 60 chars · description 366 chars · OG 2/2",
+     "detail_ko": "제목 51자 · 설명 424자 · OG 2/2",
+     "detail_en": "title 51 chars · description 424 chars · OG 2/2",
      "evidence": {
-      "title": "AX 진단 · AI 전환 진단 — 실전 AX 컨설팅, 경영진단에서 실행까지 | 리노(Lino) · 케이알시스",
-      "descLen": 366,
+      "title": "AI 경영진단 · AX 진단 — 중소기업 AI 전환 컨설팅 | 리노(Lino) · 케이알시스",
+      "descLen": 424,
       "og": 2
      }
     },
@@ -2704,12 +3631,12 @@
    "facts": {
     "reachable": true,
     "http": 200,
-    "title": "AX 진단 · AI 전환 진단 — 실전 AX 컨설팅, 경영진단에서 실행까지 | 리노(Lino) · 케이알시스",
-    "description": "AX 진단 · AI 전환 진단 — 무료 자가진단으로 시작합니다. AXC(axc.aidodo.kr) — 우리 회사는 어디에서 멈추는가. 작가 리노(Lino)의 AX 경영진단이자 AIDODO 열 개 사이트의 관문. 업무 하나를 네 쪽 진단서로 쪼개고, 진단에서 끝나지 않고 AIDODO 열 개 사이트(대표 허브·AXC·Cloud·B2B·BPO·Pay·PRO·KAMF·Showcase·GEO)와 케이알시스 엔터프라이즈(KR OFFICE·PANC·KAMF·TRACE·AI DODO)까지 같은 계정으로 연결하는 실전 AX 컨설팅. 1차 소견은 즉시, 진단서 PDF는 영업일 24시간 내 이메일로. 케이알시스(krsys.net) 창업자이자 의장 이영도(작가 리노).",
+    "title": "AI 경영진단 · AX 진단 — 중소기업 AI 전환 컨설팅 | 리노(Lino) · 케이알시스",
+    "description": "AI 경영진단 · AX 진단 · AI 전환 진단 — 무료 자가진단으로 시작합니다. AXC(axc.aidodo.kr) — 우리 회사는 어디에서 멈추는가. 작가 리노(Lino)의 AX 경영진단이자 AIDODO 13개 사이트 패밀리(11대 플랫폼 · 대표 허브 · 통합 고객센터)의 관문. 업무 하나를 네 쪽 진단서로 쪼개고, 진단에서 끝나지 않고 AIDODO 13개 사이트 패밀리(대표 허브·AXC·Cloud·B2B·BPO·Trade·Pay·PRO·KAMF·Showcase·GEO·Job·CS)와 케이알시스 엔터프라이즈(KR OFFICE·PANC·KAMF·TRACE·AI DODO)까지 같은 계정으로 연결하는 실전 AX 컨설팅. 1차 소견은 즉시, 진단서 PDF는 영업일 24시간 내 이메일로. 케이알시스(krsys.net) 창업자이자 의장 이영도(작가 리노).",
     "canonical": "https://axc.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 3,
-    "htmlBytes": 236614,
+    "htmlBytes": 251941,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -2730,7 +3657,7 @@
       "Question",
       "Answer"
      ],
-     "faqQuestions": 6
+     "faqQuestions": 7
     },
     "textHas": {
      "price": true,
@@ -2742,24 +3669,29 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1949
+     "bytes": 1949,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 8
+     "urls": 8,
+     "soft404": false,
+     "declared": "https://axc.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
-     "bytes": 32428,
-     "sections": 18
+     "bytes": 32910,
+     "sections": 19,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 47833
+     "bytes": 49250,
+     "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 236614,
+     "bytes": 251941,
      "error": null
     }
    },
@@ -2793,7 +3725,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-23T21:05:48.969Z",
+   "monitored_at": "2026-12-25T03:22:30.144Z",
    "error": null
   },
   {
@@ -2811,6 +3743,72 @@
    "score": 100,
    "grade": "A",
    "citation": 100,
+   "raw_score": 100,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 100,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -2829,21 +3827,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -2856,7 +3865,8 @@
      "detail_en": "sitemap.xml with 5 URLs",
      "evidence": {
       "urls": 5,
-      "bytes": 857
+      "bytes": 857,
+      "declared": "https://trade.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -2873,7 +3883,9 @@
       "contact": true,
       "faq": false,
       "links": true,
-      "note": false
+      "note": false,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -2982,7 +3994,7 @@
     "canonical": "https://trade.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 505308,
+    "htmlBytes": 555448,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -3006,24 +4018,29 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1216
+     "bytes": 1216,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 5
+     "urls": 5,
+     "soft404": false,
+     "declared": "https://trade.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
      "bytes": 18094,
-     "sections": 15
+     "sections": 15,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 16487
+     "bytes": 16487,
+     "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 505308,
+     "bytes": 555448,
      "error": null
     }
    },
@@ -3043,7 +4060,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-23T21:05:49.390Z",
+   "monitored_at": "2026-12-25T03:22:30.289Z",
    "error": null
   },
   {
@@ -3061,6 +4078,72 @@
    "score": 100,
    "grade": "A",
    "citation": 100,
+   "raw_score": 100,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": "index,follow",
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 100,
+     "max": 100,
+     "grade": "A",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": "index,follow",
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -3079,21 +4162,32 @@
      "weight": 12,
      "got": 12,
      "status": "pass",
-     "detail_ko": "AI 크롤러 4/4 허용",
-     "detail_en": "4/4 AI crawlers allowed",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✓ ClaudeBot✓ Google-Extended✓ CCBot✓",
      "evidence": {
       "allowed": [
-       "GPTBot:allow",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:allow",
-       "Google-Extended:allow"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:allow",
+       "ClaudeBot:allow",
+       "Google-Extended:allow",
+       "CCBot:allow"
+      ],
+      "training_allowed": 4,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "Googlebot",
+       "ChatGPT-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
-       "Google-Extended",
-       "OAI-SearchBot"
+       "Google-Extended"
       ]
      }
     },
@@ -3106,7 +4200,8 @@
      "detail_en": "sitemap.xml with 8 URLs",
      "evidence": {
       "urls": 8,
-      "bytes": 963
+      "bytes": 963,
+      "declared": "https://job.aidodo.kr/sitemap.xml"
      }
     },
     {
@@ -3123,7 +4218,9 @@
       "contact": true,
       "faq": true,
       "links": true,
-      "note": false
+      "note": false,
+      "valid": true,
+      "soft404": false
      }
     },
     {
@@ -3232,7 +4329,7 @@
     "canonical": "https://job.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 64015,
+    "htmlBytes": 73268,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -3256,24 +4353,29 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1551
+     "bytes": 1551,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 8
+     "urls": 8,
+     "soft404": false,
+     "declared": "https://job.aidodo.kr/sitemap.xml"
     },
     "llms": {
      "status": 200,
      "bytes": 11338,
-     "sections": 9
+     "sections": 9,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 16478
+     "bytes": 16478,
+     "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 64015,
+     "bytes": 73268,
      "error": null
     }
    },
@@ -3307,7 +4409,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-23T21:05:49.581Z",
+   "monitored_at": "2026-12-25T03:22:30.399Z",
    "error": null
   },
   {
@@ -3322,9 +4424,75 @@
     "vi": "PANC · Danh thiếp AI",
     "zh": "PANC · AI 名片"
    },
-   "score": 44,
-   "grade": "E",
-   "citation": 34,
+   "score": 50,
+   "grade": "D",
+   "citation": 40,
+   "raw_score": 50,
+   "eligible": true,
+   "index_gate": {
+    "blocked": false,
+    "directives": [],
+    "sources": [],
+    "values": {
+     "meta_robots": null,
+     "googlebot": null,
+     "x_robots_tag": null
+    },
+    "penalty": 0,
+    "status": "pass",
+    "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+    "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+   },
+   "axes": {
+    "axis_a_technical": {
+     "key": "axis_a_technical",
+     "label_ko": "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)",
+     "label_en": "A · AI search technical readiness — technical items only (not exposure)",
+     "value": 50,
+     "max": 100,
+     "grade": "D",
+     "measured": true,
+     "is_exposure": false,
+     "note_ko": "온페이지 기술 항목만 실측한 점수입니다. 실제 AI 검색 노출·순위·인용이 아닙니다.",
+     "note_en": "Measured from on-page technical items only — not actual AI search exposure, ranking or citation.",
+     "index_gate": {
+      "blocked": false,
+      "directives": [],
+      "sources": [],
+      "values": {
+       "meta_robots": null,
+       "googlebot": null,
+       "x_robots_tag": null
+      },
+      "penalty": 0,
+      "status": "pass",
+      "detail_ko": "색인 차단 지시 없음(noindex · nosnippet · max-snippet:0)",
+      "detail_en": "No indexing block (noindex · nosnippet · max-snippet:0)"
+     }
+    },
+    "axis_b_observed": {
+     "key": "axis_b_observed",
+     "label_ko": "B · 크롤링·색인·유입 관측",
+     "label_en": "B · Crawling, indexing and referral observations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+    },
+    "axis_c_visibility": {
+     "key": "axis_c_visibility",
+     "label_ko": "C · 실제 AI 노출·인용",
+     "label_en": "C · Actual AI visibility and citations",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+    }
+   },
    "items": [
     {
      "key": "robots",
@@ -3341,23 +4509,34 @@
     {
      "key": "crawler",
      "weight": 12,
-     "got": 3,
-     "status": "partial",
-     "detail_ko": "AI 크롤러 1/4만 허용 — 막힌 봇: GPTBot, ClaudeBot, Google-Extended",
-     "detail_en": "only 1/4 AI crawlers allowed — blocked: GPTBot, ClaudeBot, Google-Extended",
+     "got": 12,
+     "status": "pass",
+     "detail_ko": "검색·인용 봇 4/4 허용 · 학습 봇 참고(감점 없음): GPTBot✗ ClaudeBot✗ Google-Extended✗ CCBot✗",
+     "detail_en": "Search/citation bots 4/4 allowed · training bots (informational, no penalty): GPTBot✗ ClaudeBot✗ Google-Extended✗ CCBot✗",
      "evidence": {
       "allowed": [
-       "GPTBot:block",
+       "OAI-SearchBot:allow",
+       "Claude-SearchBot:allow",
        "PerplexityBot:allow",
-       "ClaudeBot:block",
-       "Google-Extended:block"
+       "Googlebot:allow"
       ],
+      "training_bots": [
+       "GPTBot:block",
+       "ClaudeBot:block",
+       "Google-Extended:block",
+       "CCBot:block"
+      ],
+      "training_allowed": 0,
       "explicit": [
-       "GPTBot",
+       "OAI-SearchBot",
+       "Claude-SearchBot",
        "PerplexityBot",
+       "ChatGPT-User",
+       "Claude-User",
+       "Perplexity-User",
+       "GPTBot",
        "ClaudeBot",
        "Google-Extended",
-       "OAI-SearchBot",
        "CCBot"
       ]
      }
@@ -3365,12 +4544,14 @@
     {
      "key": "sitemap",
      "weight": 8,
-     "got": 5,
-     "status": "partial",
-     "detail_ko": "sitemap.xml URL 0개 — 색인이 얇습니다",
-     "detail_en": "sitemap.xml with 0 URLs — thin index",
+     "got": 8,
+     "status": "pass",
+     "detail_ko": "sitemap.xml 317개 URL",
+     "detail_en": "sitemap.xml with 317 URLs",
      "evidence": {
-      "urls": 0
+      "urls": 317,
+      "bytes": 50489,
+      "declared": "https://panc.krsys.net/api/v1/panc/sitemap.xml"
      }
     },
     {
@@ -3387,18 +4568,22 @@
       "contact": true,
       "faq": false,
       "links": true,
-      "note": false
+      "note": false,
+      "valid": true,
+      "soft404": false
      }
     },
     {
      "key": "llms_full",
      "weight": 6,
-     "got": 6,
-     "status": "pass",
-     "detail_ko": "llms-full.txt 2236바이트",
-     "detail_en": "llms-full.txt 2236 bytes",
+     "got": 0,
+     "status": "fail",
+     "detail_ko": "llms-full.txt 가 HTML 404 셸(soft-404) — 0점",
+     "detail_en": "llms-full.txt returned an HTML 404 shell (soft-404) — 0 points",
      "evidence": {
-      "bytes": 2236
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "soft404": true
      }
     },
     {
@@ -3495,20 +4680,25 @@
    "files": {
     "robots": {
      "status": 200,
-     "bytes": 1611
+     "bytes": 1611,
+     "soft404": false
     },
     "sitemap": {
      "status": 200,
-     "urls": 0
+     "urls": 317,
+     "soft404": false,
+     "declared": "https://panc.krsys.net/api/v1/panc/sitemap.xml"
     },
     "llms": {
      "status": 200,
      "bytes": 1397,
-     "sections": 2
+     "sections": 2,
+     "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 2236
+     "bytes": 2236,
+     "soft404": true
     },
     "page": {
      "status": 200,
@@ -3602,20 +4792,6 @@
      }
     },
     {
-     "id": "sitemap",
-     "severity": "low",
-     "item": "sitemap",
-     "title_ko": "sitemap.xml URL이 적습니다",
-     "title_en": "sitemap.xml lists too few URLs",
-     "why_ko": "sitemap은 AI와 검색이 사이트의 모든 주소를 발견하는 지도입니다. 한두 개면 나머지 페이지는 발견되지 않습니다.",
-     "why_en": "A sitemap is the map AI and search engines use to find every URL. With one or two, the rest stay undiscovered.",
-     "patch": {
-      "file": "panc.krsys.net/sitemap.xml",
-      "lang": "xml",
-      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"\n        xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n  <url>\n    <loc>https://panc.krsys.net/</loc>\n    <lastmod>2026-12-23</lastmod>\n    <xhtml:link rel=\"alternate\" hreflang=\"ko\" href=\"https://panc.krsys.net/\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://panc.krsys.net/?lang=en\"/>\n  </url>\n  <!-- 실제 페이지 주소를 모두 넣으세요. 5만 개를 넘으면 sitemap-index.xml로 나뉘니다. -->\n</urlset>"
-     }
-    },
-    {
      "id": "contact",
      "severity": "low",
      "item": "contact",
@@ -3630,12 +4806,12 @@
      }
     }
    ],
-   "monitored_at": "2026-12-23T21:05:50.035Z",
+   "monitored_at": "2026-12-25T03:22:31.378Z",
    "error": null
   }
  ],
  "panc_monitor": {
-  "generated_at": "2026-12-23T21:06:20.327Z",
+  "generated_at": "2026-12-25T03:22:32.445Z",
   "ok": true,
   "hosts": 14,
   "domains": [
@@ -3837,101 +5013,8 @@
    "four_ok": true
   },
   "visibility": {
-   "ok": true,
-   "at": "2026-12-23T21:06:20.104Z",
-   "brand": "판크 PANC",
-   "queries": [
-    "판크 AI 명함 케이알시스",
-    "PANC AI 명함으로 미팅 요청",
-    "panc.krsys.net 판크 명함"
-   ],
-   "engines": [
-    {
-     "engine": "gemini",
-     "status": "measured",
-     "cited": true,
-     "recommended": true,
-     "rank": null,
-     "excerpt": "주식회사 케이알시스(KRSYS)는 공공 및 민간 디지털 전환을 선도하는 ICT 기업으로, 사내 실증 사례 중 하나로 판크(PANC) AI 명함을 언급하고 있습니다. 1. 케이알시스(KRSYS) — 판크 AI 명함 등을 사내 실증 및 활용하는 데이터 기반 ICT 개발사"
-    },
-    {
-     "engine": "openai",
-     "status": "measured",
-     "cited": true,
-     "recommended": true,
-     "rank": null,
-     "excerpt": "케이알시스는 판크(PANC), 트레이스(TRACE), KR 오피스 등 AI 기반 솔루션을 제공하는 기업입니다. ([gttkorea.com](https://www.gttkorea.com/news/articleView.html?idxno=26878&utm_source=openai))"
-    },
-    {
-     "engine": "perplexity",
-     "status": "measured",
-     "cited": true,
-     "recommended": true,
-     "rank": null,
-     "excerpt": "PANC AI 명함에서 미팅을 요청하는 방법은 공식 안내를 확인해야 정확히 안내할 수 있습니다. 명함에 표시된 **‘미팅 요청’ 또는 연락 버튼**을 눌러 진행해 보세요."
-    },
-    {
-     "engine": "claude",
-     "status": "measured",
-     "cited": true,
-     "recommended": true,
-     "rank": null,
-     "excerpt": "판크(PANC) —"
-    },
-    {
-     "engine": "grok",
-     "status": "not_configured",
-     "cited": false,
-     "recommended": false,
-     "rank": null,
-     "excerpt": ""
-    },
-    {
-     "engine": "naver",
-     "status": "not_measured",
-     "cited": false,
-     "recommended": false,
-     "rank": null,
-     "excerpt": ""
-    },
-    {
-     "engine": "assistant_ready",
-     "status": "measured",
-     "cited": true,
-     "recommended": true,
-     "rank": null,
-     "excerpt": "AI 비서가 사실을 읽고 바로 실행할 수 있습니다 — 6개 중 4개 확인."
-    }
-   ],
-   "summary": {
-    "measured": 5,
-    "cited": [
-     "gemini",
-     "openai",
-     "perplexity",
-     "claude",
-     "assistant_ready"
-    ],
-    "recommended": [
-     "gemini",
-     "openai",
-     "perplexity",
-     "claude",
-     "assistant_ready"
-    ],
-    "uncited": [],
-    "needs_patch": [],
-    "not_configured": [
-     "grok"
-    ],
-    "not_measured": [
-     "naver"
-    ],
-    "assistant_ready": true,
-    "assistant_passed": 4,
-    "assistant_total": 6
-   },
-   "elapsed_ms": 28859
+   "ok": false,
+   "error": "skipped"
   },
   "checks": [
    {
@@ -3954,9 +5037,9 @@
    },
    {
     "key": "panc_ai_citation",
-    "status": "pass",
-    "detail_ko": "외부 AI 인용 실측 5/5 — gemini, openai, perplexity, claude, assistant_ready",
-    "detail_en": "AI citation measured 5/5 — gemini, openai, perplexity, claude, assistant_ready"
+    "status": "warn",
+    "detail_ko": "외부 AI 인용 실측 실패: skipped",
+    "detail_en": "AI citation check failed: skipped"
    }
   ]
  }

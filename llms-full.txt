@@ -64,7 +64,7 @@
 | sitemap | sitemap.xml | 6 | 200 응답(robots.txt 선언 또는 /sitemap.xml) |
 | llms | llms.txt | 10 | 200 응답이고 내용이 있음 |
 | llms_full | llms-full.txt | 4 | 200 응답이고 내용이 있음 |
-| ai_crawlers | AI 크롤러 허용 | 13 | GPTBot·PerplexityBot·ClaudeBot·Google-Extended 허용 비율 |
+| ai_crawlers | AI 크롤러 허용 | 13 | OAI-SearchBot·Claude-SearchBot·PerplexityBot·Googlebot 허용 비율(학습 봇은 참고·감점 없음) |
 | jsonld_entity | 조직·업체 구조화 | 8 | Organization/LocalBusiness 계열 @type (다른 JSON-LD만 있으면 3점) |
 | jsonld_faq | FAQ 구조화 | 6 | FAQPage |
 | jsonld_consistency | JSON-LD 정합성 | 4 | JSON-LD의 name·telephone·address·url·email 이 페이지에 적힌 값과 일치 |
@@ -80,7 +80,7 @@
 | lang | 언어 선언 | 2 | html lang |
 | hreflang | 다국어 연결 | 2 | hreflang 1개 이상 |
 
-합계 100점(19항목, 2026-12-18 보강). 등급 A(85~) B(70~) C(50~) D(30~) E(그 미만).
+합계 100점(19항목, 2026-12-18 보강). 등급 A(90~) B(80~) C(65~) D(45~) E(그 미만).
 
 - `body_extract`: `<nav>·<header>·<footer>·<aside>`·ARIA role·class/id 광고·메뉴 표지를 걷어낸 뒤 `main_ratio`·`noise_chars`·`nav_links`·문단·문장 평균 길이를 실측합니다.
 - `jsonld_consistency`: JSON-LD 개체의 `name·telephone·address·url·email` 을 페이지에 적힌 값과 대조하고 불일치 필드를 `mismatches` 로 표시합니다.
@@ -214,12 +214,12 @@
 
 ### 9.2 12항목 100점 (2차 정합성)
 
-robots.txt 8 · AI 크롤러 허용 12(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) · sitemap.xml 8 · llms.txt 14 · llms-full.txt 6 · JSON-LD 10 · FAQPage 8 · 제목·설명·OG 10 · canonical 6 · hreflang 8 · 연락처 6 · html lang 4.
-AI 인용 기술 준비도 = robots·AI 크롤러·llms.txt·llms-full.txt·JSON-LD·FAQPage(58점)의 달성률을 100%로 환산한 기술 점수(노출 순위 아님).
+robots.txt 8 · AI 크롤러 허용 12(OAI-SearchBot·Claude-SearchBot·PerplexityBot·Googlebot) · sitemap.xml 8 · llms.txt 14 · llms-full.txt 6 · JSON-LD 10 · FAQPage 8 · 제목·설명·OG 10 · canonical 6 · hreflang 8 · 연락처 6 · html lang 4.
+기술 항목 득점률(노출 아님) = AI 크롤러·llms.txt·llms-full.txt·JSON-LD·FAQPage(50점)의 달성률을 100%로 환산한 기술 점수(노출 순위 아님).
 
 ### 9.3 라이브 실측 결과 (2026-12-14 · 10곳)
 
-| 사이트 | 기술 정합성 | 등급 | AI 인용 기술 준비도 | 미통과 항목 | 개선 제안 |
+| 사이트 | 기술 정합성 | 등급 | 기술 항목 득점률(노출 아님) | 미통과 항목 | 개선 제안 |
 |---|---|---|---|---|---|
 | aidodo.kr | 100 | A | 100% | 0 | 0 |
 | pro.aidodo.kr | 86 | B | 72% | 2 | 3 |
@@ -232,7 +232,7 @@ AI 인용 기술 준비도 = robots·AI 크롤러·llms.txt·llms-full.txt·JSON
 | showcase.aidodo.kr | 86 | B | 72% | 2 | 4 |
 | geo.aidodo.kr | 97 | A | 100% | 1 | 1 |
 
-- (2026-12-16 갱신) 평균 **90/100 A** · 항목 통과 **106/120 (88%)** · AI 인용 기술 준비도 평균 **86%** · 개선 제안 **23건**
+- (2026-12-16 갱신) 평균 **90/100 A** · 항목 통과 **106/120 (88%)** · 기술 항목 득점률(노출 아님) 평균 **86%** · 개선 제안 **23건**
 - 공통 미통과: llms_full 7곳, faq 4곳, hreflang 4곳, jsonld 1곳, sitemap 1곳
 
 ### 9.4 자동화 (GitHub Actions)

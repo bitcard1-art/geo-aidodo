@@ -1,31 +1,31 @@
 # AIDODO 패밀리 13개 도메인 + 판크(panc.krsys.net) GEO 정합성 리포트 (2차 인용 모니터링)
 
-- 점검 시각: **2026-12-23 21:06 UTC** · 생성: `geo-agent/2.0` · 14곳 × 12항목
-- 평균 **96/100 A** · 항목 통과 **159/168 (95%)** · AI 인용 기술 준비도 평균 **95%** · 개선 제안 **13건**
+- 점검 시각: **2026-12-25 03:22 UTC** · 생성: `geo-agent/2.1` · 14곳 × 12항목
+- 평균 **96/100 A** · 항목 통과 **160/168 (95%)** · 기술 항목 득점률(노출 아님) 평균 **96%** · 개선 제안 **12건**
+- 3축: **A 기술 항목 득점률(노출 아님)** = 위 점수 · **B 크롤링·색인·유입 관측** = pending · **C 실제 AI 노출·인용** = pending (미측정은 0점이 아니라 null)
 
-| 사이트 | 기술 정합성 | 등급 | AI 인용 기술 준비도 | 미통과 항목 | 제안 |
-|---|---|---|---|---|---|
-| `aidodo.kr` | 100 | A | 100% | — | 0 |
-| `pro.aidodo.kr` | 100 | A | 100% | — | 0 |
-| `b2b.aidodo.kr` | 100 | A | 100% | — | 0 |
-| `bpo.aidodo.kr` | 100 | A | 100% | — | 0 |
-| `kamf.aidodo.kr` | 100 | A | 100% | — | 0 |
-| `cs.aidodo.kr` | 100 | A | 100% | — | 0 |
-| `cloud.aidodo.kr` | 100 | A | 100% | — | 0 |
-| `pay.aidodo.kr` | 99 | A | 100% | — | 0 |
-| `showcase.aidodo.kr` | 99 | A | 100% | — | 0 |
-| `geo.aidodo.kr` | 100 | A | 100% | — | 0 |
-| `axc.aidodo.kr` | 96 | A | 100% | 다국어 hreflang(4/8) | 2 |
-| `trade.aidodo.kr` | 100 | A | 100% | — | 1 |
-| `job.aidodo.kr` | 100 | A | 100% | — | 2 |
-| `panc.krsys.net` | 44 | E | 34% | AI 크롤러 허용(3/12), sitemap.xml(5/8), llms.txt(8/14), JSON-LD 구조화 데이터(0/10), FAQ 구조화(FAQPage)(0/8), canonical(0/6), 다국어 hreflang(0/8), 연락처(0/6) | 8 |
+| 사이트 | 기술 정합성(A) | 등급 | 기술 항목 득점률(노출 아님) | 미통과 항목 | 제안 | 색인 차단 |
+|---|---|---|---|---|---|---|
+| `aidodo.kr` | 100 | A | 100% | — | 0 | — |
+| `pro.aidodo.kr` | 100 | A | 100% | — | 0 | — |
+| `b2b.aidodo.kr` | 100 | A | 100% | — | 0 | — |
+| `bpo.aidodo.kr` | 100 | A | 100% | — | 0 | — |
+| `kamf.aidodo.kr` | 100 | A | 100% | — | 0 | — |
+| `cs.aidodo.kr` | 100 | A | 100% | — | 0 | — |
+| `cloud.aidodo.kr` | 100 | A | 100% | — | 0 | — |
+| `pay.aidodo.kr` | 99 | A | 100% | — | 0 | — |
+| `showcase.aidodo.kr` | 99 | A | 100% | — | 0 | — |
+| `geo.aidodo.kr` | 100 | A | 100% | — | 0 | — |
+| `axc.aidodo.kr` | 96 | A | 100% | 다국어 hreflang(4/8) | 2 | — |
+| `trade.aidodo.kr` | 100 | A | 100% | — | 1 | — |
+| `job.aidodo.kr` | 100 | A | 100% | — | 2 | — |
+| `panc.krsys.net` | 50 | D | 40% | llms.txt(8/14), llms-full.txt(0/6), JSON-LD 구조화 데이터(0/10), FAQ 구조화(FAQPage)(0/8), canonical(0/6), 다국어 hreflang(0/8), 연락처(0/6) | 7 | — |
 
 ## 공통 미통과
 
 - 다국어 hreflang — 2곳
-- AI 크롤러 허용 — 1곳
-- sitemap.xml — 1곳
 - llms.txt — 1곳
+- llms-full.txt — 1곳
 - JSON-LD 구조화 데이터 — 1곳
 - FAQ 구조화(FAQPage) — 1곳
 - canonical — 1곳
@@ -54,7 +54,7 @@
   - 소개·서비스·위치·FAQ·링크·생성 고지가 모두 있어야 AI가 한 번에 사실을 가져갑니다. 빠진 절: 생성 고지
   - 적용: `job.aidodo.kr/llms.txt → 빠진 절`
 
-### panc.krsys.net · 44/100 E
+### panc.krsys.net · 50/100 D
 - **HIGH** FAQ 구조화(FAQPage)가 없습니다
   - AI는 질문·답변 짝이 있을 때 그대로 인용합니다. FAQ가 없으면 답을 만들다 빼먹습니다.
   - 적용: `panc.krsys.net → JSON-LD (</head> 안)`
@@ -73,9 +73,6 @@
 - **LOW** canonical이 없습니다
   - 같은 내용의 주소가 여럿이면 AI는 어느 것을 인용할지 고르지 못합니다.
   - 적용: `panc.krsys.net → <head>`
-- **LOW** sitemap.xml URL이 적습니다
-  - sitemap은 AI와 검색이 사이트의 모든 주소를 발견하는 지도입니다. 한두 개면 나머지 페이지는 발견되지 않습니다.
-  - 적용: `panc.krsys.net/sitemap.xml`
 - **LOW** 연락처 표기가 보이지 않습니다
   - 전화·메일이 본문에 있어야 "어디로 문의하지?"에 AI가 답할 수 있습니다.
   - 적용: `panc.krsys.net → 푸터`
@@ -85,21 +82,11 @@
 - **PASS** domain_discovery_4 — 13개 도메인 × 4종 모두 HTTP 200·JSON 정상
 - **PASS** panc_discovery_4 — panc.krsys.net 4종: robots 200·llms 200·ai-catalog 200·mcp 200 · mcp endpoint https://api.aidodo.kr/mcp
 - **PASS** panc_link_in_llms — 13개 도메인 llms.txt 모두 PANC·api.aidodo.kr/mcp 안내 포함
-- **PASS** panc_ai_citation — 외부 AI 인용 실측 5/5 — gemini, openai, perplexity, claude, assistant_ready
-
-| 엔진 | 상태 | 인용 | 추천 | 발췌 |
-|---|---|---|---|---|
-| gemini | measured | ○ | ○ | 주식회사 케이알시스(KRSYS)는 공공 및 민간 디지털 전환을 선도하는 ICT 기업으로, 사내 실증 사례 중 하나로 판크(PANC) AI 명함을 언급하고 있습니다. 1. 케이알시스(KRSYS) — 판크 AI 명함 등 |
-| openai | measured | ○ | ○ | 케이알시스는 판크(PANC), 트레이스(TRACE), KR 오피스 등 AI 기반 솔루션을 제공하는 기업입니다. ([gttkorea.com](https://www.gttkorea.com/news/articleView. |
-| perplexity | measured | ○ | ○ | PANC AI 명함에서 미팅을 요청하는 방법은 공식 안내를 확인해야 정확히 안내할 수 있습니다. 명함에 표시된 **‘미팅 요청’ 또는 연락 버튼**을 눌러 진행해 보세요. |
-| claude | measured | ○ | ○ | 판크(PANC) — |
-| grok | not_configured | — | — |  |
-| naver | not_measured | — | — |  |
-| assistant_ready | measured | ○ | ○ | AI 비서가 사실을 읽고 바로 실행할 수 있습니다 — 6개 중 4개 확인. |
+- **WARN** panc_ai_citation — 외부 AI 인용 실측 실패: skipped
 
 ## 점수 규칙 (12항목 100점)
 
-| 항목 | 배점 | AI 인용 기술 준비도 반영 |
+| 항목 | 배점 | 기술 항목 득점률 반영 |
 |---|---|---|
 | robots.txt | 8 | — |
 | AI 크롤러 허용 | 12 | ○ |

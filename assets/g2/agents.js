@@ -190,7 +190,7 @@
       $("monSum").innerHTML =
         '<div class="g2-kpi"><b>' + sum.avg_score + '</b><span>' + esc(t("g2.stat.avg")) + '</span><em>' + esc(gradeName(sum.avg_grade)) + '</em></div>' +
         '<div class="g2-kpi"><b>' + sum.pass_rate + '%</b><span>' + esc(t("g2.stat.pass")) + '</span><em>' + sum.passed + "/" + sum.checks + '</em></div>' +
-        '<div class="g2-kpi"><b>' + sum.citation_avg + '%</b><span>AI citation</span><em>6 checks</em></div>' +
+        '<div class="g2-kpi"><b>' + sum.citation_avg + '%</b><span>' + (state.lang === "ko" ? "기술 항목 득점률(노출 아님)" : "Technical item rate (not exposure)") + '</span><em>5 checks</em></div>' +
         '<div class="g2-kpi wide"><span>' + esc(t("g2.mon.common")) + '</span><p>' + (sum.common_fails.slice(0, 4).map(function (c) {
           return '<span class="chip bad">' + esc(itemLabel(c.key)) + " " + c.count + "</span>";
         }).join("") || '<span class="chip ok">—</span>') + "</p></div>";
@@ -204,7 +204,7 @@
           '<span class="g2-site"><b>' + esc(siteName(s)) + '</b><small>' + esc(s.host) + "</small></span>" +
           '<span class="g2-score"><b class="sc-' + esc(grade) + '">' + (s.score == null ? "—" : s.score) + "</b><small>/100</small></span>" +
           '<span class="g2-grade g-' + esc(grade) + '">' + esc(grade) + " · " + esc(gradeName(grade)) + "</span>" +
-          '<span class="g2-cite"><b>' + (s.citation == null ? "—" : s.citation + "%") + "</b><small>AI citation</small></span>" +
+          '<span class="g2-cite"><b>' + (s.citation == null ? "—" : s.citation + "%") + "</b><small>" + (state.lang === "ko" ? "기술 항목 득점률(노출 아님)" : "Tech items (not exposure)") + "</small></span>" +
           dots(s.items || []) +
           '<span class="g2-fixcount">' + ((s.findings || []).length) + " " + esc(t("g2.mon.fix")) + "</span>" +
           '<span class="g2-caret" aria-hidden="true">' + (open ? "▾" : "▸") + "</span>" +

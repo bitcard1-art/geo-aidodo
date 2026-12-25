@@ -1,6 +1,6 @@
 # AIDODO GEO — AI 검색 기술 준비도 진단 (Technical Readiness, geo.aidodo.kr)
 
-> geo.aidodo.kr은 우리 가게·회사가 ChatGPT·Gemini·Perplexity에 어떻게 읽히는지 **실측**해 주는 AIDODO의 GEO(Generative Engine Optimization) 허브입니다. 홈페이지 주소를 넣으면 실제 페이지를 열어 robots.txt·sitemap.xml·llms.txt·llms-full.txt·JSON-LD와 AI 크롤러(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) 허용 여부를 확인하고, **AI 검색 기술 준비도 점수(Technical Readiness, 0~100 — 실제 AI 검색 노출 순위가 아니라 기술 항목 점검)**, AI가 이해한 내용, 빠진 정보, 예상 질문 5개와 초안, 개선 처방을 돌려줍니다. AI가 본문을 제대로 읽는지(광고·내비게이션을 걷어낸 본문 비율·가독성), `llms.txt`, `JSON-LD` 정합성, 의미 색인에 걸리는 동의어·전문용어 병기까지 19항목으로 실측합니다. 이어서 해당 사업장용 **llms.txt · JSON-LD(LocalBusiness/Organization + FAQPage) · AI Q&A 5문답** 초안을 자동으로 만들어 복사·다운로드하게 해 줍니다. 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노, Lino).
+> geo.aidodo.kr은 우리 가게·회사가 ChatGPT·Gemini·Perplexity에 어떻게 읽히는지 **실측**해 주는 AIDODO의 GEO(Generative Engine Optimization) 허브입니다. 홈페이지 주소를 넣으면 실제 페이지를 열어 robots.txt·sitemap.xml·llms.txt·llms-full.txt·JSON-LD와 AI 크롤러(OAI-SearchBot·Claude-SearchBot·PerplexityBot·Googlebot) 허용 여부를 확인하고, **AI 검색 기술 준비도 점수(Technical Readiness, 0~100 — 실제 AI 검색 노출 순위가 아니라 기술 항목 점검)**, AI가 이해한 내용, 빠진 정보, 예상 질문 5개와 초안, 개선 처방을 돌려줍니다. AI가 본문을 제대로 읽는지(광고·내비게이션을 걷어낸 본문 비율·가독성), `llms.txt`, `JSON-LD` 정합성, 의미 색인에 걸리는 동의어·전문용어 병기까지 19항목으로 실측합니다. 이어서 해당 사업장용 **llms.txt · JSON-LD(LocalBusiness/Organization + FAQPage) · AI Q&A 5문답** 초안을 자동으로 만들어 복사·다운로드하게 해 줍니다. 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노, Lino).
 
 - 사이트: https://geo.aidodo.kr/
 - MCP: https://api.aidodo.kr/mcp (서버 1.9.1 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함) · 발견 파일: https://geo.aidodo.kr/.well-known/mcp.json · AI 카탈로그: https://geo.aidodo.kr/ai-catalog.json · AIDODO 대표 카탈로그: https://aidodo.kr/ai-catalog.json
@@ -45,7 +45,7 @@
 | sitemap.xml | 6 | 존재·URL 수(sitemapindex면 자식 수) |
 | llms.txt | 10 | 존재·크기 |
 | llms-full.txt | 4 | 존재 |
-| AI 크롤러 허용 | 13 | GPTBot·PerplexityBot·ClaudeBot·Google-Extended 허용 비율 |
+| AI 크롤러 허용 | 13 | OAI-SearchBot·Claude-SearchBot·PerplexityBot·Googlebot 허용 비율(학습 봇은 참고·감점 없음) |
 | JSON-LD 조직·업체 | 8 | Organization·LocalBusiness 등 |
 | JSON-LD FAQ | 6 | FAQPage |
 | JSON-LD 정합성 | 4 | JSON-LD의 name·telephone·address·url·email 이 페이지에 적힌 값과 일치 |
@@ -61,7 +61,7 @@
 | 언어 선언 | 2 | html lang |
 | 다국어 연결 | 2 | hreflang |
 
-등급: A(85~100) · B(70~84) · C(50~69) · D(30~49) · E(0~29).
+등급: A(90~100) · B(80~89) · C(65~79) · D(45~64) · E(0~44).
 
 **보장하지 않는 것**: ChatGPT·Gemini·Perplexity의 노출·인용 순위는 각 AI가 정합니다. 이 사이트는 순위를 보장하지 않으며, 확인되지 않은 수치를 만들지 않습니다.
 
@@ -88,7 +88,7 @@
 | 항목 | 배점 | 확인 내용 |
 |---|---|---|
 | robots.txt | 8 | 응답 여부·크기 |
-| AI 크롤러 허용 | 12 | GPTBot·PerplexityBot·ClaudeBot·Google-Extended 4종 |
+| AI 크롤러 허용 | 12 | OAI-SearchBot·Claude-SearchBot·PerplexityBot·Googlebot 4종(학습 봇 참고·감점 없음) |
 | sitemap.xml | 8 | 존재·URL 수(3개 미만이면 부분) |
 | llms.txt | 14 | 존재·크기·절 수·한 줄 소개·연락 절 |
 | llms-full.txt | 6 | 존재·크기 |
@@ -100,7 +100,7 @@
 | 연락처 | 6 | 전화·이메일 표기 |
 | html lang | 4 | 언어 선언 |
 
-AI 인용 기술 준비도는 위 12항목 중 robots·AI 크롤러·llms.txt·llms-full.txt·JSON-LD·FAQPage 6항목(58점)을 100%로 환산한 값입니다.
+기술 항목 득점률(노출 아님)는 위 12항목 중 AI 크롤러·llms.txt·llms-full.txt·JSON-LD·FAQPage 5항목(50점)을 100%로 환산한 값입니다.
 
 ## 자주 묻는 질문
 
@@ -135,7 +135,7 @@ AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의�
 
 고객(매장·명함 소유자)이 자기 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정합니다. 미리보기·복사는 로그인 없이, 저장은 통합 로그인(또는 관리자 키) 후에 됩니다.
 
-- **대상**: 검색 AI 크롤러(GPTBot·PerplexityBot·ClaudeBot·Google-Extended) · AI 비서·에이전트(MCP) · KAMF·판크 공개 디렉토리
+- **대상**: 검색 AI 크롤러(OAI-SearchBot·Claude-SearchBot·PerplexityBot·Googlebot) · AI 비서·에이전트(MCP) · KAMF·판크 공개 디렉토리
 - **공개 정보(기본 열림)**: 상호·매장명 · 소개 · 업종 · 영업시간 · 위치·주소 · 홈페이지·예약 링크
 - **비공개 보호 항목(기본 닫힘)**: 개인 연락처(휴대폰·개인 이메일·담당자 직통) · 내부 단가(원가·하한가·공급가) · 내부 메모 · 매출·방문자 수 · 계약·정산 문서
 - 비공개 항목을 직접 켜면 `protected_opened` 와 경고로 그대로 표시합니다. 산출물은 `llms.txt` 절 · `robots.txt`(크롤러 Allow/Disallow) · 에이전트 정책 JSON(`aidodo:data-openness/1`)입니다.
