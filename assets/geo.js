@@ -468,7 +468,7 @@
     return state.lang === "ko" ? map[g] : en[g];
   }
 
-  /* ── 4축 패널 — A 기술 준비도(노출 아님) · B 관측(비콘·GSC·Bing · 측정된 슬롯만 분모) · C 실제 노출·신뢰(3단계) · D 신뢰·정확도·전환(3단계) ── */
+  /* ── 5축 패널 — A 기술 준비도(노출 아님) · B 관측 · C 실제 AI 노출·인용·SoV · D 신뢰·정확도·경쟁사 갭 · E 실행·전환 ── */
   function renderAxes(data) {
     var panel = $("axesPanel");
     var list = $("axesList");
@@ -480,23 +480,25 @@
     var A = axes.axis_a_technical || {};
     var B = axes.axis_b_observed || {};
     var C = axes.axis_c_visibility || {};
-    var D = axes.axis_d_trust_action || {};
+    var D = axes.axis_d_trust || axes.axis_d_trust_action || {};
+    var E = axes.axis_e_execution || {};
 
+    function pct(v) { return (typeof v === "number") ? String(Math.round(v * 1000) / 10) + "%" : "—"; }
     function valHtml(ax) {
-      if (!ax.measured) return '<span class="pending">' + esc(t("axes.stage3")) + '</span>';
+      if (!ax.measured) return '<span class="pending">' + esc(t("axes.pending")) + '</span>';
       var partial = ax.status === "partial" ? ' <em>' + esc(t("axes.partial")) + '</em>' : '';
       return esc(String(ax.value)) + "<small>/100</small>" + (ax.grade ? " · " + esc(String(ax.grade)) : "") + partial;
     }
     function card(letter, cls, nameKey, ax, bodyHtml, note) {
       return '<li class="axis-card ' + cls + (ax.measured ? " measured" : " pending") + '">' +
         '<div class="axis-head">' +
-          '<span class="axis-k">' + letter + "</span>" +
-          '<span class="axis-name">' + esc(t(nameKey)) + "</span>" +
-          '<span class="axis-val">' + valHtml(ax) + "</span>" +
-        "</div>" +
-        (bodyHtml ? '<div class="axis-body">' + bodyHtml + "</div>" : "") +
-        (note ? '<p class="axis-note">' + esc(note) + "</p>" : "") +
-        "</li>";
+          '<span class="axis-k">' + letter + '</span>' +
+          '<span class="axis-name">' + esc(t(nameKey)) + '</span>' +
+          '<span class="axis-val">' + valHtml(ax) + '</span>' +
+        '</div>' +
+        (bodyHtml ? '<div class="axis-body">' + bodyHtml + '</div>' : '') +
+        (note ? '<p class="axis-note">' + esc(note) + '</p>' : '') +
+        '</li>';
     }
 
     var out = [];
@@ -537,8 +539,46 @@
       }
     }
     out.push(card("B", "ax-b", "axes.b.name", B, bBody, ko ? B.note_ko : B.note_en));
-    out.push(card("C", "ax-c", "axes.c.name", C, "", t("axes.c.note")));
-    out.push(card("D", "ax-d", "axes.d.name", D, "", t("axes.d.note")));
+
+    // C — 실제 AI 노출·인용·SoV
+    var cBody = "";
+    if (C.measured) {
+      var cDen = C.denominator || {};
+      cBody += '<span class="axis-slot ok"><b>' + esc(t("axes.c.mention")) + "</b> " + esc(pct(C.mention_rate)) + "</span>";
+      cBody += '<span class="axis-slot ' + ((C.citation_rate || 0) > 0 ? "ok" : "pending") + '"><b>' + esc(t("axes.c.citation")) + "</b> " + esc(pct(C.citation_rate)) + "</span>";
+      cBody += '<span class="axis-slot ok"><b>' + esc(t("axes.c.sov")) + "</b> " + esc(pct(C.sov)) + "</span>";
+      cBody += '<span class="axis-slot"><b>' + esc(t("axes.c.valid")) + "</b> " + esc(String(cDen.valid_answers || 0)) + "</span>";
+      if (C.question_count) cBody += '<span class="axis-slot"><b>' + esc(t("axes.c.questions")) + "</b> " + esc(String(C.question_count)) + "</span>";
+      if (C.competitors && C.competitors.length) cBody += '<span class="axis-slot"><b>' + esc(t("axes.c.competitors")) + "</b> " + esc(C.competitors.join("·")) + "</span>";
+      if (C.latest_snapshot_at) cBody += '<p class="axis-weight">' + esc(t("axes.c.snapshot")) + " " + esc(String(C.latest_snapshot_at).replace("T", " ").slice(0, 16)) + " UTC</p>";
+    }
+    out.push(card("C", "ax-c", "axes.c.name", C, cBody, (ko ? C.note_ko : C.note_en) || t("axes.c.note")));
+
+    // D — 신뢰·정확도·경쟁사 갭
+    var dBody = "";
+    if (D.measured) {
+      var s = D.sentiment || {};
+      dBody += '<span class="axis-slot ok"><b>' + esc(t("axes.d.sentiment")) + "</b> " + esc(t("axes.d.recommended")) + " " + esc(String(s.recommended || 0)) + " · " + esc(t("axes.d.neutral")) + " " + esc(String(s.neutral || 0)) + " · " + esc(t("axes.d.negative")) + " " + esc(String(s.negative || 0)) + "</span>";
+      dBody += '<span class="axis-slot ' + ((D.misinformation_count || 0) === 0 ? "ok" : "pending") + '"><b>' + esc(t("axes.d.misinfo")) + "</b> " + esc(String(D.misinformation_count || 0)) + " · " + esc(t("axes.d.accuracy")) + " " + esc(pct(D.accuracy_rate)) + "</span>";
+      var gap = D.competitor_gap || {};
+      dBody += '<span class="axis-slot' + ((gap.competitor_only_answers || 0) === 0 ? " ok" : "") + '"><b>' + esc(t("axes.d.gapAnswers")) + "</b> " + esc(String(gap.competitor_only_answers || 0)) + " · " + esc(t("axes.d.gapSources")) + " " + esc(String((gap.competitor_only_sources || []).length)) + "</span>";
+    }
+    out.push(card("D", "ax-d", "axes.d.name", D, dBody, (ko ? D.note_ko : D.note_en) || t("axes.d.note")));
+
+    // E — 실행·전환 (예약·견적 실 DB + 오정보 정정 큐)
+    var eBody = "";
+    if (E.measured) {
+      eBody += '<span class="axis-slot ' + ((E.real_count || 0) > 0 ? "ok" : "pending") + '"><b>' + esc(t("axes.e.real")) + "</b> " + esc(String(E.real_count || 0)) + " · " + esc(t("axes.e.test")) + " " + esc(String(E.test_count || 0)) + "</span>";
+      var dk = (E.components && E.components.delegation_actions) || {};
+      var bk = dk.by_kind || {};
+      eBody += '<span class="axis-slot"><b>' + esc(t("axes.e.quotes")) + "</b> " + esc(String((bk.kamf_quote || {}).real_count || 0)) + " · " + esc(t("axes.e.bookings")) + " " + esc(String((bk.kamf_book || {}).real_count || 0)) + "</span>";
+      var cq = (E.components && E.components.correction_queue) || {};
+      eBody += '<span class="axis-slot' + ((cq.detected || 0) === 0 ? " ok" : "") + '"><b>' + esc(t("axes.e.detected")) + "</b> " + esc(String(cq.detected || 0)) + " · " + esc(t("axes.e.awaiting")) + " " + esc(String(cq.awaiting_approval || 0)) + " · " + esc(t("axes.e.applied")) + " " + esc(String(cq.applied || 0)) + "</span>";
+      if (E.status === "active_no_real_orders") eBody += '<span class="axis-slot pending"><b>' + esc(t("axes.e.noReal")) + "</b></span>";
+      else if (E.status === "active") eBody += '<span class="axis-slot ok"><b>' + esc(t("axes.e.active")) + "</b></span>";
+    }
+    out.push(card("E", "ax-e", "axes.e.name", E, eBody, (ko ? E.note_ko : E.note_en) || t("axes.e.note")));
+
     list.innerHTML = out.join("");
   }
 
@@ -637,7 +677,7 @@
       warn.style.display = msg ? "block" : "none";
     }
 
-    // 4축 패널 — A 기술 준비도(노출 아님) / B 관측 실측 / C·D 3단계 pending
+    // 5축 패널 — A 기술 · B 관측 · C 실제 AI 노출·인용·SoV · D 신뢰·정확도·경쟁사 갭 · E 실행·전환
     renderAxes(data);
 
     // 후보 목록을 보여 주는 중에는 같은 내용을 두 번 그리지 않는다(목록이 곧 후보 카드).

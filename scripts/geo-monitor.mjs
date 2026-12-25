@@ -89,7 +89,7 @@ md.push("# AIDODO 패밀리 13개 도메인 + 판크(panc.krsys.net) GEO 정합�
 md.push("");
 md.push(`- 점검 시각: **${snapshot.generated_at.replace("T", " ").slice(0, 16)} UTC** · 생성: \`${core.VERSION}\` · ${trimmed.length}곳 × 12항목`);
 md.push(`- 평균 **${summary.avg_score}/100 ${summary.avg_grade}** · 항목 통과 **${summary.passed}/${summary.checks} (${summary.pass_rate}%)** · 기술 항목 득점률(노출 아님) 평균 **${summary.citation_avg}%** · 개선 제안 **${summary.findings}건**`);
-md.push(`- 3축: **A 기술 항목 득점률(노출 아님)** = 위 점수 · **B 크롤링·색인·유입 관측** = pending · **C 실제 AI 노출·인용** = pending (미측정은 0점이 아니라 null)`);
+md.push(`- 5축: **A 기술 항목 득점률(노출 아님)** = 위 점수 · **B 크롤링·색인·유입 관측** · **C 실제 AI 노출·인용·SoV** · **D 신뢰·정확도·경쟁사 갭** · **E 실행·전환** (B·C·D·E 실측은 API /v1/geo/audit · 미측정은 0점이 아니라 null)`);
 md.push("");
 md.push("| 사이트 | 기술 정합성(A) | 등급 | 기술 항목 득점률(노출 아님) | 미통과 항목 | 제안 | 색인 차단 |");
 md.push("|---|---|---|---|---|---|---|");
