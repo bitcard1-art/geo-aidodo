@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-25T03:22:32.445Z",
- "generated_by": "geo-agent/2.1",
+ "generated_at": "2026-12-25T03:44:40.799Z",
+ "generated_by": "geo-agent/2.2",
  "source": "scripts/geo-monitor.mjs (GitHub Actions cron · 매일 06:00 KST)",
  "model": "12항목 100점 · 기술 항목 득점률 6항목(노출 아님)",
- "elapsed_ms": 4484,
+ "elapsed_ms": 3411,
  "summary": {
   "sites": 14,
   "avg_score": 96,
@@ -121,19 +121,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -394,7 +411,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:22:28.597Z",
+   "monitored_at": "2026-12-25T03:44:37.625Z",
    "error": null
   },
   {
@@ -463,19 +480,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -724,7 +758,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:22:28.680Z",
+   "monitored_at": "2026-12-25T03:44:37.643Z",
    "error": null
   },
   {
@@ -793,19 +827,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -1047,7 +1098,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:22:29.049Z",
+   "monitored_at": "2026-12-25T03:44:37.687Z",
    "error": null
   },
   {
@@ -1116,19 +1167,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -1383,7 +1451,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:22:29.085Z",
+   "monitored_at": "2026-12-25T03:44:37.837Z",
    "error": null
   },
   {
@@ -1452,19 +1520,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -1713,7 +1798,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:22:29.249Z",
+   "monitored_at": "2026-12-25T03:44:38.437Z",
    "error": null
   },
   {
@@ -1782,19 +1867,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -2037,7 +2139,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:22:29.376Z",
+   "monitored_at": "2026-12-25T03:44:38.472Z",
    "error": null
   },
   {
@@ -2106,19 +2208,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -2369,7 +2488,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:22:29.582Z",
+   "monitored_at": "2026-12-25T03:44:38.822Z",
    "error": null
   },
   {
@@ -2438,19 +2557,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -2695,7 +2831,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:22:29.776Z",
+   "monitored_at": "2026-12-25T03:44:38.948Z",
    "error": null
   },
   {
@@ -2764,19 +2900,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -3029,7 +3182,7 @@
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:22:29.782Z",
+   "monitored_at": "2026-12-25T03:44:39.064Z",
    "error": null
   },
   {
@@ -3098,19 +3251,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -3179,10 +3349,10 @@
      "weight": 14,
      "got": 14,
      "status": "pass",
-     "detail_ko": "llms.txt 47214바이트 · 절 16개",
-     "detail_en": "llms.txt 47214 bytes · 16 sections",
+     "detail_ko": "llms.txt 47321바이트 · 절 16개",
+     "detail_en": "llms.txt 47321 bytes · 16 sections",
      "evidence": {
-      "bytes": 47214,
+      "bytes": 47321,
       "sections": 16,
       "summary": true,
       "contact": true,
@@ -3198,10 +3368,10 @@
      "weight": 6,
      "got": 6,
      "status": "pass",
-     "detail_ko": "llms-full.txt 50804바이트",
-     "detail_en": "llms-full.txt 50804 bytes",
+     "detail_ko": "llms-full.txt 50885바이트",
+     "detail_en": "llms-full.txt 50885 bytes",
      "evidence": {
-      "bytes": 50804
+      "bytes": 50885
      }
     },
     {
@@ -3244,11 +3414,11 @@
      "weight": 10,
      "got": 10,
      "status": "pass",
-     "detail_ko": "제목 62자 · 설명 410자 · OG 2/2",
-     "detail_en": "title 62 chars · description 410 chars · OG 2/2",
+     "detail_ko": "제목 69자 · 설명 417자 · OG 2/2",
+     "detail_en": "title 69 chars · description 417 chars · OG 2/2",
      "evidence": {
-      "title": "AI 검색 진단 · AI 인용 준비 — 우리 가게·회사는 ChatGPT가 알고 있을까요? | AIDODO GEO",
-      "descLen": 410,
+      "title": "AI 검색 진단 · 기술 항목 진단(노출 아님) — 우리 가게·회사는 ChatGPT가 알고 있을까요? | AIDODO GEO",
+      "descLen": 417,
       "og": 2
      }
     },
@@ -3298,12 +3468,12 @@
    "facts": {
     "reachable": true,
     "http": 200,
-    "title": "AI 검색 진단 · AI 인용 준비 — 우리 가게·회사는 ChatGPT가 알고 있을까요? | AIDODO GEO",
-    "description": "AI 검색 진단 · AI 인용 준비 — 19개 항목 실측 진단 무료(0원 · 로그인 없이). geo.aidodo.kr — 우리 가게·회사가 ChatGPT·Gemini·Perplexity에 어떻게 읽히는지 무료로 기술 항목을 실측 진단합니다. robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용 여부를 직접 확인하고 AI 검색 기술 준비도 점수(Technical Readiness, 0~100 — 실제 AI 검색 노출 순위가 아닌 기술 항목 점검), 빠진 정보, 예상 질문 5개, 개선 처방을 드립니다. llms.txt·JSON-LD·AI FAQ는 자동으로 만들어 드리며, 소상공인은 KAMF, 전문가는 PRO, 기업은 AXC·AX Cloud·BPO·B2B로 이어집니다. AIDODO(케이알시스).",
+    "title": "AI 검색 진단 · 기술 항목 진단(노출 아님) — 우리 가게·회사는 ChatGPT가 알고 있을까요? | AIDODO GEO",
+    "description": "AI 검색 진단 · 기술 항목 진단(노출 아님) — 19개 항목 실측 진단 무료(0원 · 로그인 없이). geo.aidodo.kr — 우리 가게·회사가 ChatGPT·Gemini·Perplexity에 어떻게 읽히는지 무료로 기술 항목을 실측 진단합니다. robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용 여부를 직접 확인하고 AI 검색 기술 준비도 점수(Technical Readiness, 0~100 — 실제 AI 검색 노출 순위가 아닌 기술 항목 점검), 빠진 정보, 예상 질문 5개, 개선 처방을 드립니다. llms.txt·JSON-LD·AI FAQ는 자동으로 만들어 드리며, 소상공인은 KAMF, 전문가는 PRO, 기업은 AXC·AX Cloud·BPO·B2B로 이어집니다. AIDODO(케이알시스).",
     "canonical": "https://geo.aidodo.kr/",
     "htmlLang": "ko",
     "hreflang": 6,
-    "htmlBytes": 133673,
+    "htmlBytes": 133833,
     "jsonld": {
      "blocks": 1,
      "types": [
@@ -3342,23 +3512,23 @@
     },
     "llms": {
      "status": 200,
-     "bytes": 47214,
+     "bytes": 47321,
      "sections": 16,
      "soft404": false
     },
     "llmsFull": {
      "status": 200,
-     "bytes": 50804,
+     "bytes": 50885,
      "soft404": false
     },
     "page": {
      "status": 200,
-     "bytes": 133673,
+     "bytes": 133833,
      "error": null
     }
    },
    "findings": [],
-   "monitored_at": "2026-12-25T03:22:29.969Z",
+   "monitored_at": "2026-12-25T03:44:39.149Z",
    "error": null
   },
   {
@@ -3427,19 +3597,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -3725,7 +3912,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-25T03:22:30.144Z",
+   "monitored_at": "2026-12-25T03:44:39.305Z",
    "error": null
   },
   {
@@ -3794,19 +3981,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -4060,7 +4264,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-25T03:22:30.289Z",
+   "monitored_at": "2026-12-25T03:44:39.350Z",
    "error": null
   },
   {
@@ -4129,19 +4333,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -4409,7 +4630,7 @@
      }
     }
    ],
-   "monitored_at": "2026-12-25T03:22:30.399Z",
+   "monitored_at": "2026-12-25T03:44:39.392Z",
    "error": null
   },
   {
@@ -4478,19 +4699,36 @@
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "Search Console·Bing Webmaster Tools·유입 비콘을 연결하면 측정합니다(2단계). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured once Search Console, Bing Webmaster Tools and the referral beacon are connected (stage 2). Unmeasured is not zero."
+     "note_ko": "비콘·Search Console·Bing 관측 데이터가 연결되면 측정합니다(미측정 슬롯은 분모 제외 — 0점 아님).",
+     "note_en": "Measured once beacon, Search Console and Bing observations are connected (unmeasured slots excluded from the denominator — not zero)."
     },
     "axis_c_visibility": {
      "key": "axis_c_visibility",
-     "label_ko": "C · 실제 AI 노출·인용",
-     "label_en": "C · Actual AI visibility and citations",
+     "label_ko": "C · 실제 AI 노출·인용·SoV",
+     "label_en": "C · Actual AI visibility, citations and share of voice",
      "status": "pending",
      "value": null,
      "max": 100,
      "measured": false,
-     "note_ko": "실제 질문 세트로 검색 AI별 인용을 측정합니다(POST /v1/geo/visibility-check). 미측정은 0점이 아닙니다.",
-     "note_en": "Measured with real question sets per AI engine (POST /v1/geo/visibility-check). Unmeasured is not zero."
+     "note_ko": "실제 질문 세트로 검색 AI별 인용률·점유율(SoV)을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measured with real question sets per AI engine: citation rate and share of voice (stage 3). Unmeasured is not zero."
+    },
+    "axis_d_trust_action": {
+     "key": "axis_d_trust_action",
+     "label_ko": "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)",
+     "label_en": "D · Trust, accuracy and conversion (sentiment · misinformation detection/fix · competitor gap · bookings/quotes)",
+     "status": "pending",
+     "value": null,
+     "max": 100,
+     "measured": false,
+     "note_ko": "감성·오정보(환각) 탐지/자동 정정 루프, 경쟁사 갭, 실제 예약·견적 전환을 측정합니다(3단계). 미측정은 0점이 아닙니다.",
+     "note_en": "Measures sentiment · misinformation (hallucination) detection and auto-correction loop, competitor gaps, and actual booking/quote conversions (stage 3). Unmeasured is not zero.",
+     "planned": [
+      "sentiment",
+      "misinformation",
+      "competitor_gap",
+      "booking_quote_conversion"
+     ]
     }
    },
    "items": [
@@ -4806,12 +5044,12 @@
      }
     }
    ],
-   "monitored_at": "2026-12-25T03:22:31.378Z",
+   "monitored_at": "2026-12-25T03:44:40.043Z",
    "error": null
   }
  ],
  "panc_monitor": {
-  "generated_at": "2026-12-25T03:22:32.445Z",
+  "generated_at": "2026-12-25T03:44:40.799Z",
   "ok": true,
   "hosts": 14,
   "domains": [

@@ -468,6 +468,80 @@
     return state.lang === "ko" ? map[g] : en[g];
   }
 
+  /* ── 4축 패널 — A 기술 준비도(노출 아님) · B 관측(비콘·GSC·Bing · 측정된 슬롯만 분모) · C 실제 노출·신뢰(3단계) · D 신뢰·정확도·전환(3단계) ── */
+  function renderAxes(data) {
+    var panel = $("axesPanel");
+    var list = $("axesList");
+    if (!panel || !list) return;
+    var axes = data.axes || null;
+    if (!axes) { panel.hidden = true; return; }
+    panel.hidden = false;
+    var ko = state.lang === "ko";
+    var A = axes.axis_a_technical || {};
+    var B = axes.axis_b_observed || {};
+    var C = axes.axis_c_visibility || {};
+    var D = axes.axis_d_trust_action || {};
+
+    function valHtml(ax) {
+      if (!ax.measured) return '<span class="pending">' + esc(t("axes.stage3")) + '</span>';
+      var partial = ax.status === "partial" ? ' <em>' + esc(t("axes.partial")) + '</em>' : '';
+      return esc(String(ax.value)) + "<small>/100</small>" + (ax.grade ? " · " + esc(String(ax.grade)) : "") + partial;
+    }
+    function card(letter, cls, nameKey, ax, bodyHtml, note) {
+      return '<li class="axis-card ' + cls + (ax.measured ? " measured" : " pending") + '">' +
+        '<div class="axis-head">' +
+          '<span class="axis-k">' + letter + "</span>" +
+          '<span class="axis-name">' + esc(t(nameKey)) + "</span>" +
+          '<span class="axis-val">' + valHtml(ax) + "</span>" +
+        "</div>" +
+        (bodyHtml ? '<div class="axis-body">' + bodyHtml + "</div>" : "") +
+        (note ? '<p class="axis-note">' + esc(note) + "</p>" : "") +
+        "</li>";
+    }
+
+    var out = [];
+    out.push(card("A", "ax-a", "axes.a.name", A, "", ko ? A.note_ko : A.note_en));
+
+    var c = B.components || null;
+    var bBody = "";
+    if (c) {
+      var b = c.beacon_referral || {};
+      var g = c.gsc || {};
+      var bg = c.bing || {};
+      var lg = c.server_logs || {};
+      var chips = [];
+      var slot = function (k, ok, text) {
+        chips.push('<span class="axis-slot ' + (ok ? "ok" : "pending") + '"><b>' + esc(k) + "</b> " + esc(text) + "</span>");
+      };
+      slot(t("axes.b.beacon"), Boolean(b.measured),
+        b.measured
+          ? (ko ? "AI " + (b.ai_referrals || 0) + " · direct " + (b.direct || 0) + " · 검색 " + (b.search_referrals || 0) + " (" + (b.window_days || 14) + "일)"
+                : "AI " + (b.ai_referrals || 0) + " · direct " + (b.direct || 0) + " · search " + (b.search_referrals || 0) + " (" + (b.window_days || 14) + "d)")
+          : t("axes.b.pending"));
+      slot(t("axes.b.gsc"), Boolean(g.measured),
+        g.measured
+          ? (ko ? "노출 " + (g.impressions || 0) + " · 클릭 " + (g.clicks || 0)
+                : (g.impressions || 0) + " impressions · " + (g.clicks || 0) + " clicks")
+          : t("axes.awaitOauth") + (g.ownership_verified ? (ko ? " · 소유확인 ✓" : " · verified ✓") : ""));
+      slot(t("axes.b.bing"), Boolean(bg.measured),
+        bg.measured
+          ? (ko ? "인용 " + (bg.total_citations || 0) + "건" : (bg.total_citations || 0) + " citations")
+          : t("axes.awaitCsv") + (bg.ownership_verified ? (ko ? " · 소유확인 ✓" : " · verified ✓") : ""));
+      slot(t("axes.b.logs"), Boolean(lg.measured),
+        lg.measured
+          ? (ko ? "AI 봇 요청 " + (lg.ai_bot_hits || 0) + "건" : (lg.ai_bot_hits || 0) + " AI-bot requests")
+          : (lg.status === "unavailable_gh_pages" ? (ko ? "GitHub Pages · " + t("axes.b.excluded") : "GitHub Pages · excluded") : t("axes.b.pending")));
+      bBody = chips.join("");
+      if (B.denominator && B.measured) {
+        bBody += '<p class="axis-weight">' + esc(t("axes.weight").replace("{m}", String(B.denominator.measured_max || 0))) + " · " + esc((B.denominator.measured_keys || []).join("·")) + "</p>";
+      }
+    }
+    out.push(card("B", "ax-b", "axes.b.name", B, bBody, ko ? B.note_ko : B.note_en));
+    out.push(card("C", "ax-c", "axes.c.name", C, "", t("axes.c.note")));
+    out.push(card("D", "ax-d", "axes.d.name", D, "", t("axes.d.note")));
+    list.innerHTML = out.join("");
+  }
+
   function renderReport(data) {
     reportBody.style.display = "block";
     var score = data.score || {};
@@ -562,6 +636,9 @@
       warn.textContent = msg;
       warn.style.display = msg ? "block" : "none";
     }
+
+    // 4축 패널 — A 기술 준비도(노출 아님) / B 관측 실측 / C·D 3단계 pending
+    renderAxes(data);
 
     // 후보 목록을 보여 주는 중에는 같은 내용을 두 번 그리지 않는다(목록이 곧 후보 카드).
     if ((state.candidates || []).length >= 2) {

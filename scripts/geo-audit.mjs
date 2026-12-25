@@ -92,8 +92,9 @@ function detectIndexGate({ meta_robots = "", googlebot = "", x_robots_tag = "" }
 function buildAxes(score, grade, gate) {
   return {
     axis_a_technical: { key: "axis_a_technical", label_ko: "A · AI 검색 기술 준비도 — 기술 항목 득점률(노출 아님)", value: score, max: 100, grade, measured: true, is_exposure: false, index_gate: gate || null },
-    axis_b_observed: { key: "axis_b_observed", label_ko: "B · 크롤링·색인·유입 관측", status: "pending", value: null, max: 100, measured: false },
-    axis_c_visibility: { key: "axis_c_visibility", label_ko: "C · 실제 AI 노출·인용", status: "pending", value: null, max: 100, measured: false }
+    axis_b_observed: { key: "axis_b_observed", label_ko: "B · 크롤링·색인·유입 관측", status: "pending", value: null, max: 100, measured: false, note_ko: "비콘·Search Console·Bing 관측 스냅샷은 API /v1/geo/audit 응답에서 실측됩니다(미측정은 0점 아님)." },
+    axis_c_visibility: { key: "axis_c_visibility", label_ko: "C · 실제 AI 노출·인용·SoV", status: "pending", value: null, max: 100, measured: false },
+    axis_d_trust_action: { key: "axis_d_trust_action", label_ko: "D · 신뢰·정확도·전환 (감성·오정보 탐지/정정 · 경쟁사 갭 · 실제 예약/견적 전환)", status: "pending", value: null, max: 100, measured: false, planned: ["sentiment", "misinformation", "competitor_gap", "booking_quote_conversion"] }
   };
 }
 const AUDIT_ITEMS = [

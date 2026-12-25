@@ -36,7 +36,7 @@
 <meta name="theme-color" content="#0F172A">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/geo.css?v=20261224pricing1">
+<link rel="stylesheet" href="assets/geo.css?v=20261225axes1">
 <link rel="stylesheet" href="assets/visibility.css?v=20261218r">
 <link rel="stylesheet" href="assets/g2/agents.css?v=20261214d">
 <script type="application/ld+json">
@@ -607,6 +607,12 @@
             </div>
 
             <div class="warnbox" id="warnbox"></div>
+
+            <div class="axes" id="axesPanel" hidden>
+              <h3><span class="num">4축</span><span data-i18n="axes.title">4축 진단 — A 기술 준비도(노출 아님) · B 크롤링·색인·유입 관측 · C 실제 AI 노출·신뢰 · D 신뢰·정확도·전환</span></h3>
+              <ul class="axis-list" id="axesList"></ul>
+              <p class="note" data-i18n="axes.note">A는 온페이지 기술 항목 실측(노출 아님), B는 비콘·Search Console·Bing 관측(측정된 슬롯만 분모, 미측정은 0점 아님), C·D는 3단계에서 측정합니다.</p>
+            </div>
 
             <div class="found" id="foundBox" hidden></div>
 
@@ -1519,10 +1525,10 @@
 </script>
 </main>
 
-<script src="assets/i18n.js?v=20261224pricing1"></script>
+<script src="assets/i18n.js?v=20261225axes1"></script>
 <script src="assets/g2/i18n2.js?v=20261222plain1"></script>
 <script src="assets/g2/core.js?v=20261221a"></script>
-<script src="assets/geo.js?v=20261223clean1" defer></script>
+<script src="assets/geo.js?v=20261225axes1" defer></script>
 <script src="assets/g2/home.js?v=20261222plain1" defer></script>
 <script src="assets/rail.js?v=20261219a" defer></script>
 <script src="assets/geo-pickle.js?v=20261219a" defer></script>
