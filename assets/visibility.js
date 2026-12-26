@@ -1106,7 +1106,9 @@
     state.industry = data.industry || null;
     syncTypeChips();
     var url = (data.site && (data.site.final_url || data.site.url)) || (data.input && data.input.url) || "";
-    var brand = data.name || (data.input && data.input.url_or_name) || "";
+    var rawBrand = data.name || (data.input && data.input.url_or_name) || "";
+    /* "디자인웍스 (구 인데코디자인)" → "디자인웍스" — 괄호 부연은 질문 키워드에서 뺀다 */
+    var brand = String(rawBrand).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim() || String(rawBrand).trim();
     /* 새 진단 대상으로 바꼈으면 인용 시험 입력값·질문도 그 대상으로 맞춘다 */
     var changed = false;
     if ($("visUrl") && String($("visUrl").value).trim() !== String(url || "")) { $("visUrl").value = url || ""; changed = true; }
