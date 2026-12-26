@@ -1025,3 +1025,25 @@ footer.site .foot-legal .foot-copy{margin:0;font-size:11px;color:#8A99B0;white-s
 .vr-timeline span{font-size:11.5px;font-weight:750;border:1px solid var(--line);border-radius:999px;background:#fff;padding:3px 9px;color:var(--slate);}
 .vr-link{font-size:13px;font-weight:750;color:var(--accent);}
 .vr-link:hover{text-decoration:underline;}
+
+/* ── 2026-12-26 — 리포트 상단 대상 제목·배지·URL 미입력 안내 ── */
+.sec-head .report-target{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px;}
+.sec-head .report-target[hidden]{display:none;}
+.rt-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.01em;border-radius:999px;padding:3px 10px;white-space:nowrap;background:var(--accent-soft);color:#0B6B58;border:1px solid #BFE6DC;}
+.rt-badge.run{background:#FFF9F0;color:#9A5B12;border-color:#F3D9B7;}
+.rt-badge.nourl{background:#FFF1EC;color:#9B2C13;border-color:#F2C6C2;}
+.rt-line{font-size:12.5px;font-weight:650;color:var(--muted);overflow-wrap:anywhere;word-break:break-word;min-width:0;}
+.nourl{margin-bottom:16px;border:1px solid #F2C6C2;background:#FFF7F4;border-radius:14px;padding:16px 18px;}
+.nourl[hidden]{display:none;}
+.nourl-h{font-size:17px;font-weight:850;color:#9B2C13;line-height:1.42;letter-spacing:-.02em;overflow-wrap:anywhere;word-break:keep-all;}
+.nourl-sub{margin-top:6px;font-size:13px;color:#7C4310;line-height:1.62;overflow-wrap:anywhere;word-break:keep-all;}
+.nourl-form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.nourl-field{flex:1 1 260px;min-width:0;display:block;}
+.nourl-field input{width:100%;height:42px;border:1.5px solid #E7BDB7;border-radius:10px;background:#fff;padding:0 12px;font-family:inherit;font-size:14px;font-weight:600;color:var(--navy);letter-spacing:-.005em;}
+.nourl-field input::placeholder{color:var(--muted-2);font-weight:500;}
+.nourl-field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,124,102,.13);}
+.nourl-form .btn{flex:0 0 auto;height:42px;white-space:normal;}
+.nourl-err{margin-top:8px;font-size:12.5px;font-weight:700;color:#9B1C13;line-height:1.5;overflow-wrap:anywhere;}
+.nourl-err:empty{display:none;}
+.nourl .area{margin-top:14px;background:#fff;border-color:#F2D5D0;}
+@media (max-width:520px){.nourl{padding:14px 14px;}.nourl-form .btn{width:100%;}}

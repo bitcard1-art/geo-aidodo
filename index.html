@@ -36,7 +36,7 @@
 <meta name="theme-color" content="#0F172A">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/geo.css?v=20261225value1">
+<link rel="stylesheet" href="assets/geo.css?v=20261226layout1">
 <link rel="stylesheet" href="assets/visibility.css?v=20261218r">
 <link rel="stylesheet" href="assets/g2/agents.css?v=20261214d">
 <script type="application/ld+json">
@@ -531,57 +531,13 @@
 <!-- AIDODO 담당 찾기 — 공용 agent-finder.js (276명 · 50개국 · 결과 최대 3장). JS 실패 시에도 본부장 1장은 그대로 보인다. -->
 
 
-  <!-- ============ 일반 GEO vs AIDODO — 공식 MCP 실행 업체 (2026-12-25) ============ -->
-  <section class="section" id="vs" aria-labelledby="vsTitle">
-    <div class="container">
-      <div class="sec-head">
-        <p class="sec-kicker" data-i18n="vs.kicker">왜 AIDODO인가 · 일반 GEO와 차이</p>
-        <h2 id="vsTitle" data-i18n="vs.h2">점수에서 끝나지 않고, AI 안에서 예약·견적까지 실행합니다</h2>
-        <p data-i18n="vs.lead">일반 GEO 업체는 “점수 50점입니다 → 직접 고치세요”에서 끝납니다. AIDODO는 진단(A~D) 뒤에 공식 MCP 실행 창구로 AI가 바로 손님의 예약·견적·문의를 접수(E)하게 연결합니다. 과장 없이, 지금 실제로 켜져 있는 연결만 적었습니다.</p>
-      </div>
-      <div class="vs-grid">
-        <div class="vs-card">
-          <h3 data-i18n="vs.g1.h">일반 GEO 진단 업체</h3>
-          <p class="vs-sub" data-i18n="vs.g1.sub">점수 알려 주고 끝</p>
-          <ul>
-            <li data-i18n="vs.g1.li1">점수·리포트를 알려 주고 마칩니다</li>
-            <li data-i18n="vs.g1.li2">고치는 일은 사장님 몫 — “직접 고치세요”</li>
-            <li data-i18n="vs.g1.li3">AI가 예약·견적을 받으려면 별도 개발이 필요합니다</li>
-            <li data-i18n="vs.g1.li4">노출을 올리려면 광고·대행 비용이 따로 듭니다</li>
-          </ul>
-        </div>
-        <div class="vs-card mine">
-          <h3 data-i18n="vs.g2.h">AIDODO GEO — 공식 MCP 실행 업체</h3>
-          <p class="vs-sub" data-i18n="vs.g2.sub">진단 → 실행 → 접수까지 한 줄로</p>
-          <ul>
-            <li data-i18n="vs.g2.li1">A~E 5축 실측 진단 — 각 100점 · 합계 500점</li>
-            <li data-i18n="vs.g2.li2">Claude 공식 디렉터리 ‘AIDODO Global’ 게시 — Claude에서 검색해 바로 연결</li>
-            <li data-i18n="vs.g2.li3">MCP 실행 창구 /mcp/kamf — AI가 매장을 찾고 견적·예약·문의를 바로 접수(접수번호 발급)</li>
-            <li data-i18n="vs.g2.li4">접수번호(KMQ·KMB)로 진행 상태와 사장님 답변을 확인</li>
-            <li data-i18n="vs.g2.li5">llms.txt · JSON-LD · AI FAQ 초안을 자동으로 만들어 드립니다</li>
-          </ul>
-        </div>
-      </div>
-      <div class="vs-status">
-        <h3 data-i18n="vs.status.h">지금 실제 상태 (2026-12-25 기준)</h3>
-        <ul>
-          <li data-i18n-html="vs.s1"><span class="st ok">게시 완료</span>Claude 디렉터리 <b>AIDODO Global</b> — 2026-12-23 Anthropic 검토 후 게시</li>
-          <li data-i18n-html="vs.s2"><span class="st ok">운영 중</span>MCP 실행 창구 <code>/mcp/kamf</code> — 3도구(매장 검색 · 견적·예약·문의 접수 · 접수 확인) · 로그인 없음</li>
-          <li data-i18n-html="vs.s3"><span class="st ok">운영 중</span>무로그인 공개 <code>/mcp/public</code> 9도구 (Claude 디렉터리) · 로그인 <code>/mcp</code> 46도구</li>
-          <li data-i18n-html="vs.s4"><span class="st wait">심사 중</span>OpenAI(ChatGPT) 디렉터리 v1.9.3 — 예상 완료 2027-01-05 · 아직 ‘등록 완료’가 아닙니다</li>
-          <li data-i18n-html="vs.s5"><span class="st wait">재심사 중</span>카카오 PlayMCP 2종</li>
-        </ul>
-      </div>
-      <p class="vs-note" data-i18n="vs.note">접수는 KAMF에 연결된 매장에서만 실제로 처리됩니다. 점수·인용·노출·매출은 보장하지 않으며, 측정하지 못한 항목은 ‘미측정’으로 표시합니다.</p>
-      <p style="margin-top:10px"><a class="btn btn-primary btn-sm" href="#diagnose" data-i18n="vs.cta">무료 5축 진단 시작</a></p>
-    </div>
-  </section>
 
   <section class="section" id="report">
     <div class="container">
       <div class="sec-head">
         <p class="sec-kicker" data-i18n="report.kicker">진단 리포트</p>
-        <h2 data-i18n="report.h2">실측 리포트 · GEO 자산 자동 생성</h2>
+        <h2 id="reportTitle" data-i18n="report.h2">실측 리포트 · GEO 자산 자동 생성</h2>
+        <p class="report-target" id="reportTarget" hidden><span class="rt-badge" id="reportBadge"></span><span class="rt-line" id="reportTargetLine"></span></p>
         <p data-i18n="report.lead">6개 에이전트가 실제 페이지를 열어 확인하고, 확인된 사실만으로 리포트를 만듭니다. 리포트 아래에서 llms.txt · JSON-LD · AI FAQ를 그 자리에서 복사·다운로드할 수 있습니다.</p>
       </div>
 
@@ -633,23 +589,34 @@
             <div class="pick-grid" id="pickGrid"></div>
             <p class="pick-more" id="pickMore" hidden></p>
           </div>
-          <div class="area" id="areaBox" hidden>
-            <p class="area-title" data-i18n="area.title">지역을 함께 넣으면 전국 KAMF 디렉토리에서 찾습니다</p>
-            <p class="area-sub" id="areaSub" data-i18n="area.sub">상호만으로는 전국 318만 곳을 한 번에 훑을 수 없습니다. 시·군·구를 고르면 그 지역에서 이름이 일치하는 매장을 찾아 드립니다. 예: 강남구 + 스타벅스.</p>
-            <div class="area-row">
-              <label class="area-field" for="areaSido"><span data-i18n="area.sido">시·도</span>
-                <select id="areaSido"></select>
-              </label>
-              <label class="area-field" for="areaSigungu"><span data-i18n="area.sigungu">시·군·구</span>
-                <select id="areaSigungu"></select>
-              </label>
-              <button class="btn btn-primary btn-sm area-btn" type="button" id="areaBtn" data-i18n="area.btn">이 지역에서 찾기</button>
-            </div>
-            <p class="area-note" id="areaNote"></p>
-          </div>
           <p class="waiting" id="waiting" data-i18n="report.waiting">아직 진단하지 않았습니다. 위에 주소를 넣고 [무료 AI 진단]을 눌러 주세요.</p>
           <div class="err" id="err" role="alert"></div>
           <div class="report" id="reportBody">
+            <div class="nourl" id="noUrlBox" hidden>
+              <p class="nourl-h" id="noUrlTitle" data-i18n="nourl.h">홈페이지 주소(URL)가 없어 아직 실제 측정을 못 했어요</p>
+              <p class="nourl-sub" id="noUrlSub" data-i18n="nourl.sub">지금 아래 점수는 홈페이지를 열어 잰 값이 아닙니다. 주소를 넣으면 그 자리에서 6단계 실측을 다시 시작합니다. 주소가 따로 없다면 지역을 골라 KAMF 매장에서 찾아보세요.</p>
+              <form class="nourl-form" id="noUrlForm" novalidate>
+                <label class="nourl-field" for="noUrlInput">
+                  <input id="noUrlInput" name="url" type="text" inputmode="url" autocomplete="url" placeholder="홈페이지 주소 (예: https://my-store.kr)" data-i18n-ph="nourl.ph" aria-label="홈페이지 주소(URL)">
+                </label>
+                <button class="btn btn-primary btn-sm" type="submit" id="noUrlBtn" data-i18n="nourl.btn">이 주소로 실측 다시 시작</button>
+              </form>
+              <p class="nourl-err" id="noUrlErr" role="alert"></p>
+            <div class="area" id="areaBox" hidden>
+              <p class="area-title" data-i18n="area.title">지역을 함께 넣으면 전국 KAMF 디렉토리에서 찾습니다</p>
+              <p class="area-sub" id="areaSub" data-i18n="area.sub">상호만으로는 전국 318만 곳을 한 번에 훑을 수 없습니다. 시·군·구를 고르면 그 지역에서 이름이 일치하는 매장을 찾아 드립니다. 예: 강남구 + 스타벅스.</p>
+              <div class="area-row">
+                <label class="area-field" for="areaSido"><span data-i18n="area.sido">시·도</span>
+                  <select id="areaSido"></select>
+                </label>
+                <label class="area-field" for="areaSigungu"><span data-i18n="area.sigungu">시·군·구</span>
+                  <select id="areaSigungu"></select>
+                </label>
+                <button class="btn btn-primary btn-sm area-btn" type="button" id="areaBtn" data-i18n="area.btn">이 지역에서 찾기</button>
+              </div>
+              <p class="area-note" id="areaNote"></p>
+            </div>
+            </div>
             <div class="score-row">
               <div>
                 <div class="ring" id="ring"><div class="ring-in"><b id="scoreVal">—</b><span data-i18n="score.unit">/ 100</span></div></div>
@@ -792,6 +759,52 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ 일반 GEO vs AIDODO — 공식 MCP 실행 업체 (2026-12-25) ============ -->
+  <section class="section" id="vs" aria-labelledby="vsTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-kicker" data-i18n="vs.kicker">왜 AIDODO인가 · 일반 GEO와 차이</p>
+        <h2 id="vsTitle" data-i18n="vs.h2">점수에서 끝나지 않고, AI 안에서 예약·견적까지 실행합니다</h2>
+        <p data-i18n="vs.lead">일반 GEO 업체는 “점수 50점입니다 → 직접 고치세요”에서 끝납니다. AIDODO는 진단(A~D) 뒤에 공식 MCP 실행 창구로 AI가 바로 손님의 예약·견적·문의를 접수(E)하게 연결합니다. 과장 없이, 지금 실제로 켜져 있는 연결만 적었습니다.</p>
+      </div>
+      <div class="vs-grid">
+        <div class="vs-card">
+          <h3 data-i18n="vs.g1.h">일반 GEO 진단 업체</h3>
+          <p class="vs-sub" data-i18n="vs.g1.sub">점수 알려 주고 끝</p>
+          <ul>
+            <li data-i18n="vs.g1.li1">점수·리포트를 알려 주고 마칩니다</li>
+            <li data-i18n="vs.g1.li2">고치는 일은 사장님 몫 — “직접 고치세요”</li>
+            <li data-i18n="vs.g1.li3">AI가 예약·견적을 받으려면 별도 개발이 필요합니다</li>
+            <li data-i18n="vs.g1.li4">노출을 올리려면 광고·대행 비용이 따로 듭니다</li>
+          </ul>
+        </div>
+        <div class="vs-card mine">
+          <h3 data-i18n="vs.g2.h">AIDODO GEO — 공식 MCP 실행 업체</h3>
+          <p class="vs-sub" data-i18n="vs.g2.sub">진단 → 실행 → 접수까지 한 줄로</p>
+          <ul>
+            <li data-i18n="vs.g2.li1">A~E 5축 실측 진단 — 각 100점 · 합계 500점</li>
+            <li data-i18n="vs.g2.li2">Claude 공식 디렉터리 ‘AIDODO Global’ 게시 — Claude에서 검색해 바로 연결</li>
+            <li data-i18n="vs.g2.li3">MCP 실행 창구 /mcp/kamf — AI가 매장을 찾고 견적·예약·문의를 바로 접수(접수번호 발급)</li>
+            <li data-i18n="vs.g2.li4">접수번호(KMQ·KMB)로 진행 상태와 사장님 답변을 확인</li>
+            <li data-i18n="vs.g2.li5">llms.txt · JSON-LD · AI FAQ 초안을 자동으로 만들어 드립니다</li>
+          </ul>
+        </div>
+      </div>
+      <div class="vs-status">
+        <h3 data-i18n="vs.status.h">지금 실제 상태 (2026-12-25 기준)</h3>
+        <ul>
+          <li data-i18n-html="vs.s1"><span class="st ok">게시 완료</span>Claude 디렉터리 <b>AIDODO Global</b> — 2026-12-23 Anthropic 검토 후 게시</li>
+          <li data-i18n-html="vs.s2"><span class="st ok">운영 중</span>MCP 실행 창구 <code>/mcp/kamf</code> — 3도구(매장 검색 · 견적·예약·문의 접수 · 접수 확인) · 로그인 없음</li>
+          <li data-i18n-html="vs.s3"><span class="st ok">운영 중</span>무로그인 공개 <code>/mcp/public</code> 9도구 (Claude 디렉터리) · 로그인 <code>/mcp</code> 46도구</li>
+          <li data-i18n-html="vs.s4"><span class="st wait">심사 중</span>OpenAI(ChatGPT) 디렉터리 v1.9.3 — 예상 완료 2027-01-05 · 아직 ‘등록 완료’가 아닙니다</li>
+          <li data-i18n-html="vs.s5"><span class="st wait">재심사 중</span>카카오 PlayMCP 2종</li>
+        </ul>
+      </div>
+      <p class="vs-note" data-i18n="vs.note">접수는 KAMF에 연결된 매장에서만 실제로 처리됩니다. 점수·인용·노출·매출은 보장하지 않으며, 측정하지 못한 항목은 ‘미측정’으로 표시합니다.</p>
+      <p style="margin-top:10px"><a class="btn btn-primary btn-sm" href="#diagnose" data-i18n="vs.cta">무료 5축 진단 시작</a></p>
     </div>
   </section>
 
@@ -1644,10 +1657,10 @@
 </script>
 </main>
 
-<script src="assets/i18n.js?v=20261225value1"></script>
+<script src="assets/i18n.js?v=20261226layout1"></script>
 <script src="assets/g2/i18n2.js?v=20261222plain1"></script>
 <script src="assets/g2/core.js?v=20261225axes5"></script>
-<script src="assets/geo.js?v=20261225value1" defer></script>
+<script src="assets/geo.js?v=20261226layout1" defer></script>
 <script src="assets/g2/home.js?v=20261222plain1" defer></script>
 <script src="assets/rail.js?v=20261219a" defer></script>
 <script src="assets/geo-pickle.js?v=20261219a" defer></script>

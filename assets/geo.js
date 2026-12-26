@@ -6,7 +6,8 @@
   var LANGS = ["ko", "en", "ja", "vi", "zh"];
   var state = {
     lang: "ko", type: "store", last: null, generated: null, file: "llms_txt", busy: false,
-    candidates: [], candidateQuery: "", picked: null, areas: null, sampleShown: false
+    candidates: [], candidateQuery: "", picked: null, areas: null, sampleShown: false,
+    rhead: { mode: "idle", target: "", url: "", at: null, elapsed: null }
   };
 
   function $(id) { return document.getElementById(id); }
@@ -17,6 +18,88 @@
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+
+  /* ── 2026-12-26 — 실측 대상(업체명·도메인·URL) 판별 · 리포트 제목/배지/대상 URL 표시 ── */
+  function isUrlLike(s) {
+    var v = String(s || "").trim();
+    return /^https?:\/\//i.test(v) || /^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#]|$)/i.test(v);
+  }
+  function urlFromQuery(q) {
+    var v = String(q || "").trim();
+    if (!v) return "";
+    if (/^https?:\/\//i.test(v)) return v;
+    if (isUrlLike(v)) return "https://" + v;
+    return "";
+  }
+  function targetFromQuery(q) {
+    var v = String(q || "").trim();
+    if (!v) return "";
+    if (isUrlLike(v)) {
+      try {
+        var u = new URL(urlFromQuery(v));
+        var path = u.pathname.replace(/\/+$/, "");
+        var host = u.hostname.replace(/^www\./, "");
+        return (host + path).slice(0, 80) || v;
+      } catch (e) { return v; }
+    }
+    return v;
+  }
+  function fmtLocalTime(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    function p(n) { return n < 10 ? "0" + n : String(n); }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function isNoUrlResult(data) {
+    if (!data) return false;
+    if (data.mode === "name") return true;
+    if (!data.site || !data.site.checked) return true;
+    return false;
+  }
+  function paintReportHeading() {
+    var titleEl = $("reportTitle");
+    if (!titleEl) return;
+    var box = $("reportTarget");
+    var badge = $("reportBadge");
+    var line = $("reportTargetLine");
+    var h = state.rhead || { mode: "idle" };
+    function tt(key) { return window.geoT ? window.geoT(state.lang, key) : key; }
+    if (!h.mode || h.mode === "idle") {
+      titleEl.textContent = tt("report.h2");
+      if (box) box.hidden = true;
+      return;
+    }
+    var key = h.mode === "running" ? "report.h2.running" : h.mode === "nourl" ? "report.h2.nourl" : "report.h2.done";
+    titleEl.textContent = tt(key).replace("{target}", h.target || "");
+    if (box) box.hidden = false;
+    if (badge) {
+      badge.textContent = tt("rt.badge." + h.mode);
+      badge.className = "rt-badge" + (h.mode === "running" ? " run" : h.mode === "nourl" ? " nourl" : "");
+    }
+    if (line) {
+      var txt = "";
+      if (h.mode === "done") {
+        var sec = (h.elapsed === null || h.elapsed === undefined || isNaN(Number(h.elapsed))) ? "—" : (Math.round(Number(h.elapsed) / 100) / 10).toFixed(1);
+        txt = tt("rt.line.done").replace("{url}", h.url || "—").replace("{time}", fmtLocalTime(h.at)).replace("{sec}", sec);
+      } else if (h.mode === "running") {
+        txt = h.url ? tt("rt.line.running").replace("{url}", h.url) : tt("rt.line.input").replace("{name}", h.target || "");
+      } else {
+        txt = tt("rt.line.nourl").replace("{name}", h.target || "");
+      }
+      line.textContent = txt;
+    }
+  }
+  function setReportHeading(mode, info) {
+    info = info || {};
+    state.rhead = {
+      mode: mode || "idle",
+      target: info.target || "",
+      url: info.url || "",
+      at: info.at || null,
+      elapsed: (info.elapsed === null || info.elapsed === undefined) ? null : info.elapsed
+    };
+    paintReportHeading();
   }
 
   /* ── 언어 ── */
@@ -60,7 +143,8 @@
     syncAccountLinks();
     if (state.candidates.length >= 2) renderPicker(state.candidates, state.candidateQuery, state.picked);
     renderNextSteps(state.last ? state.last.next_steps : null, state.last ? state.last.input.business_type : state.type);
-    if (state.last) renderReport(state.last);
+    if (state.last && !(state.rhead && state.rhead.mode === "running")) renderReport(state.last);
+    paintReportHeading();
   }
 
   /* ── 메뉴 ── */
@@ -173,8 +257,16 @@
     waiting.style.display = picked && state.candidates.length >= 2 ? "none" : "block";
     if (picked) markPicked(picked.key);
     if (!picked) reportBody.style.display = "none";
+    var nbStart = $("noUrlBox");
+    if (nbStart) nbStart.hidden = true;
     runnerStatus.textContent = t("runner.running") + " · " + (picked ? picked.name : q);
     animateAgents();
+    /* 2026-12-26 — 진단 시작 즉시 대상 제목을 띄우고 실측 진행·리포트 영역으로 자동 스크롤 */
+    setReportHeading("running", {
+      target: picked ? (picked.name || targetFromQuery(q)) : targetFromQuery(q),
+      url: picked ? (picked.website || "") : urlFromQuery(q)
+    });
+    scrollToDiagTop();
 
     try {
       var res = await fetch(API + "/v1/geo/audit", {
@@ -189,6 +281,7 @@
         waiting.style.display = "block";
         waiting.textContent = t("report.waiting");
         runnerStatus.textContent = t("runner.failed");
+        setReportHeading("idle");
         showError(res.status === 429 ? t("err.ratelimit") : (data && data.error === "url_or_name_required" ? t("err.input") : t("err.network")));
         return;
       }
@@ -223,7 +316,8 @@
         hidePicker();
         waiting.style.display = "none";
         renderReport(data);
-        if (!list.length) showAreaBox(q);
+        /* URL이 없어 실제 페이지를 측정 못 한 경우: 결과 상단 안내 + 그 자리에서 URL·지역 재검색 */
+        if (isNoUrlResult(data)) showAreaBox(q);
         else hideAreaBox();
       }
     } catch (e) {
@@ -231,6 +325,7 @@
       waiting.style.display = "block";
       waiting.textContent = t("report.waiting");
       runnerStatus.textContent = t("runner.failed");
+      setReportHeading("idle");
       showError(t("err.network"));
     } finally {
       state.busy = false;
@@ -382,11 +477,13 @@
     });
   }
 
-  function scrollToReport() {
-    if (!reportBody) return;
-    try { reportBody.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    catch (e) { window.scrollTo(0, reportBody.offsetTop - 76); }
+  function scrollIntoTop(el) {
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    catch (e) { window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 80)); }
   }
+  function scrollToReport() { scrollIntoTop(reportBody); }
+  function scrollToDiagTop() { scrollIntoTop($("report")); }
 
   /* 후보를 API 검색어로 — 홈페이지가 있으면 그 주소, 없으면 '시·군·구 + 상호'.
      API 는 지역 이름(시·군·구·도시)이 들어 있을 때 그 지역 파일만 읽으므로, 시·도는 빼고 시·군·구만 붙인다. */
@@ -449,7 +546,8 @@
   if (areaSido) areaSido.addEventListener("change", fillSigungu);
   if (areaBtn) {
     areaBtn.addEventListener("click", function () {
-      var name = ($("q") && $("q").value || "").trim();
+      var last = state.last;
+      var name = ((last && last.mode === "name" && last.input && last.input.url_or_name) || ($("q") && $("q").value) || "").trim();
       var sg = areaSigungu && areaSigungu.value;
       if (!sg) {
         if (areaNote) areaNote.textContent = t("area.need");
@@ -647,11 +745,12 @@
     var measured = rows.filter(function (r) { return r.ax.measured && typeof r.ax.value === "number"; });
     var unmeasured = rows.length - measured.length;
     var total = measured.reduce(function (s, r) { return s + r.ax.value; }, 0);
+    var noUrlScore = isNoUrlResult(data);
 
     var elTotal = $("vrTotal");
-    if (elTotal) elTotal.textContent = measured.length ? String(total) : "—";
+    if (elTotal) elTotal.textContent = (!noUrlScore && measured.length) ? String(total) : "—";
     var elMeas = $("vrMeasured");
-    if (elMeas) elMeas.textContent = t("vr.meas").replace("{n}", String(measured.length)).replace("{m}", String(unmeasured));
+    if (elMeas) elMeas.textContent = noUrlScore ? t("vr.meas.nourl") : t("vr.meas").replace("{n}", String(measured.length)).replace("{m}", String(unmeasured));
 
     var bars = $("vrBars");
     if (bars) {
@@ -678,7 +777,8 @@
       weaks.sort(function (a, b) { return a.ax.value - b.ax.value; });
       function lbl(r) { return t("vr.v." + r.key).replace("{v}", String(Math.round(r.ax.value))); }
       var txt;
-      if (!measured.length) txt = t("vr.v.none");
+      if (noUrlScore) txt = t("vr.v.nourl");
+      else if (!measured.length) txt = t("vr.v.none");
       else if (!weaks.length) txt = t("vr.v.good");
       else if (strong) txt = t("vr.v.strongWeak").replace("{strong}", lbl(strong)).replace("{weak}", weaks.slice(0, 2).map(lbl).join(" · "));
       else txt = t("vr.v.low").replace("{weak}", weaks.slice(0, 2).map(lbl).join(" · "));
@@ -789,6 +889,21 @@
 
   function renderReport(data) {
     reportBody.style.display = "block";
+    /* 2026-12-26 — 제목·배지·대상 URL: 완료 / 주소 미입력 안내 */
+    var noUrl = isNoUrlResult(data);
+    var nb = $("noUrlBox");
+    if (nb) nb.hidden = !noUrl;
+    if (noUrl) {
+      setReportHeading("nourl", { target: data.name || (data.input && data.input.url_or_name) || "" });
+    } else {
+      var surl = (data.site && (data.site.final_url || data.site.url)) || urlFromQuery(data.input && data.input.url_or_name) || "";
+      setReportHeading("done", {
+        target: data.name || targetFromQuery(data.input && data.input.url_or_name) || surl,
+        url: surl,
+        at: data.at,
+        elapsed: data.elapsed_ms
+      });
+    }
     var score = data.score || {};
     var value = score.value;
     var readiness = data.kamf_readiness || data.company_ai || null;
@@ -1285,6 +1400,24 @@
     }
   })();
 
+  /* ── URL 미입력 안내에서 그 자리 재실측 (2026-12-26) ── */
+  var noUrlForm = $("noUrlForm");
+  if (noUrlForm) {
+    noUrlForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var inp = $("noUrlInput");
+      var v = (inp && inp.value || "").trim();
+      var ne = $("noUrlErr");
+      if (v.length < 2) {
+        if (ne) ne.textContent = t("nourl.err");
+        return;
+      }
+      if (ne) ne.textContent = "";
+      if ($("q")) $("q").value = v;
+      runAudit(v, { type: state.type });
+    });
+  }
+
   /* ── 시작 ── */
   if (form) {
     form.addEventListener("submit", function (ev) {
@@ -1292,6 +1425,7 @@
       runAudit($("q").value);
     });
   }
+  paintReportHeading();
   qsa("[data-i18n]").forEach(function (el) { if (!el.textContent.trim()) el.textContent = t(el.getAttribute("data-i18n")); });
   applyLang(langFromUrl());
 })();
