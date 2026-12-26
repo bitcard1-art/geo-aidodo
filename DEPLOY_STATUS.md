@@ -1,5 +1,17 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-26 — 🎨 실측 리포트를 입력 바로 아래로 · 자동 스크롤 · 대상 제목/URL 표시 · URL 미입력 안내 (커밋 `ee224cc`)
+
+- **지시**: 의장 "바로 밑에 실측 리포트가 나와야 하는데 … 점수에서 끝나지 않고, AI 안에서 예약·견적까지 실행합니다가 있으니까 어디에서 리포트가 나오고 돌아가는지 모르겠어 … UI 변경하고 리포트 나오게" + "디자인웍스 건지 알려 줘야지 … 디자인웍스 GEO 실측을 시작합니다"
+- **섹션 순서(전→후)**: `#diagnose` → (`#vs` 홍보·비교) → `#report` → `#visibility` … ⇒ `#diagnose` → **`#report`**(실측 진행 6단계 · 실측 리포트 · 5축 성적표 · 수정 액션) → **`#vs`** → `#visibility` …
+- **진단 시작 즉시 자동 스크롤**: `runAudit()` 시작 시 `#report` 섹션으로 `scrollIntoView({behavior:"smooth", block:"start"})` — 실측로 클릭 직후 `scrollY 0 → 853`, `reportTop 79.9px`.
+- **대상 제목·배지·서브타이틀(5개국어)**: 진행 중 `{대상} GEO 실측을 시작합니다...` · 완료 `{대상} 실측 리포트 · GEO 자산 자동 생성` · 주소 미입력 `{대상} — 홈페이지 주소(URL) 확인이 필요합니다` + 배지(실측 진행 중/실측 완료/URL 확인 필요) + `대상 URL … · 실측 YYYY-MM-DD HH:MM · N.N초`.
+- **URL 미입력 안내 `#noUrlBox`**: 결과 상단에 "홈페이지 주소(URL)가 없어 아직 실제 측정을 못 했어요" + 그 자리 URL 입력 재실측(`#noUrlForm`) + 시·도/시·군·구 → `KAMF 매장 찾기`(`#areaBox` 이동) → 매장 클릭 1번으로 해당 URL 실측. URL 없을 때 500점 총점은 `0/500` 대신 `—`, 판정은 "A~D 4축 미측정(0점 아님)".
+- **파일**: `index.html` · `assets/geo.js` · `assets/geo.css` · `assets/i18n.js`(5개국어 신규 키) — 캐시 `?v=20261226layout1`. GitHub Pages: `ee224cc` built.
+- **라이브 검증(https://geo.aidodo.kr/, Playwright)**: `https://kamf.aidodo.kr/design-works/` → 제목 "디자인웍스 (구 인데코디자인) 실측 리포트 · GEO 자산 자동 생성" · 배지 실측 완료 · "대상 URL https://kamf.aidodo.kr/design-works/ · 실측 2026-12-26 16:57 · 6.3초". A 100 A · B 50 · C 미측정 · D 미측정 · E 0 → 합계 150/500(측정 3축, 미측정 2축 제외). 리포트 바로 아래 `#vs`(경계 5349.58 = 5349.58) · 히어로 끝 = 리포트 시작(79.86). 5개국어 전환 확인 · 콘솔 오류 0 · 실패 요청 0 · 390px 넘침 0px. 이름만(`서울식당`) → "서울식당 — 홈페이지 주소(URL) 확인이 필요합니다" · `#noUrlBox`·지역 선택 노출 · 총점 `—`.
+- **스크린샷**: `downloads/geo-ui-after-1440.png`(입력칸~리포트 제목) · `downloads/geo-ui-after-390.png` · `downloads/geo-ui-after-1440-report.png`
+- **도도 광장**: `TRACE-1350` (`d5:문서아` GEO 본부장 · division d5 · kind dev · status done)
+
 ## 2026-12-24 — 💰 GEO 요금 라인업(단독 정가 월 99,000원) · 구독 명분 · 월간 PDF 성적표 견본 (커밋 `0285d83`)
 
 - **지시**: 의장(2026-12-24 12:08) "GEO 쪽은 지금 이 내용까지 포함해 갖고 업데이트를, 사이트에 업데이트를 잘 시켜 줘. 가격이나 이런 부분도 다 보강하고." — 정본 `work/agents/shared/geo-product-pricing-plan-20261224.md` · 월간 성적표 견본 `downloads/geo-monthly-report-sample-p1/p2.png`·`.pdf`.
