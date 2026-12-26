@@ -12,6 +12,13 @@
 .vis-type-b[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent);}
 .vis-type .vis-hint{margin:0 0 0 4px;}
 .vis-form{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;padding:18px;box-shadow:var(--shadow-sm);}
+/* 2026-12-26 — 종합 진단으로 통합: 수동 시험 폼은 접힘(선택), 안내 링크는 헤더에 */
+.vis-unified-note{margin-top:10px;}
+.vis-unified-note .vr-link{font-size:13px;overflow-wrap:anywhere;}
+.vis-manual{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow-sm);}
+.vis-manual>summary{cursor:pointer;padding:13px 16px;font-size:13px;font-weight:800;color:var(--slate);line-height:1.45;overflow-wrap:anywhere;}
+.vis-manual[open]>summary{border-bottom:1px dashed var(--line);}
+.vis-manual>.vis-form{margin-top:0;border:0;box-shadow:none;border-radius:0 0 var(--radius-lg) var(--radius-lg);}
 .vis-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 @media (max-width:720px){.vis-row{grid-template-columns:1fr;}}
 .vis-field{display:grid;gap:6px;min-width:0;}
@@ -369,6 +376,7 @@
   #visibility .container{max-width:none !important;padding:0 !important;}
   #visibility .sec-head,#visibility .vis-flow,#visibility .vis-routine,
   #visibility .vis-form,#visibility .vis-status,#visibility .vis-disclaimer,#visibility .vis-sample-note,
+  #visibility .vis-manual,#visibility .vis-unified-note,
   #visResult > .vis-block,#visResult > p.sub{display:none !important;}
   .vr{border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin:0 !important;}
   .vr-tools,.vr-hint{display:none !important;}
@@ -420,3 +428,9 @@
 .vr-foot-cta .btn{flex:0 0 auto;white-space:normal;text-align:center;}
 @media (max-width:560px){.vr-foot-cta .btn{width:100%;}}
 @media print{.vr-foot-cta{display:none !important;}#visibility .cmp{display:none !important;}}
+
+/* 2026-12-26 — 360px(EN 등 긴 문구)에서 인용 시험 리포트 버튼·링크 가로 잘림 방지 */
+@media (max-width:480px){
+  .vis-panc .go,.vis-exec .main a.big{white-space:normal;text-align:left;max-width:100%;overflow-wrap:anywhere;word-break:break-word;}
+  .vis-seq li a,.vis-exec .opts a{overflow-wrap:anywhere;word-break:break-word;}
+}

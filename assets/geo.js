@@ -145,6 +145,7 @@
     renderNextSteps(state.last ? state.last.next_steps : null, state.last ? state.last.input.business_type : state.type);
     if (state.last && !(state.rhead && state.rhead.mode === "running")) renderReport(state.last);
     paintReportHeading();
+    paintUni();
   }
 
   /* ── 메뉴 ── */
@@ -229,6 +230,135 @@
   var reportBody = $("reportBody");
   var runnerStatus = $("runnerStatus");
 
+  /* ── 2026-12-26 — 종합 진단: ① 기술 점수(A축) + ② 인용 시험(C축) 두 카드 ──
+     상단 [무료 종합 진단 시작] 한 번으로 1단계 기술 점수 → 2단계 AI 인용 시험을 이어서 실행하고
+     리포트 맨 위에 두 결과를 분리해 보여 준다. 미측정은 0점으로 뭉개지 않는다. */
+  var uni = { active: false, step: null, a: null, c: null };
+  var UNI_ENGINES = ["gemini", "openai", "perplexity", "claude"];
+  var UNI_ENG_SHORT = { gemini: "Gemini", openai: "ChatGPT", perplexity: "Perplexity", claude: "Claude" };
+
+  function uniReset() { uni.active = true; uni.step = null; uni.a = null; uni.c = null; }
+  function uniHide() {
+    uni.active = false;
+    var box = $("uniSummary");
+    if (box) box.hidden = true;
+  }
+
+  /* 인용 시험 응답(engine 별 cited) → ② 카드 값. 실제 실측 엔진만 분모(최대 4). 미측정은 0점 아님. */
+  function summarizeCitation(data) {
+    var engines = (data && data.engines) || [];
+    var byKey = {};
+    engines.forEach(function (e) { if (e && e.engine) byKey[e.engine] = e; });
+    var rows = UNI_ENGINES.map(function (k) {
+      var e = byKey[k] || {};
+      return { key: k, label: UNI_ENG_SHORT[k], status: e.status || "not_measured", cited: e.cited === true };
+    });
+    var measured = rows.filter(function (r) { return r.status === "measured"; });
+    if (!measured.length) return { state: "unmeasured", noteKey: "uni.c.noteError", rows: rows };
+    var cited = measured.filter(function (r) { return r.cited; });
+    return {
+      state: "measured",
+      cited: cited.length,
+      denom: measured.length,
+      excluded: UNI_ENGINES.length - measured.length,
+      rows: rows
+    };
+  }
+
+  function paintUni() {
+    var box = $("uniSummary");
+    if (!box) return;
+    if (!uni.active) { box.hidden = true; return; }
+    box.hidden = false;
+
+    var stepEl = $("uniStep"), stepTx = $("uniStepText");
+    if (stepEl) stepEl.classList.toggle("run", uni.step === "uni.step1" || uni.step === "uni.step2");
+    if (stepTx) stepTx.textContent = uni.step ? t(uni.step) : "";
+
+    /* ① 기술 점수 (A축) */
+    var A = uni.a || { state: "wait" };
+    var cardA = $("uniCardA"), aVal = $("uniAValue"), aUnit = $("uniAUnit"), aGrade = $("uniAGrade"), aNote = $("uniANote");
+    if (cardA) cardA.className = "uni-card uni-a " + (A.state === "measured" ? "is-ok" : A.state === "measuring" ? "is-wait is-test" : "is-un");
+    if (aVal) aVal.textContent = A.state === "measured" ? String(A.value) : A.state === "measuring" ? t("uni.a.measuring") : t("uni.unmeasured");
+    if (aUnit) aUnit.hidden = A.state !== "measured";
+    if (aGrade) {
+      aGrade.hidden = !(A.state === "measured" && A.grade);
+      aGrade.textContent = A.state === "measured" && A.grade ? String(A.grade) : "";
+    }
+    if (aNote) {
+      var an = A.state === "unmeasured" ? t("uni.a.noteUnmeasured") : "";
+      aNote.hidden = !an;
+      aNote.textContent = an;
+    }
+
+    /* ② 인용 시험 (C축) */
+    var C = uni.c || { state: "wait" };
+    var cardC = $("uniCardC"), cVal = $("uniCValue"), cUnit = $("uniCUnit"), cState = $("uniCState"), cChips = $("uniCChips"), cNote = $("uniCNote"), cDetail = $("uniCDetail");
+    if (cardC) cardC.className = "uni-card uni-c " + (C.state === "measured" ? "is-ok" : C.state === "testing" ? "is-test" : C.state === "unmeasured" ? "is-un" : "is-wait");
+    if (cVal) {
+      cVal.textContent = C.state === "measured"
+        ? String(C.cited) + " / " + String(C.denom)
+        : C.state === "testing" ? t("uni.c.testing")
+        : C.state === "unmeasured" ? t("uni.c.unmeasured")
+        : t("uni.c.wait");
+    }
+    if (cUnit) { cUnit.hidden = C.state !== "measured"; cUnit.textContent = t("uni.c.unit"); }
+    if (cState) {
+      if (C.state === "measured") { cState.hidden = false; cState.textContent = t("uni.c.measuredTag").replace("{n}", String(C.denom)); }
+      else { cState.hidden = true; cState.textContent = ""; }
+    }
+    if (cChips) {
+      if (C.state === "measured" && C.rows) {
+        cChips.hidden = false;
+        cChips.innerHTML = C.rows.map(function (r) {
+          if (r.status === "measured") {
+            return '<li class="' + (r.cited ? "ok" : "no") + '">' + esc(r.label) + " " + (r.cited ? "✓" : "✗") + "</li>";
+          }
+          return '<li class="wait">' + esc(r.label) + " · " + esc(t("uni.c.rowUnmeasured")) + "</li>";
+        }).join("");
+      } else {
+        cChips.hidden = true;
+        cChips.innerHTML = "";
+      }
+    }
+    if (cNote) {
+      var note = "";
+      if (C.state === "unmeasured" && C.noteKey) note = t(C.noteKey);
+      else if (C.state === "measured" && C.excluded > 0) note = t("uni.c.excludedNote").replace("{n}", String(C.excluded));
+      cNote.hidden = !note;
+      cNote.textContent = note;
+    }
+    if (cDetail) cDetail.hidden = C.state !== "measured";
+  }
+
+  /* 진단(1단계)이 끝난 뒤 2단계 AI 인용 시험을 자동으로 이어서 실행한다.
+     URL 이 없으면: 매장(store)은 상호만으로 KAMF 실측 가능 → 실행, 기업·전문가는 URL 이 필요하니 정직하게 미측정. */
+  function uniChainAfterAudit(data) {
+    if (!uni.active) return;
+    var noUrl = isNoUrlResult(data);
+    var brand = String((data && data.name) || "").trim() || String((data.input && data.input.url_or_name) || "").trim();
+    var type = (data.input && data.input.business_type) || state.type;
+    var hasUrl = !noUrl && Boolean((data.site && (data.site.final_url || data.site.url)) || urlFromQuery(data.input && data.input.url_or_name));
+    var canRun = Boolean(window.geoVisibility && window.geoVisibility.runFromAudit) && brand.length >= 2 && (hasUrl || type === "store");
+    if (!canRun) {
+      uni.c = { state: "unmeasured", noteKey: hasUrl ? "uni.c.noteError" : "uni.c.noteNourl" };
+      uni.step = hasUrl ? "uni.done" : "uni.donePartial";
+      paintUni();
+      return;
+    }
+    uni.step = "uni.step2";
+    uni.c = { state: "testing" };
+    paintUni();
+    if (runnerStatus) runnerStatus.textContent = t("uni.step2") + " · " + brand;
+    try {
+      window.geoVisibility.runFromAudit(data);
+    } catch (e) {
+      uni.c = { state: "unmeasured", noteKey: "uni.c.noteError" };
+      uni.step = "uni.done";
+      paintUni();
+    }
+  }
+
   function showError(msg) {
     if (!errBox) return;
     errBox.textContent = msg;
@@ -259,7 +389,13 @@
     if (!picked) reportBody.style.display = "none";
     var nbStart = $("noUrlBox");
     if (nbStart) nbStart.hidden = true;
-    runnerStatus.textContent = t("runner.running") + " · " + (picked ? picked.name : q);
+    /* 1단계: 기술 점수 측정 시작 — 요약 카드도 진행 상태로 */
+    uniReset();
+    uni.step = "uni.step1";
+    uni.a = { state: "measuring" };
+    uni.c = { state: "wait" };
+    paintUni();
+    runnerStatus.textContent = t("uni.step1") + " · " + (picked ? picked.name : q);
     animateAgents();
     /* 2026-12-26 — 진단 시작 즉시 대상 제목을 띄우고 실측 진행·리포트 영역으로 자동 스크롤 */
     setReportHeading("running", {
@@ -278,6 +414,7 @@
       if (!res.ok) {
         applyAgentStates([]);
         resetAgents();
+        uniHide();
         waiting.style.display = "block";
         waiting.textContent = t("report.waiting");
         runnerStatus.textContent = t("runner.failed");
@@ -292,12 +429,22 @@
       applyAgentStates(data.agents);
       runnerStatus.textContent = t("runner.done") + " · " + (data.elapsed_ms || 0) + "ms";
 
+      /* ① 기술 점수(A축) 카드 — 실측값만. 주소 없음·미측정은 0점 아님 */
+      var axA = (data.axes && data.axes.axis_a_technical) || null;
+      var aNum = axA && typeof axA.value === "number" ? axA.value : (data.score && typeof data.score.value === "number" ? data.score.value : null);
+      var aGr = axA && axA.grade ? axA.grade : (data.score && data.score.grade ? data.score.grade : "");
+      var aOk = aNum !== null && !(axA && axA.measured === false) && !isNoUrlResult(data);
+      uni.a = aOk ? { state: "measured", value: aNum, grade: aGr } : { state: "unmeasured" };
+      uni.step = "uni.step2";
+      paintUni();
+
       if (picked) {
         // 후보를 고른 경우 — 목록은 그대로 두고 그 대상의 리포트를 펼친다.
         waiting.style.display = "none";
         hideAreaBox();
         renderReport(data);
         scrollToReport();
+        uniChainAfterAudit(data);
         return;
       }
 
@@ -307,6 +454,7 @@
 
       if (list.length >= 2) {
         // 2곳 이상이면 바로 한 곳으로 끝내지 않고 고르게 한다.
+        uniHide();
         hideAreaBox();
         waiting.style.display = "none";
         reportBody.style.display = "none";
@@ -319,9 +467,11 @@
         /* URL이 없어 실제 페이지를 측정 못 한 경우: 결과 상단 안내 + 그 자리에서 URL·지역 재검색 */
         if (isNoUrlResult(data)) showAreaBox(q);
         else hideAreaBox();
+        uniChainAfterAudit(data);
       }
     } catch (e) {
       resetAgents();
+      uniHide();
       waiting.style.display = "block";
       waiting.textContent = t("report.waiting");
       runnerStatus.textContent = t("runner.failed");
@@ -1336,6 +1486,7 @@
     try {
       var data = await loadGeoSample();
       if (!data.axes) { try { await attachSampleAxes(data); } catch (e) {} }
+      uniHide();
       var input = data.input || {};
       state.type = input.business_type || "company";
       syncTypeChip(state.type);
@@ -1417,6 +1568,28 @@
       runAudit(v, { type: state.type });
     });
   }
+
+  /* ── 2단계 AI 인용 시험(visibility.js) 결과 이벤트 → ② 인용 시험 카드 갱신 ── */
+  document.addEventListener("geovis:start", function () {
+    if (!uni.active) return;
+    uni.step = "uni.step2";
+    uni.c = { state: "testing" };
+    paintUni();
+  });
+  document.addEventListener("geovis:done", function (ev) {
+    if (!uni.active) return;
+    uni.c = summarizeCitation(ev.detail);
+    uni.step = "uni.done";
+    paintUni();
+    if (runnerStatus) runnerStatus.textContent = t("uni.done");
+  });
+  document.addEventListener("geovis:error", function () {
+    if (!uni.active) return;
+    uni.c = { state: "unmeasured", noteKey: "uni.c.noteError" };
+    uni.step = "uni.done";
+    paintUni();
+  });
+  document.addEventListener("geovis:sample", function () { uniHide(); });
 
   /* ── 시작 ── */
   if (form) {

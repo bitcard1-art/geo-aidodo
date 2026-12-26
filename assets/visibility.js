@@ -209,6 +209,7 @@
       setStatus("", false);
       setSampleNote(true);
       render(data);
+      try { document.dispatchEvent(new CustomEvent("geovis:sample", { detail: {} })); } catch (e2) {}
       scrollToSteps();
     } catch (e) {
       setStatus("vis.sampleErr", true);
@@ -1028,14 +1029,16 @@
   }
 
   /* ── 실행 ── */
-  async function run(ev) {
-    if (ev) ev.preventDefault();
+  async function run(ev, opts) {
+    if (ev && ev.preventDefault) ev.preventDefault();
     if (state.busy) return;
+    opts = opts || {};
     var url = ($("visUrl") || {}).value ? $("visUrl").value.trim() : "";
     var brand = ($("visBrand") || {}).value ? $("visBrand").value.trim() : "";
     /* 매장(store)은 홈페이지 없이 상호만으로도 KAMF 매장(무료 시작·개통)을 실측한다. */
     if ((state.type !== "store" && url.length < 3) || brand.length < 2) {
       setStatus("vis.status.input", true);
+      try { document.dispatchEvent(new CustomEvent("geovis:error", { detail: { reason: "input" } })); } catch (e) {}
       return;
     }
     var queries = ["visQ1", "visQ2", "visQ3"].map(function (id) { return ($(id) || {}).value || ""; }).filter(function (v) { return v.trim().length >= 2; });
@@ -1045,6 +1048,8 @@
     var btn = $("visRun");
     if (btn) { btn.disabled = true; btn.textContent = t("vis.running"); }
     setStatus("vis.status.running", false);
+    /* 2026-12-26 — 종합 진단 2단계 시작 알림(geo.js ② 인용 시험 카드가 '시험 중…' 으로) */
+    try { document.dispatchEvent(new CustomEvent("geovis:start", { detail: { brand: brand, url: url } })); } catch (e) {}
 
     try {
       var payload = { brandName: brand, queries: queries, competitors: competitors, business_type: state.type, lang: state.lang };
@@ -1057,6 +1062,7 @@
       var data = await res.json().catch(function () { return null; });
       if (!res.ok) {
         setStatus(res.status === 429 ? "vis.status.ratelimit" : "vis.status.error", true);
+        try { document.dispatchEvent(new CustomEvent("geovis:error", { detail: { status: res.status } })); } catch (e2) {}
         return;
       }
       setStatus("vis.status.done", false);
@@ -1070,14 +1076,27 @@
         });
       }
       render(data);
-      var target = $("visSteps");
-      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      /* 종합 진단 2단계 완료 알림 — ② 인용 시험 카드에 실제 실측 값(N / M 곳)을 채운다 */
+      try { document.dispatchEvent(new CustomEvent("geovis:done", { detail: data })); } catch (e3) {}
+      if (!opts.noScroll) scrollToSteps();
     } catch (e) {
       setStatus("vis.status.error", true);
+      try { document.dispatchEvent(new CustomEvent("geovis:error", { detail: { reason: "network" } })); } catch (e2) {}
     } finally {
       state.busy = false;
       if (btn) { btn.disabled = false; btn.textContent = t("vis.run"); }
     }
+  }
+
+  /* 종합 진단(1단계 감사)에서 이어받아 2단계 AI 인용 시험을 바로 실행한다(2026-12-26). */
+  function runFromAudit(data) {
+    prefillFromAudit(data);
+    var brand = $("visBrand") ? $("visBrand").value.trim() : "";
+    if (brand.length < 2) {
+      try { document.dispatchEvent(new CustomEvent("geovis:error", { detail: { reason: "no_brand" } })); } catch (e) {}
+      return Promise.resolve(null);
+    }
+    return run(null);
   }
 
   function prefillFromAudit(data) {
@@ -1088,8 +1107,11 @@
     syncTypeChips();
     var url = (data.site && (data.site.final_url || data.site.url)) || (data.input && data.input.url) || "";
     var brand = data.name || (data.input && data.input.url_or_name) || "";
-    if (url && $("visUrl") && !$("visUrl").value.trim()) $("visUrl").value = url;
-    if (brand && $("visBrand") && !$("visBrand").value.trim()) $("visBrand").value = brand;
+    /* 새 진단 대상으로 바꼈으면 인용 시험 입력값·질문도 그 대상으로 맞춘다 */
+    var changed = false;
+    if ($("visUrl") && String($("visUrl").value).trim() !== String(url || "")) { $("visUrl").value = url || ""; changed = true; }
+    if (brand && $("visBrand") && String($("visBrand").value).trim() !== brand) { $("visBrand").value = brand; changed = true; }
+    if (changed) state.queriesTouched = false;
     if (!$("visBrand") || !$("visBrand").value.trim()) return;
     fillQueries(false);
   }
@@ -1147,6 +1169,9 @@
     document.addEventListener("geoaudit", function (ev) { prefillFromAudit(ev.detail); });
     if (window.geoLastAudit) prefillFromAudit(window.geoLastAudit);
   }
+
+  /* 종합 진단(1단계 기술 감사) → 2단계 AI 인용 시험 자동 연계 창구 (2026-12-26) */
+  window.geoVisibility = { runFromAudit: runFromAudit, run: run, prefillFromAudit: prefillFromAudit };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
