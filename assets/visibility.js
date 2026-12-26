@@ -7,7 +7,8 @@
   "use strict";
 
   var API = String(window.AIDODO_GEO_API || window.AIDODO_API_BASE || "https://api.aidodo.kr").replace(/\/+$/, "");
-  var state = { lang: "ko", type: "store", busy: false, last: null, queriesTouched: false, audit: null, statusKey: null, statusBad: false, sampleShown: false };
+  var state = { lang: "ko", type: "store", busy: false, last: null, queriesTouched: false, audit: null, statusKey: null, statusBad: false, sampleShown: false, industry: null, docTitle: null };
+  var BASE_TITLE = document.title;
   var PANC_URL = "https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp";
   var ENGINE_NAME = {
     gemini: "Gemini",
@@ -34,25 +35,116 @@
     try { return localStorage.getItem("geo.lang") || "ko"; } catch (e) { return "ko"; }
   }
 
-  /* ── 질문 기본값 — 상호·업종으로 3개. 직접 고친 뒤에는 덮어쓰지 않는다. ── */
-  function defaultQueries(brand, type, lang) {
+  /* ── 질문 기본값 — 서버(src/geo/industry.js)과 같은 업종별 표. ──
+     매장이라고 늘 "맛집 추천"을 박지 않는다: 업종은 감사(audit) 응답의 industry(페이지 제목·JSON-LD·매장 카테고리에서 추정)로 고른다.
+     업종을 모르면 비워 두고, 서버가 페이지 내용을 읽어 실측할 때 질문을 만든다. ── */
+  var QUERY_T = {
+    ko: {
+      food: function (n) { return [n + " 맛집 추천", n + " 메뉴 가격", n + " 예약 방법"]; },
+      interior: function (n) { return [n + " 인테리어 견적", n + " 시공 사례", n + " 어디에 있나요"]; },
+      beauty: function (n) { return [n + " 가격", n + " 예약 방법", n + " 후기"]; },
+      medical: function (n) { return [n + " 진료 예약", n + " 위치와 진료시간", n + " 후기"]; },
+      fitness: function (n) { return [n + " 수업 추천", n + " 가격", n + " 위치"]; },
+      education: function (n) { return [n + " 수업 추천", n + " 수강료", n + " 위치"]; },
+      legal: function (n) { return [n + " 상담 추천", n + " 비용", n + " 위치"]; },
+      realestate: function (n) { return [n + " 매물 추천", n + " 위치", n + " 상담 방법"]; },
+      lodging: function (n) { return [n + " 예약 방법", n + " 요금", n + " 위치"]; },
+      auto: function (n) { return [n + " 정비 견적", n + " 위치", n + " 예약 방법"]; },
+      pet: function (n) { return [n + " 가격", n + " 위치", n + " 예약 방법"]; },
+      retail: function (n) { return [n + " 제품 추천", n + " 가격", n + " 어디에 있나요"]; },
+      tech: function (n) { return [n + " 어떤 회사인가요", n + " 서비스와 견적", n + " 후기"]; },
+      company: function (n) { return [n + " 어떤 회사인가요", n + " 서비스와 견적", n + " 후기"]; },
+      expert: function (n) { return [n + " 상담 추천", n + " 상담 방법", n + " 후기"]; },
+      store: function (n) { return [n + " 어디에 있나요", n + " 영업시간", n + " 후기"]; }
+    },
+    en: {
+      food: function (n) { return ["Best " + n + " recommendation", n + " menu and prices", "How to book " + n]; },
+      interior: function (n) { return [n + " interior quote", n + " completed projects", "Where is " + n]; },
+      beauty: function (n) { return [n + " prices", "How to book " + n, n + " reviews"]; },
+      medical: function (n) { return ["How to book " + n, n + " location and hours", n + " reviews"]; },
+      fitness: function (n) { return [n + " classes", n + " pricing", "Where is " + n]; },
+      education: function (n) { return [n + " courses", n + " tuition", "Where is " + n]; },
+      legal: function (n) { return [n + " consultation", n + " fees", "Where is " + n]; },
+      realestate: function (n) { return [n + " listings", "Where is " + n, "How to contact " + n]; },
+      lodging: function (n) { return ["How to book " + n, n + " rates", "Where is " + n]; },
+      auto: function (n) { return [n + " repair quote", "Where is " + n, "How to book " + n]; },
+      pet: function (n) { return [n + " prices", "Where is " + n, "How to book " + n]; },
+      retail: function (n) { return [n + " product recommendation", n + " prices", "Where is " + n]; },
+      tech: function (n) { return ["What does " + n + " do", n + " services and pricing", n + " reviews"]; },
+      company: function (n) { return ["What does " + n + " do", n + " services and pricing", n + " reviews"]; },
+      expert: function (n) { return [n + " consultation recommendation", "How to book " + n, n + " reviews"]; },
+      store: function (n) { return ["Where is " + n, n + " opening hours", n + " reviews"]; }
+    },
+    ja: {
+      food: function (n) { return [n + " おすすめ", n + " メニューと価格", n + " 予約方法"]; },
+      interior: function (n) { return [n + " リフォーム見積もり", n + " 施工事例", n + " 場所"]; },
+      beauty: function (n) { return [n + " 料金", n + " 予約方法", n + " 口コミ"]; },
+      medical: function (n) { return [n + " 診療予約", n + " 場所・診療時間", n + " 口コミ"]; },
+      fitness: function (n) { return [n + " レッスン", n + " 料金", n + " 場所"]; },
+      education: function (n) { return [n + " 授業", n + " 月謝", n + " 場所"]; },
+      legal: function (n) { return [n + " 相談", n + " 費用", n + " 場所"]; },
+      realestate: function (n) { return [n + " 物件", n + " 場所", n + " 問い合わせ方法"]; },
+      lodging: function (n) { return [n + " 予約方法", n + " 料金", n + " 場所"]; },
+      auto: function (n) { return [n + " 整備見積もり", n + " 場所", n + " 予約方法"]; },
+      pet: function (n) { return [n + " 料金", n + " 場所", n + " 予約方法"]; },
+      retail: function (n) { return [n + " 商品おすすめ", n + " 料金", n + " 場所"]; },
+      tech: function (n) { return [n + " どんな会社", n + " サービスと見積もり", n + " 口コミ"]; },
+      company: function (n) { return [n + " どんな会社", n + " サービスと見積もり", n + " 口コミ"]; },
+      expert: function (n) { return [n + " 相談 おすすめ", n + " 相談方法", n + " 口コミ"]; },
+      store: function (n) { return [n + " 場所", n + " 営業時間", n + " 口コミ"]; }
+    },
+    vi: {
+      food: function (n) { return [n + " có tốt không", n + " ở đâu", n + " đặt chỗ"]; },
+      interior: function (n) { return [n + " báo giá thiết kế", n + " công trình đã thi công", n + " ở đâu"]; },
+      beauty: function (n) { return [n + " giá", n + " cách đặt lịch", n + " đánh giá"]; },
+      medical: function (n) { return [n + " đặt lịch khám", n + " vị trí và giờ làm việc", n + " đánh giá"]; },
+      fitness: function (n) { return [n + " lớp học", n + " giá", n + " ở đâu"]; },
+      education: function (n) { return [n + " khóa học", n + " học phí", n + " ở đâu"]; },
+      legal: function (n) { return [n + " tư vấn", n + " chi phí", n + " ở đâu"]; },
+      realestate: function (n) { return [n + " bất động sản", n + " ở đâu", n + " cách liên hệ"]; },
+      lodging: function (n) { return [n + " cách đặt phòng", n + " giá phòng", n + " ở đâu"]; },
+      auto: function (n) { return [n + " báo giá sửa chữa", n + " ở đâu", n + " cách đặt lịch"]; },
+      pet: function (n) { return [n + " giá", n + " ở đâu", n + " cách đặt lịch"]; },
+      retail: function (n) { return [n + " sản phẩm", n + " giá", n + " ở đâu"]; },
+      tech: function (n) { return [n + " là công ty gì", n + " dịch vụ và báo giá", n + " đánh giá"]; },
+      company: function (n) { return [n + " là công ty gì", n + " dịch vụ và báo giá", n + " đánh giá"]; },
+      expert: function (n) { return [n + " tư vấn", n + " cách đặt lịch", n + " đánh giá"]; },
+      store: function (n) { return [n + " ở đâu", n + " giờ mở cửa", n + " đánh giá"]; }
+    },
+    zh: {
+      food: function (n) { return [n + " 推荐", n + " 菜单价格", n + " 如何预约"]; },
+      interior: function (n) { return [n + " 装修报价", n + " 施工案例", n + " 在哪里"]; },
+      beauty: function (n) { return [n + " 价格", n + " 如何预约", n + " 评价"]; },
+      medical: function (n) { return [n + " 预约挂号", n + " 位置和营业时间", n + " 评价"]; },
+      fitness: function (n) { return [n + " 课程", n + " 价格", n + " 在哪里"]; },
+      education: function (n) { return [n + " 课程", n + " 学费", n + " 在哪里"]; },
+      legal: function (n) { return [n + " 咨询", n + " 费用", n + " 在哪里"]; },
+      realestate: function (n) { return [n + " 房源", n + " 在哪里", n + " 联系方式"]; },
+      lodging: function (n) { return [n + " 如何预约", n + " 房价", n + " 在哪里"]; },
+      auto: function (n) { return [n + " 维修报价", n + " 在哪里", n + " 如何预约"]; },
+      pet: function (n) { return [n + " 价格", n + " 在哪里", n + " 如何预约"]; },
+      retail: function (n) { return [n + " 产品推荐", n + " 价格", n + " 在哪里"]; },
+      tech: function (n) { return [n + " 是什么公司", n + " 服务与报价", n + " 评价"]; },
+      company: function (n) { return [n + " 是什么公司", n + " 服务与报价", n + " 评价"]; },
+      expert: function (n) { return [n + " 咨询推荐", n + " 咨询方式", n + " 评价"]; },
+      store: function (n) { return [n + " 在哪里", n + " 营业时间", n + " 评价"]; }
+    }
+  };
+  function defaultQueries(brand, type, lang, industry) {
     var n = String(brand || "").trim();
     if (!n) return ["", "", ""];
-    if (lang === "ko") {
-      if (type === "company") return [n + " 어떤 회사인가요", n + " 서비스와 견적", n + " 후기"];
-      if (type === "expert") return [n + " 상담 추천", n + " 예약 방법", n + " 후기"];
-      return [n + " 맛집 추천", n + " 어디에 있나요", n + " 예약 방법"];
-    }
-    if (lang === "ja") return [n + " おすすめ", n + " 場所", n + " 予約方法"];
-    if (lang === "vi") return [n + " có tốt không", n + " ở đâu", n + " đặt chỗ"];
-    if (lang === "zh") return [n + " 推荐", n + " 在哪里", n + " 如何预约"];
-    if (type === "company") return ["What does " + n + " do", n + " services and pricing", n + " reviews"];
-    return ["Best " + n + " recommendation", "Where is " + n, "How to book " + n];
+    var pack = QUERY_T[lang] || QUERY_T.ko;
+    var key = industry && industry !== "general" && pack[industry] ? industry : (type === "company" ? "company" : type === "expert" ? "expert" : "store");
+    var fn = pack[key] || pack.store;
+    return fn(n);
   }
 
   function fillQueries(force) {
     if (state.queriesTouched && !force) return;
-    var list = defaultQueries($("visBrand").value, state.type, state.lang);
+    // 업종을 모르면(감사 전이거나 페이지를 못 읽었을 때) 비워 둔다 — 서버가 페이지 내용을 읽어 실측할 때 질문을 만든다.
+    var list = $("visBrand").value && state.industry
+      ? defaultQueries($("visBrand").value, state.type, state.lang, state.industry)
+      : ["", "", ""];
     ["visQ1", "visQ2", "visQ3"].forEach(function (id, i) {
       var el = $(id);
       if (el) el.value = list[i] || "";
@@ -325,6 +417,44 @@
     return s.length > n ? s.slice(0, n - 1) + "…" : s;
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* ── 리포트 대상 이름·파일명 ──
+     제목·PDF 파일명에 누구 건인지 보이게 — 페이지 제목의 상호(예: "디자인웍스 (구 인데코디자인) — …" → "디자인웍스") → 상호 입력값 → 도메인 순. */
+  function hostOfUrl(u) {
+    try { return new URL(String(u || "")).hostname.replace(/^www\./i, ""); } catch (e) { return ""; }
+  }
+  function cleanTargetFromTitle(title) {
+    var s = String(title || "").split(/\s*[|｜]\s*|\s+[—–·]\s+|\s+-\s+/)[0] || "";
+    s = s.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    return s;
+  }
+  function targetOf(data) {
+    var input = (data && data.input) || {};
+    var fromTitle = cleanTargetFromTitle(data && data.site && data.site.title);
+    if (fromTitle.length >= 2 && fromTitle.length <= 40) return fromTitle;
+    var brand = String(input.brand_name || "").trim();
+    if (brand) return brand;
+    return hostOfUrl(input.url || (data && data.site && data.site.url) || "");
+  }
+  function fileSafeName(s) {
+    return String(s || "").replace(/[\/\\:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function kstYmd(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    var k = new Date(d.getTime() + 9 * 3600 * 1000);
+    return k.getUTCFullYear() + "-" + pad2(k.getUTCMonth() + 1) + "-" + pad2(k.getUTCDate());
+  }
+  /* 인쇄·PDF 저장 때 브라우저가 쓰는 파일명: {업체명 또는 도메인}_GEO_AI검색진단_{YYYY-MM-DD} */
+  function reportFileTitle(data) {
+    var name = fileSafeName(targetOf(data)) || "GEO";
+    return name + "_GEO_AI검색진단_" + kstYmd(data && data.at);
+  }
+  function applyDocTitle(data) {
+    state.docTitle = reportFileTitle(data);
+    try { document.title = state.sampleShown ? BASE_TITLE : state.docTitle; } catch (e) {}
+  }
+
   function fmtAt(iso) {
     if (!iso) return "—";
     var d = new Date(iso);
@@ -493,10 +623,10 @@
         cls: "p2",
         tag: tf("vr.pr2.tag", { k: pairs.length }),
         body: tf("vr.pr2.body", { list: pairs.slice(0, 3).join(" · ") + (pairs.length > 3 ? " …" : "") }),
-        fix: t("vr.pr2.fix"),
+        fix: tf("vr.pr2.fix", { brand: brand || t("vr.na") }),
       });
     } else {
-      rows.push({ cls: "p2", tag: t("vr.pr2.tag.none"), body: t("vr.pr2.none"), fix: t("vr.pr2.fix") });
+      rows.push({ cls: "p2", tag: t("vr.pr2.tag.none"), body: t("vr.pr2.none"), fix: tf("vr.pr2.fix", { brand: brand || t("vr.na") }) });
     }
 
     /* ③ AI 비서 미통과 항목 */
@@ -614,13 +744,14 @@
     var url = input.url || (data.site && data.site.url) || "";
     var at = fmtAt(data.at);
     var type = input.business_type || state.type || "store";
+    var target = targetOf(data) || brand || hostOfUrl(url);
     var o = [];
 
     o.push('<section class="vr" aria-labelledby="vrTitle">');
 
     /* ── 헤더 ── */
-    o.push('<header class="vr-head"><div class="vr-head-top"><span class="vr-brand"><b>AIDODO GEO</b><i>geo.aidodo.kr</i></span></div>');
-    o.push('<h3 id="vrTitle">' + esc(t("vr.h")) + '</h3>');
+    o.push('<header class="vr-head"><div class="vr-head-top"><span class="vr-brand"><b>AIDODO GEO</b><i>geo.aidodo.kr</i></span><span class="vr-doctype">' + esc(tf("vr.doctype", { target: target })) + '</span></div>');
+    o.push('<h3 id="vrTitle">' + esc(tf("vr.h.target", { target: target })) + '</h3>');
     o.push('<p class="vr-sub">' + esc(tf("vr.sub", { at: at, q: m.queries.length, e: m.total, a: m.assistTotal })) + '</p>');
     o.push('<p class="vr-target">' + esc(tf("vr.target", { brand: brand, url: url })) + '</p>');
     o.push('<div class="vr-tools"><button type="button" class="btn btn-primary btn-sm" data-vis-print>' + esc(t("vr.print")) + '</button></div>');
@@ -799,6 +930,7 @@
 
   function render(data) {
     state.last = data;
+    applyDocTitle(data);
     var engines = data.engines || [];
     /* 성적표 6종 = 검색 AI 4종 + AI 비서 2종. Grok·네이버 AI 는 화면에서 뺀다. */
     var shown = engines.filter(function (e) { return e.engine !== "grok" && e.engine !== "naver"; });
@@ -928,6 +1060,14 @@
       }
       setStatus("vis.status.done", false);
       setSampleNote(false);
+      // 서버가 정한 업종·질문을 화면에도 반영 — 질문을 비워 보냈을 때 서버가 페이지 내용으로 만든 질문을 보여 준다.
+      if (data && data.input) {
+        if (data.input.industry) state.industry = data.input.industry;
+        var usedQ = data.input.queries || [];
+        ["visQ1", "visQ2", "visQ3"].forEach(function (id, i) {
+          if ($(id) && usedQ[i] != null) $(id).value = usedQ[i];
+        });
+      }
       render(data);
       var target = $("visSteps");
       if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -943,6 +1083,7 @@
     if (!data) return;
     state.audit = data;
     state.type = (data.input && data.input.business_type) || state.type;
+    state.industry = data.industry || null;
     syncTypeChips();
     var url = (data.site && (data.site.final_url || data.site.url)) || (data.input && data.input.url) || "";
     var brand = data.name || (data.input && data.input.url_or_name) || "";
@@ -961,9 +1102,19 @@
   /* ── 시작 ── */
   function init() {
     state.lang = langFromUrl();
+    BASE_TITLE = document.title;
     var form = $("visForm");
     if (!form) return;
     form.addEventListener("submit", run);
+    // 인쇄 직전에 파일명용 문서 제목을 걸고, 인쇄가 끝나면 원래 제목으로 돌린다. (Ctrl+P 도 같이)
+    window.addEventListener("beforeprint", function () {
+      if (state.last && !state.sampleShown && state.docTitle) {
+        try { document.title = state.docTitle; } catch (e) {}
+      }
+    });
+    window.addEventListener("afterprint", function () {
+      try { if (BASE_TITLE) document.title = BASE_TITLE; } catch (e) {}
+    });
     qsa("[data-vis-type]").forEach(function (b) {
       b.addEventListener("click", function () {
         state.type = b.getAttribute("data-vis-type") || "store";

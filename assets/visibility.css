@@ -170,6 +170,7 @@
 .vr-brand{display:inline-flex;align-items:baseline;gap:8px;}
 .vr-brand b{font-size:13px;font-weight:850;letter-spacing:.02em;color:var(--accent);}
 .vr-brand i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted-2);}
+.vr-doctype{font-size:12.5px;font-weight:850;color:var(--navy);letter-spacing:-.01em;overflow-wrap:anywhere;}
 .vr-head h3{margin-top:10px;font-size:21px;letter-spacing:-.025em;color:var(--navy);line-height:1.3;}
 .vr-sub{margin-top:6px;font-size:12.5px;color:var(--slate);font-weight:650;overflow-wrap:anywhere;}
 .vr-target{margin-top:2px;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere;}
@@ -362,6 +363,8 @@
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   body > header,body > footer,body > aside,body > dialog,body > iframe,body > div{display:none !important;}
   main > section:not(#visibility){display:none !important;}
+  /* 사이트 하단 내비 푸터(접힘 메뉴·패밀리 링크)는 리포트 인쇄에서 뺀다 — 리포트 자체 푸터(.vr-foot)가 운영사·연락처·고지를 맡는다. */
+  main > footer{display:none !important;}
   #visibility{background:#fff !important;padding:0 !important;margin:0 !important;border:0 !important;}
   #visibility .container{max-width:none !important;padding:0 !important;}
   #visibility .sec-head,#visibility .vis-flow,#visibility .vis-routine,
@@ -380,13 +383,29 @@
   .vr-kpi b{font-size:13pt !important;}
   .vr-head h3{font-size:15pt !important;}
   .vr-ex,.vr-sum{break-inside:avoid;page-break-inside:avoid;}
+  .vr-ex{margin-top:10px !important;padding-top:8px !important;}
+  .vr-ex-lead{margin-top:3px !important;}
   .vr-ex-note{margin-top:4px !important;}
-  .vr-sum{margin-top:8px !important;padding:8px 10px !important;}
-  .vr-foot{margin-top:8px !important;padding-top:6px !important;}
-  .vr-price{margin-bottom:3px !important;padding:4px 8px !important;font-size:8.6pt !important;}
+  .vr-sum{margin-top:6px !important;padding:6px 8px !important;}
+  .vr-sum li{font-size:8pt !important;line-height:1.4 !important;}
+  /* 인쇄 4쪽에 꽉 차게: 단계 카드·흐름도·푸터를 아주 조금씩 줄인다(화면 레이아웃은 그대로). */
+  .vr-steps{margin-top:6px !important;gap:7px !important;}
+  .vr-steps li{padding:7px 8px !important;}
+  .vr-step-h b{font-size:9.6pt !important;}
+  .vr-step-h small{font-size:8pt !important;}
+  .vr-step-b{gap:3px !important;margin-top:5px !important;}
+  .vr-step-b p{font-size:8pt !important;line-height:1.42 !important;}
+  .vr-step-why,.vr-step-eg,.vr-step-free{padding:4px 6px !important;}
+  .vr-flow-fig{padding:5px 6px 3px !important;margin:4px 0 1px !important;}
+  .vr-flow{max-width:280px !important;}
+  .vr-foot{margin-top:6px !important;padding-top:5px !important;break-inside:avoid;page-break-inside:avoid;}
+  .vr-price{margin-bottom:2px !important;padding:3px 7px !important;font-size:8pt !important;line-height:1.4 !important;}
+  .vr-foot-line{font-size:7.6pt !important;line-height:1.4 !important;}
+  .vr-foot-disc{margin-top:1px !important;font-size:7.4pt !important;line-height:1.4 !important;}
+  .vr-doctype{font-size:10pt !important;}
   .vr-steps{grid-template-columns:1fr 1fr !important;}
   .vr-steps li{break-inside:avoid;page-break-inside:avoid;}
-  .vr-step-b p{font-size:8.4pt !important;}
+  .vr-step-b p{font-size:8pt !important;}
   .vr-fix-row,.vr-checks2 li,.vr-bar-row .eng,.vr-bar-row .val{font-size:8.6pt !important;}
   .vr-fix-list,.vr-checks2{break-inside:avoid;}
   a{text-decoration:none !important;color:inherit !important;}
