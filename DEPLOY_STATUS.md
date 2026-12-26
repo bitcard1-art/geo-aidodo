@@ -1,5 +1,27 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-26 (unified) — 🎯 무료 종합 진단 1개로 통합(① 기술 점수 + ② 인용 시험 카드) + 모바일 360/390 가로 잘림 수정 (커밋 `32243ee` · `a299182`, TRACE-1436)
+
+- **지시**: 의장(18:41 KST) "1번은 같이 통합하면서 하는 게 좋을 것 같고, 2번도 가로 잘림이 있는지 다시 한번 체크 한번 해 줘 봐." + (18:42) "얘를 기술 점수하고 인용 시험이라고 해서, 기술 점수는 얼마야? 인용 시험은 얼마? 뭐 이런 식으로 딱 구분해 갖고 잘 해 줘야 할 것 같아."
+- **진단 UX 통합(단일 주 진입점)**: 히어로 입력칸 + 버튼 1개 **`무료 종합 진단 시작`**(`hero.btn` 5개국어) → 한 번 누르면 **1단계 기술 점수(A축, `/v1/geo/audit`) → 2단계 AI 인용 시험(C축, `/v1/geo/visibility-check`)** 이 자동으로 이어진다(`window.geoVisibility.runFromAudit`, `geovis:start/done/error` 이벤트). `#vs`의 `무료 5축 진단 시작` 버튼은 제거→ 위 종합 진단으로 가는 안내 링크(`uni.vs.note`). `#visibility` 섹션을 `#report` 바로 아래로 옮기고 수동 시험 폼은 접힘 `<details class="vis-manual">`("질문·경쟁사를 바꿔 다시 시험하기 (선택)")로 단순화. 히어로 버튼 아래 `1단계 기술 점수 측정 → 2단계 AI 인용 시험` 한 줄(`hero.twoStep`), 서랍 CTA `무료 종합 진단`.
+- **리포트 상단 요약 — 두 카드 분리(`#uniSummary`, runner-body 안·reportBody 위)**:
+  - ① **기술 점수** (A축 · 홈페이지 준비도): `100 / 100` + 등급 배지 `A`, 설명 "llms.txt · JSON-LD · AI 크롤러 등 홈페이지가 AI에 읽히게 준비됐는지 — 실제 AI 노출 아님".
+  - ② **인용 시험** (C축 · 실제 AI 검색 노출): `4 / 4 곳`(실측 엔진만 분모 · 기본 4곳) + `AI 4종 실측` 배지 + 엔진별 칩(Gemini ✓ · ChatGPT ✓ · Perplexity ✓ · Claude ✓). 진행 중 `시험 중…`, 실패/미측정은 `미측정 · 0점 아님`, 미측정 엔진은 `미측정 N종은 0점이 아니라 분모에서 제외했습니다.` — **0/4 는 그대로 0/4**, 미측정을 0으로 뭉개지 않음.
+  - 진행 라벨: `1단계: 기술 점수 측정 중…` → `2단계: AI 인용 시험 중… (약 20초)` → `종합 진단 완료 — ① 기술 점수 · ② 인용 시험` (요약 단계줄 + `#runnerStatus` 둘 다).
+  - URL 없음: 매장(store)은 상호만으로 KAMF 실측 자동 실행, 기업·전문가는 인용 시험 `미측정 · 0점 아님` 안내(`uni.c.noteNourl`) — 기존 `#noUrlBox` 정직 안내 유지. `prefillFromAudit` 는 새 대상이면 입력값을 갱신하고, 상호 괄호 부연(`디자인웍스 (구 인데코디자인)` → `디자인웍스`)은 질문에서 제거.
+- **모바일 가로 잘림 — 원인(Before) → 수정(After)** (모두 `geo-aidodo` 내부 CSS·shadow 스타일 주입만, 외부 공용 `account-widget.js` 는 건드리지 않음):
+  1. **로그인 계정 위젯 라벨 `AIDODO MY`** — 로그인 상태에서 `aw-my` 라벨 때문에 헤더 합계가 뷰포트를 넘어 `justify-content:flex-end` 로 `☰ rail-toggle` 이 왼쪽으로 밀림: 360px `L=-32px`, 432px `-14.5px`, 440px `-6.5px` → shadow 스타일에 `@media (max-width:480px){.aw-my{display:none}}` + `#aidodoAccount{min-width:0}`·`.brand{min-width:0;overflow:hidden}` → 360px `toggle L=10`, 390 `L=12`, 432/480 `L=12`.
+  2. **데이터 개방 설정 체크 라벨** `.do-check span` — 360px에서 긴 영문 토큰(`OAI-SearchBot·Claude-SearchBot·PerplexityBot·Googlebot`)이 `R=364.9`(4.9px 넘침) → `overflow-wrap:anywhere;word-break:break-word;min-width:0`.
+  3. **인용 시험 리포트 EN 버튼** `Ask PANC and book a meeting ↗`(243px, 360px EN에서 `R=376`·16px 넘침) → ≤480px `white-space:normal` 줄바꿈 허용.
+- **배포**: `geo-aidodo` `32243ee` → `a299182` origin/main → GitHub Pages 반영(`geo.css/geo.js/visibility.css/i18n.js ?v=20261226unified1`, `visibility.js ?v=20261226unified2`). API 변경 0.
+- **라이브 검증(https://geo.aidodo.kr/, Playwright, 대상 `https://kamf.aidodo.kr/design-works/`)**:
+  - 1440×900: scrollWidth 1440 = clientWidth 1440 (overflow **0**) · 390×844: 390=390 (**0**) · 360×800: 360=360 (**0**) — 초기·진단 후·언어 전환 후 모두 0.
+  - 버튼 1회 클릭: `1단계: 기술 점수 측정 중…`(① `측정 중…`, ② `대기`) → `2단계: AI 인용 시험 중… (약 20초)`(① `100` `A`, ② `시험 중…`) → `종합 진단 완료`(① **100 / 100 A** · ② **4 / 4 곳** `AI 4종 실측` Gemini ✓ ChatGPT ✓ Perplexity ✓ Claude ✓ · 상세 리포트 `#visResult .vr` 표시).
+  - 콘솔·페이지 오류 **0** · en/ja/vi/zh 전환 시 단계·카드·버튼 문구 번역 확인(각 overflow 0).
+  - 로그인 상태(세션 스텁) 1440/390/360: overflow **0**, `☰` 잘림 0 (360: host 52px, `toggleL 10`) — 계정 위젯 라벨 숨김.
+  - 로컬 시나리오 스텁: 0/4 → `0 / 4 곳`+전부 ✗ · 1엔진 오류 → `3 / 3 곳`+"미측정 1종 제외" · 전부 오류 → `미측정 · 0점 아님` · 상호만 매장 → 인용 시험 실행(URL 없이) · URL 없는 기업 → `미측정 · 0점 아님`+안내. 인쇄 PDF **4쪽** 유지(fixture 재확인).
+- **증빙**: `downloads/geo-unified-desktop-1440.png` · `downloads/geo-unified-mobile-390.png` · `downloads/geo-unified-mobile-360.png` · `work/geo-unified-20261226/`(overflow_scan.py·sim_logged_in_scan.py·local_flow_test.py·local_scenarios.py·local_state_scan.py·live_verify_unified.py·live_capture.py·live_verify_unified_*.json).
+- **도도 광장**: `TRACE-1436` (d5:문서아 · dev · done).
 ## 2026-12-26 (bugfix) — 🛠️ 디자인웍스 GEO 진단서 버그 3건 + 리포트 파일명·상단 제목 수정 (커밋 `f55550f` · `e3b662f`)
 
 - **지시**: 의장이 17:34 KST 공유한 실제 PDF(`attachments/2026-12-26/AI 검색 진단 (디자인웍스) …pdf`, 대상 m-designworks.co.kr)에서 ① Q1 질문이 업종과 무관하게 `"… 맛집 추천"`(인테리어 회사인데 식당 질문) ② 2순위 혼선 처방에 `"공식 법인(주식회사 케이알시스)·도메인·상표…"` 하드코딩 ③ 5쪽 맨 위에 보라색 요금 마지막 줄+푸터만 잘려 넘어감. 추가 지시(17:37): "파일 이름에도 누구 건지 넣어 주고, 리포트 최상단에 디자인웍스 시험 평가라는 걸 써 줘야지".
