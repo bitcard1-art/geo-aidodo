@@ -1,5 +1,26 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-26 (bugfix) — 🛠️ 디자인웍스 GEO 진단서 버그 3건 + 리포트 파일명·상단 제목 수정 (커밋 `f55550f` · `e3b662f`)
+
+- **지시**: 의장이 17:34 KST 공유한 실제 PDF(`attachments/2026-12-26/AI 검색 진단 (디자인웍스) …pdf`, 대상 m-designworks.co.kr)에서 ① Q1 질문이 업종과 무관하게 `"… 맛집 추천"`(인테리어 회사인데 식당 질문) ② 2순위 혼선 처방에 `"공식 법인(주식회사 케이알시스)·도메인·상표…"` 하드코딩 ③ 5쪽 맨 위에 보라색 요금 마지막 줄+푸터만 잘려 넘어감. 추가 지시(17:37): "파일 이름에도 누구 건지 넣어 주고, 리포트 최상단에 디자인웍스 시험 평가라는 걸 써 줘야지".
+- **버그 1 · 업종과 무관한 기본 질문**
+  - 원인: `assets/visibility.js defaultQueries()`가 업종 구분이 `store`면 **언제나** `[상호] 맛집 추천 / 어디에 있나요 / 예약 방법`. 서버 `b2b-aidodo-api src/geo/engines.js defaultQueries()`·`monitor.js QUESTION_PACKS.base.store`도 같음. 감사(audit)는 business_type 기본값 store만 넘겨 업종을 모름.
+  - 수정(API `b825c0f`): `src/geo/industry.js` 신규 — 제목·설명·소제목·JSON-LD 타입·서비스 힌트·KAMF 매장 카테고리로 업종 추정(interior·food·beauty·medical·fitness·education·legal·realestate·lodging·auto·pet·retail·tech·general) + 업종별 기본 질문 3개 5개국어. `visibility-check`는 **질문이 비어 있으면** 페이지를 먼저 읽어 업종을 잡고 질문 생성(디자인웍스 → `인테리어 견적 / 시공 사례 / 어디에 있나요`), store 일반 기본값도 `어디에 있나요 / 영업시간 / 후기`. AI 프롬프트 표현("shop or restaurant" 고정)도 업종으로. `/v1/geo/audit` 응답에 `industry` 추가 · monitor 질문 세트도 카테고리 반영(비음식 업종 메뉴·배달 질문 제외).
+  - 수정(프런트 `f55550f`): `visibility.js` 업종별 표(서버와 동일). 감사 응답 `industry`로 채우고, 업종을 모르면 입력칸을 비워 서버가 페이지로 채우게 함. 실측 후 서버가 쓴 질문을 입력칸에 반영. 질문 placeholder `서울식당 맛집 추천` → `비워 두면 사이트 업종에 맞춰 자동으로 만듭니다`(5개국어 `vis.qPh`).
+- **버그 2 · 처방 문구의 타사 하드코딩**
+  - 원인: `assets/i18n.js` `vr.pr2.fix` 5개국어에 `공식 법인(주식회사 케이알시스)` / `KRSYS Inc.` 박힘. → `{brand}의 공식 법인명·도메인·상표…` 치환(5개국어). 운영사 푸터(`vr.foot`, `주식회사 케이알시스`)는 유지.
+  - `Gemini → 서울 사무실·동탄 사무실·대구 사무실` 혼선은 하드코딩이 아니라 실제 AI 답변 목록(타 동명 회사 지점 라벨)에서 나온 것 — `engines.js analyzeAnswer other_brands`에서 지사·사무실 등 지점 라벨과 안내 문장 조각(사례·기준·견적… 포함) 제외.
+- **버그 3 · 인쇄 5쪽 잘림**
+  - `@media print`: 사이트 내비 푸터(`main > footer`) 숨김 + 단계 카드·흐름도(.vr-flow 280px)·요약·푸터 글자/여백 압축 + `.vr-foot{break-inside:avoid}` → 4쪽 완결(마지막 쪽 = 주요 처방 요약 + 요금 + 리포트 푸터).
+- **추가 지시 · 대상 제목·파일명**
+  - 리포트 헤더: `{대상} GEO AI 검색 진단 리포트`(초록 kicker) + `{대상} · 5축 성적표 — 각 100점 · 합계 500점`(5개국어 `vr.doctype`·`vr.h.target`). 대상은 페이지 제목의 상호 → 상호 입력값 → 도메인 순(`targetOf()`).
+  - `document.title` = `{업체명 또는 도메인}_GEO_AI검색진단_{YYYY-MM-DD}`(KST) — 실측 렌더 시 설정, `beforeprint` 재적용·`afterprint` 복원, 예시(샘플)는 원래 제목 유지. (파일명 = `디자인웍스_GEO_AI검색진단_2026-12-26` 확인)
+- **배포**: `geo-aidodo` `f55550f` → `e3b662f`(헤더 줄 배치) origin/main → GitHub Pages 반영(`visibility.js?v=20261226bugfix2`). `b2b-aidodo-api` `b825c0f` → 서울 Lightsail 배포·재시작(`.deploy-commit b825c0f`, /health 200).
+- **검증**: GEO 테스트 **203/203 통과**. 라이브(geo.aidodo.kr, 1440×900): `m-designworks.co.kr`·`디자인웍스`·질문 비움 → 요청 `queries: []` → 서버가 `디자인웍스 인테리어 견적 / 디자인웍스 시공 사례 / 디자인웍스 어디에 있나요` 생성(industry `interior`, KAMF 카테고리 `인테리어 디자인업`). 리포트 본문 `맛집` **0건** · 처방·요약 `케이알시스` **0건**(운영사 푸터 1줄만) · `서울/동탄/대구 사무실·지사` **0건**. `document.title` = `디자인웍스_GEO_AI검색진단_2026-12-26`(beforeprint 동일 → afterprint 원래 제목 복원). 헤더 = `디자인웍스 GEO AI 검색 진단 리포트` / `디자인웍스 · 5축 성적표 — 각 100점 · 합계 500점`. 인쇄 PDF **4쪽**(before 5쪽, 마지막 쪽 = 요약+요금+푸터). en 전환 시 `디자인웍스 GEO AI search diagnosis report` / `디자인웍스 · Five-axis scorecard — 100 points each · 500 total`. 콘솔 오류 0 · 가로 넘침 0px.
+- **증빙**: `downloads/geo-bugfix-visibility-1440.png`(리포트 상단 1440) · `downloads/geo-bugfix-after.pdf`(라이브 인쇄 4쪽) · `work/geo-bugfix-20261226/`(print_check.py·flow_check.py·live_verify.py·deploy_api.py).
+- **도도 광장**: `TRACE-1432`(d5:문서아 · dev · done).
+- **참고**: API 전체 테스트 2,496건 중 11건(db stats·edc-suite·out-call·product-catalog MCP 해시 등)은 이번 변경 전 HEAD에서도 동일하게 실패(GEO 무관). m-designworks.co.kr은 SSL 불일치·JS 챌린지로 본문을 못 읽어 업종을 KAMF 매장 카테고리에서 잡음.
+
 ## 2026-12-26 — 🎨 실측 리포트를 입력 바로 아래로 · 자동 스크롤 · 대상 제목/URL 표시 · URL 미입력 안내 (커밋 `ee224cc`)
 
 - **지시**: 의장 "바로 밑에 실측 리포트가 나와야 하는데 … 점수에서 끝나지 않고, AI 안에서 예약·견적까지 실행합니다가 있으니까 어디에서 리포트가 나오고 돌아가는지 모르겠어 … UI 변경하고 리포트 나오게" + "디자인웍스 건지 알려 줘야지 … 디자인웍스 GEO 실측을 시작합니다"
