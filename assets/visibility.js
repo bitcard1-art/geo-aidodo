@@ -750,7 +750,8 @@
     o.push('<section class="vr" aria-labelledby="vrTitle">');
 
     /* ── 헤더 ── */
-    o.push('<header class="vr-head"><div class="vr-head-top"><span class="vr-brand"><b>AIDODO GEO</b><i>geo.aidodo.kr</i></span><span class="vr-doctype">' + esc(tf("vr.doctype", { target: target })) + '</span></div>');
+    o.push('<header class="vr-head"><div class="vr-head-top"><span class="vr-brand"><b>AIDODO GEO</b><i>geo.aidodo.kr</i></span></div>');
+    o.push('<p class="vr-doctype">' + esc(tf("vr.doctype", { target: target })) + '</p>');
     o.push('<h3 id="vrTitle">' + esc(tf("vr.h.target", { target: target })) + '</h3>');
     o.push('<p class="vr-sub">' + esc(tf("vr.sub", { at: at, q: m.queries.length, e: m.total, a: m.assistTotal })) + '</p>');
     o.push('<p class="vr-target">' + esc(tf("vr.target", { brand: brand, url: url })) + '</p>');
