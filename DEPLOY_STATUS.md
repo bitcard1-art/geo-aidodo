@@ -19,7 +19,7 @@
   - 390×844: 오류 0 · 실패 요청 0 · 가로 넘침 0px · 칩 `MS 코파일럿 미측정` 3개 · AI 비서 표 4곳 `미측정` · 구삐 `미측정`.
   - API 실호출: `POST https://api.aidodo.kr/v1/geo/visibility-check` → `version 1.3.0` · engines `gemini·openai·perplexity·claude(measured) · grok(not_configured) · naver(not_measured) · copilot(unmeasured) · assistant_ready(measured)` · `summary.measured 5`(copilot 제외) · `ai_assistants.items 4` · `public_ai_assistant.key guppi`.
 - **증빙**: `downloads/geo-slots-desktop-1440.png` · `downloads/geo-slots-mobile-390.png` · `downloads/geo-slots-1440-assistants.png` · `downloads/geo-slots-1440-public.png` · `downloads/geo-slots-390-assistants.png` · `downloads/geo-slots-1440-heatmap.png` · `downloads/geo-slots-390-heatmap.png` · `work/geo-vis-ext-20261229/`(deploy_api.py·local_test.py·live_capture.py·reports).
-- **도도 광장**: `TRACE` 1건 기록(본 작업).
+- **도도 광장**: `TRACE-1682` (d5:문서아 · dev · done).
 
 ## 2026-12-26 (unified) — 🎯 무료 종합 진단 1개로 통합(① 기술 점수 + ② 인용 시험 카드) + 모바일 360/390 가로 잘림 수정 (커밋 `32243ee` · `a299182`, TRACE-1436)
 
