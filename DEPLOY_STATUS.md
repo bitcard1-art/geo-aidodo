@@ -1,5 +1,26 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-29 — 📊 AI 인용 시험 성적표 확장: MS 코파일럿 슬롯 · 민간 AI 비서 4곳 별도 실측 칸 · 공공 AI 비서(국민비서 AI·구삐) 별도 트랙 (커밋 `5361cf2` · API `0d4b70a`)
+
+- **지시**: 의장(17:12 KST) "오전에 GEO 추가한 것들은 다 했어? / 국내 비서들이나 이런 비서들 추가하라고 하는 것들 어떻게 했어? / 시험에 집어넣으라고 했잖아, 시험 성적에." — 오전(09:56~10:13) 논의된 와이즈앱·리테일 국내 AI 순위(MS 코파일럿·피클·메타 뮤즈·SKT 에이닷/에이닷올·네이버 버드)와 국민비서 AI(구삐)를 시험 성적표에 반영.
+- **API(`b2b-aidodo-api` `0d4b70a`, geo-visibility 1.2.0 → 1.3.0 · 서울 Lightsail 배포·재시작, ActiveState active · NRestarts 0)**
+  - `copilot`(**MS 코파일럿**, Bing 기반) 검색 AI 슬롯 추가 — `UNMEASURED_SEARCH_SLOTS`(실측 호출 대상 `SEARCH_ENGINES`는 그대로 6종). 공개 검색 API가 없어 `status:"unmeasured"`, `cited:null`, `recommended:null`, 질문 칸 모두 `unmeasured` — **요약 measured 수·인용 목록·경쟁사 분모·처방 대상에 넣지 않음**(기존 7엔진 = gemini·openai·perplexity·claude·grok·naver·assistant_ready 보존).
+  - `ai_assistants` 섹션(검색 AI 점수와 분리, `excluded_from_search_score:true`): `pickle`(피클) · `meta_muse`(메타 뮤즈) · `adot_all`(SKT 에이닷/에이닷올) · `naver_bird`(네이버 버드) 4곳 — 각 항목 `found:null` · `mcp_called:null` · `status:"unmeasured"` · `mcp_endpoints:["/mcp/kamf","/mcp/kamf-preorder"]`.
+  - `public_ai_assistant` 트랙(민간 매장 점수와 분리): `guppi`(**국민비서 AI · 구삐**, 행정안전부, 공공기관·민원 전용) — `mcp_endpoint:"/mcp/kamf-public"` · `found:null` · `mcp_called:null` · `status:"unmeasured"`.
+  - MCP 도구 `geo_visibility_check` 상태줄·구조화 출력에 `unmeasured`·`ai_assistants`·`public_ai_assistant` 반영. `disclaimers` 5개국어에 별도 슬롯·평균 제외 문구 추가.
+  - 테스트: `test/geo-visibility.test.js` 31/31 PASS(확장 슬롯 3건 신규) · `geo-5axis-cde`·`geo-report`·`geo.test`·`mcp-geo`·`geo-3axis-*` PASS(geo-monitor SQLite 2건은 Node 20에 `node:sqlite` 없음 — 이번 변경 전부터 환경 실패).
+- **프런트(`geo-aidodo` `5361cf2` → GitHub Pages 반영, 캐시 `?v=20261229slots1`)**
+  - 성적표 히트맵·막대그래프에 `MS 코파일럿` 열 추가(칸 `미측정`, 막대 `미측정`) — 실측 완료 엔진 `6 / 7종`, 긍정·추천 답변율·처방·순위 계산은 measured 4종만 사용(평균 왜곡 0). 히트맵 열 폭을 줄여 7열이 데스크톱 패널 안에 맞음(`scrollWidth == clientWidth 539`).
+  - 새 패널 **「별도 실측 · 민간 AI 비서 4곳 — 검색 AI 점수와 분리」**: 표(비서 / 발견 여부(found) / MCP 호출(mcp_called) / 상태) — 4곳 모두 `미측정`, 하단 `MCP · /mcp/kamf · /mcp/kamf-preorder`.
+  - 새 패널 **「별도 트랙 · 공공 AI 비서 — 국민비서 AI(구삐)」**: 행정안전부 · 공공기관·민원 전용 · 연계 MCP `/mcp/kamf-public` · 연계 실측 상태 `미측정` · "민간 매장·기업 검색 AI 점수와 분리" 고지.
+  - 응답에 새 필드가 없는 이전 응답·예시 JSON(`data/sample-visibility-aidodo.json`)에서도 4곳·구삐·코파일럿 슬롯이 `미측정`으로 표시(측정값 지어내지 않음). 통합 진단 ② 인용 시험 카드에는 별도 슬롯 안내 한 줄, `#visibility` 헤더에 `추가 슬롯` 안내 문단 추가. 5개국어 키 79개 추가.
+- **라이브 검증(`https://geo.aidodo.kr/`, Playwright, 대상 `https://kamf.aidodo.kr/design-works/`, 실제 API 호출)**
+  - 1440×900: 콘솔·페이지 오류 0 · 실패 요청 0 · 가로 넘침 0px · 히트맵 열 `Gemini·ChatGPT·Perplexity·Claude·MS 코파일럿·피클·메타 뮤즈` · 코파일럿 칸 3/3 `미측정` · 실측 완료 엔진 `6 / 7종` · AI 비서 4곳 모두 `미측정` · 국민비서 AI `연계 실측 상태 미측정` · 통합 ② 카드 `4 / 4` 유지.
+  - 390×844: 오류 0 · 실패 요청 0 · 가로 넘침 0px · 칩 `MS 코파일럿 미측정` 3개 · AI 비서 표 4곳 `미측정` · 구삐 `미측정`.
+  - API 실호출: `POST https://api.aidodo.kr/v1/geo/visibility-check` → `version 1.3.0` · engines `gemini·openai·perplexity·claude(measured) · grok(not_configured) · naver(not_measured) · copilot(unmeasured) · assistant_ready(measured)` · `summary.measured 5`(copilot 제외) · `ai_assistants.items 4` · `public_ai_assistant.key guppi`.
+- **증빙**: `downloads/geo-slots-desktop-1440.png` · `downloads/geo-slots-mobile-390.png` · `downloads/geo-slots-1440-assistants.png` · `downloads/geo-slots-1440-public.png` · `downloads/geo-slots-390-assistants.png` · `downloads/geo-slots-1440-heatmap.png` · `downloads/geo-slots-390-heatmap.png` · `work/geo-vis-ext-20261229/`(deploy_api.py·local_test.py·live_capture.py·reports).
+- **도도 광장**: `TRACE` 1건 기록(본 작업).
+
 ## 2026-12-26 (unified) — 🎯 무료 종합 진단 1개로 통합(① 기술 점수 + ② 인용 시험 카드) + 모바일 360/390 가로 잘림 수정 (커밋 `32243ee` · `a299182`, TRACE-1436)
 
 - **지시**: 의장(18:41 KST) "1번은 같이 통합하면서 하는 게 좋을 것 같고, 2번도 가로 잘림이 있는지 다시 한번 체크 한번 해 줘 봐." + (18:42) "얘를 기술 점수하고 인용 시험이라고 해서, 기술 점수는 얼마야? 인용 시험은 얼마? 뭐 이런 식으로 딱 구분해 갖고 잘 해 줘야 할 것 같아."
