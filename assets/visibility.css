@@ -201,7 +201,7 @@
 
 /* 패널 1 — 히트맵 */
 .vr-heat-wrap{margin-top:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;}
-.vr-heat{display:grid;grid-template-columns:minmax(92px,1.1fr) repeat(var(--cols,6),minmax(64px,1fr));gap:6px;}
+.vr-heat{display:grid;grid-template-columns:minmax(84px,1fr) repeat(var(--cols,6),minmax(52px,1fr));gap:5px;}
 .vr-hc{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:9px;font-size:9.4px;letter-spacing:-.015em;hyphens:none;font-weight:800;line-height:1.3;padding:7px 3px;min-height:46px;overflow:hidden;overflow-wrap:break-word;word-break:normal;}
 .vr-hc.head{background:transparent;color:var(--slate);padding:0 2px;min-height:0;align-items:flex-end;}
 .vr-hc.head.corner{background:transparent;}
@@ -433,4 +433,37 @@
 @media (max-width:480px){
   .vis-panc .go,.vis-exec .main a.big{white-space:normal;text-align:left;max-width:100%;overflow-wrap:anywhere;word-break:break-word;}
   .vis-seq li a,.vis-exec .opts a{overflow-wrap:anywhere;word-break:break-word;}
+}
+
+/* ── 2026-12-29 — AI 비서 4곳 별도 실측 칸(검색 AI 점수와 분리) + 공공 AI 비서(국민비서 AI·구삐) 별도 트랙 ── */
+.vr-tagsep{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:#EEF2FF;color:#4338CA;font-size:10px;font-weight:850;letter-spacing:.01em;vertical-align:1px;}
+.vr-aa-wrap{margin-top:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.vr-aa-tbl{width:100%;border-collapse:collapse;font-size:11.6px;}
+.vr-aa-tbl th,.vr-aa-tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;}
+.vr-aa-tbl thead th{font-size:10.4px;font-weight:850;color:var(--muted-2);letter-spacing:.01em;line-height:1.3;}
+.vr-aa-tbl tbody th{font-weight:800;color:var(--navy);line-height:1.3;}
+.vr-aa-tbl tbody th small{display:block;font-weight:650;font-size:10.2px;color:var(--muted-2);margin-top:1px;}
+.vr-aa-tbl td{font-weight:800;color:#334155;white-space:nowrap;}
+.vr-aa-tbl td.um{color:#64748B;background:#F1F5F9;}
+.vr-aa-tbl td.y{color:#047857;}
+.vr-aa-tbl td.n{color:#B42318;}
+.vr-meta{margin-top:8px;font-size:10.5px;font-weight:700;color:var(--muted-2);overflow-wrap:anywhere;line-height:1.4;}
+.vr-pub-list{display:grid;gap:6px;margin-top:8px;}
+.vr-pub-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:12px;line-height:1.35;}
+.vr-pub-list .k{font-weight:800;color:var(--navy);}
+.vr-pub-list em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted-2);}
+.vr-pub-list b{font-weight:800;color:#334155;overflow-wrap:anywhere;}
+.vr-pub-list b.um{color:#64748B;}
+.vr-pub-list b.y{color:#047857;}
+@media (max-width:420px){
+  .vr-aa-tbl{font-size:10.6px;}
+  .vr-aa-tbl th,.vr-aa-tbl td{padding:6px 4px;}
+  .vr-aa-tbl thead th{font-size:9.4px;}
+}
+@media print{
+  .vr-aa-tbl{font-size:8pt !important;}
+  .vr-aa-tbl th,.vr-aa-tbl td{padding:4px 5px !important;}
+  .vr-aa-tbl thead th{font-size:7.4pt !important;}
+  .vr-meta{font-size:7.6pt !important;}
+  .vr-pub-list li{font-size:8.4pt !important;}
 }

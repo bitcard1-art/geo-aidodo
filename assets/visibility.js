@@ -17,6 +17,7 @@
     claude: "Claude",
     grok: "Grok",
     naver: "네이버 AI 브리핑 / Naver",
+    copilot: "MS 코파일럿",
     assistant_ready: "피클 · 메타 뮤즈 / Pickle · Meta Muse",
   };
 
@@ -221,7 +222,7 @@
   /* ── 상태 배지 ── */
   function badgeFor(engine) {
     if (engine.status === "not_configured") return { cls: "mid", label: t("vis.notConfigured") };
-    if (engine.status === "not_measured") return { cls: "mid", label: t("vis.notMeasured") };
+    if (engine.status === "not_measured" || engine.status === "unmeasured") return { cls: "mid", label: t("vis.notMeasured") };
     if (engine.status === "error") return { cls: "bad", label: t("vis.failed") };
     if (engine.engine === "assistant_ready") {
       var s = engine.score || { passed: 0, total: 6 };
@@ -244,7 +245,7 @@
     html.push("<small>" + esc(engine.vendor || "") + (method ? " · " + esc(method) : "") + "</small></div>");
     html.push('<span class="vis-badge ' + b.cls + '">' + esc(b.label) + "</span></div>");
 
-    if (engine.status === "not_configured" || engine.status === "not_measured" || engine.status === "error") {
+    if (engine.status === "not_configured" || engine.status === "not_measured" || engine.status === "unmeasured" || engine.status === "error") {
       html.push('<p class="vis-meta">' + esc(state.lang === "ko" ? engine.note_ko || "" : engine.note_en || "") + "</p>");
       if (engine.error) html.push('<p class="vis-meta">' + esc(engine.error) + "</p>");
       html.push("</article>");
@@ -382,10 +383,20 @@
      · 아래 수치는 모두 이 응답(engines[].queries · checks · other_brands)만으로 계산한다.
        키가 없거나 측정되지 않은 엔진은 회색으로 두고 비율 분모에서 뺀다. 더미 수치 없음.
      ══════════════════════════════════════════════════════════════════ */
-  var SHORT = { gemini: "Gemini", openai: "ChatGPT", perplexity: "Perplexity", claude: "Claude", grok: "Grok" };
-  /* 성적표 6종 = 검색 AI 4종 + AI 비서 2종(피클·메타 뮤즈). Grok·네이버 AI 는 성적표에서 뺀다. */
-  var REPORT_ENGINES = ["gemini", "openai", "perplexity", "claude"];
+  var SHORT = { gemini: "Gemini", openai: "ChatGPT", perplexity: "Perplexity", claude: "Claude", grok: "Grok", copilot: "MS 코파일럿" };
+  /* 성적표 6종 = 검색 AI 4종 + AI 비서 2종(피클·메타 뮤즈). Grok·네이버 AI 는 성적표에서 뺀다.
+     2026-12-29 — 검색 AI 에 MS 코파일럿 슬롯을 추가한다(실측 전에는 unmeasured → '미측정', 평균·분모 제외). */
+  var REPORT_ENGINES = ["gemini", "openai", "perplexity", "claude", "copilot"];
   var ASSIST_COLS = ["pickle", "muse"];
+  /* 2026-12-29 — 민간 AI 비서 4곳 별도 실측 칸 · 공공 AI 비서(국민비서 AI·구삐) 별도 트랙. 기본값은 전부 미측정(null). */
+  var AI_ASSIST_DEFAULT = [
+    { key: "pickle", label_ko: "피클", label_en: "Pickle", vendor: "Pickle", desc_ko: "국내 AI 에이전트 WAU 1위", desc_en: "No. 1 AI agent in Korea by weekly active users" },
+    { key: "meta_muse", label_ko: "메타 뮤즈", label_en: "Meta Muse", vendor: "Meta", desc_ko: "국내 AI 에이전트 WAU 2위", desc_en: "No. 2 AI agent in Korea by weekly active users" },
+    { key: "adot_all", label_ko: "SKT 에이닷/에이닷올", label_en: "SKT Adot / Adot All", vendor: "SKT", desc_ko: "국내 AI 에이전트 WAU 3위", desc_en: "No. 3 AI agent in Korea by weekly active users" },
+    { key: "naver_bird", label_ko: "네이버 버드", label_en: "Naver Bird", vendor: "Naver", desc_ko: "국내 AI 에이전트 WAU 5위", desc_en: "No. 5 AI agent in Korea by weekly active users" }
+  ];
+  var AI_ASSIST_ENDPOINTS = ["/mcp/kamf", "/mcp/kamf-preorder"];
+  var PUBLIC_ASSIST_DEFAULT = { key: "guppi", label_ko: "국민비서 AI · 구삐", label_en: "Government AI Assistant · Guppi", vendor: "행정안전부", mcp_endpoint: "/mcp/kamf-public" };
   /* 질문 3행 ↔ assistant_ready.checks 매핑 — 첫 항목(핵심)이 통과해야 부분 통과(파랑), 둘 다 통과해야 통과(초록).
      Q1 회사/소개 ↔ llms.txt + llms-full.txt · Q2 서비스/견적 ↔ 가격·요금 + 연락처 · Q3 후기/예약·연결 ↔ JSON-LD 액션 + 예약·문의 폼/API/MCP */
   var ASSIST_ROWS = [
@@ -406,11 +417,13 @@
   function engShort(e) {
     if (!e) return "";
     if (e.engine === "naver") return t("vr.eng.naver");
+    if (e.engine === "copilot") return t("vr.eng.copilot");
     if (e.engine === "assistant_ready") return t("vr.eng.pickle") + " · " + t("vr.eng.muse");
     return SHORT[e.engine] || e.label_en || e.engine;
   }
   function engineTag(k) {
     if (k === "assistant_ready") return t("vr.eng.pickle") + " · " + t("vr.eng.muse");
+    if (k === "copilot") return t("vr.eng.copilot");
     return engShort({ engine: k }) || k;
   }
   function clip(s, n) {
@@ -475,6 +488,10 @@
     var byKey = {};
     engines.forEach(function (e) { byKey[e.engine] = e; });
     var search = REPORT_ENGINES.map(function (k) { return byKey[k]; }).filter(Boolean);
+    /* 2026-12-29 — MS 코파일럿 슬롯은 응답에 없으면(이전 응답·예시) 미측정 슬롯으로 채운다. 측정값을 지어내지 않는다. */
+    if (!byKey.copilot && search.length) {
+      search.push({ engine: "copilot", kind: "search", label_ko: "MS 코파일럿", label_en: "Microsoft Copilot", vendor: "Microsoft", status: "unmeasured", cited: null, recommended: null, queries: [] });
+    }
     var assistant = byKey.assistant_ready || null;
     var measured = search.filter(function (e) { return e.status === "measured"; });
     var cells = 0, rec = 0, weak = null, strong = null, best = null;
@@ -574,7 +591,7 @@
   /* 한 칸(질문 × 엔진) 상태 */
   function cellOf(eng, i) {
     if (!eng || eng.status === "not_configured") return { cls: "wait", label: t("vr.cell.kw") };
-    if (eng.status === "not_measured") return { cls: "wait", label: t("vr.cell.um") };
+    if (eng.status === "not_measured" || eng.status === "unmeasured") return { cls: "wait", label: t("vr.cell.um") };
     if (eng.status === "error") return { cls: "none", label: t("vr.cell.err") };
     var q = (eng.queries || [])[i];
     if (!q || q.status !== "measured") {
@@ -739,6 +756,84 @@
     return o.join("");
   }
 
+  /* ── 2026-12-29 — 민간 AI 비서 4곳 별도 실측 칸 · 공공 AI 비서(국민비서 AI·구삐) 별도 트랙 ──
+     검색 AI 인용 점수 평균과 섞지 않는다. API 응답에 없거나(이전 응답·예시) 측정 전이면 전부 미측정(null)으로 보여 준다. */
+  function _tri(v) { return v === true ? true : v === false ? false : null; }
+  function aiAssistantsOf(data) {
+    var src = data && data.ai_assistants && Array.isArray(data.ai_assistants.items) ? data.ai_assistants.items : [];
+    var byKey = {};
+    src.forEach(function (it) { if (it && it.key) byKey[it.key] = it; });
+    return AI_ASSIST_DEFAULT.map(function (d) {
+      var it = byKey[d.key] || {};
+      var ko = state.lang === "ko";
+      return {
+        key: d.key,
+        label: ko ? (it.label_ko || d.label_ko) : (it.label_en || d.label_en || it.label_ko || d.label_ko),
+        desc: ko ? (it.desc_ko || d.desc_ko || "") : (it.desc_en || d.desc_en || ""),
+        endpoints: Array.isArray(it.mcp_endpoints) && it.mcp_endpoints.length ? it.mcp_endpoints : AI_ASSIST_ENDPOINTS,
+        found: _tri(it.found),
+        mcp_called: _tri(it.mcp_called),
+        status: it.status || "unmeasured"
+      };
+    });
+  }
+  function publicAssistantOf(data) {
+    var p = (data && data.public_ai_assistant) || {};
+    var ko = state.lang === "ko";
+    var d = PUBLIC_ASSIST_DEFAULT;
+    return {
+      key: p.key || d.key,
+      label: ko ? (p.label_ko || d.label_ko) : (p.label_en || d.label_en),
+      vendor: p.vendor || d.vendor,
+      desc: ko ? (p.desc_ko || "") : (p.desc_en || ""),
+      endpoint: p.mcp_endpoint || d.mcp_endpoint,
+      found: _tri(p.found),
+      mcp_called: _tri(p.mcp_called),
+      status: p.status || "unmeasured"
+    };
+  }
+  function triText(v) {
+    if (v === true) return t("vr.aa.yes");
+    if (v === false) return t("vr.aa.no");
+    return t("vr.aa.unmeasured");
+  }
+  function triCls(v) { return v === true ? "y" : v === false ? "n" : "um"; }
+  function assistantsHtml(data) {
+    var items = aiAssistantsOf(data);
+    var pub = publicAssistantOf(data);
+    var o = [];
+    o.push('<section class="vr-panel vr-aa" aria-labelledby="vrAaTitle">');
+    o.push('<h4 id="vrAaTitle"><span class="vr-tagsep">' + esc(t("vr.aa.tag")) + '</span>' + esc(t("vr.aa.h")) + '</h4>');
+    o.push('<p class="vr-note">' + esc(t("vr.aa.note")) + '</p>');
+    o.push('<div class="vr-aa-wrap"><table class="vr-aa-tbl"><thead><tr>' +
+      '<th scope="col">' + esc(t("vr.aa.col.who")) + '</th>' +
+      '<th scope="col">' + esc(t("vr.aa.col.found")) + '</th>' +
+      '<th scope="col">' + esc(t("vr.aa.col.mcp")) + '</th>' +
+      '<th scope="col">' + esc(t("vr.aa.col.status")) + '</th></tr></thead><tbody>');
+    items.forEach(function (it) {
+      var stTxt = it.status === "measured" ? t("vr.aa.st.measured") : t("vr.aa.unmeasured");
+      o.push('<tr data-ai="' + esc(it.key) + '"><th scope="row">' + esc(it.label) + (it.desc ? '<small>' + esc(it.desc) + '</small>' : '') + '</th>');
+      o.push('<td class="' + triCls(it.found) + '" data-field="found">' + esc(triText(it.found)) + '</td>');
+      o.push('<td class="' + triCls(it.mcp_called) + '" data-field="mcp_called">' + esc(triText(it.mcp_called)) + '</td>');
+      o.push('<td class="' + (it.status === "measured" ? "y" : "um") + '" data-field="status">' + esc(stTxt) + '</td></tr>');
+    });
+    o.push('</tbody></table></div>');
+    o.push('<p class="vr-meta">MCP · ' + esc(items[0].endpoints.join(" · ")) + '</p>');
+    o.push('</section>');
+
+    o.push('<section class="vr-panel vr-pub" aria-labelledby="vrPubTitle">');
+    o.push('<h4 id="vrPubTitle"><span class="vr-tagsep">' + esc(t("vr.pub.tag")) + '</span>' + esc(t("vr.pub.h")) + '</h4>');
+    o.push('<p class="vr-note">' + esc(t("vr.pub.note")) + '</p>');
+    o.push('<ul class="vr-pub-list">');
+    o.push('<li><span class="k">' + esc(pub.label) + '</span><em>' + esc(pub.vendor) + (pub.desc ? ' · ' + esc(pub.desc) : '') + '</em></li>');
+    o.push('<li><span class="k">' + esc(t("vr.pub.endpoint")) + '</span><b>' + esc(pub.endpoint) + '</b></li>');
+    o.push('<li><span class="k">' + esc(t("vr.pub.status")) + '</span><b class="' + (pub.status === "measured" ? "y" : "um") + '" data-field="status">' + esc(pub.status === "measured" ? t("vr.aa.st.measured") : t("vr.aa.unmeasured")) + '</b></li>');
+    o.push('</ul>');
+    o.push('<p class="vr-meta">' + esc(t("vr.pub.sep")) + '</p>');
+    o.push('</section>');
+    return o.join("");
+  }
+
   function reportHtml(data, m) {
     var input = data.input || {};
     var brand = input.brand_name || "";
@@ -864,6 +959,9 @@
     o.push('</ul></div>');
     o.push('</section>');
 
+    /* ── 2026-12-29 · AI 비서 4곳 별도 실측 칸 + 공공 AI 비서(국민비서 AI·구삐) 별도 트랙 ── */
+    o.push(assistantsHtml(data));
+
     o.push('</div>'); /* /vr-grid */
 
     /* ── 전체 프로세스 실전 예시 ── */
@@ -948,7 +1046,7 @@
       if (e.status === "measured") {
         sm += n;
         if (e.cited) sc += n; else su += n;
-      } else if (e.status === "not_measured") {
+      } else if (e.status === "not_measured" || e.status === "unmeasured") {
         wait.push(engShort(e) + " — " + t("vis.wait.measure"));
       } else if (e.status === "error") {
         wait.push(engShort(e) + " (" + (e.error || "") + ") — " + t("vis.wait.error"));
