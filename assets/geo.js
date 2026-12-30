@@ -283,7 +283,7 @@
     if (!testing) { uniStopTimer(); uni.t0 = null; }
     else if (!uni.t0) { uni.t0 = Date.now(); }
     if (stepEl) stepEl.classList.toggle("run", uni.step === "uni.step1" || uni.step === "uni.step2");
-    if (stepTx) stepTx.textContent = uni.step ? (t(uni.step) + (testing ? " · " + uniElapsedText() : "")) : "";
+    if (stepTx) stepTx.innerHTML = uni.step ? (esc(t(uni.step)) + (testing ? ' · <span style="white-space:nowrap">' + esc(uniElapsedText()) + "</span>" : "")) : "";
     if (testing && !uni.timer) {
       uni.timer = setInterval(function () {
         if (!uni.active || !uni.c || uni.c.state !== "testing" || uni.step !== "uni.step2") { uniStopTimer(); return; }
@@ -1470,6 +1470,16 @@
     try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
     catch (e) { if (target.scrollIntoView) target.scrollIntoView({ block: "start" }); }
   }
+  /* 2026-12-30 — 종합 예시는 ①기술 점수 + ②인용 시험 두 카드(uniSummary)가 먼저 보이게 그 자리로 내린다. */
+  function scrollToUniSummary() {
+    var target = $("uniSummary");
+    if (!target || target.hidden) { scrollToGeoSample(); return; }
+    var head = document.querySelector(".site-header") || document.querySelector("header");
+    var off = head ? Math.max(0, head.getBoundingClientRect().height) : 0;
+    var y = target.getBoundingClientRect().top + window.scrollY - off - 12;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
+    catch (e) { if (target.scrollIntoView) target.scrollIntoView({ block: "start" }); }
+  }
   /* 예시 JSON(2026-12-18)에는 axes 가 없어, 클릭 시 /v1/geo/axes 실측(B~E)과 audit score(A)를 합쳐 5축 성적표를 보여 준다. */
   var sampleAxesPromise = null;
   function attachSampleAxes(data) {
@@ -1549,7 +1559,7 @@
       } else {
         uniHide();
       }
-      scrollToGeoSample();
+      if (visShown) scrollToUniSummary(); else scrollToGeoSample();
     } catch (e) {
       showError(t("geo.sampleErr"));
     } finally {
