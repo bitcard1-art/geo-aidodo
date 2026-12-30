@@ -1,0 +1,94 @@
+/* ============================================================
+   geo.aidodo.kr — 2026-12-30 사람 시선 감량(마케미 설계안 적용)
+   · 첫 화면: H1 + 1줄 + 주소 입력 + 무료로 진단 받기 + 0원·로그인 없이·1분
+   · 대표 결과 카드 1장(기업 실측) · 가격 1줄 · 접힘(요금·FAQ·인용 시험·비교·월간)
+   · 삼성 인터넷 모바일 가로 넘침 0 가드
+   ============================================================ */
+html, body { max-width: 100%; overflow-x: clip; touch-action: pan-y; }
+
+/* 결과가 생기기 전에는 리포트 영역을 접어 둔다 */
+#report:not(.geo-live) { display: none !important; }
+#connect[hidden] { display: none !important; }
+
+/* ── 첫 화면 ── */
+.geo-slim-hero .hero-grid { display: block; max-width: 780px; padding-top: 30px; padding-bottom: 30px; }
+.geo-slim-hero .hero-copy { min-width: 0; }
+.geo-slim-hero h1 { font-size: clamp(30px, 5.2vw, 46px); margin: 12px 0 0; line-height: 1.22; }
+.geo-slim-hero .hero-lead { margin-top: 14px; font-size: 16.5px; max-width: 30em; }
+.geo-slim-hero .diag { margin-top: 18px; padding: 14px; max-width: 640px; }
+.geo-slim-hero .diag .btn { padding: 14px 20px; font-size: 16px; font-weight: 800; }
+.geo-trust { margin: 10px 0 0; font-size: 13px; font-weight: 800; color: #9FE8D6; letter-spacing: -.01em; }
+.geo-slim-hero .type-row { margin-top: 12px; }
+.geo-slim-hero .diag-sample { margin-top: 12px; }
+
+/* ── 대표 결과 카드 ── */
+.geo-rep { padding: 16px 0 0; }
+.geo-rep-card {
+  max-width: 640px; border: 1px solid var(--line); border-radius: 16px; background: #fff;
+  padding: 14px 16px 12px; box-shadow: var(--shadow-sm);
+}
+.geo-rep-k { margin: 0; font-size: 11.5px; font-weight: 850; letter-spacing: .06em; color: var(--accent); text-transform: uppercase; }
+.geo-rep-name { margin: 4px 0 0; font-size: 16.5px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.geo-rep-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 6px 0 0; }
+.geo-rep-score .geo-rep-lbl { font-size: 12.5px; font-weight: 750; color: var(--muted); }
+.geo-rep-score i { font-style: normal; color: var(--muted-2); font-weight: 800; }
+.geo-rep-score b { font-size: 25px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
+.geo-rep-score .bf { color: #9A3412; }
+.geo-rep-score .af { color: #0B6B58; }
+.geo-rep-sub { margin: 4px 0 0; font-size: 13px; font-weight: 650; color: var(--slate); }
+.geo-rep-note { margin: 4px 0 0; font-size: 11.5px; color: var(--muted-2); }
+.geo-rep-store { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); }
+.geo-rep-store a { font-size: 13px; font-weight: 750; color: var(--accent); text-decoration: none; }
+.geo-rep-store a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── 가격 1줄 ── */
+.geo-price { padding: 18px 0 0; }
+.geo-price-line {
+  margin: 0; padding: 13px 0 4px; border-top: 1px solid var(--line);
+  font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.55; letter-spacing: -.02em;
+}
+.geo-price-line small { font-size: 12px; font-weight: 650; color: var(--muted); }
+
+/* ── 접힘 공통 ── */
+.geo-more { padding: 0; }
+.geo-fold { border-bottom: 1px solid var(--line); }
+.geo-fold > summary {
+  display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer;
+  padding: 14px 0; font-size: 15px; font-weight: 750; color: var(--navy); line-height: 1.45;
+  word-break: keep-all; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent;
+}
+.geo-fold > summary::-webkit-details-marker { display: none; }
+.geo-fold > summary::before { content: "\25B8"; display: inline-block; font-size: 11px; line-height: 1; color: var(--muted-2); transition: transform .16s ease; }
+.geo-fold[open] > summary::before { transform: rotate(90deg); }
+.geo-fold > summary:hover { color: var(--accent); }
+.geo-fold-body { padding: 2px 0 20px; min-width: 0; }
+.geo-fold-body .sec-head p:first-child { margin-top: 0; }
+.geo-fold-body .plans { margin-top: 6px; }
+.geo-fold-body .sec-head h2 { margin-top: 4px; }
+
+/* FAQ */
+.geo-sec-h { margin: 0; padding: 18px 0 2px; border-top: 1px solid var(--line); font-size: 19px; font-weight: 850; color: var(--navy); letter-spacing: -.02em; }
+#faq .geo-sec-h { border-top: 0; }
+.geo-faq-list { min-width: 0; }
+.geo-faq-list details.faq { padding: 14px 0; }
+.geo-faq-more details.faq:first-child { margin-top: 4px; }
+.geo-faq-more { border-top: 1px solid var(--line-2); margin-top: 6px; padding-top: 4px; }
+#faq .geo-fold > summary { border-top: 1px solid var(--line-2); margin-top: 2px; }
+
+/* 안심 1줄 */
+.geo-reassure { padding: 16px 0 20px; }
+.geo-reassure p { margin: 0; font-size: 13px; font-weight: 650; color: var(--muted); line-height: 1.6; }
+
+/* 결과 화면(#report)은 살짝 여백을 줄여서 */
+#report.geo-live { padding: 36px 0 44px; }
+
+@media (max-width: 560px) {
+  .geo-slim-hero .hero-grid { padding-top: 24px; padding-bottom: 24px; }
+  .geo-slim-hero .diag { padding: 12px; }
+  .geo-rep-card { padding: 13px 14px 11px; }
+  .geo-price-line { font-size: 14.5px; }
+  .geo-fold > summary { font-size: 14.5px; padding: 13px 0; }
+  #report.geo-live { padding: 28px 0 36px; }
+}
+
+.nw { white-space: nowrap; }

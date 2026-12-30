@@ -7,7 +7,7 @@
   "use strict";
 
   var API = String(window.AIDODO_GEO_API || window.AIDODO_API_BASE || "https://api.aidodo.kr").replace(/\/+$/, "");
-  var state = { lang: "ko", type: "store", busy: false, last: null, queriesTouched: false, audit: null, statusKey: null, statusBad: false, sampleShown: false, industry: null, docTitle: null };
+  var state = { lang: "ko", type: "company", busy: false, last: null, queriesTouched: false, audit: null, statusKey: null, statusBad: false, sampleShown: false, industry: null, docTitle: null };
   var BASE_TITLE = document.title;
   var PANC_URL = "https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp";
   var ENGINE_NAME = {
@@ -56,7 +56,7 @@
       tech: function (n) { return [n + " 어떤 회사인가요", n + " 서비스와 견적", n + " 후기"]; },
       company: function (n) { return [n + " 어떤 회사인가요", n + " 서비스와 견적", n + " 후기"]; },
       expert: function (n) { return [n + " 상담 추천", n + " 상담 방법", n + " 후기"]; },
-      store: function (n) { return [n + " 어디에 있나요", n + " 영업시간", n + " 후기"]; }
+      store: function (n) { return [n + " 어떤 제품을 만드나요", n + " 납품과 견적", n + " 후기"]; }
     },
     en: {
       food: function (n) { return ["Best " + n + " recommendation", n + " menu and prices", "How to book " + n]; },
@@ -74,7 +74,7 @@
       tech: function (n) { return ["What does " + n + " do", n + " services and pricing", n + " reviews"]; },
       company: function (n) { return ["What does " + n + " do", n + " services and pricing", n + " reviews"]; },
       expert: function (n) { return [n + " consultation recommendation", "How to book " + n, n + " reviews"]; },
-      store: function (n) { return ["Where is " + n, n + " opening hours", n + " reviews"]; }
+      store: function (n) { return ["What does " + n + " make", n + " supply and quotes", n + " reviews"]; }
     },
     ja: {
       food: function (n) { return [n + " おすすめ", n + " メニューと価格", n + " 予約方法"]; },
@@ -92,7 +92,7 @@
       tech: function (n) { return [n + " どんな会社", n + " サービスと見積もり", n + " 口コミ"]; },
       company: function (n) { return [n + " どんな会社", n + " サービスと見積もり", n + " 口コミ"]; },
       expert: function (n) { return [n + " 相談 おすすめ", n + " 相談方法", n + " 口コミ"]; },
-      store: function (n) { return [n + " 場所", n + " 営業時間", n + " 口コミ"]; }
+      store: function (n) { return [n + " どんな製品", n + " 納品と見積もり", n + " 口コミ"]; }
     },
     vi: {
       food: function (n) { return [n + " có tốt không", n + " ở đâu", n + " đặt chỗ"]; },
@@ -110,7 +110,7 @@
       tech: function (n) { return [n + " là công ty gì", n + " dịch vụ và báo giá", n + " đánh giá"]; },
       company: function (n) { return [n + " là công ty gì", n + " dịch vụ và báo giá", n + " đánh giá"]; },
       expert: function (n) { return [n + " tư vấn", n + " cách đặt lịch", n + " đánh giá"]; },
-      store: function (n) { return [n + " ở đâu", n + " giờ mở cửa", n + " đánh giá"]; }
+      store: function (n) { return [n + " sản xuất gì", n + " cung cấp và báo giá", n + " đánh giá"]; }
     },
     zh: {
       food: function (n) { return [n + " 推荐", n + " 菜单价格", n + " 如何预约"]; },
@@ -128,7 +128,7 @@
       tech: function (n) { return [n + " 是什么公司", n + " 服务与报价", n + " 评价"]; },
       company: function (n) { return [n + " 是什么公司", n + " 服务与报价", n + " 评价"]; },
       expert: function (n) { return [n + " 咨询推荐", n + " 咨询方式", n + " 评价"]; },
-      store: function (n) { return [n + " 在哪里", n + " 营业时间", n + " 评价"]; }
+      store: function (n) { return [n + " 生产什么产品", n + " 供货与报价", n + " 评价"]; }
     }
   };
   function defaultQueries(brand, type, lang, industry) {

@@ -3,7 +3,7 @@
 <head>
 <link rel="preload" as="image" href="/assets/aidodo-logo-mark.png" fetchpriority="high">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>AI 검색 진단 · 기술 항목 진단(노출 아님) — 우리 가게·회사는 ChatGPT가 알고 있을까요? | AIDODO GEO</title>
 <meta name="description" content="AI 검색 진단 · 기술 항목 진단(노출 아님) — 19개 항목 실측 진단 무료(0원 · 로그인 없이). geo.aidodo.kr — 우리 가게·회사가 ChatGPT·Gemini·Perplexity에 어떻게 읽히는지 무료로 기술 항목을 실측 진단합니다. robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용 여부를 직접 확인하고 AI 검색 기술 준비도 점수(Technical Readiness, 0~100 — 실제 AI 검색 노출 순위가 아닌 기술 항목 점검), 빠진 정보, 예상 질문 5개, 개선 처방을 드립니다. llms.txt·JSON-LD·AI FAQ는 자동으로 만들어 드리며, 소상공인은 KAMF, 전문가는 PRO, 기업은 AXC·AX Cloud·BPO·B2B로 이어집니다. AIDODO(케이알시스).">
 <meta name="author" content="이영도(Lino) · KRSYS Inc.">
@@ -38,6 +38,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/geo.css?v=20261226unified1">
 <link rel="stylesheet" href="assets/visibility.css?v=20261230uni2">
+<link rel="stylesheet" href="assets/geo-slim.css?v=20261230slim1">
 <link rel="stylesheet" href="assets/g2/agents.css?v=20261214d">
 <script type="application/ld+json">
 {
@@ -472,66 +473,48 @@
 </div>
 
 <main id="top">
-  <section class="hero" id="diagnose">
+  <section class="hero geo-slim-hero" id="diagnose">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="hero.eyebrow">AIDODO GEO · AI 검색 기술 준비도 진단</p>
-        <h1 data-i18n-html="hero.h1">우리 가게·회사는<br><span class="hl">ChatGPT가</span> 알고 있을까요?</h1>
-        <p class="hero-lead" data-i18n-html="hero.leadShort">홈페이지 주소를 넣으면 <strong>30초 안에</strong> 실제 페이지를 열어 <strong>robots.txt · llms.txt · JSON-LD · AI 크롤러</strong>를 확인하고, <strong>AI 검색 기술 준비도(0~100)</strong>와 빠진 정보·예상 질문·개선 처방을 드립니다.</p>
-        <p class="hero-pos" data-i18n-html="hero.pos"><b>일반 GEO 업체</b>는 “점수 50점 → 직접 고치세요”에서 끝납니다. <b>AIDODO</b>는 Claude 공식 디렉터리에 게시된 <b>AIDODO Global</b>과 실행 창구 <code>/mcp/kamf</code>로 <b>진단(A~D) + AI에서 바로 예약·견적·접수(E)</b>까지 연결합니다.</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">AI 검색 진단 · 무료</p>
+        <h1 data-i18n-html="hero.h1">우리 회사,<br><span class="hl">AI는</span> 알아볼 수 있을까요?</h1>
+        <p class="hero-lead" data-i18n-html="hero.leadShort">홈페이지 주소만 넣으면, 무료로 1분 안에 알려 드립니다.</p>
         <form class="diag" id="diagForm" novalidate>
           <div class="diag-row">
             <label class="diag-input" for="q">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input id="q" name="q" type="text" autocomplete="url" placeholder="홈페이지 주소 또는 상호 (예: seoul-sikdang.kr · 서울식당)" data-i18n-ph="hero.ph" aria-label="홈페이지 주소 또는 상호">
+              <input id="q" name="q" type="text" autocomplete="url" placeholder="홈페이지 주소 또는 회사명 (예: krsys.net · 케이알시스)" data-i18n-ph="hero.ph" aria-label="홈페이지 주소 또는 회사명">
             </label>
-            <button class="btn btn-primary" type="submit" id="runBtn" data-i18n="hero.btn">무료 종합 진단 시작</button>
+            <button class="btn btn-primary" type="submit" id="runBtn" data-i18n="hero.btn">무료로 진단 받기</button>
           </div>
-          <p class="diag-steps" data-i18n-html="hero.twoStep"><b>1단계</b> 기술 점수 측정 → <b>2단계</b> AI 인용 시험(실제 Gemini·ChatGPT·Perplexity·Claude 4종)까지 한 번에 이어서 측정합니다.</p>
+          <p class="geo-trust" data-i18n="hero.trust">0원 · 로그인 없이 · 1분</p>
           <div class="type-row" role="group" aria-label="업종 구분">
-            <button type="button" class="type-chip" data-type="store" aria-pressed="true" data-i18n="hero.chip.store">매장·소상공인</button>
-            <button type="button" class="type-chip" data-type="company" aria-pressed="false" data-i18n="hero.chip.company">기업</button>
-            <button type="button" class="type-chip" data-type="expert" aria-pressed="false" data-i18n="hero.chip.expert">전문가</button>
+            <button type="button" class="type-chip" data-type="company" aria-pressed="true" data-i18n="hero.chip.company">IT·서비스</button>
+            <button type="button" class="type-chip" data-type="store" aria-pressed="false" data-i18n="hero.chip.store">제조·B2B</button>
+            <button type="button" class="type-chip" data-type="expert" aria-pressed="false" data-i18n="hero.chip.expert">병의원·법인</button>
           </div>
           <div class="diag-sample">
-            <button class="geo-sample-btn" type="button" id="geoSampleBtn" data-i18n="hero.sampleBtn">📊 aidodo.kr 종합 진단 리포트 예시 바로 보기</button>
-            <span class="diag-sample-hint" data-i18n="hero.sampleHint">기술 점수(A축) + AI 인용 시험 성적(C축) + 맞춤 처방까지 한 번에 — 2026-12-18 실측 예시</span>
+            <button class="geo-sample-btn" type="button" id="geoSampleBtn" data-i18n="hero.sampleBtn">예시 결과 먼저 보기 →</button>
           </div>
-          <p class="diag-hint" data-i18n="hero.note">로그인 없이 무료 · 상호만 넣어도 KAMF·기업 DB에서 공식 페이지·매장을 찾아 진단합니다.</p>
         </form>
-        <div class="hero-facts">
-          <div><b>19</b><span data-i18n="hero.f1">실측 항목</span></div>
-          <div><b>6</b><span data-i18n="hero.f2">자동 에이전트</span></div>
-          <div><b>5</b><span data-i18n="hero.f3">언어</span></div>
-          <div><b data-i18n="hero.f4v">0원</b><span data-i18n="hero.f4">진단 비용</span></div>
-        </div>
-        <p style="margin-top:16px;font-size:14px;line-height:1.5"><a href="free-audit-guide/" data-i18n="free.banner" style="display:inline-block;padding:8px 13px;border:1px solid rgba(255,255,255,.28);border-radius:12px;font-weight:750;color:#8FE3CF">📄 무료 가이드 — 쉬운 말 1장 리포트 · 병원·식당·제조사 체크리스트 · 블라인드 인용 테스트 →</a></p>
       </div>
-
-      <aside class="radar" aria-label="진단 예시">
-        <div class="radar-head"><span data-i18n="radar.title">AI 검색 기술 준비도</span><span>LIVE · 6 AGENTS</span></div>
-        <div class="radar-body">
-          <div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div>
-          <div class="radar-sweep"></div>
-          <div class="radar-core">
-            <div class="radar-score" id="radarScore">—<small>/100</small></div>
-            <div class="radar-label" data-i18n="radar.label">진단하면 여기에 기술 준비도 점수가 나옵니다</div>
-          </div>
-        </div>
-        <ul class="radar-list">
-          <li><span data-i18n="radar.i1">robots.txt · AI 크롤러</span><span class="ok" id="radar1">?</span></li>
-          <li><span data-i18n="radar.i2">llms.txt · JSON-LD</span><span class="ok" id="radar2">?</span></li>
-          <li><span data-i18n="radar.q">예상 질문 5개</span><span class="ok" id="radar3">?</span></li>
-        </ul>
-      </aside>
     </div>
   </section>
 
-<!-- AIDODO 담당 찾기 — 공용 agent-finder.js (276명 · 50개국 · 결과 최대 3장). JS 실패 시에도 본부장 1장은 그대로 보인다. -->
+  <section class="geo-rep" aria-label="실측 결과 예시">
+    <div class="container">
+      <div class="geo-rep-card">
+        <p class="geo-rep-k" data-i18n="rep.k">실측 결과 예시 · 기업</p>
+        <p class="geo-rep-name" data-i18n="rep.name">케이알시스 (krsys.net)</p>
+        <p class="geo-rep-score"><span class="geo-rep-lbl" data-i18n="rep.label">GEO 진단</span><b class="bf">71 B</b><i aria-hidden="true">→</i><b class="af">96 A</b></p>
+        <p class="geo-rep-sub" data-i18n="rep.sub">AI 비서 2/6 → 6/6 · 기업 AI 고객센터 50 C → 100 A</p>
+        <p class="geo-rep-note" data-i18n="rep.note">자체 실측 2026-12-18</p>
+        <p class="geo-rep-store"><a href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener" data-i18n="hero.storeHint">동네 가게는 무료 지도 캄프에서 →</a></p>
+      </div>
+    </div>
+  </section>
 
-
-
-  <section class="section" id="report">
+<section class="section" id="report">
     <div class="container">
       <div class="sec-head">
         <p class="sec-kicker" data-i18n="report.kicker">진단 리포트</p>
@@ -781,169 +764,13 @@
       </div>
     </div>
   </section>
-
-  <!-- ============ AI별 실제 인용 시험 · 자동 처방 (4단계) ============ -->
-  <section class="section soft" id="visibility" aria-labelledby="visTitle">
+  <section class="geo-price" id="plans">
     <div class="container">
-      <div class="sec-head">
-        <p class="sec-kicker" data-i18n="vis.kicker">AI 인용 시험 · 자동 처방</p>
-        <h2 id="visTitle" data-i18n="vis.h2">검색 AI 4종과 AI 비서 2종을 실측하고, 안 나오는 AI만 골라 처방합니다</h2>
-        <p data-i18n="vis.leadShort">같은 질문으로 Gemini · ChatGPT · Perplexity · Claude 4종과 AI 비서 2종(피클·메타 뮤즈)을 실제로 실측해, 답변에 상호·도메인이 나오는 AI만 골라 처방합니다.</p>
-        <p class="vis-unified-note"><a class="vr-link" href="#diagnose" data-i18n="uni.vis.note">↑ 위 「무료 종합 진단 시작」을 한 번 누르면 1단계 기술 점수 → 2단계 AI 인용 시험이 이어서 여기에 표시됩니다</a></p>
-        <p class="vis-slots" data-i18n="vis.slots" style="margin-top:8px;font-size:12px;font-weight:650;color:var(--muted-2);line-height:1.55">추가 슬롯(2026-12-29): 검색 AI에 MS 코파일럿(미측정), 별도 칸에 민간 AI 비서 2곳(피클 · 메타 뮤즈), 별도 트랙에 국민비서 AI(구삐). 측정하지 않은 값은 실제 측정 전까지 미측정으로만 표시하며 검색 AI 인용 점수 평균에는 넣지 않습니다.</p>
-      </div>
-
-      <ol class="vis-flow" aria-label="4단계">
-        <li><b>STEP 1</b><span data-i18n="vis.flow1">AI별 실제 인용 시험</span></li>
-        <li><b>STEP 2</b><span data-i18n="vis.flow2">안 나오는 AI 자동 처방</span></li>
-        <li><b>STEP 3</b><span data-i18n="vis.flow3">판크 × 피클 사전 조율·미팅</span></li>
-        <li><b>STEP 4</b><span data-i18n="vis.flow4">예약·견적 실행 연결</span></li>
-      </ol>
-
-
-      <details class="vis-manual" id="visManual">
-        <summary data-i18n="vis.manual">질문·경쟁사를 바꿔 다시 시험하기 (선택)</summary>
-      <form class="vis-form" id="visForm" novalidate>
-        <div class="vis-type" role="group" aria-label="업종 구분 · Business type">
-          <button type="button" class="vis-type-b" data-vis-type="store" aria-pressed="true" data-i18n="hero.chip.store">매장·소상공인</button>
-          <button type="button" class="vis-type-b" data-vis-type="company" aria-pressed="false" data-i18n="hero.chip.company">기업</button>
-          <button type="button" class="vis-type-b" data-vis-type="expert" aria-pressed="false" data-i18n="hero.chip.expert">전문가</button>
-          <span class="vis-hint" data-i18n="vis.typeHint">업종에 따라 질문 예시와 실행 연결(KAMF·PRO·B2B)이 바뀝니다.</span>
-        </div>
-        <div class="vis-row">
-          <div class="vis-field">
-            <label for="visUrl" data-i18n="vis.url">사이트 주소</label>
-            <input id="visUrl" name="url" type="text" autocomplete="url" maxlength="300" placeholder="seoul-sikdang.kr" data-i18n-ph="vis.urlPh">
-          </div>
-          <div class="vis-field">
-            <label for="visBrand" data-i18n="vis.brand">상호·회사명</label>
-            <input id="visBrand" name="brand" type="text" maxlength="120" placeholder="서울식당" data-i18n-ph="vis.brandPh">
-          </div>
-        </div>
-        <div class="vis-q">
-          <div class="vis-field">
-            <label for="visQ1" data-i18n="vis.q1">질문 1</label>
-            <input id="visQ1" type="text" maxlength="200" placeholder="비워 두면 사이트 업종에 맞춰 자동으로 만듭니다" data-i18n-ph="vis.qPh">
-          </div>
-          <div class="vis-field">
-            <label for="visQ2" data-i18n="vis.q2">질문 2</label>
-            <input id="visQ2" type="text" maxlength="200" placeholder="비워 두면 사이트 업종에 맞춰 자동으로 만듭니다" data-i18n-ph="vis.qPh">
-          </div>
-          <div class="vis-field">
-            <label for="visQ3" data-i18n="vis.q3">질문 3</label>
-            <input id="visQ3" type="text" maxlength="200" placeholder="비워 두면 사이트 업종에 맞춰 자동으로 만듭니다" data-i18n-ph="vis.qPh">
-          </div>
-        </div>
-        <details class="vis-more">
-          <summary data-i18n="vis.comp.summary">경쟁사 3곳과 비교하기 (선택)</summary>
-          <div class="vis-q">
-            <div class="vis-field"><label for="visC1" data-i18n="vis.c1">경쟁사 1</label><input id="visC1" type="text" maxlength="120" placeholder="부산식당"></div>
-            <div class="vis-field"><label for="visC2" data-i18n="vis.c2">경쟁사 2</label><input id="visC2" type="text" maxlength="120"></div>
-            <div class="vis-field"><label for="visC3" data-i18n="vis.c3">경쟁사 3</label><input id="visC3" type="text" maxlength="120"></div>
-          </div>
-        </details>
-        <div class="vis-actions">
-          <button class="btn btn-primary" type="submit" id="visRun" data-i18n="vis.run">검색 AI 4종 + AI 비서 2종 실측하기</button>
-          <button class="btn vis-sample-btn" type="button" id="visSampleBtn" data-i18n="vis.sampleBtn">📊 AIDODO 실측 리포트 예시 바로 보기</button>
-          <span class="vis-hint" data-i18n="vis.hint">무료 · 로그인 없음 · 질문 3개까지 · 실제 API 호출이라 30~40초 걸립니다.</span>
-        </div>
-      </form>
-      </details>
-      <p class="vis-status" id="visStatus" role="status" aria-live="polite"></p>
-
-      <div id="visSteps" hidden>
-        <p class="vis-sample-note" id="visSampleNote" role="note" hidden data-i18n="vis.sampleNote">예시 리포트(2026-12-18 실측 기준) · 내 사이트는 위 입력란에서 바로 측정하세요</p>
-        <div class="cmp" id="visCompare" hidden>
-          <p class="cmp-k" data-i18n="cmp.kicker">캄프 무료 시작 전후 비교 · 자체 실측</p>
-          <h3 class="cmp-h" data-i18n="cmp.visTitle">캄프 무료 시작 전 → 후 — AI 비서 준비도 (자체 실측 2026-12-18)</h3>
-          <p class="cmp-lead" data-i18n="cmp.lead">같은 사업장을 캄프(KAMF) 등록·로그인 즉시 무료 시작(개통) 전과 후에 각각 실측한 값입니다. 점수는 기술 준비도 실측이며, 검색 AI 4종의 실제 인용 여부는 별개입니다.</p>
-          <div class="cmp-grid">
-            <div class="cmp-case">
-              <p class="cmp-name" data-i18n="cmp.c1.name">서울식당 · 매장 (홈페이지 없음, 전북 익산)</p>
-              <ul class="cmp-metrics">
-                <li><span data-i18n="cmp.m.geo">GEO 진단</span><b class="bf">35 D</b><i aria-hidden="true">→</i><b class="af">90 A</b></li>
-                <li><span data-i18n="cmp.m.assist">AI 비서 준비도</span><b class="bf">0/6</b><i aria-hidden="true">→</i><b class="af">6/6</b></li>
-              </ul>
-            </div>
-            <div class="cmp-case">
-              <p class="cmp-name" data-i18n="cmp.c2.name">케이알시스 · 기업 (krsys.net)</p>
-              <ul class="cmp-metrics">
-                <li><span data-i18n="cmp.m.geo">GEO 진단</span><b class="bf">71 B</b><i aria-hidden="true">→</i><b class="af">96 A</b></li>
-                <li><span data-i18n="cmp.m.company">기업 AI 고객센터</span><b class="bf">50 C</b><i aria-hidden="true">→</i><b class="af">100 A</b></li>
-                <li><span data-i18n="cmp.m.assist">AI 비서 준비도</span><b class="bf">2/6</b><i aria-hidden="true">→</i><b class="af">6/6</b></li>
-              </ul>
-            </div>
-          </div>
-          <p class="cmp-why" data-i18n-html="cmp.why"><b>왜 오르나요</b> — 캄프 무료 시작(개통)을 하면 KAMF 전용 AI 페이지에 매장 정보·JSON-LD·AI 매니저(예약·문의·CS 응대)·다국어·MCP가 기계가 읽는 형식으로 열립니다. 기업은 cs.aidodo.kr 기업 AI 고객센터(FAQPage JSON-LD·llms.txt·5개국어·MCP)가 붙습니다. 그래서 기술 항목의 '있음/연결됨'이 실제로 채워져 점수가 오릅니다.</p>
-          <p class="cmp-note" data-i18n="cmp.note">검색 AI(ChatGPT·Gemini·Perplexity·Claude) 4종의 실제 인용 응답은 무료 시작 여부와 무관하게 실측값 그대로이며, 구글·Bing 색인 반영까지 시차가 있습니다. 노출 순위를 보장하지 않습니다.</p>
-        </div>
-        <div id="visResult"></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ 일반 GEO vs AIDODO — 공식 MCP 실행 업체 (2026-12-25) ============ -->
-  <section class="section" id="vs" aria-labelledby="vsTitle">
-    <div class="container">
-      <div class="sec-head">
-        <p class="sec-kicker" data-i18n="vs.kicker">왜 AIDODO인가 · 일반 GEO와 차이</p>
-        <h2 id="vsTitle" data-i18n="vs.h2">점수에서 끝나지 않고, AI 안에서 예약·견적까지 실행합니다</h2>
-        <p data-i18n="vs.lead">일반 GEO 업체는 “점수 50점입니다 → 직접 고치세요”에서 끝납니다. AIDODO는 진단(A~D) 뒤에 공식 MCP 실행 창구로 AI가 바로 손님의 예약·견적·문의를 접수(E)하게 연결합니다. 과장 없이, 지금 실제로 켜져 있는 연결만 적었습니다.</p>
-      </div>
-      <div class="vs-grid">
-        <div class="vs-card">
-          <h3 data-i18n="vs.g1.h">일반 GEO 진단 업체</h3>
-          <p class="vs-sub" data-i18n="vs.g1.sub">점수 알려 주고 끝</p>
-          <ul>
-            <li data-i18n="vs.g1.li1">점수·리포트를 알려 주고 마칩니다</li>
-            <li data-i18n="vs.g1.li2">고치는 일은 사장님 몫 — “직접 고치세요”</li>
-            <li data-i18n="vs.g1.li3">AI가 예약·견적을 받으려면 별도 개발이 필요합니다</li>
-            <li data-i18n="vs.g1.li4">노출을 올리려면 광고·대행 비용이 따로 듭니다</li>
-          </ul>
-        </div>
-        <div class="vs-card mine">
-          <h3 data-i18n="vs.g2.h">AIDODO GEO — 공식 MCP 실행 업체</h3>
-          <p class="vs-sub" data-i18n="vs.g2.sub">진단 → 실행 → 접수까지 한 줄로</p>
-          <ul>
-            <li data-i18n="vs.g2.li1">A~E 5축 실측 진단 — 각 100점 · 합계 500점</li>
-            <li data-i18n="vs.g2.li2">Claude 공식 디렉터리 ‘AIDODO Global’ 게시 — Claude에서 검색해 바로 연결</li>
-            <li data-i18n="vs.g2.li3">MCP 실행 창구 /mcp/kamf — AI가 매장을 찾고 견적·예약·문의를 바로 접수(접수번호 발급)</li>
-            <li data-i18n="vs.g2.li4">접수번호(KMQ·KMB)로 진행 상태와 사장님 답변을 확인</li>
-            <li data-i18n="vs.g2.li5">llms.txt · JSON-LD · AI FAQ 초안을 자동으로 만들어 드립니다</li>
-          </ul>
-        </div>
-      </div>
-      <div class="vs-status">
-        <h3 data-i18n="vs.status.h">지금 실제 상태 (2026-12-25 기준)</h3>
-        <ul>
-          <li data-i18n-html="vs.s1"><span class="st ok">게시 완료</span>Claude 디렉터리 <b>AIDODO Global</b> — 2026-12-23 Anthropic 검토 후 게시</li>
-          <li data-i18n-html="vs.s2"><span class="st ok">운영 중</span>MCP 실행 창구 <code>/mcp/kamf</code> — 3도구(매장 검색 · 견적·예약·문의 접수 · 접수 확인) · 로그인 없음</li>
-          <li data-i18n-html="vs.s3"><span class="st ok">운영 중</span>무로그인 공개 <code>/mcp/public</code> 9도구 (Claude 디렉터리) · 로그인 <code>/mcp</code> 46도구</li>
-          <li data-i18n-html="vs.s4"><span class="st wait">심사 중</span>OpenAI(ChatGPT) 디렉터리 v1.9.3 — 예상 완료 2027-01-05 · 아직 ‘등록 완료’가 아닙니다</li>
-          <li data-i18n-html="vs.s5"><span class="st wait">재심사 중</span>카카오 PlayMCP 2종</li>
-        </ul>
-      </div>
-      <p class="vs-note" data-i18n="vs.note">접수는 KAMF에 연결된 매장에서만 실제로 처리됩니다. 점수·인용·노출·매출은 보장하지 않으며, 측정하지 못한 항목은 ‘미측정’으로 표시합니다.</p>
-      <p class="dup-note"><a class="vr-link" href="#diagnose" data-i18n="uni.vs.note">↑ 위 「무료 종합 진단 시작」에서 기술 점수 + AI 인용 시험을 한 번에 측정합니다</a></p>
-    </div>
-  </section>
-
-
-
-
-
-
-
-
-  <section class="section" id="plans">
-    <div class="container">
-      <div class="sec-head">
-        <p class="sec-kicker" data-i18n="plans.kicker">요금</p>
-        <h2 data-i18n="plans.h2">요금 — 무료로 먼저 확인하시고, 매주 계속 챙겨 드리는 모니터링은 월 99,000원입니다</h2>
-        <p data-i18n="plans.leadShort">홈페이지 주소만 넣으면 무료 진단(0원)부터. 매주 다시 묻고 바뀐 것만 알려 드리는 GEO 모니터링 스탠다드는 월 99,000원, GEO 연계·추가 기능 정책은 정식 오픈 시 기능별 안내입니다. 모든 요금은 부가세 별도입니다.</p>
-      </div>
-      <div class="plans plans-5" id="plansGrid">
+      <p class="geo-price-line" data-i18n-html="price.line">진단 0원 · 1회 정비 <span class="nw">199,000원</span> · 매주 모니터링 <span class="nw">월 99,000원</span> <small>(부가세 별도)</small></p>
+      <details class="geo-fold" id="plansFold">
+        <summary data-i18n="price.fold">요금 자세히</summary>
+        <div class="geo-fold-body">
+<div class="plans plans-5" id="plansGrid">
         <article class="plan">
           <p class="plan-k" data-i18n="plans.c1.k">01 · 무료 진단</p>
           <h3 data-i18n="plans.c1.h">GEO 진단 · 인용 시험성적표 1회</h3>
@@ -1050,11 +877,250 @@
       </div>
       <p class="plan-foot" data-i18n="plans.foot">모든 요금은 부가세 별도입니다. AI 검색 노출·순위는 각 AI가 정하며 보장하지 않습니다. 측정하지 못한 AI는 &#39;미측정&#39;으로 표시하고 비율에서 뺍니다. 캄프 연계 범위와 단독 상품의 범위는 위 표와 같습니다.</p>
       <p class="plan-ai6" data-i18n="plans.ai6">검색 AI 6종 = ChatGPT · Gemini · Perplexity · Claude · Grok · 네이버 AI 브리핑(현재 4종 실측 + 2종 연결 중, 연결 전에는 &#39;미측정&#39;으로 표시하고 비율에서 제외). 피클·메타 뮤즈는 검색 AI가 아니라 &#39;AI 비서 준비도&#39; 별도 지표입니다.</p>
+        </div>
+      </details>
     </div>
   </section>
-
-  <section class="section" id="monthly-report" aria-labelledby="mrTitle">
+  <section class="geo-more" id="faq">
     <div class="container">
+      <h2 class="geo-sec-h" data-i18n="faq.h2">자주 묻는 질문</h2>
+      <div class="geo-faq-list">
+        <details class="faq">
+        <summary data-i18n="faq.q2">이 진단으로 ChatGPT 노출 순위가 올라가나요?</summary>
+        <p data-i18n="faq.a2">순위는 보장하지 않습니다. 노출 순위는 각 AI가 정합니다. 이 진단은 AI가 사업을 읽고 이해할 수 있는 조건(구조·근거·질문·다국어)을 갖추게 하는 일입니다.</p>
+        </details>
+        <details class="faq">
+        <summary data-i18n="faq.q4">홈페이지가 없어도 진단받을 수 있나요?</summary>
+        <p data-i18n="faq.a4">상호만 넣어도 KAMF 공개 매장 디렉토리(국내외 약 318만 곳 · 해외 95개 도시)나 기업 DB에서 공식 홈페이지를 찾아 실측 진단합니다. 찾지 못하면 예상 질문과 개선 처방을 드리고, 주소를 넣으면 19개 항목을 직접 확인합니다.</p>
+        </details>
+        <details class="faq">
+        <summary data-i18n="faq.q9">요금과 무료 범위는 어떻게 되나요?</summary>
+        <p data-i18n="faq.a9">GEO 진단(19개 항목 실측)과 검색 AI 인용 시험성적표 1회는 계속 무료(0원)이며 로그인 없이 볼 수 있습니다. 유료 라인업은 GEO 1회 정비 199,000원(1회) · GEO 모니터링 스탠다드 월 99,000원(질문 20개 × 검색 AI 6종 × 주 1회 · 경쟁사 5곳) · GEO 프로 월 290,000원(2027년 상반기 예정)입니다. 기본 캄프(KAMF)는 무료이며, GEO 연계·추가 기능 정책은 정식 오픈 시 기능별 안내입니다. 모든 금액은 부가세 별도이며, 점수는 기술 항목 준비도이고 AI 검색 노출 순위를 보장하지 않습니다.</p>
+        </details>
+        <details class="geo-fold" id="faqMore">
+          <summary data-i18n="faq.more">질문 더 보기 (14개)</summary>
+          <div class="geo-fold-body geo-faq-more">
+            <details class="faq">
+            <summary data-i18n="faq.q1">AI 검색 기술 준비도 점수는 어떻게 계산되나요?</summary>
+            <p data-i18n="faq.a1">AI 검색 기술 준비도(Technical Readiness) 점수는 실제 AI 검색 노출 순위가 아니라 페이지에서 확인한 기술 항목의 점수입니다. 페이지에서 실제로 확인한 값만으로 계산합니다. robots.txt·sitemap.xml·llms.txt·llms-full.txt의 존재, AI 크롤러(OAI-SearchBot·Claude-SearchBot·PerplexityBot·Googlebot) 허용 여부, JSON-LD(조직·업체·FAQ·정합성), 제목·메타 설명·H1·canonical·OG, 본문 정보량, AI 본문 추출 품질(광고·내비게이션 제거 후 본문 비율·가독성), 의미 색인 표현(동의어·전문용어 병기), 연락처, 언어 선언·hreflang — 19개 항목의 합계가 100점입니다. AI가 점수를 만들지 않습니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q3">llms.txt와 JSON-LD는 무엇인가요?</summary>
+            <p data-i18n="faq.a3">llms.txt는 AI에게 건네는 사이트의 공식 요약 파일이고, JSON-LD는 조직·업체·FAQ 같은 사실을 기계가 읽는 형식으로 적은 구조화 데이터입니다. 두 파일이 있으면 AI가 지어내지 않고 인용할 근거가 생깁니다. geo.aidodo.kr은 진단 결과에 맞춰 두 파일과 AI Q&A를 자동으로 만들어 드립니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q5">어떤 업종에 맞나요?</summary>
+            <p data-i18n="faq.a5">소상공인·매장은 KAMF(매장 AI 등록·무료 시작), 전문가는 PRO(전문가 AI 분신), 기업은 AXC(AX 경영진단)·AX Cloud·BPO(AI 업무 위탁)·B2B(해외 소싱)로 이어집니다. 진단 결과의 업종 구분에 따라 다음 단계를 안내합니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q6">데이터 개방 설정은 무엇인가요?</summary>
+            <p data-i18n="faq.a6">고객이 자기 명함·매장 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정하는 설정입니다. 기본값은 공개 정보(상호·소개·업종·영업시간·위치·홈페이지)만 열고, 비공개 보호 항목(개인 연락처·내부 단가·내부 메모·매출·계약 문서)은 닫아 둡니다. 선택에 따라 llms.txt 절·robots.txt·에이전트 정책 JSON을 만들어 주고, 저장은 통합 로그인 후 할 수 있습니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q7">판크·KAMF 데이터를 MCP로 쓰는 요금은 얼마인가요?</summary>
+            <p data-i18n="faq.a7">판크 공개 명함·KAMF 매장 데이터를 MCP로 외부 AI에 건네는 통로의 요금 초안입니다. 파일럿 월 100건 무료, 표준 1,000건당 6,900원($4.9), 볼륨 월 10,000건 이상 1,000건당 4,900원($3.5), 엔터프라이즈 별도 협의입니다. 참고 사례는 Exa 1,000건당 $4~7, Parallel $1~5입니다. 초안이며 계약 전 확정되지 않고 인용·노출·매출을 보장하지 않습니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q8">AIDODO를 운영하는 법인과 대표, 주소, 문의처는 어디인가요?</summary>
+            <p data-i18n="faq.a8">운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립), 대표이사·의장은 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 공식 홈페이지 https://www.krsys.net 입니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q10">실증·도입 사례와 사용자 후기는 어떤가요?</summary>
+            <p data-i18n="faq.a10">허위 고객 후기를 쓰지 않습니다. 공개할 수 있는 것은 ① 주식회사 케이알시스 사내 실증(법인카드·경비 정산 23건 하루~반나절 → 1~2시간, 판크(PANC) AI 명함, 영업·견적 AI, 콜센터 AX 4주 파일럿 제안(실행 전), 판크+PPR, 자사 사이트 GEO 진단 94점 → 100점 — https://aidodo.kr/cases/), ② 공공기관(수원·용인·천안 등 지자체 대상 영업·유지보수 파일럿 — 케이알시스는 2006년 설립 공공·금융 IT 기업으로 전국 160개 이상 자치단체 운영 경험을 공표, 2026년 12월 지자체에 무인수납기·지방세 시스템 견적·사업계획서 접수. 계약·납품·도입 확정 아님), ③ AIDODO 10개 플랫폼 자체 실증 현황(2026-12-18 기준: AXC·B2B·GEO 오픈, AX Cloud·BPO·PRO·KAMF 시범·파일럿, Showcase 화면 프로토타입, Pay 참조 구현)입니다. 실제 고객 후기·평점 수치는 아직 공개된 것이 없습니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q11">aidodo.org, inite.ai, 중국 상표 爱多多(AIDODO)와 같은 서비스인가요?</summary>
+            <p data-i18n="faq.a11">AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼이며, ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관한 별개 서비스입니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q12">무료 진단과 유료 모니터링은 무엇이 다른가요?</summary>
+            <p data-i18n="faq.a12">무료 진단은 지금 한 번 AI가 우리 사이트를 어떻게 읽는지 보여 드립니다. 유료 모니터링은 매주 다시 물어 추세를 쌓고, 빠진 질문·잘못된 정보·경쟁사 변화를 알려 드리며, 달마다 월간 성적표 PDF와 고칠 것 3가지를 드립니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q13">왜 매달 돈을 내야 하나요? 한 번 세팅하면 끝 아닌가요?</summary>
+            <p data-i18n="faq.a13">AI가 인용하는 페이지는 한 달이면 절반 가까이 바뀝니다(인용 반감기 중간값 4.5주 · 월 회전율 40~60%). 새로 생긴 질문, 바뀐 가격·영업시간, 경쟁사 때문에 한 번 맞춰 놓아도 다시 확인하고 손봐야 유지됩니다. 그래서 매주 다시 묻고 달마다 성적표로 정리해 드립니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q14">캄프를 쓰면 정말 0원인가요?</summary>
+            <p data-i18n="faq.a14">기본 캄프는 무료입니다. GEO 연계·추가 기능 정책은 정식 오픈 시 기능별 안내입니다. 질문 20개·경쟁사 5곳·월간 개선 3건이 필요하시면 GEO 모니터링 스탠다드(월 99,000원)를 따로 쓰시면 됩니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q15">검색 AI 6종은 무엇이고, 피클·메타 뮤즈도 포함인가요?</summary>
+            <p data-i18n="faq.a15">검색 AI 6종은 ChatGPT · Gemini · Perplexity · Claude · Grok · 네이버 AI 브리핑입니다. 현재 4종을 실측하고 Grok·네이버는 연결 중이며, 연결 전에는 &#39;미측정&#39;으로 표시하고 비율에서 뺍니다. 피클·메타 뮤즈는 검색 AI가 아니라 이 사이트로 예약·문의·안내 업무를 할 수 있는지 보는 &#39;AI 비서 준비도&#39; 별도 지표입니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q16">월간 성적표 PDF에는 무엇이 들어가나요?</summary>
+            <p data-i18n="faq.a16">2쪽입니다. 1쪽에는 핵심 KPI 4칸(검색 AI 인용률·직전 주 대비 변동·경쟁사 대비 순위·감지된 오정보), AI별 인용 현황(실측·미측정 분리), AI 비서 준비도 별도 박스, 4주 인용률 추세 차트가 들어갑니다. 2쪽에는 이번 달 변동 알림, 경쟁사 점유율 비교, 인용 출처, 오정보 감지, 이번 달 개선 제안 3건이 들어갑니다.</p>
+            </details>
+            <details class="faq">
+            <summary data-i18n="faq.q17">일반 GEO 업체와 AIDODO GEO는 무엇이 다른가요?</summary>
+            <p data-i18n="faq.a17">일반 GEO 업체는 보통 “점수 50점입니다 → 직접 고치세요”에서 끝납니다. AIDODO GEO는 A~E 5축(각 100점 · 합계 500점)으로 진단하고, Claude 공식 디렉터리에 게시된 ‘AIDODO Global’과 MCP 실행 창구 /mcp/kamf로 AI가 바로 매장 검색·견적·예약·문의를 접수(E)하도록 연결합니다. 다만 OpenAI(ChatGPT) 디렉터리는 심사 중(2026-12-25 기준)이며, 인용·노출·매출은 보장하지 않습니다.</p>
+            </details>
+          </div>
+        </details>
+        <details class="geo-fold" id="whatFold">
+          <summary data-i18n="what.fold">무엇을 확인해 주나요? (19개 항목)</summary>
+          <div class="geo-fold-body"><p data-i18n="what.body">AI가 우리 회사를 읽고 이해할 수 있는지, 기술 항목 19개를 직접 확인합니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="geo-more" id="visibility" aria-labelledby="visTitle">
+    <div class="container">
+      <details class="geo-fold" id="visFold">
+        <summary data-i18n="vis.fold">AI 인용 시험 · AI 비서 2종(피클·메타 뮤즈)이란?</summary>
+        <div class="geo-fold-body">
+      <div class="sec-head">
+        <p class="sec-kicker" data-i18n="vis.kicker">AI 인용 시험 · 자동 처방</p>
+        <h2 id="visTitle" data-i18n="vis.h2">검색 AI 4종과 AI 비서 2종을 실측하고, 안 나오는 AI만 골라 처방합니다</h2>
+        <p data-i18n="vis.leadShort">같은 질문으로 Gemini · ChatGPT · Perplexity · Claude 4종과 AI 비서 2종(피클·메타 뮤즈)을 실제로 실측해, 답변에 상호·도메인이 나오는 AI만 골라 처방합니다.</p>
+        <p class="vis-unified-note"><a class="vr-link" href="#diagnose" data-i18n="uni.vis.note">↑ 위 「무료 종합 진단 시작」을 한 번 누르면 1단계 기술 점수 → 2단계 AI 인용 시험이 이어서 여기에 표시됩니다</a></p>
+        <p class="vis-slots" data-i18n="vis.slots" style="margin-top:8px;font-size:12px;font-weight:650;color:var(--muted-2);line-height:1.55">추가 슬롯(2026-12-29): 검색 AI에 MS 코파일럿(미측정), 별도 칸에 민간 AI 비서 2곳(피클 · 메타 뮤즈), 별도 트랙에 국민비서 AI(구삐). 측정하지 않은 값은 실제 측정 전까지 미측정으로만 표시하며 검색 AI 인용 점수 평균에는 넣지 않습니다.</p>
+      </div>
+
+      <ol class="vis-flow" aria-label="4단계">
+        <li><b>STEP 1</b><span data-i18n="vis.flow1">AI별 실제 인용 시험</span></li>
+        <li><b>STEP 2</b><span data-i18n="vis.flow2">안 나오는 AI 자동 처방</span></li>
+        <li><b>STEP 3</b><span data-i18n="vis.flow3">판크 × 피클 사전 조율·미팅</span></li>
+        <li><b>STEP 4</b><span data-i18n="vis.flow4">예약·견적 실행 연결</span></li>
+      </ol>
+
+
+      <details class="vis-manual" id="visManual">
+        <summary data-i18n="vis.manual">질문·경쟁사를 바꿔 다시 시험하기 (선택)</summary>
+      <form class="vis-form" id="visForm" novalidate>
+        <div class="vis-type" role="group" aria-label="업종 구분 · Business type">
+          <button type="button" class="vis-type-b" data-vis-type="store" aria-pressed="true" data-i18n="hero.chip.store">매장·소상공인</button>
+          <button type="button" class="vis-type-b" data-vis-type="company" aria-pressed="false" data-i18n="hero.chip.company">기업</button>
+          <button type="button" class="vis-type-b" data-vis-type="expert" aria-pressed="false" data-i18n="hero.chip.expert">전문가</button>
+          <span class="vis-hint" data-i18n="vis.typeHint">업종에 따라 질문 예시와 실행 연결(KAMF·PRO·B2B)이 바뀝니다.</span>
+        </div>
+        <div class="vis-row">
+          <div class="vis-field">
+            <label for="visUrl" data-i18n="vis.url">사이트 주소</label>
+            <input id="visUrl" name="url" type="text" autocomplete="url" maxlength="300" placeholder="seoul-sikdang.kr" data-i18n-ph="vis.urlPh">
+          </div>
+          <div class="vis-field">
+            <label for="visBrand" data-i18n="vis.brand">상호·회사명</label>
+            <input id="visBrand" name="brand" type="text" maxlength="120" placeholder="서울식당" data-i18n-ph="vis.brandPh">
+          </div>
+        </div>
+        <div class="vis-q">
+          <div class="vis-field">
+            <label for="visQ1" data-i18n="vis.q1">질문 1</label>
+            <input id="visQ1" type="text" maxlength="200" placeholder="비워 두면 사이트 업종에 맞춰 자동으로 만듭니다" data-i18n-ph="vis.qPh">
+          </div>
+          <div class="vis-field">
+            <label for="visQ2" data-i18n="vis.q2">질문 2</label>
+            <input id="visQ2" type="text" maxlength="200" placeholder="비워 두면 사이트 업종에 맞춰 자동으로 만듭니다" data-i18n-ph="vis.qPh">
+          </div>
+          <div class="vis-field">
+            <label for="visQ3" data-i18n="vis.q3">질문 3</label>
+            <input id="visQ3" type="text" maxlength="200" placeholder="비워 두면 사이트 업종에 맞춰 자동으로 만듭니다" data-i18n-ph="vis.qPh">
+          </div>
+        </div>
+        <details class="vis-more">
+          <summary data-i18n="vis.comp.summary">경쟁사 3곳과 비교하기 (선택)</summary>
+          <div class="vis-q">
+            <div class="vis-field"><label for="visC1" data-i18n="vis.c1">경쟁사 1</label><input id="visC1" type="text" maxlength="120" placeholder="부산식당"></div>
+            <div class="vis-field"><label for="visC2" data-i18n="vis.c2">경쟁사 2</label><input id="visC2" type="text" maxlength="120"></div>
+            <div class="vis-field"><label for="visC3" data-i18n="vis.c3">경쟁사 3</label><input id="visC3" type="text" maxlength="120"></div>
+          </div>
+        </details>
+        <div class="vis-actions">
+          <button class="btn btn-primary" type="submit" id="visRun" data-i18n="vis.run">검색 AI 4종 + AI 비서 2종 실측하기</button>
+          <button class="btn vis-sample-btn" type="button" id="visSampleBtn" data-i18n="vis.sampleBtn">📊 AIDODO 실측 리포트 예시 바로 보기</button>
+          <span class="vis-hint" data-i18n="vis.hint">무료 · 로그인 없음 · 질문 3개까지 · 실제 API 호출이라 30~40초 걸립니다.</span>
+        </div>
+      </form>
+      </details>
+      <p class="vis-status" id="visStatus" role="status" aria-live="polite"></p>
+
+      <div id="visSteps" hidden>
+        <p class="vis-sample-note" id="visSampleNote" role="note" hidden data-i18n="vis.sampleNote">예시 리포트(2026-12-18 실측 기준) · 내 사이트는 위 입력란에서 바로 측정하세요</p>
+        <div class="cmp" id="visCompare" hidden>
+          <p class="cmp-k" data-i18n="cmp.kicker">캄프 무료 시작 전후 비교 · 자체 실측</p>
+          <h3 class="cmp-h" data-i18n="cmp.visTitle">캄프 무료 시작 전 → 후 — AI 비서 준비도 (자체 실측 2026-12-18)</h3>
+          <p class="cmp-lead" data-i18n="cmp.lead">같은 사업장을 캄프(KAMF) 등록·로그인 즉시 무료 시작(개통) 전과 후에 각각 실측한 값입니다. 점수는 기술 준비도 실측이며, 검색 AI 4종의 실제 인용 여부는 별개입니다.</p>
+          <div class="cmp-grid">
+            <div class="cmp-case">
+              <p class="cmp-name" data-i18n="cmp.c1.name">서울식당 · 매장 (홈페이지 없음, 전북 익산)</p>
+              <ul class="cmp-metrics">
+                <li><span data-i18n="cmp.m.geo">GEO 진단</span><b class="bf">35 D</b><i aria-hidden="true">→</i><b class="af">90 A</b></li>
+                <li><span data-i18n="cmp.m.assist">AI 비서 준비도</span><b class="bf">0/6</b><i aria-hidden="true">→</i><b class="af">6/6</b></li>
+              </ul>
+            </div>
+            <div class="cmp-case">
+              <p class="cmp-name" data-i18n="cmp.c2.name">케이알시스 · 기업 (krsys.net)</p>
+              <ul class="cmp-metrics">
+                <li><span data-i18n="cmp.m.geo">GEO 진단</span><b class="bf">71 B</b><i aria-hidden="true">→</i><b class="af">96 A</b></li>
+                <li><span data-i18n="cmp.m.company">기업 AI 고객센터</span><b class="bf">50 C</b><i aria-hidden="true">→</i><b class="af">100 A</b></li>
+                <li><span data-i18n="cmp.m.assist">AI 비서 준비도</span><b class="bf">2/6</b><i aria-hidden="true">→</i><b class="af">6/6</b></li>
+              </ul>
+            </div>
+          </div>
+          <p class="cmp-why" data-i18n-html="cmp.why"><b>왜 오르나요</b> — 캄프 무료 시작(개통)을 하면 KAMF 전용 AI 페이지에 매장 정보·JSON-LD·AI 매니저(예약·문의·CS 응대)·다국어·MCP가 기계가 읽는 형식으로 열립니다. 기업은 cs.aidodo.kr 기업 AI 고객센터(FAQPage JSON-LD·llms.txt·5개국어·MCP)가 붙습니다. 그래서 기술 항목의 '있음/연결됨'이 실제로 채워져 점수가 오릅니다.</p>
+          <p class="cmp-note" data-i18n="cmp.note">검색 AI(ChatGPT·Gemini·Perplexity·Claude) 4종의 실제 인용 응답은 무료 시작 여부와 무관하게 실측값 그대로이며, 구글·Bing 색인 반영까지 시차가 있습니다. 노출 순위를 보장하지 않습니다.</p>
+        </div>
+        <div id="visResult"></div>
+      </div>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="geo-more" id="vs" aria-labelledby="vsTitle">
+    <div class="container">
+      <details class="geo-fold" id="vsFold">
+        <summary data-i18n="vs.fold">다른 GEO 업체와 무엇이 다른가요?</summary>
+        <div class="geo-fold-body">
+      <div class="sec-head">
+        <p class="sec-kicker" data-i18n="vs.kicker">왜 AIDODO인가 · 일반 GEO와 차이</p>
+        <h2 id="vsTitle" data-i18n="vs.h2">점수에서 끝나지 않고, AI 안에서 예약·견적까지 실행합니다</h2>
+        <p data-i18n="vs.lead">일반 GEO 업체는 “점수 50점입니다 → 직접 고치세요”에서 끝납니다. AIDODO는 진단(A~D) 뒤에 공식 MCP 실행 창구로 AI가 바로 손님의 예약·견적·문의를 접수(E)하게 연결합니다. 과장 없이, 지금 실제로 켜져 있는 연결만 적었습니다.</p>
+      </div>
+      <div class="vs-grid">
+        <div class="vs-card">
+          <h3 data-i18n="vs.g1.h">일반 GEO 진단 업체</h3>
+          <p class="vs-sub" data-i18n="vs.g1.sub">점수 알려 주고 끝</p>
+          <ul>
+            <li data-i18n="vs.g1.li1">점수·리포트를 알려 주고 마칩니다</li>
+            <li data-i18n="vs.g1.li2">고치는 일은 사장님 몫 — “직접 고치세요”</li>
+            <li data-i18n="vs.g1.li3">AI가 예약·견적을 받으려면 별도 개발이 필요합니다</li>
+            <li data-i18n="vs.g1.li4">노출을 올리려면 광고·대행 비용이 따로 듭니다</li>
+          </ul>
+        </div>
+        <div class="vs-card mine">
+          <h3 data-i18n="vs.g2.h">AIDODO GEO — 공식 MCP 실행 업체</h3>
+          <p class="vs-sub" data-i18n="vs.g2.sub">진단 → 실행 → 접수까지 한 줄로</p>
+          <ul>
+            <li data-i18n="vs.g2.li1">A~E 5축 실측 진단 — 각 100점 · 합계 500점</li>
+            <li data-i18n="vs.g2.li2">Claude 공식 디렉터리 ‘AIDODO Global’ 게시 — Claude에서 검색해 바로 연결</li>
+            <li data-i18n="vs.g2.li3">MCP 실행 창구 /mcp/kamf — AI가 매장을 찾고 견적·예약·문의를 바로 접수(접수번호 발급)</li>
+            <li data-i18n="vs.g2.li4">접수번호(KMQ·KMB)로 진행 상태와 사장님 답변을 확인</li>
+            <li data-i18n="vs.g2.li5">llms.txt · JSON-LD · AI FAQ 초안을 자동으로 만들어 드립니다</li>
+          </ul>
+        </div>
+      </div>
+      <div class="vs-status">
+        <h3 data-i18n="vs.status.h">지금 실제 상태 (2026-12-25 기준)</h3>
+        <ul>
+          <li data-i18n-html="vs.s1"><span class="st ok">게시 완료</span>Claude 디렉터리 <b>AIDODO Global</b> — 2026-12-23 Anthropic 검토 후 게시</li>
+          <li data-i18n-html="vs.s2"><span class="st ok">운영 중</span>MCP 실행 창구 <code>/mcp/kamf</code> — 3도구(매장 검색 · 견적·예약·문의 접수 · 접수 확인) · 로그인 없음</li>
+          <li data-i18n-html="vs.s3"><span class="st ok">운영 중</span>무로그인 공개 <code>/mcp/public</code> 9도구 (Claude 디렉터리) · 로그인 <code>/mcp</code> 46도구</li>
+          <li data-i18n-html="vs.s4"><span class="st wait">심사 중</span>OpenAI(ChatGPT) 디렉터리 v1.9.3 — 예상 완료 2027-01-05 · 아직 ‘등록 완료’가 아닙니다</li>
+          <li data-i18n-html="vs.s5"><span class="st wait">재심사 중</span>카카오 PlayMCP 2종</li>
+        </ul>
+      </div>
+      <p class="vs-note" data-i18n="vs.note">접수는 KAMF에 연결된 매장에서만 실제로 처리됩니다. 점수·인용·노출·매출은 보장하지 않으며, 측정하지 못한 항목은 ‘미측정’으로 표시합니다.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="geo-more" id="monthly-report" aria-labelledby="mrTitle">
+    <div class="container">
+      <details class="geo-fold" id="mrFold">
+        <summary data-i18n="mr.fold">월간 성적표 견본 보기 (PDF 2쪽)</summary>
+        <div class="geo-fold-body">
       <div class="sec-head">
         <p class="sec-kicker" data-i18n="mr.kicker">월간 PDF 성적표</p>
         <h2 id="mrTitle" data-i18n="mr.h2">매달 받아 보는 GEO 월간 성적표 — 견본을 펼쳐 보세요</h2>
@@ -1084,8 +1150,11 @@
         <a class="btn btn-ghost btn-sm" href="assets/geo-monthly-report-sample.pdf" target="_blank" rel="noopener" data-i18n="mr.pdf">견본 PDF 내려받기 (2쪽)</a>
       </div>
       <p class="mr-note" data-i18n="mr.note">견본의 업체명·수치는 예시입니다. AI 검색 노출·순위는 각 AI가 정하며 보장하지 않습니다. 측정하지 못한 AI는 &#39;미측정&#39;으로 표시하고 비율에서 뺍니다.</p>
+        </div>
+      </details>
     </div>
   </section>
+
 
   <div class="mr-lb" id="mrLightbox" hidden role="dialog" aria-modal="true" aria-labelledby="mrLbTitle">
     <div class="mr-lb-panel">
@@ -1131,8 +1200,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) close(); });
   })();
   </script>
-
-  <section class="section soft" id="connect">
+<section class="section soft" id="connect" hidden>
     <div class="container">
       <div class="sec-head">
         <p class="sec-kicker" data-i18n="connect.kicker">다음 단계</p>
@@ -1143,102 +1211,18 @@
 
     </div>
   </section>
-
-  <section class="section" id="faq">
+  <section class="geo-reassure" aria-label="안내">
     <div class="container">
-      <div class="sec-head">
-        <p class="sec-kicker" data-i18n="faq.kicker">FAQ</p>
-        <h2 data-i18n="faq.h2">자주 묻는 질문</h2>
-      </div>
-      <div class="mt-24">
-        <details class="faq">
-          <summary data-i18n="faq.q1">AI 검색 기술 준비도 점수는 어떻게 계산되나요?</summary>
-          <p data-i18n="faq.a1">AI 검색 기술 준비도(Technical Readiness) 점수는 실제 AI 검색 노출 순위가 아니라 페이지에서 확인한 기술 항목의 점수입니다. 페이지에서 실제로 확인한 값만으로 계산합니다. robots.txt·sitemap.xml·llms.txt·llms-full.txt의 존재, AI 크롤러(OAI-SearchBot·Claude-SearchBot·PerplexityBot·Googlebot) 허용 여부, JSON-LD(조직·업체·FAQ·정합성), 제목·메타 설명·H1·canonical·OG, 본문 정보량, AI 본문 추출 품질(광고·내비게이션 제거 후 본문 비율·가독성), 의미 색인 표현(동의어·전문용어 병기), 연락처, 언어 선언·hreflang — 19개 항목의 합계가 100점입니다. AI가 점수를 만들지 않습니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q2">이 진단으로 ChatGPT 노출 순위가 올라가나요?</summary>
-          <p data-i18n="faq.a2">순위는 보장하지 않습니다. 노출 순위는 각 AI가 정합니다. 이 진단은 AI가 사업을 읽고 이해할 수 있는 조건(구조·근거·질문·다국어)을 갖추게 하는 일입니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q3">llms.txt와 JSON-LD는 무엇인가요?</summary>
-          <p data-i18n="faq.a3">llms.txt는 AI에게 건네는 사이트의 공식 요약 파일이고, JSON-LD는 조직·업체·FAQ 같은 사실을 기계가 읽는 형식으로 적은 구조화 데이터입니다. 두 파일이 있으면 AI가 지어내지 않고 인용할 근거가 생깁니다. geo.aidodo.kr은 진단 결과에 맞춰 두 파일과 AI Q&A를 자동으로 만들어 드립니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q4">홈페이지가 없어도 진단받을 수 있나요?</summary>
-          <p data-i18n="faq.a4">상호만 넣어도 KAMF 공개 매장 디렉토리(국내외 약 318만 곳 · 해외 95개 도시)나 기업 DB에서 공식 홈페이지를 찾아 실측 진단합니다. 찾지 못하면 예상 질문과 개선 처방을 드리고, 주소를 넣으면 19개 항목을 직접 확인합니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q5">어떤 업종에 맞나요?</summary>
-          <p data-i18n="faq.a5">소상공인·매장은 KAMF(매장 AI 등록·무료 시작), 전문가는 PRO(전문가 AI 분신), 기업은 AXC(AX 경영진단)·AX Cloud·BPO(AI 업무 위탁)·B2B(해외 소싱)로 이어집니다. 진단 결과의 업종 구분에 따라 다음 단계를 안내합니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q6">데이터 개방 설정은 무엇인가요?</summary>
-          <p data-i18n="faq.a6">고객이 자기 명함·매장 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정하는 설정입니다. 기본값은 공개 정보(상호·소개·업종·영업시간·위치·홈페이지)만 열고, 비공개 보호 항목(개인 연락처·내부 단가·내부 메모·매출·계약 문서)은 닫아 둡니다. 선택에 따라 llms.txt 절·robots.txt·에이전트 정책 JSON을 만들어 주고, 저장은 통합 로그인 후 할 수 있습니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q7">판크·KAMF 데이터를 MCP로 쓰는 요금은 얼마인가요?</summary>
-          <p data-i18n="faq.a7">판크 공개 명함·KAMF 매장 데이터를 MCP로 외부 AI에 건네는 통로의 요금 초안입니다. 파일럿 월 100건 무료, 표준 1,000건당 6,900원($4.9), 볼륨 월 10,000건 이상 1,000건당 4,900원($3.5), 엔터프라이즈 별도 협의입니다. 참고 사례는 Exa 1,000건당 $4~7, Parallel $1~5입니다. 초안이며 계약 전 확정되지 않고 인용·노출·매출을 보장하지 않습니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q8">AIDODO를 운영하는 법인과 대표, 주소, 문의처는 어디인가요?</summary>
-          <p data-i18n="faq.a8">운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립), 대표이사·의장은 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 공식 홈페이지 https://www.krsys.net 입니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q9">요금과 무료 범위는 어떻게 되나요?</summary>
-          <p data-i18n="faq.a9">GEO 진단(19개 항목 실측)과 검색 AI 인용 시험성적표 1회는 계속 무료(0원)이며 로그인 없이 볼 수 있습니다. 유료 라인업은 GEO 1회 정비 199,000원(1회) · GEO 모니터링 스탠다드 월 99,000원(질문 20개 × 검색 AI 6종 × 주 1회 · 경쟁사 5곳) · GEO 프로 월 290,000원(2027년 상반기 예정)입니다. 기본 캄프(KAMF)는 무료이며, GEO 연계·추가 기능 정책은 정식 오픈 시 기능별 안내입니다. 모든 금액은 부가세 별도이며, 점수는 기술 항목 준비도이고 AI 검색 노출 순위를 보장하지 않습니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q10">실증·도입 사례와 사용자 후기는 어떤가요?</summary>
-          <p data-i18n="faq.a10">허위 고객 후기를 쓰지 않습니다. 공개할 수 있는 것은 ① 주식회사 케이알시스 사내 실증(법인카드·경비 정산 23건 하루~반나절 → 1~2시간, 판크(PANC) AI 명함, 영업·견적 AI, 콜센터 AX 4주 파일럿 제안(실행 전), 판크+PPR, 자사 사이트 GEO 진단 94점 → 100점 — https://aidodo.kr/cases/), ② 공공기관(수원·용인·천안 등 지자체 대상 영업·유지보수 파일럿 — 케이알시스는 2006년 설립 공공·금융 IT 기업으로 전국 160개 이상 자치단체 운영 경험을 공표, 2026년 12월 지자체에 무인수납기·지방세 시스템 견적·사업계획서 접수. 계약·납품·도입 확정 아님), ③ AIDODO 10개 플랫폼 자체 실증 현황(2026-12-18 기준: AXC·B2B·GEO 오픈, AX Cloud·BPO·PRO·KAMF 시범·파일럿, Showcase 화면 프로토타입, Pay 참조 구현)입니다. 실제 고객 후기·평점 수치는 아직 공개된 것이 없습니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q11">aidodo.org, inite.ai, 중국 상표 爱多多(AIDODO)와 같은 서비스인가요?</summary>
-          <p data-i18n="faq.a11">AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼이며, ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관한 별개 서비스입니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q12">무료 진단과 유료 모니터링은 무엇이 다른가요?</summary>
-          <p data-i18n="faq.a12">무료 진단은 지금 한 번 AI가 우리 사이트를 어떻게 읽는지 보여 드립니다. 유료 모니터링은 매주 다시 물어 추세를 쌓고, 빠진 질문·잘못된 정보·경쟁사 변화를 알려 드리며, 달마다 월간 성적표 PDF와 고칠 것 3가지를 드립니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q13">왜 매달 돈을 내야 하나요? 한 번 세팅하면 끝 아닌가요?</summary>
-          <p data-i18n="faq.a13">AI가 인용하는 페이지는 한 달이면 절반 가까이 바뀝니다(인용 반감기 중간값 4.5주 · 월 회전율 40~60%). 새로 생긴 질문, 바뀐 가격·영업시간, 경쟁사 때문에 한 번 맞춰 놓아도 다시 확인하고 손봐야 유지됩니다. 그래서 매주 다시 묻고 달마다 성적표로 정리해 드립니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q14">캄프를 쓰면 정말 0원인가요?</summary>
-          <p data-i18n="faq.a14">기본 캄프는 무료입니다. GEO 연계·추가 기능 정책은 정식 오픈 시 기능별 안내입니다. 질문 20개·경쟁사 5곳·월간 개선 3건이 필요하시면 GEO 모니터링 스탠다드(월 99,000원)를 따로 쓰시면 됩니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q15">검색 AI 6종은 무엇이고, 피클·메타 뮤즈도 포함인가요?</summary>
-          <p data-i18n="faq.a15">검색 AI 6종은 ChatGPT · Gemini · Perplexity · Claude · Grok · 네이버 AI 브리핑입니다. 현재 4종을 실측하고 Grok·네이버는 연결 중이며, 연결 전에는 &#39;미측정&#39;으로 표시하고 비율에서 뺍니다. 피클·메타 뮤즈는 검색 AI가 아니라 이 사이트로 예약·문의·안내 업무를 할 수 있는지 보는 &#39;AI 비서 준비도&#39; 별도 지표입니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q16">월간 성적표 PDF에는 무엇이 들어가나요?</summary>
-          <p data-i18n="faq.a16">2쪽입니다. 1쪽에는 핵심 KPI 4칸(검색 AI 인용률·직전 주 대비 변동·경쟁사 대비 순위·감지된 오정보), AI별 인용 현황(실측·미측정 분리), AI 비서 준비도 별도 박스, 4주 인용률 추세 차트가 들어갑니다. 2쪽에는 이번 달 변동 알림, 경쟁사 점유율 비교, 인용 출처, 오정보 감지, 이번 달 개선 제안 3건이 들어갑니다.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="faq.q17">일반 GEO 업체와 AIDODO GEO는 무엇이 다른가요?</summary>
-          <p data-i18n="faq.a17">일반 GEO 업체는 보통 “점수 50점입니다 → 직접 고치세요”에서 끝납니다. AIDODO GEO는 A~E 5축(각 100점 · 합계 500점)으로 진단하고, Claude 공식 디렉터리에 게시된 ‘AIDODO Global’과 MCP 실행 창구 /mcp/kamf로 AI가 바로 매장 검색·견적·예약·문의를 접수(E)하도록 연결합니다. 다만 OpenAI(ChatGPT) 디렉터리는 심사 중(2026-12-25 기준)이며, 인용·노출·매출은 보장하지 않습니다.</p>
-        </details>
-      </div>
+      <p data-i18n="reassure.line">순위는 보장하지 않습니다. 실제로 확인한 것만 적습니다.</p>
     </div>
   </section>
 
 
 <footer class="site site-slim">
   <div class="container">
-    <div class="foot-top">
-      <div class="foot-brand">AIDODO <span>GEO</span></div>
-      <nav class="foot-links" aria-label="푸터 링크" data-i18n-aria="ariaFootNav">
-        <a class="foot-link" href="free-audit-guide/" data-i18n="foot.freeguide">무료 GEO 진단 가이드</a>
-        <a class="foot-link" href="https://cs.aidodo.kr/" target="_blank" rel="noopener" data-i18n="footCsWindow">cs.aidodo.kr 정정·삭제 창구</a>
-        <a class="foot-link" href="https://aidodo.kr/terms.html" target="_blank" rel="noopener" data-i18n="bizTerms">이용약관</a>
-        <a class="foot-link" href="https://aidodo.kr/privacy.html" target="_blank" rel="noopener" data-i18n="bizPrivacy">개인정보처리방침</a>
-      </nav>
-    </div>
-
     <!-- 2026-12-23 · 하단부 심플 정리(kamf 스타일) — 장문 설명·법인 상세·조직도·개발자 링크는 기본 접힘으로 내렸다(텍스트 삭제 0) -->
     <details class="foot-fold" id="aiDevInfo">
-      <summary><span data-i18n="aiDevSummary">AI·개발자용 안내 보기</span></summary>
+      <summary><span data-i18n="aiDevSummary">개발자·AI 안내</span></summary>
       <div class="foot-fold-body">
         <p class="foot-dev">
           <a href="llms.txt">llms.txt</a> ·
@@ -1581,9 +1565,7 @@
           </div>
         </div>
       </div>
-    </details>
-
-    <!-- 2026-12-23 · AIDODO 패밀리 사이트 — 버튼 한 번으로 펼침(기본 접힘) -->
+      <!-- 2026-12-23 · AIDODO 패밀리 사이트 — 버튼 한 번으로 펼침(기본 접힘) -->
     <details class="foot-fold foot-family" id="familySites">
       <summary><span data-i18n="famSummary">AIDODO 패밀리 사이트 보기</span></summary>
       <div class="foot-fold-body">
@@ -1610,12 +1592,13 @@
         </nav>
       </div>
     </details>
+    </details>
 
     <!-- 사업자 정보 — 법정 필수 항목만 1회, 작은 글씨 2줄 (2026-12-23) -->
     <div class="foot-legal">
       <div class="biz" id="biz-info" aria-label="사업자 정보" data-i18n-aria="bizInfo">
         <p class="biz-line"><span data-i18n="bizName">주식회사 케이알시스 · 대표이사 이영도</span><span class="sep" aria-hidden="true"> · </span><span data-i18n="bizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</span></p>
-        <p class="biz-line"><span data-i18n="bizAddr">경기도 용인특례시 기흥구 한보라2로 47-70</span><span class="sep" aria-hidden="true"> · </span><span data-i18n="bizTel">대표전화 1544-7668</span><span class="sep" aria-hidden="true"> · </span><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a><span class="sep" aria-hidden="true"> · </span><a href="https://aidodo.kr/terms.html" target="_blank" rel="noopener" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true"> · </span><a href="https://aidodo.kr/privacy.html" target="_blank" rel="noopener" data-i18n="bizPrivacy">개인정보처리방침</a></p>
+        <p class="biz-line"><span data-i18n="bizAddr">경기도 용인특례시 기흥구 한보라2로 47-70</span><span class="sep" aria-hidden="true"> · </span><span data-i18n="bizTel">대표전화 1544-7668</span><span class="sep" aria-hidden="true"> · </span><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a><span class="sep" aria-hidden="true"> · </span><a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a><span class="sep" aria-hidden="true"> · </span><a href="https://aidodo.kr/terms.html" target="_blank" rel="noopener" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true"> · </span><a href="https://aidodo.kr/privacy.html" target="_blank" rel="noopener" data-i18n="bizPrivacy">개인정보처리방침</a></p>
       </div>
       <p class="foot-copy" data-i18n="footCopy">© 2026 주식회사 케이알시스 · KRSYS Inc.</p>
     </div>
@@ -1681,16 +1664,83 @@
   window.addEventListener("hashchange", function () { revealHash(location.hash.slice(1)); });
 })();
 </script>
+<script>
+/* 2026-12-30 · 사람 시선 감량 — 결과가 생길 때만 리포트 표시 · 인용 시험 접힘 자동 열기 · 가로 스크롤 0 가드 */
+(function () {
+  var report = document.getElementById("report");
+  if (report) {
+    function isLive() {
+      var rt = document.getElementById("reportTarget");
+      var uni = document.getElementById("uniSummary");
+      var rb = document.getElementById("reportBody");
+      var w = document.getElementById("waiting");
+      var pick = document.getElementById("pickBox");
+      var cmp = document.getElementById("geoCompare");
+      var err = document.getElementById("err");
+      return Boolean((rt && !rt.hidden) || (uni && !uni.hidden) || (rb && rb.style.display === "block") ||
+        (w && w.style.display === "block") || (pick && !pick.hidden) || (cmp && !cmp.hidden) ||
+        (err && err.textContent.trim() !== ""));
+    }
+    function scrollTo(el) {
+      if (!el) return;
+      var head = document.querySelector(".site-header");
+      var off = head ? Math.max(0, head.getBoundingClientRect().height) : 0;
+      var y = el.getBoundingClientRect().top + window.scrollY - off - 8;
+      try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+    }
+    var wasLive = false;
+    function sync() {
+      var live = isLive();
+      report.classList.toggle("geo-live", live);
+      if (live && !wasLive) { wasLive = true; setTimeout(function () { scrollTo(report); }, 60); }
+      if (!live) wasLive = false;
+    }
+    try { new MutationObserver(sync).observe(report, { attributes: true, attributeFilter: ["style", "hidden", "class"], childList: true, subtree: true, characterData: true }); } catch (e) {}
+    sync();
+  }
+  var visFold = document.getElementById("visFold");
+  var visSteps = document.getElementById("visSteps");
+  if (visFold && visSteps) {
+    var openVis = function () {
+      if (!visSteps.hidden && !visFold.open) {
+        visFold.open = true;
+        setTimeout(function () {
+          var head = document.querySelector(".site-header");
+          var off = head ? Math.max(0, head.getBoundingClientRect().height) : 0;
+          var y = visSteps.getBoundingClientRect().top + window.scrollY - off - 8;
+          try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+        }, 80);
+      }
+    };
+    try { new MutationObserver(openVis).observe(visSteps, { attributes: true, attributeFilter: ["hidden", "style"] }); } catch (e) {}
+    openVis();
+  }
+  /* 해시 링크(#vs · #visibility · #monthly-report …)로 들어오면 그 안의 접힘을 먼저 연다 */
+  function openFoldForHash(id) {
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var f = el.tagName === "DETAILS" ? el : (el.querySelector ? el.querySelector("details.geo-fold") : null);
+    if (f && !f.open) f.open = true;
+  }
+  if (location.hash) setTimeout(function () { openFoldForHash(location.hash.slice(1)); }, 120);
+  window.addEventListener("hashchange", function () { openFoldForHash(location.hash.slice(1)); });
+
+  function fixX() { if (window.scrollX) { try { window.scrollTo(0, window.scrollY); } catch (e) {} } }
+  window.addEventListener("scroll", fixX, { passive: true });
+  window.addEventListener("orientationchange", function () { setTimeout(fixX, 120); });
+})();
+</script>
 </main>
 
-<script src="assets/i18n.js?v=20261230uni2"></script>
+<script src="assets/i18n.js?v=20261230slim1"></script>
 <script src="assets/g2/i18n2.js?v=20261222plain1"></script>
 <script src="assets/g2/core.js?v=20261225axes5"></script>
-<script src="assets/geo.js?v=20261230uni1" defer></script>
+<script src="assets/geo.js?v=20261230slim1" defer></script>
 <script src="assets/g2/home.js?v=20261222plain1" defer></script>
 <script src="assets/rail.js?v=20261219a" defer></script>
 <script src="assets/geo-pickle.js?v=20261219a" defer></script>
-<script src="assets/visibility.js?v=20261230uni2" defer></script>
+<script src="assets/visibility.js?v=20261230slim1" defer></script>
 <script src="assets/openness.js?v=20261218a" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
 <script>

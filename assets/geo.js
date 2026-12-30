@@ -5,7 +5,7 @@
   var API = String(window.AIDODO_GEO_API || window.AIDODO_API_BASE || "https://api.aidodo.kr").replace(/\/+$/, "");
   var LANGS = ["ko", "en", "ja", "vi", "zh"];
   var state = {
-    lang: "ko", type: "store", last: null, generated: null, file: "llms_txt", busy: false,
+    lang: "ko", type: "company", last: null, generated: null, file: "llms_txt", busy: false,
     candidates: [], candidateQuery: "", picked: null, areas: null, sampleShown: false,
     rhead: { mode: "idle", target: "", url: "", at: null, elapsed: null }
   };
