@@ -467,3 +467,19 @@
   .vr-meta{font-size:7.6pt !important;}
   .vr-pub-list li{font-size:8.4pt !important;}
 }
+
+/* ── 2026-12-30 — AI 비서 4곳 표: 모바일(≤560px)에서 2줄 카드형으로 전환(가로 넘침·컬럼 잘림 0) + 미측정 이유 1줄 안내 ── */
+.vr-aa-why{margin-top:8px;padding:7px 10px;border:1px solid #DDE3FA;border-radius:9px;background:#F5F7FF;font-size:11.4px;font-weight:750;color:#3730A3;line-height:1.5;overflow-wrap:anywhere;}
+@media (max-width:560px){
+  .vr-aa-wrap{overflow-x:visible;}
+  .vr-aa-tbl,.vr-aa-tbl tbody,.vr-aa-tbl tr,.vr-aa-tbl th,.vr-aa-tbl td{display:block;width:auto;}
+  .vr-aa-tbl thead{display:none;}
+  .vr-aa-tbl tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:8px;background:#fff;}
+  .vr-aa-tbl tbody tr:first-child{margin-top:4px;}
+  .vr-aa-tbl tbody th{flex:1 1 100%;border:0;padding:0;margin:0;font-size:13px;line-height:1.3;min-width:0;overflow-wrap:anywhere;}
+  .vr-aa-tbl tbody th small{display:block;font-size:10.8px;font-weight:650;color:var(--muted-2);margin-top:1px;}
+  .vr-aa-tbl td{display:inline-flex;align-items:baseline;gap:4px;flex:0 1 auto;min-width:0;border:0;padding:0;margin:0;white-space:normal;font-size:11.6px;line-height:1.35;overflow-wrap:anywhere;}
+  .vr-aa-tbl td::before{content:attr(data-label);font-size:10.4px;font-weight:750;color:var(--muted-2);letter-spacing:.01em;flex:0 0 auto;}
+  .vr-aa-tbl td.um{background:transparent;color:#64748B;}
+  .vr-aa-tbl tbody tr td[data-field="status"]{margin-left:auto;}
+}

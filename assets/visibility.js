@@ -191,8 +191,9 @@
     try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
     catch (e) { if (target.scrollIntoView) target.scrollIntoView({ block: "start" }); }
   }
-  async function showSample(ev) {
-    if (ev) ev.preventDefault();
+  async function showSample(ev, opts) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    opts = opts || {};
     if (state.busy) return;
     var btn = $("visSampleBtn");
     if (btn) btn.disabled = true;
@@ -210,8 +211,10 @@
       setStatus("", false);
       setSampleNote(true);
       render(data);
-      try { document.dispatchEvent(new CustomEvent("geovis:sample", { detail: {} })); } catch (e2) {}
-      scrollToSteps();
+      if (!opts.silent) {
+        try { document.dispatchEvent(new CustomEvent("geovis:sample", { detail: {} })); } catch (e2) {}
+      }
+      if (!opts.noScroll) scrollToSteps();
     } catch (e) {
       setStatus("vis.sampleErr", true);
     } finally {
@@ -813,11 +816,12 @@
     items.forEach(function (it) {
       var stTxt = it.status === "measured" ? t("vr.aa.st.measured") : t("vr.aa.unmeasured");
       o.push('<tr data-ai="' + esc(it.key) + '"><th scope="row">' + esc(it.label) + (it.desc ? '<small>' + esc(it.desc) + '</small>' : '') + '</th>');
-      o.push('<td class="' + triCls(it.found) + '" data-field="found">' + esc(triText(it.found)) + '</td>');
-      o.push('<td class="' + triCls(it.mcp_called) + '" data-field="mcp_called">' + esc(triText(it.mcp_called)) + '</td>');
-      o.push('<td class="' + (it.status === "measured" ? "y" : "um") + '" data-field="status">' + esc(stTxt) + '</td></tr>');
+      o.push('<td class="' + triCls(it.found) + '" data-field="found" data-label="' + esc(t("vr.aa.col.foundS")) + '">' + esc(triText(it.found)) + '</td>');
+      o.push('<td class="' + triCls(it.mcp_called) + '" data-field="mcp_called" data-label="' + esc(t("vr.aa.col.mcpS")) + '">' + esc(triText(it.mcp_called)) + '</td>');
+      o.push('<td class="' + (it.status === "measured" ? "y" : "um") + '" data-field="status" data-label="' + esc(t("vr.aa.col.statusS")) + '">' + esc(stTxt) + '</td></tr>');
     });
     o.push('</tbody></table></div>');
+    o.push('<p class="vr-aa-why">' + esc(t("vr.aa.why")) + '</p>');
     o.push('<p class="vr-meta">MCP · ' + esc(items[0].endpoints.join(" · ")) + '</p>');
     o.push('</section>');
 
@@ -1271,7 +1275,7 @@
   }
 
   /* 종합 진단(1단계 기술 감사) → 2단계 AI 인용 시험 자동 연계 창구 (2026-12-26) */
-  window.geoVisibility = { runFromAudit: runFromAudit, run: run, prefillFromAudit: prefillFromAudit };
+  window.geoVisibility = { runFromAudit: runFromAudit, run: run, prefillFromAudit: prefillFromAudit, showSample: showSample };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

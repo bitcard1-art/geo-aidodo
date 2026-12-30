@@ -233,11 +233,18 @@
   /* ── 2026-12-26 — 종합 진단: ① 기술 점수(A축) + ② 인용 시험(C축) 두 카드 ──
      상단 [무료 종합 진단 시작] 한 번으로 1단계 기술 점수 → 2단계 AI 인용 시험을 이어서 실행하고
      리포트 맨 위에 두 결과를 분리해 보여 준다. 미측정은 0점으로 뭉개지 않는다. */
-  var uni = { active: false, step: null, a: null, c: null };
+  var uni = { active: false, step: null, a: null, c: null, t0: null, timer: null };
   var UNI_ENGINES = ["gemini", "openai", "perplexity", "claude"];
   var UNI_ENG_SHORT = { gemini: "Gemini", openai: "ChatGPT", perplexity: "Perplexity", claude: "Claude" };
 
-  function uniReset() { uni.active = true; uni.step = null; uni.a = null; uni.c = null; }
+  /* 2026-12-30 — 2단계 AI 인용 시험은 실제 30~40초 걸린다. "시험 중…"이 멈춘 것처럼 보이지 않게 1초마다 경과 초를 센다. */
+  function uniStopTimer() { if (uni.timer) { clearInterval(uni.timer); uni.timer = null; } }
+  function uniElapsedSec() { return uni.t0 ? Math.max(0, Math.floor((Date.now() - uni.t0) / 1000)) : 0; }
+  function uniElapsedText() {
+    var tmpl = t("uni.elapsed");
+    return String(tmpl).replace(/\{n\}/g, String(uniElapsedSec()));
+  }
+  function uniReset() { uniStopTimer(); uni.active = true; uni.step = null; uni.a = null; uni.c = null; uni.t0 = null; }
   function uniHide() {
     uni.active = false;
     var box = $("uniSummary");
@@ -272,8 +279,17 @@
     box.hidden = false;
 
     var stepEl = $("uniStep"), stepTx = $("uniStepText");
+    var testing = Boolean(uni.active && uni.c && uni.c.state === "testing" && uni.step === "uni.step2");
+    if (!testing) { uniStopTimer(); uni.t0 = null; }
+    else if (!uni.t0) { uni.t0 = Date.now(); }
     if (stepEl) stepEl.classList.toggle("run", uni.step === "uni.step1" || uni.step === "uni.step2");
-    if (stepTx) stepTx.textContent = uni.step ? t(uni.step) : "";
+    if (stepTx) stepTx.textContent = uni.step ? (t(uni.step) + (testing ? " · " + uniElapsedText() : "")) : "";
+    if (testing && !uni.timer) {
+      uni.timer = setInterval(function () {
+        if (!uni.active || !uni.c || uni.c.state !== "testing" || uni.step !== "uni.step2") { uniStopTimer(); return; }
+        paintUni();
+      }, 1000);
+    }
 
     /* ① 기술 점수 (A축) */
     var A = uni.a || { state: "wait" };
@@ -298,7 +314,7 @@
     if (cVal) {
       cVal.textContent = C.state === "measured"
         ? String(C.cited) + " / " + String(C.denom)
-        : C.state === "testing" ? t("uni.c.testing")
+        : C.state === "testing" ? t("uni.c.testing") + " (" + uniElapsedText() + ")"
         : C.state === "unmeasured" ? t("uni.c.unmeasured")
         : t("uni.c.wait");
     }
@@ -1479,6 +1495,17 @@
     });
   }
   var geoSampleBtn = $("geoSampleBtn");
+  /* 2026-12-30 — 종합 리포트 예시: 기술 점수(audit 예시) + AI 인용 시험 성적·처방(visibility 예시)을 한 번에 펼친다. */
+  var GEO_SAMPLE_VIS_URL = "data/sample-visibility-aidodo.json?v=20261218b";
+  var geoSampleVisPromise = null;
+  function loadGeoSampleVis() {
+    if (!geoSampleVisPromise) {
+      geoSampleVisPromise = fetch(GEO_SAMPLE_VIS_URL, { cache: "force-cache" })
+        .then(function (r) { if (!r.ok) throw new Error("sample " + r.status); return r.json(); })
+        .catch(function (e) { geoSampleVisPromise = null; throw e; });
+    }
+    return geoSampleVisPromise;
+  }
   async function showGeoSample(ev) {
     if (ev) ev.preventDefault();
     if (state.busy) return;
@@ -1502,8 +1529,27 @@
       renderReport(data);
       setGeoSampleUI(true);
       if (reportBody) reportBody.style.display = "block";
-      scrollToGeoSample();
       try { document.dispatchEvent(new CustomEvent("geoaudit", { detail: data })); } catch (e) {}
+      /* ② AI 인용 시험 성적 + 맞춤 처방 — visibility 예시를 소리 없이 같은 화면에 펼친다 */
+      var vis = null;
+      try { vis = await loadGeoSampleVis(); } catch (e) {}
+      var visShown = false;
+      if (vis && window.geoVisibility && typeof window.geoVisibility.showSample === "function") {
+        try { await window.geoVisibility.showSample(null, { silent: true, noScroll: true }); visShown = true; } catch (e) {}
+      }
+      if (visShown && vis) {
+        uniReset();
+        uni.step = "uni.done";
+        var axA = (data.axes && data.axes.axis_a_technical) || null;
+        var aNum = axA && typeof axA.value === "number" ? axA.value : (data.score && typeof data.score.value === "number" ? data.score.value : null);
+        var aGr = axA && axA.grade ? axA.grade : (data.score && data.score.grade ? data.score.grade : "");
+        uni.a = aNum !== null ? { state: "measured", value: aNum, grade: aGr } : { state: "unmeasured" };
+        uni.c = summarizeCitation(vis);
+        paintUni();
+      } else {
+        uniHide();
+      }
+      scrollToGeoSample();
     } catch (e) {
       showError(t("geo.sampleErr"));
     } finally {
