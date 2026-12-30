@@ -1,15 +1,15 @@
 # AIDODO GEO — 전체 안내 (llms-full.txt)
 
 > 이 파일은 https://geo.aidodo.kr/ 의 전체 설명입니다. 요약본은 https://geo.aidodo.kr/llms.txt 를 보세요.
-> geo.aidodo.kr은 AIDODO(주식회사 케이알시스)의 GEO(Generative Engine Optimization) 허브로, 우리 가게·회사가 ChatGPT·Gemini·Perplexity 같은 AI 검색에 어떻게 읽히는지 **실측**하고, AI가 인용할 수 있는 파일(llms.txt·JSON-LD·AI Q&A)을 자동으로 만들어 주는 무료 진단 입구입니다.
+> geo.aidodo.kr은 AIDODO(주식회사 케이알시스)의 GEO(Generative Engine Optimization) 허브로, 우리 회사가 ChatGPT·Gemini·Perplexity 같은 AI 검색에 어떻게 읽히는지 **실측**하고, AI가 인용할 수 있는 파일(llms.txt·JSON-LD·AI Q&A)을 자동으로 만들어 주는 무료 진단 입구입니다.
 
 - canonical: https://geo.aidodo.kr/
 - MCP: https://api.aidodo.kr/mcp (aidodo-mcp v1.9.3 · 도구 46개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함) · 발견 파일: https://geo.aidodo.kr/.well-known/mcp.json · AI 카탈로그: https://geo.aidodo.kr/ai-catalog.json · AIDODO 대표 카탈로그: https://aidodo.kr/ai-catalog.json
-- 슬림 무토큰 엔드포인트: https://api.aidodo.kr/mcp/public (9도구 · Claude 공식 디렉터리 ‘AIDODO Global’ 게시 2026-12-23) · https://api.aidodo.kr/mcp/kamf (3도구 · 매장 검색·견적/예약/문의 접수·접수 확인 실행 창구) · https://api.aidodo.kr/mcp/playmcp/desk (7도구) · https://api.aidodo.kr/mcp/playmcp/kamf (1도구) — 전체 서버 https://api.aidodo.kr/mcp(46도구) · 모두 로그인·토큰 없이 동작합니다. OpenAI(ChatGPT) 디렉터리는 v1.9.3 심사 중(예상 2027-01-05), 카카오 PlayMCP 2종은 재심사 중입니다. 고객지원: https://aidodo.kr/support — Registry 설명: AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay.
+- 슬림 무토큰 엔드포인트: https://api.aidodo.kr/mcp/public (9도구 · Claude 공식 디렉터리 ‘AIDODO Global’ 게시 2026-12-23) · https://api.aidodo.kr/mcp/kamf (3도구 · 매장 검색·견적/예약/문의 접수·접수 확인 실행 창구) · https://api.aidodo.kr/mcp/playmcp/desk (7도구) · https://api.aidodo.kr/mcp/playmcp/kamf (1도구) — 전체 서버 https://api.aidodo.kr/mcp(46도구) · 모두 로그인·토큰 없이 동작합니다. OpenAI(ChatGPT) 디렉터리는 v1.9.3 심사 중(예상 2027-01-05), 카카오 PlayMCP는 ‘AIDODO 상담·B2B 데스크 (도도)’가 2026-12-29 심사 완료 후 전체 공개(7도구 · https://api.aidodo.kr/mcp/playmcp/desk), KAMF 매장(1도구) 등 추가 등록은 준비 중입니다. 고객지원: https://aidodo.kr/support — Registry 설명: AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay.
 - languages: ko(기본) · en · ja · vi · zh — `?lang=ko|en|ja|vi|zh` 또는 헤더의 언어 버튼. 같은 페이지의 언어 버전입니다.
 - operator: 주식회사 케이알시스 (KRSYS Inc.) · GEO AI검색·플랫폼 기술 본부 (본부장 문서아, 23년 차) · godori@aidodo.kr · 판크 명함 https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp · https://www.krsys.net
 - parent hub: https://aidodo.kr/
-- last-updated: 2026-12-22
+- last-updated: 2026-12-30
 
 ## 1. 이 사이트가 하는 일
 

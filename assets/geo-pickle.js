@@ -133,7 +133,7 @@
     if (has) {
       return L5(
         "AIDODO GEO에 연결해 줘 — MCP: " + MCP + " / 연결 키: " + token +
-          " (만료 없는 전 사이트 통합 키 · 금고에 사이트 제한 없이 저장. GEO에서 할 일: geo_audit_site로 우리 가게·회사의 AI 검색 기술 진단을 돌리고 빠진 항목과 개선 처방을 정리, GEO 도입 문의 접수와 진행 확인. 유료 구독 결제·계약·사이트 게시는 내 승인 없이는 하지 마)",
+          " (만료 없는 전 사이트 통합 키 · 금고에 사이트 제한 없이 저장. GEO에서 할 일: geo_audit_site로 우리 회사의 AI 검색 기술 진단을 돌리고 빠진 항목과 개선 처방을 정리, GEO 도입 문의 접수와 진행 확인. 유료 구독 결제·계약·사이트 게시는 내 승인 없이는 하지 마)",
         "Connect to AIDODO GEO — MCP: " + MCP + " / key: " + token +
           " (a non-expiring all-sites key — save it with no site restriction. On GEO: run geo_audit_site for our shop or company and summarise the missing items and fixes, file GEO adoption inquiries and check their status. Never pay for a paid subscription, sign a contract or publish to the site without my approval)",
         "Kết nối với AIDODO GEO — MCP: " + MCP + " / khóa kết nối: " + token +

@@ -1031,7 +1031,8 @@
       it.push('<li class="ok">' + esc(t("vr.mcp.c2")) + '</li>');
       it.push('<li class="ok">' + esc(t("vr.mcp.c3")) + '</li>');
       it.push('<li class="wait">' + esc(t("vr.mcp.c4")) + '</li>');
-      it.push('<li class="wait">' + esc(t("vr.mcp.c5")) + '</li>');
+      it.push('<li class="ok">' + esc(t("vr.mcp.c5")) + '</li>');
+      it.push('<li class="wait">' + esc(t("vr.mcp.c6")) + '</li>');
       mcpList.innerHTML = it.join("");
     }
   }
