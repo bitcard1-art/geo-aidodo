@@ -391,12 +391,11 @@
      2026-12-29 — 검색 AI 에 MS 코파일럿 슬롯을 추가한다(실측 전에는 unmeasured → '미측정', 평균·분모 제외). */
   var REPORT_ENGINES = ["gemini", "openai", "perplexity", "claude", "copilot"];
   var ASSIST_COLS = ["pickle", "muse"];
-  /* 2026-12-29 — 민간 AI 비서 4곳 별도 실측 칸 · 공공 AI 비서(국민비서 AI·구삐) 별도 트랙. 기본값은 전부 미측정(null). */
+  /* 2026-12-30 — 민간 AI 비서 2곳(피클·메타 뮤즈) 별도 실측 칸 · 공공 AI 비서(국민비서 AI·구삐) 별도 트랙.
+     공개 API가 없는 SKT 에이닷/에이닷올·네이버 버드는 2026-12-30 축소(미측정 행만 남아 제거). 기본값은 미측정(null). */
   var AI_ASSIST_DEFAULT = [
     { key: "pickle", label_ko: "피클", label_en: "Pickle", vendor: "Pickle", desc_ko: "국내 AI 에이전트 WAU 1위", desc_en: "No. 1 AI agent in Korea by weekly active users" },
-    { key: "meta_muse", label_ko: "메타 뮤즈", label_en: "Meta Muse", vendor: "Meta", desc_ko: "국내 AI 에이전트 WAU 2위", desc_en: "No. 2 AI agent in Korea by weekly active users" },
-    { key: "adot_all", label_ko: "SKT 에이닷/에이닷올", label_en: "SKT Adot / Adot All", vendor: "SKT", desc_ko: "국내 AI 에이전트 WAU 3위", desc_en: "No. 3 AI agent in Korea by weekly active users" },
-    { key: "naver_bird", label_ko: "네이버 버드", label_en: "Naver Bird", vendor: "Naver", desc_ko: "국내 AI 에이전트 WAU 5위", desc_en: "No. 5 AI agent in Korea by weekly active users" }
+    { key: "meta_muse", label_ko: "메타 뮤즈", label_en: "Meta Muse", vendor: "Meta", desc_ko: "국내 AI 에이전트 WAU 2위", desc_en: "No. 2 AI agent in Korea by weekly active users" }
   ];
   var AI_ASSIST_ENDPOINTS = ["/mcp/kamf", "/mcp/kamf-preorder"];
   var PUBLIC_ASSIST_DEFAULT = { key: "guppi", label_ko: "국민비서 AI · 구삐", label_en: "Government AI Assistant · Guppi", vendor: "행정안전부", mcp_endpoint: "/mcp/kamf-public" };
@@ -759,7 +758,7 @@
     return o.join("");
   }
 
-  /* ── 2026-12-29 — 민간 AI 비서 4곳 별도 실측 칸 · 공공 AI 비서(국민비서 AI·구삐) 별도 트랙 ──
+  /* ── 2026-12-29 — 민간 AI 비서 별도 실측 칸(2026-12-30 2곳으로 축소) · 공공 AI 비서(국민비서 AI·구삐) 별도 트랙 ──
      검색 AI 인용 점수 평균과 섞지 않는다. API 응답에 없거나(이전 응답·예시) 측정 전이면 전부 미측정(null)으로 보여 준다. */
   function _tri(v) { return v === true ? true : v === false ? false : null; }
   function aiAssistantsOf(data) {
@@ -963,7 +962,7 @@
     o.push('</ul></div>');
     o.push('</section>');
 
-    /* ── 2026-12-29 · AI 비서 4곳 별도 실측 칸 + 공공 AI 비서(국민비서 AI·구삐) 별도 트랙 ── */
+    /* ── 2026-12-29 · AI 비서 별도 실측 칸(2026-12-30 2곳) + 공공 AI 비서(국민비서 AI·구삐) 별도 트랙 ── */
     o.push(assistantsHtml(data));
 
     o.push('</div>'); /* /vr-grid */

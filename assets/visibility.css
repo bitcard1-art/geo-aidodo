@@ -435,7 +435,7 @@
   .vis-seq li a,.vis-exec .opts a{overflow-wrap:anywhere;word-break:break-word;}
 }
 
-/* ── 2026-12-29 — AI 비서 4곳 별도 실측 칸(검색 AI 점수와 분리) + 공공 AI 비서(국민비서 AI·구삐) 별도 트랙 ── */
+/* ── 2026-12-29 — AI 비서 별도 실측 칸(검색 AI 점수와 분리 · 2026-12-30 2곳으로 축소) + 공공 AI 비서(국민비서 AI·구삐) 별도 트랙 ── */
 .vr-tagsep{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:#EEF2FF;color:#4338CA;font-size:10px;font-weight:850;letter-spacing:.01em;vertical-align:1px;}
 .vr-aa-wrap{margin-top:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
 .vr-aa-tbl{width:100%;border-collapse:collapse;font-size:11.6px;}
@@ -468,7 +468,7 @@
   .vr-pub-list li{font-size:8.4pt !important;}
 }
 
-/* ── 2026-12-30 — AI 비서 4곳 표: 모바일(≤560px)에서 2줄 카드형으로 전환(가로 넘침·컬럼 잘림 0) + 미측정 이유 1줄 안내 ── */
+/* ── 2026-12-30 — AI 비서 표(2곳): 모바일(≤560px)에서 2줄 카드형으로 전환(가로 넘침·컬럼 잘림 0) + 미측정 이유 1줄 안내 ── */
 .vr-aa-why{margin-top:8px;padding:7px 10px;border:1px solid #DDE3FA;border-radius:9px;background:#F5F7FF;font-size:11.4px;font-weight:750;color:#3730A3;line-height:1.5;overflow-wrap:anywhere;}
 @media (max-width:560px){
   .vr-aa-wrap{overflow-x:visible;}
