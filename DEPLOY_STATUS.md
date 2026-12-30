@@ -1,5 +1,14 @@
 # 배포·검증 기록 — geo.aidodo.kr (bitcard1-art/geo-aidodo)
 
+## 2026-12-30 — 🎉 카카오 PlayMCP `AIDODO 상담·B2B 데스크 (도도)` 게시 완료 반영 · 기준일 2026-12-30 · title/meta `우리 회사` 정리 (커밋 `7e02860`)
+
+- **지시**: 영도 님 캡처(`attachments/2026-12-30/16330-b13ea2b106e7485abe06501a042c3cd6.jpg`) + "카카오mcp는 등록 됐어" — PlayMCP `AIDODO 상담·B2B 데스크 (도도)`(`https://api.aidodo.kr/mcp/playmcp/desk`, 7도구) 2026-12-29 심사 완료 · 전체 공개(전일 15:00 확인).
+- **상태 카드 (`#vs` → `지금 실제 상태 (2026-12-30 기준)`)**: `재심사 중 카카오 PlayMCP 2종` → `게시 완료 카카오 PlayMCP AIDODO 상담·B2B 데스크 (도도) — 2026-12-29 심사 완료 후 전체 공개 · 7도구 /mcp/playmcp/desk` + `준비 중 카카오 PlayMCP 추가 등록 — AIDODO KAMF 매장(1도구) 등 추가 등록 준비 중`. 5개국어(en/ja/vi/zh) 동일 갱신, `faq.a17`·JSON-LD FAQ 기준일 2026-12-25 → 2026-12-30.
+- **title/meta**: `<title>`·og:title `우리 가게·회사는 ChatGPT가 알고 있을까요?` → `우리 회사, AI는 알아볼 수 있을까요?`(H1과 통일) · meta description·og:image:alt·JSON-LD Organization description·footer `우리 회사` 기준 정리. `vr.mcp.c5` 게시 완료(✓)·`c6` 추가 등록 준비 중(⏳) 항목 추가(`assets/geo.js`).
+- **AI 파일**: `llms.txt`·`llms-full.txt` PlayMCP 문장 갱신(2종 재심사 중 → 1종 전체 공개·KAMF 매장 추가 등록 준비 중, last-updated 2026-12-30), ai-catalog 3본 대표 질의 `우리 회사 홈페이지…`. 본문 감량·H1·JSON-LD·`/mcp/*` 보존.
+- **배포**: `7e02860` → origin/main → GitHub Pages. 캐시 `i18n.js?v=20261230playmcp1` · `geo.js?v=20261230playmcp1`.
+- **라이브 검증(https://geo.aidodo.kr/, Playwright)**: 390×844 · 1440×900 콘솔 오류 0 · 실패 요청 0 · 가로 넘침 0px · 5개국어 카드 정상 · `<title>` 새 문구 확인. 캡처 `downloads/geo-playmcp-updated-390.png`(390 한국어 카드) · `downloads/geo-playmcp-updated-390-en.png` · `downloads/geo-playmcp-updated-1440.png`.
+
 ## 2026-12-29 — 📊 AI 인용 시험 성적표 확장: MS 코파일럿 슬롯 · 민간 AI 비서 4곳 별도 실측 칸 · 공공 AI 비서(국민비서 AI·구삐) 별도 트랙 (커밋 `5361cf2` · API `0d4b70a`)
 
 - **지시**: 의장(17:12 KST) "오전에 GEO 추가한 것들은 다 했어? / 국내 비서들이나 이런 비서들 추가하라고 하는 것들 어떻게 했어? / 시험에 집어넣으라고 했잖아, 시험 성적에." — 오전(09:56~10:13) 논의된 와이즈앱·리테일 국내 AI 순위(MS 코파일럿·피클·메타 뮤즈·SKT 에이닷/에이닷올·네이버 버드)와 국민비서 AI(구삐)를 시험 성적표에 반영.
