@@ -1,6 +1,6 @@
 # AIDODO 패밀리 13개 도메인 + 판크(panc.krsys.net) GEO 정합성 리포트 (2차 인용 모니터링)
 
-- 점검 시각: **2026-12-27 19:03 UTC** · 생성: `geo-agent/2.2` · 14곳 × 12항목
+- 점검 시각: **2026-12-31 19:05 UTC** · 생성: `geo-agent/2.2` · 14곳 × 12항목
 - 평균 **96/100 A** · 항목 통과 **160/168 (95%)** · 기술 항목 득점률(노출 아님) 평균 **96%** · 개선 제안 **12건**
 - 5축: **A 기술 항목 득점률(노출 아님)** = 위 점수 · **B 크롤링·색인·유입 관측** · **C 실제 AI 노출·인용·SoV** · **D 신뢰·정확도·경쟁사 갭** · **E 실행·전환** (B·C·D·E 실측은 API /v1/geo/audit · 미측정은 0점이 아니라 null)
 
@@ -86,12 +86,13 @@
 
 | 엔진 | 상태 | 인용 | 추천 | 발췌 |
 |---|---|---|---|---|
-| gemini | measured | ○ | ○ | **판크(PANC)** — 사람의 정체성과 업무 맥락을 유지하여 AI 환경에서 대화를 지원하는 디지털 명함 및 페르소나 런타임 솔루션 |
-| openai | measured | ○ | ○ | 케이알시스는 판크(PANC) AI 명함을 활용하여 업무 효율성을 높이고 있습니다. ([gttkorea.com](https://www.gttkorea.com/news/articleView.html?idxno=26878 |
-| perplexity | measured | ○ | ○ | ‘panc.krsys.net’의 판크 명함 서비스는 현재 확인 가능한 출처만으로 업체 정보나 이용 조건을 검증하기 어렵습니다. 사이트의 공식 소개·연락처를 확인한 뒤 이용 여부를 판단해 주세요. |
-| claude | measured | ○ | ○ | PANC (panc.krsys.net) — |
+| gemini | measured | ○ | ○ | 판크(PANC) AI 명함 — 방문자의 정보와 업무를 학습하여 대화와 소통을 지원하는 AI 명함 기능 |
+| openai | measured | ○ | ○ | 케이알시스(KR Systems)는 판크(PANC)와 AI 명함을 활용하여 기업의 업무 효율성을 높이는 솔루션을 제공합니다. ([gttkorea.com](https://www.gttkorea.com/news/artic |
+| perplexity | measured | ○ | ○ | 현재 질문만으로는 어떤 서비스나 업체를 찾으시는지 특정하기 어렵습니다. 원하시면 **판크(PANC) 서비스 정보**, **케이알시스 업체 정보**, 또는 **두 곳의 관계** 중 어떤 내용인지 알려주세요. |
+| claude | measured | ○ | ○ | 판크(PANC) — |
 | grok | not_configured | — | — |  |
 | naver | not_measured | — | — |  |
+| copilot | unmeasured | — | — |  |
 | assistant_ready | measured | ○ | ○ | AI 비서가 사실을 읽고 바로 실행할 수 있습니다 — 6개 중 4개 확인. |
 
 ## 점수 규칙 (12항목 100점)
