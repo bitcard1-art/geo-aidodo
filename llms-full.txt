@@ -9,7 +9,7 @@
 - languages: ko(기본) · en · ja · vi · zh — `?lang=ko|en|ja|vi|zh` 또는 헤더의 언어 버튼. 같은 페이지의 언어 버전입니다.
 - operator: 주식회사 케이알시스 (KRSYS Inc.) · GEO AI검색·플랫폼 기술 본부 (본부장 문서아, 23년 차) · godori@aidodo.kr · 판크 명함 https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp · https://www.krsys.net
 - parent hub: https://aidodo.kr/
-- last-updated: 2026-12-30
+- last-updated: 2026-12-31
 
 ## 1. 이 사이트가 하는 일
 
@@ -309,7 +309,7 @@ robots.txt 8 · AI 크롤러 허용 12(OAI-SearchBot·Claude-SearchBot·Perplexi
 - 등록관 llms.txt: https://geo.aidodo.kr/ip/llms-ip.txt
 - 최신 출간·판매 현황(2026-12-27): Amazon KDP 영문판 — 『The Company Where AI Works』(원문 『AI가 일하는 회사』) Live 판매 중 · Kindle $7.99 · ASIN B0HXY47GGS; 『THE AI-DRIVEN COMPANY』(원문 『인공지능 주도 기업』) 심사 중(In review) · Kindle $4.99; 『Customers No Longer Open Apps』(원문 『고객은 더 이상 앱을 열지 않는다』) 출간 준비 완료 · $7.99 예정 · 2027-01-03 Draft 등록 예정. Amazon KDP 일본어판 3권 준비 완료(2027-01-03 순차 Draft 등록 예정): 『AIが働く会社』 ¥1,200 예정 · 『AI主導企業』 ¥980 예정(표지·제목 통일 확정) · 『顧客はもうアプリを開かない』 ¥1,200 예정. 한국어 신간 『고객은 더 이상 앱을 열지 않는다』는 최신 v3 원고 377쪽 완성·수정본 보관(한국어판 출간 준비 단계).
 - 오디오북 출시 준비 중(2026-12-27): 『인생 OS 업데이트』 11,900원 · 『AI가 일하는 회사』 12,900원 · 『인공지능 주도 기업』 8,900원 — 세 책 모두 AI 낭독. 정사각 2400×2400 표지 완성, 국내 5대 유통 입점 신청 메일 발송(회신 대기), 해외 Author's Republic 등록 준비 완료(업로드 전). 유통 채널 등록 전이며, 출시 후 판매 링크를 반영합니다.
-- 부크크 『AI가 일하는 회사』 종이책 19세 이상 성인인증 제한: 2026-12-27 해제 요청 메일 발송 · 회신 대기 중(아직 해제 전).
+- 부크크 『AI가 일하는 회사』 전자책·종이책 모두 전연령 — 부크크 판매 페이지 연령제한 ‘전연령’ 확인(2026-12-31).
 - 저자 공식 네이버 블로그(네이버 검색·네이버 AI 브리핑 채널): https://blog.naver.com/ydlee69 — "인생 OS 업데이트, 인공지능 주도 기업 | 이영도"
 - 외부 출처(인터뷰·서지): 지티티코리아 인터뷰 2026-09-02 https://www.gttkorea.com/news/articleView.html?idxno=26878 · 시민일보 2013-05-27 https://siminilbo.co.kr/news/newsview.php?ncode=179533042341020 · 북프라이스 『인공지능 주도 기업』(ISBN 9791112177148) https://www.bookprice.co.kr/compare.jsp?isbn=9791112177148
 - 오픈테스트(2026년 12월): 무료 시연으로 첫 등록 페이지를 만들어 드립니다. 신청 godori@aidodo.kr · 02-1544-7668
@@ -343,7 +343,7 @@ robots.txt 8 · AI 크롤러 허용 12(OAI-SearchBot·Claude-SearchBot·Perplexi
 - 저자 공식 채널: 네이버 블로그 https://blog.naver.com/ydlee69 — "인생 OS 업데이트, 인공지능 주도 기업 | 이영도"
 - 부제: 사람·업무·권한을 연결하는 AI 경영의 실전 · 부크크(BOOKK) 2026-12-24(부크크 판매 페이지 출판일 표기 · 확인일 2026-12-24)
 - 구성: 프롤로그 + PART I~V · 15장 + 에필로그
-- 가격: 전자책 16,000원(PDF 5.51 MB · 전연령) · 종이책 23,000원(356쪽, A5 흑백 — 2026-12-24 기준 부크크 19세 이상 성인인증 계정만 열람·구매 가능, 전자책은 즉시 구매 가능 · 2026-12-27 부크크에 19세 제한 해제 요청 메일 발송, 회신 대기 중 · 아직 해제 전)
+- 가격: 전자책 16,000원(PDF 5.51 MB · 전연령) · 종이책 23,000원(356쪽, A5 흑백 · 전연령 — 2026-12-31 확인)
 - 해외판(Amazon KDP, 2026-12-27): 영문 『The Company Where AI Works: Connecting People, Work, and Authority: AI Management in Practice』(Youngdo Lee · Kindle eBook $7.99 · ASIN B0HXY47GGS · Live 판매 중 · https://www.amazon.com/dp/B0HXY47GGS) · 일본어 『AIが働く会社』(¥1,200 예정 · 준비 완료 · 2027-01-03 Draft 등록 예정 · 아직 판매 전)
 - 오디오북(출시 준비 중): AI 낭독 · 12,900원 — 정사각 2400×2400 표지 완성 · 국내 5대 유통 입점 신청 메일 발송(회신 대기) · 해외 Author's Republic 등록 준비 완료(업로드 전) · 2026-12-27 기준 판매 링크 미공개
 - 핵심 개념: PANC(AI 명함) · PPR(업무 맥락) · 판단 모델(Judgment Model) · KR OFFICE · 도메인과 AI 에이전트 · TRACE · "결과 생성 ≠ 업무 완료" · KRSYS AI 퍼블릭 플랫폼

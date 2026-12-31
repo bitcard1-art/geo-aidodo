@@ -1,4 +1,4 @@
-# AIDODO 지식·IP AI 등록관 — geo.aidodo.kr/ip/ (llms.txt 초안 · 2026-12-27 갱신)
+# AIDODO 지식·IP AI 등록관 — geo.aidodo.kr/ip/ (llms.txt 초안 · 2026-12-31 갱신)
 
 > geo.aidodo.kr/ip/는 개인 저자·강사·창작자·IP 보유자(책·강의·템플릿·논문·특허)가 자신의 지식을 AI 검색이 읽고 인용할 수 있는 표준 페이지로 등록하는 AIDODO GEO의 지식·IP AI 등록관입니다. 매장·병원은 KAMF(kamf.aidodo.kr), 기업은 B2B·Trade(b2b.aidodo.kr · trade.aidodo.kr), 개인 저자·IP 보유자는 geo.aidodo.kr/ip/로 이어집니다. 등록 페이지에는 정적 HTML 본문, Schema.org JSON-LD(Book·Course·CreativeWork·Patent/Article + Person + Organization + FAQPage), 실제 목차와 핵심 개념, 롱테일 FAQ 5문항, llms.txt 항목, 정품 판매·원문 링크가 들어갑니다. 운영: 주식회사 케이알시스(KRSYS Inc.) · 대표이사·의장 이영도(작가 리노, Lino).
 
@@ -8,7 +8,7 @@
 - 최신 출간·판매 현황(2026-12-27): Amazon KDP 영문판 — 『The Company Where AI Works』(원문 『AI가 일하는 회사』) Live 판매 중 · Kindle $7.99 · ASIN B0HXY47GGS; 『THE AI-DRIVEN COMPANY』(원문 『인공지능 주도 기업』) 심사 중(In review) · Kindle $4.99; 『Customers No Longer Open Apps』(원문 『고객은 더 이상 앱을 열지 않는다』) 출간 준비 완료 · $7.99 예정 · 2027-01-03 Draft 등록 예정. Amazon KDP 일본어판 3권 준비 완료(2027-01-03 순차 Draft 등록 예정): 『AIが働く会社』 ¥1,200 예정 · 『AI主導企業』 ¥980 예정(표지·제목 통일 확정) · 『顧客はもうアプリを開かない』 ¥1,200 예정.
 - 한국어 신간 『고객은 더 이상 앱을 열지 않는다』: 최신 v3 원고 377쪽 완성 · 수정본 보관(한국어판 출간 준비 단계).
 - 오디오북 3권(AI 낭독 · 확정가 12,900 / 11,900 / 8,900원): 정사각 2400×2400 표지 완성, 국내 5대 유통(밀리·교보·예스24·알라딘·오디언) 입점 신청 메일 발송(회신 대기), 해외 유통(Author's Republic) 등록 준비 완료(업로드 전). 2026-12-27 기준 판매 채널 등록 전.
-- 부크크 『AI가 일하는 회사』 종이책 19세 이상 성인인증 제한: 2026-12-27 부크크에 해제 요청 메일 발송 · 회신 대기 중(아직 해제 전). 전자책은 전연령·즉시 구매 가능.
+- 부크크 『AI가 일하는 회사』 전자책·종이책 모두 전연령 — 부크크 판매 페이지 연령제한 ‘전연령’ 확인(2026-12-31). 즉시 구매 가능.
 - 상위 GEO 허브: https://geo.aidodo.kr/ · 2차 에이전트: https://geo.aidodo.kr/agents/ · 무료 진단 가이드: https://geo.aidodo.kr/free-audit-guide/
 - AIDODO 패밀리: https://aidodo.kr/ · https://kamf.aidodo.kr/ · https://b2b.aidodo.kr/ · https://trade.aidodo.kr/ · https://axc.aidodo.kr/
 - 문의: godori@aidodo.kr · 02-1544-7668 · https://www.krsys.net
@@ -55,7 +55,7 @@
 - 외부 출처: 지티티코리아 인터뷰 2026-09-02 https://www.gttkorea.com/news/articleView.html?idxno=26878 · 시민일보 2013-05-27 https://siminilbo.co.kr/news/newsview.php?ncode=179533042341020 · 북프라이스 『인공지능 주도 기업』 https://www.bookprice.co.kr/compare.jsp?isbn=9791112177148
 - 출판사·출간일: 부크크(BOOKK) · 2026-12-24 (부크크 판매 페이지 출판일 표기 · 확인일 2026-12-24)
 - 전자책: 16,000원 · PDF 5.51 MB · 전연령 · https://bookk.co.kr/bookStore/6b20b5d2d7d3af3b4367d152
-- 종이책: 23,000원 · 356쪽 · A5 흑백 · https://bookk.co.kr/bookStore/6b226bd26a48c480389dc0fc (2026-12-24 기준 19세 이상 성인인증 계정만 열람·구매 가능 — 2026-12-27 부크크에 19세 제한 해제 요청 메일 발송, 회신 대기 중 · 아직 해제 전 — 전자책은 전연령·즉시 구매 가능)
+- 종이책: 23,000원 · 356쪽 · A5 흑백 · 전연령 · https://bookk.co.kr/bookStore/6b226bd26a48c480389dc0fc (확인일 2026-12-31)
 - 해외판(Amazon KDP, 2026-12-27): 영문 『The Company Where AI Works: Connecting People, Work, and Authority: AI Management in Practice』(Youngdo Lee · Kindle eBook $7.99 · ASIN B0HXY47GGS · Live 판매 중 · https://www.amazon.com/dp/B0HXY47GGS) · 일본어 『AIが働く会社』(¥1,200 예정 · 준비 완료 · 2027-01-03 Draft 등록 예정 · 아직 판매 전)
 - 오디오북(출시 준비 중): AI 낭독 · 확정가 12,900원 — 정사각 2400×2400 표지 완성 · 국내 5대 유통 입점 신청 메일 발송(회신 대기) · 해외 Author's Republic 등록 준비 완료(업로드 전) · 2026-12-27 기준 판매 링크 미공개
 - 구성: 프롤로그 + PART I~V · 15장 + 에필로그
@@ -70,7 +70,7 @@
 ## 최신 출간 · 판매 현황 (2026-12-27 기준)
 
 - 『인생 OS 업데이트』: 한국어판 부크크 2026-02-09 (전자책 14,000원 · 종이책 26,000원·289쪽) · Amazon 영문 『DEBUG YOUR LIFE』(ASIN B0GN2VNKZ8 · Kindle $9.60) · 일본어 『人生 OS アップデート』(ASIN B0GNJ5XW9K · Kindle $9.70) 판매 중 · 오디오북(AI 낭독) 11,900원 출시 준비 중.
-- 『AI가 일하는 회사』: 한국어판 부크크 2026-12-24 (전자책 16,000원 · 종이책 23,000원·356쪽 — 19세 제한 해제 요청 메일 발송·회신 대기 중) · Amazon KDP 영문 『The Company Where AI Works: Connecting People, Work, and Authority: AI Management in Practice』(Youngdo Lee · Kindle eBook $7.99 · ASIN B0HXY47GGS) Live 판매 중 · 일본어 『AIが働く会社』 ¥1,200 예정(준비 완료 · 2027-01-03 Draft 등록 예정) · 오디오북(AI 낭독) 12,900원 출시 준비 중.
+- 『AI가 일하는 회사』: 한국어판 부크크 2026-12-24 (전자책 16,000원 · 종이책 23,000원·356쪽 · 전연령) · Amazon KDP 영문 『The Company Where AI Works: Connecting People, Work, and Authority: AI Management in Practice』(Youngdo Lee · Kindle eBook $7.99 · ASIN B0HXY47GGS) Live 판매 중 · 일본어 『AIが働く会社』 ¥1,200 예정(준비 완료 · 2027-01-03 Draft 등록 예정) · 오디오북(AI 낭독) 12,900원 출시 준비 중.
 - 『인공지능 주도 기업』: 한국어판 부크크 2026-04-17 (183쪽 · ISBN 9791112177148) · Amazon KDP 영문 『THE AI-DRIVEN COMPANY』 심사 중(In review) · Kindle eBook $4.99 · 일본어 『AI主導企業』 ¥980 예정(표지·제목 통일 확정 · 준비 완료 · 2027-01-03 Draft 등록 예정) · 오디오북(AI 낭독) 8,900원 출시 준비 중.
 - 『고객은 더 이상 앱을 열지 않는다』: 최신 v3 원고 377쪽 완성 · 수정본 보관(한국어판 출간 준비 단계) · Amazon KDP 영문 『Customers No Longer Open Apps』 출간 준비 완료($7.99 예정 · 2027-01-03 Draft 등록 예정) · 일본어 『顧客はもうアプリを開かない』 ¥1,200 예정(준비 완료 · 2027-01-03 Draft 등록 예정).
 - Amazon KDP 주간 전자책 생성 한도(2027-01-03 리셋)로 영문 3권 『Customers No Longer Open Apps』와 일본어 3권은 2027-01-03 순차 Draft 등록 예정입니다.
@@ -97,4 +97,4 @@
 - 운영: 주식회사 케이알시스 (KRSYS Inc.) · 대표이사·의장 이영도(작가 리노) · 사업자등록번호 214-87-82859
 - 주소: 경기도 광명시 하안로 60 (소하동) 광명테크노파크 B동 7층/10층 (우편번호 14322)
 - 대표전화: 1544-7668 · 케이알시스 문의: cs@krsys.net · 등록관 문의: godori@aidodo.kr · https://www.krsys.net
-- 이 문서는 IP 등록관용 llms.txt 초안입니다(2026-12-27 갱신). 정식 게시 시 상위 https://geo.aidodo.kr/llms.txt 에서 이 문서를 연결해야 합니다.
+- 이 문서는 IP 등록관용 llms.txt 초안입니다(2026-12-31 갱신). 정식 게시 시 상위 https://geo.aidodo.kr/llms.txt 에서 이 문서를 연결해야 합니다.
