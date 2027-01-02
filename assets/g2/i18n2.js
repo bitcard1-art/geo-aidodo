@@ -193,7 +193,7 @@
       "g2.foot.brand": "AIDODO GEO · stage 2 agents",
       "g2.foot.diag": "geo.aidodo.kr · stage 1 audit",
       "g2.foot.repo": "GitHub repository",
-      "g2.foot.copy": "© 2026 KRSYS Inc. · AIDODO GEO stage 2 agents"
+      "g2.foot.copy": "© 2027 KRSYS Inc. · AIDODO GEO stage 2 agents"
     },
     ja: {
       "nav.account": "マイアカウント", "nav.menu": "メニュー",
