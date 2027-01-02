@@ -117,7 +117,7 @@
   - 응답: `{ ok, files:{ llms_txt{filename,content,bytes}, jsonld{filename,content,types}, faq{filename,content,items} }, facts_source:"live_page"|"input_only", notes[] }`
 - `POST /v1/geo/lead` — `{ plan, company, name?, email or phone, message?, consent:true, lang }` → `201 { ok, id, mail_sent:false }`
 - `GET /v1/geo/plans` · `GET /v1/geo/health` · `GET /v1/geo/catalog` · `GET /v1/geo/mcp-pricing`
-- `GET /v1/geo/data-openness/schema` · `POST /v1/geo/data-openness/preview` · `POST /v1/geo/data-openness`(저장: 통합 로그인·관리자 키) · `GET /v1/geo/data-openness/:subjectType/:subjectKey` — 데이터 개방 설정(공개 정보 ↔ 비공개 보호 항목)
+- `GET /v1/geo/data-openness/schema` · `POST /v1/geo/data-openness/preview` · `POST /v1/geo/data-openness`(저장: GEO 로그인·관리자 키) · `GET /v1/geo/data-openness/:subjectType/:subjectKey` — 데이터 개방 설정(공개 정보 ↔ 비공개 보호 항목)
 - `POST /v1/geo/visibility-check` 의 `routine:true` — 주 1회 20문항 인용 추적(ChatGPT·Perplexity·Gemini·네이버)
 - `POST /v1/geo/visibility-check` — `{ url, brandName, queries?: string[≤3] (routine:true 면 ≤20), routine?, competitors?: string[≤3], engines?, business_type?, lang? }`
   → `engines[]`(Gemini·ChatGPT·Perplexity·Claude·Grok·네이버·assistant_ready 별 `status`·`cited`·`recommended`·`rank`·`excerpt`·`other_brands`·`sources`·질문별 `answer` 원문) · `competition.rows[]`(우리+경쟁사 최대 3) · `summary` · `patches[]`(미인용 AI별 llms.txt 절·JSON-LD FAQ·홈페이지 Q&A + 본문 추출·동의어 병기 지침) · `handoff`(판크 문서아 본부장·🥒 피클·KAMF/PRO/B2B 실행 연결)
@@ -155,7 +155,7 @@
 
 ## 6-1. 데이터 개방 설정 · MCP 데이터 통로 (2026-12-18 추가)
 
-- **데이터 개방 설정**: 고객이 자기 명함·매장 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정합니다. 기본은 공개 정보(상호·소개·업종·영업시간·위치·홈페이지) 열림, 비공개 보호 항목(개인 연락처·내부 단가·내부 메모·매출·방문자 수·계약 문서) 닫힘입니다. 비공개 항목을 직접 켜면 `protected_opened` 와 경고로 표시합니다. 산출물은 `llms.txt` 절·`robots.txt`·에이전트 정책 JSON(`aidodo:data-openness/1`)입니다. 미리보기·복사는 로그인 없이, 저장은 통합 로그인(또는 관리자 키) 후에 됩니다.
+- **데이터 개방 설정**: 고객이 자기 명함·매장 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정합니다. 기본은 공개 정보(상호·소개·업종·영업시간·위치·홈페이지) 열림, 비공개 보호 항목(개인 연락처·내부 단가·내부 메모·매출·방문자 수·계약 문서) 닫힘입니다. 비공개 항목을 직접 켜면 `protected_opened` 와 경고로 표시합니다. 산출물은 `llms.txt` 절·`robots.txt`·에이전트 정책 JSON(`aidodo:data-openness/1`)입니다. 미리보기·복사는 로그인 없이, 저장은 GEO 로그인(또는 관리자 키) 후에 됩니다.
 - **MCP 데이터 통로(초안)**: 판크 공개 명함·KAMF 매장 데이터를 MCP로 외부 AI에 건넵니다. 1,000건당 과금 구조 초안 — 파일럿 월 100건 무료 · 표준 1,000건당 6,900원($4.9) · 볼륨 월 10,000건 이상 1,000건당 4,900원($3.5) · 엔터프라이즈 별도 협의. 참고 사례 Exa $4~7 · Parallel $1~5 /1,000건. 청구 근거는 `mcp_tool_calls` 1콜=1조회입니다.
 - **주 1회 20문항 인용 추적**: ChatGPT·Perplexity·Gemini·네이버에 같은 20문항을 주 1회 물어 측정 → 처방 → 판크×피클 → 실행 4단계에 붙입니다(`routine:true`).
 

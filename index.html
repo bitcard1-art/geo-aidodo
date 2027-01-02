@@ -246,7 +246,7 @@
           "name": "데이터 개방 설정은 무엇인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "고객이 자기 명함·매장 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정하는 설정입니다. 기본값은 공개 정보(상호·소개·업종·영업시간·위치·홈페이지)만 열고, 비공개 보호 항목(개인 연락처·내부 단가·내부 메모·매출·계약 문서)은 닫아 둡니다. 선택에 따라 llms.txt 절·robots.txt·에이전트 정책 JSON을 만들어 주고, 저장은 통합 로그인 후 할 수 있습니다."
+            "text": "고객이 자기 명함·매장 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정하는 설정입니다. 기본값은 공개 정보(상호·소개·업종·영업시간·위치·홈페이지)만 열고, 비공개 보호 항목(개인 연락처·내부 단가·내부 메모·매출·계약 문서)은 닫아 둡니다. 선택에 따라 llms.txt 절·robots.txt·에이전트 정책 JSON을 만들어 주고, 저장은 GEO 로그인 후 할 수 있습니다."
           }
         },
         {
@@ -914,7 +914,7 @@
             </details>
             <details class="faq">
             <summary data-i18n="faq.q6">데이터 개방 설정은 무엇인가요?</summary>
-            <p data-i18n="faq.a6">고객이 자기 명함·매장 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정하는 설정입니다. 기본값은 공개 정보(상호·소개·업종·영업시간·위치·홈페이지)만 열고, 비공개 보호 항목(개인 연락처·내부 단가·내부 메모·매출·계약 문서)은 닫아 둡니다. 선택에 따라 llms.txt 절·robots.txt·에이전트 정책 JSON을 만들어 주고, 저장은 통합 로그인 후 할 수 있습니다.</p>
+            <p data-i18n="faq.a6">고객이 자기 명함·매장 데이터를 AI 크롤러·에이전트(MCP)에 어디까지 열어줄지 정하는 설정입니다. 기본값은 공개 정보(상호·소개·업종·영업시간·위치·홈페이지)만 열고, 비공개 보호 항목(개인 연락처·내부 단가·내부 메모·매출·계약 문서)은 닫아 둡니다. 선택에 따라 llms.txt 절·robots.txt·에이전트 정책 JSON을 만들어 주고, 저장은 GEO 로그인 후 할 수 있습니다.</p>
             </details>
             <details class="faq">
             <summary data-i18n="faq.q7">판크·KAMF 데이터를 MCP로 쓰는 요금은 얼마인가요?</summary>
@@ -1276,7 +1276,7 @@
       <div class="sec-head">
         <p class="sec-kicker" data-i18n="do.kicker">데이터 개방 설정</p>
         <h2 id="doTitle" data-i18n="do.h2">내 명함·매장 데이터를 AI 크롤러·에이전트에 어디까지 열어줄까요?</h2>
-        <p data-i18n="do.lead">기본값은 공개 정보(상호·소개·업종·영업시간·위치)만 열고, 개인 연락처·내부 단가 같은 비공개 보호 항목은 닫아 둡니다. 선택에 따라 llms.txt 절·robots.txt·에이전트 정책 JSON을 만들어 드립니다. 미리보기·복사는 로그인 없이 되고, 저장은 통합 로그인 후에 됩니다.</p>
+        <p data-i18n="do.lead">기본값은 공개 정보(상호·소개·업종·영업시간·위치)만 열고, 개인 연락처·내부 단가 같은 비공개 보호 항목은 닫아 둡니다. 선택에 따라 llms.txt 절·robots.txt·에이전트 정책 JSON을 만들어 드립니다. 미리보기·복사는 로그인 없이 되고, 저장은 GEO 로그인 후에 됩니다.</p>
       </div>
       <form class="do-form" id="doForm" novalidate>
         <div class="vis-row">
@@ -1328,7 +1328,7 @@
         </div>
         <div class="vis-actions">
           <button class="btn btn-primary" type="submit" id="doRun" data-i18n="do.run">설정 미리보기</button>
-          <span class="vis-hint" data-i18n="do.hint">로그인 없이 미리보기·복사 · 저장은 통합 로그인 후</span>
+          <span class="vis-hint" data-i18n="do.hint">로그인 없이 미리보기·복사 · 저장은 GEO 로그인 후</span>
         </div>
       </form>
       <p class="vis-status" id="doStatus" role="status" aria-live="polite"></p>
